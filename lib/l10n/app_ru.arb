@@ -1,0 +1,1107 @@
+{
+  "@@locale": "ru",
+  "developmentAccessIsActive": "Тестовый доступ активен",
+  "@developmentAccessIsActive": {
+    "description": "Premium card status when debug-only Premium access is enabled."
+  },
+  "moreInsightIntoYourEveryday": "Больше возможностей для ваших финансов",
+  "@moreInsightIntoYourEveryday": {
+    "description": "Supporting text on the Premium card in settings."
+  },
+  "preferences": "Предпочтения",
+  "@preferences": {
+    "description": "Settings section heading for language, appearance, currency and categories."
+  },
+  "language": "Язык",
+  "@language": {
+    "description": "Settings row or form label for the interface language."
+  },
+  "appearance": "Оформление",
+  "@appearance": {
+    "description": "Settings label: Appearance."
+  },
+  "light": "Светлая",
+  "@light": {
+    "description": "Label of the light appearance preference."
+  },
+  "dark": "Тёмная",
+  "@dark": {
+    "description": "Label of the dark appearance preference."
+  },
+  "system": "Системная",
+  "@system": {
+    "description": "Appearance preference that follows the device theme."
+  },
+  "currency": "Валюта",
+  "@currency": {
+    "description": "Settings row label for the single accounting currency."
+  },
+  "categories": "Категории",
+  "@categories": {
+    "description": "Title of the screen for managing transaction categories."
+  },
+  "personalizeYourTracker": "Настройте под себя",
+  "@personalizeYourTracker": {
+    "description": "Supporting text for the category management row in settings."
+  },
+  "yourData": "Ваши данные",
+  "@yourData": {
+    "description": "Settings section heading for backup and restore actions."
+  },
+  "saveBackup": "Сохранить резервную копию",
+  "@saveBackup": {
+    "description": "Settings label: Save backup."
+  },
+  "keepACopyOutsideTheDatabase": "Сохраните копию отдельно от базы",
+  "@keepACopyOutsideTheDatabase": {
+    "description": "Supporting text for the save-backup settings action."
+  },
+  "restoreBackup": "Восстановить из копии",
+  "@restoreBackup": {
+    "description": "Settings label: Restore backup."
+  },
+  "replaceDataFromACashifyFile": "Заменить данные из файла Cashify",
+  "@replaceDataFromACashifyFile": {
+    "description": "Supporting text for the restore-backup settings action."
+  },
+  "onIphoneSavedBackupsAreInFiles": "На iPhone копии находятся в «Файлы → На iPhone → Cashify». Перед удалением приложения перенесите их в другое место. На Android место сохранения выбирается при экспорте",
+  "@onIphoneSavedBackupsAreInFiles": {
+    "description": "Explains where platform backup files are saved and that iPhone backups should be copied elsewhere before uninstalling."
+  },
+  "subscription": "Подписка",
+  "@subscription": {
+    "description": "Settings section heading for Premium and purchase management."
+  },
+  "demoModeNoCharges": "Деморежим · Без списаний",
+  "@demoModeNoCharges": {
+    "description": "Short subscription status emphasizing demo mode and the absence of charges."
+  },
+  "restorePurchases": "Восстановить покупки",
+  "@restorePurchases": {
+    "description": "Settings label: Restore purchases."
+  },
+  "availableAfterStoreSetup": "После подключения магазинов",
+  "@availableAfterStoreSetup": {
+    "description": "Supporting text explaining that purchase restoration needs store integration."
+  },
+  "demoModeRealPurchasesAreNotConnected": "Деморежим: реальные покупки не подключены",
+  "@demoModeRealPurchasesAreNotConnected": {
+    "description": "Explains that actual store purchases are not connected in this demo."
+  },
+  "manageSubscription": "Управление подпиской",
+  "@manageSubscription": {
+    "description": "Settings label: Manage subscription."
+  },
+  "noActiveStoreSubscription": "Магазинная подписка не оформлена",
+  "@noActiveStoreSubscription": {
+    "description": "Supporting text when no actual store subscription exists."
+  },
+  "thereIsNoStoreSubscriptionToManage": "В деморежиме магазинной подписки нет",
+  "@thereIsNoStoreSubscriptionToManage": {
+    "description": "Feedback when subscription management is selected in demo mode."
+  },
+  "developmentTools": "Инструменты разработки",
+  "@developmentTools": {
+    "description": "Heading for controls visible only in debug builds."
+  },
+  "testPremiumAccess": "Тестирование Premium",
+  "@testPremiumAccess": {
+    "description": "Settings label: Test Premium access."
+  },
+  "onlyVisibleInDebugBuildsDoesNot": "Доступно только в debug-сборке. Не является покупкой и не переносится в резервной копии",
+  "@onlyVisibleInDebugBuildsDoesNot": {
+    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  },
+  "free": "Бесплатный",
+  "@free": {
+    "description": "Label for the free access tier in development controls."
+  },
+  "premiumActive": "Premium активен",
+  "@premiumActive": {
+    "description": "Settings label: Premium active."
+  },
+  "premiumExpired": "Premium истёк",
+  "@premiumExpired": {
+    "description": "Settings label: Premium expired."
+  },
+  "madeForAMoreMindfulEverydayV1": "Для осознанного отношения к финансам · v1.0.0",
+  "@madeForAMoreMindfulEverydayV1": {
+    "description": "Brand footer and app version text at the end of settings."
+  },
+  "backupSaved": "Резервная копия сохранена",
+  "@backupSaved": {
+    "description": "Settings label: Backup saved."
+  },
+  "savingCancelled": "Сохранение отменено",
+  "@savingCancelled": {
+    "description": "Settings label: Saving cancelled."
+  },
+  "replaceYourData": "Заменить текущие данные?",
+  "@replaceYourData": {
+    "description": "Settings label: Replace your data."
+  },
+  "theBackupWillReplaceAllTransactionsCategories": "Копия заменит все операции, категории, бюджеты и настройки. Сохранить текущие данные перед заменой?",
+  "@theBackupWillReplaceAllTransactionsCategories": {
+    "description": "Restore confirmation explaining data replacement and offering to save current data first."
+  },
+  "cancel": "Отмена",
+  "@cancel": {
+    "description": "Action to close a dialog without applying changes."
+  },
+  "replaceWithoutSaving": "Заменить без сохранения",
+  "@replaceWithoutSaving": {
+    "description": "Settings label: Replace without saving."
+  },
+  "saveAndRestore": "Сохранить и восстановить",
+  "@saveAndRestore": {
+    "description": "Settings label: Save and restore."
+  },
+  "backupRestored": "Данные восстановлены",
+  "@backupRestored": {
+    "description": "Settings label: Backup restored."
+  },
+  "newCategory": "Новая категория",
+  "@newCategory": {
+    "description": "Category editor label: New category."
+  },
+  "expenses": "Расходы",
+  "@expenses": {
+    "description": "Label for expense totals and the expense-only filter."
+  },
+  "income": "Доход",
+  "@income": {
+    "description": "Label for income totals, transactions and category type."
+  },
+  "freeIncludes3ActiveCustomCategoriesArchived": "Бесплатно доступны 3 активные свои категории. Архивные категории сохраняются в отчётах",
+  "@freeIncludes3ActiveCustomCategoriesArchived": {
+    "description": "Explains the free limit of three active custom categories and retention of archived history."
+  },
+  "archived": "В архиве",
+  "@archived": {
+    "description": "Heading or status label for an archived category that remains in history."
+  },
+  "builtIn": "Встроенная",
+  "@builtIn": {
+    "description": "Category status label for a predefined category."
+  },
+  "custom": "Своя",
+  "@custom": {
+    "description": "Category status label for a user-created category."
+  },
+  "restoreCategory": "Вернуть категорию",
+  "@restoreCategory": {
+    "description": "Category editor label: Restore category."
+  },
+  "archiveCategory": "В архив",
+  "@archiveCategory": {
+    "description": "Category editor label: Archive category."
+  },
+  "editCategory": "Изменить категорию",
+  "@editCategory": {
+    "description": "Category editor label: Edit category."
+  },
+  "name": "Название",
+  "@name": {
+    "description": "Input label for a custom category name."
+  },
+  "expense": "Расход",
+  "@expense": {
+    "description": "Label for a single expense transaction or category type."
+  },
+  "icon": "ИКОНКА",
+  "@icon": {
+    "description": "Section heading above the category icon palette."
+  },
+  "color": "ЦВЕТ",
+  "@color": {
+    "description": "Section heading above the category color palette."
+  },
+  "color2": "Цвет",
+  "@color2": {
+    "description": "Accessible label for a category color."
+  },
+  "enterACategoryName": "Введите название категории",
+  "@enterACategoryName": {
+    "description": "Validation error for an empty custom category name."
+  },
+  "saveCategory": "Сохранить категорию",
+  "@saveCategory": {
+    "description": "Category editor label: Save category."
+  },
+  "changeCurrency": "Смена валюты",
+  "@changeCurrency": {
+    "description": "Currency conversion label: Change currency."
+  },
+  "oneCurrencyAClearPicture": "Одна валюта. Понятные итоги",
+  "@oneCurrencyAClearPicture": {
+    "description": "Currency conversion label: One currency. A clear picture."
+  },
+  "allTransactionsAndBudgetsWillBeConverted": "Все операции и бюджеты будут пересчитаны по одному заданному курсу. Исторические курсы не используются",
+  "@allTransactionsAndBudgetsWillBeConverted": {
+    "description": "Explains that all history and budgets use a single manually supplied conversion rate, not historical rates."
+  },
+  "chooseTheCurrencyForYourTransactionsAnd": "Выберите валюту для операций и отчётов",
+  "@chooseTheCurrencyForYourTransactionsAnd": {
+    "description": "Explains that one currency applies to all transactions and reports."
+  },
+  "newCurrency": "Новая валюта",
+  "@newCurrency": {
+    "description": "Currency conversion label: New currency."
+  },
+  "exchangeRate": "Курс обмена",
+  "@exchangeRate": {
+    "description": "Currency conversion label: Exchange rate."
+  },
+  "previewConversion": "Предварительный расчёт",
+  "@previewConversion": {
+    "description": "Currency conversion label: Preview conversion."
+  },
+  "saveCurrency": "Сохранить валюту",
+  "@saveCurrency": {
+    "description": "Currency conversion label: Save currency."
+  },
+  "beforeAfter": "До → После",
+  "@beforeAfter": {
+    "description": "Heading for original and converted money values in the currency preview."
+  },
+  "transactionsBudgets": "Операций: {value1} · Бюджетов: {value2}",
+  "@transactionsBudgets": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Transaction count, already formatted as a string."
+      },
+      "value2": {
+        "type": "String",
+        "description": "Budget count, already formatted as a string."
+      }
+    },
+    "description": "Currency conversion preview summary with transaction and budget counts."
+  },
+  "budget": "Бюджет",
+  "@budget": {
+    "description": "Label for a monthly category spending limit."
+  },
+  "eachAmountIsRoundedToTheNew": "Каждая сумма округляется до минимальной единицы новой валюты. Перед пересчётом обязательно сохраняется резервная копия",
+  "@eachAmountIsRoundedToTheNew": {
+    "description": "Explains conversion rounding and the requirement to save a backup first."
+  },
+  "saveBackupConvert": "Сохранить копию и пересчитать",
+  "@saveBackupConvert": {
+    "description": "Currency conversion label: Save backup & convert."
+  },
+  "convertAllYourData": "Пересчитать все данные?",
+  "@convertAllYourData": {
+    "description": "Currency conversion label: Convert all your data."
+  },
+  "transactionsAndBudgetsWillChangeToUndo": "Суммы операций и бюджетов изменятся. Вернуться назад можно восстановлением копии. Сохранение копии обязательно",
+  "@transactionsAndBudgetsWillChangeToUndo": {
+    "description": "Confirmation warning that undoing a currency conversion requires restoring its mandatory backup."
+  },
+  "currencyConvertedBackupSaved": "Валюта пересчитана. Копия сохранена",
+  "@currencyConvertedBackupSaved": {
+    "description": "Currency conversion label: Currency converted. Backup saved."
+  },
+  "backupCancelledNothingWasChanged": "Сохранение копии отменено. Данные не изменены",
+  "@backupCancelledNothingWasChanged": {
+    "description": "Feedback when cancelling the mandatory backup prevents currency conversion."
+  },
+  "analyticsPremiumTitle": "Больше ясности в финансах",
+  "@analyticsPremiumTitle": {
+    "description": "Heading of the static Premium analytics introduction shown without paid access."
+  },
+  "analyticsPremiumDescription": "Подробные отчёты и планирование расходов доступны в Premium. Вот что вы получите:",
+  "@analyticsPremiumDescription": {
+    "description": "Explains that the following analytics features require Premium, without interactive locked controls."
+  },
+  "analyticsComparisonTitle": "Сравнение периодов",
+  "@analyticsComparisonTitle": {
+    "description": "Feature heading for month and year comparisons in the Premium analytics introduction."
+  },
+  "analyticsComparisonDescription": "Смотрите, как меняются доходы и расходы по месяцам, годам и категориям",
+  "@analyticsComparisonDescription": {
+    "description": "Brief explanation of the paid period comparison feature."
+  },
+  "analyticsTrendsTitle": "Динамика за год",
+  "@analyticsTrendsTitle": {
+    "description": "Feature heading for the annual chart in the Premium analytics introduction."
+  },
+  "analyticsTrendsDescription": "Находите месяцы с наибольшими расходами на одном графике",
+  "@analyticsTrendsDescription": {
+    "description": "Brief explanation of the paid monthly breakdown chart for a year."
+  },
+  "savedBudgets": "Сохранённые бюджеты",
+  "@savedBudgets": {
+    "description": "Heading for previously created budgets that remain visible without active Premium."
+  },
+  "savedBudgetsReadOnly": "Ваши бюджеты на месте. Создание и изменение лимитов доступны в Premium",
+  "@savedBudgetsReadOnly": {
+    "description": "Explains read-only access to all saved budgets after Premium ends."
+  },
+  "thisPeriodIsStillInProgress": "Текущий период ещё не завершён",
+  "@thisPeriodIsStillInProgress": {
+    "description": "Notice that the selected current calendar period is incomplete."
+  },
+  "aBiggerPicture": "Посмотрите шире",
+  "@aBiggerPicture": {
+    "description": "Analytics label: A bigger picture."
+  },
+  "compareMonthsAndYearsSpotChangesBy": "Сравнивайте месяцы и годы, находите изменения по категориям и следите за динамикой за год",
+  "@compareMonthsAndYearsSpotChangesBy": {
+    "description": "Premium comparison description covering periods, categories and yearly trends."
+  },
+  "yearAtAGlance": "Год в деталях",
+  "@yearAtAGlance": {
+    "description": "Analytics label: Year at a glance."
+  },
+  "categoryBudgets": "Бюджеты по категориям",
+  "@categoryBudgets": {
+    "description": "Analytics label: Category budgets."
+  },
+  "addBudget": "Добавить бюджет",
+  "@addBudget": {
+    "description": "Analytics label: Add budget."
+  },
+  "previousMonth": "Предыдущий месяц",
+  "@previousMonth": {
+    "description": "Analytics label: Previous month."
+  },
+  "nextMonth": "Следующий месяц",
+  "@nextMonth": {
+    "description": "Analytics label: Next month."
+  },
+  "spendWithAPlan": "Планируйте расходы",
+  "@spendWithAPlan": {
+    "description": "Analytics label: Spend with a plan."
+  },
+  "setMonthlyCategoryLimitsSeeWhatS": "Установите месячные лимиты и следите за остатком перед следующей покупкой",
+  "@setMonthlyCategoryLimitsSeeWhatS": {
+    "description": "Premium budget description about category limits and remaining amounts."
+  },
+  "aPlanStartsHere": "Здесь начинается план",
+  "@aPlanStartsHere": {
+    "description": "Analytics label: A plan starts here."
+  },
+  "chooseACategoryAndAMonthlySpending": "Выберите категорию и месячный лимит расходов",
+  "@chooseACategoryAndAMonthlySpending": {
+    "description": "Empty-budget guidance to choose a category and a monthly limit."
+  },
+  "createBudget": "Создать бюджет",
+  "@createBudget": {
+    "description": "Analytics label: Create budget."
+  },
+  "previousMonthCopiedExistingLimitsWereKept": "Предыдущий месяц скопирован. Существующие лимиты сохранены",
+  "@previousMonthCopiedExistingLimitsWereKept": {
+    "description": "Feedback after copying previous-month budgets without replacing existing limits."
+  },
+  "copyPreviousMonth": "Скопировать предыдущий месяц",
+  "@copyPreviousMonth": {
+    "description": "Analytics label: Copy previous month."
+  },
+  "illustrationYourReportsUnlockWithPremium": "Пример · Ваши отчёты доступны в Premium",
+  "@illustrationYourReportsUnlockWithPremium": {
+    "description": "Caption distinguishing an illustrative Premium preview from actual user reports."
+  },
+  "explorePremium": "Подробнее о Premium",
+  "@explorePremium": {
+    "description": "Analytics label: Explore Premium."
+  },
+  "comparedWithThePreviousPeriod": "Сравнение с предыдущим периодом",
+  "@comparedWithThePreviousPeriod": {
+    "description": "Analytics label: Compared with the previous period."
+  },
+  "byCategory": "ПО КАТЕГОРИЯМ",
+  "@byCategory": {
+    "description": "Section heading for the previous-period comparison by expense category."
+  },
+  "noPreviousAmount": "Ранее операций не было",
+  "@noPreviousAmount": {
+    "description": "Explanation shown when a percentage change cannot be calculated because the previous amount is zero."
+  },
+  "overBudgetBy": "Превышение: {value1}",
+  "@overBudgetBy": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Excess amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted monetary excess above its limit."
+  },
+  "left": "Осталось: {value1}",
+  "@left": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Remaining amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted remaining monetary amount."
+  },
+  "monthlyBudget": "Месячный бюджет",
+  "@monthlyBudget": {
+    "description": "Budget editor label: Monthly budget."
+  },
+  "category": "Категория",
+  "@category": {
+    "description": "Label or title for choosing a transaction category."
+  },
+  "spendingLimit": "Лимит расходов",
+  "@spendingLimit": {
+    "description": "Amount input label for a monthly category budget."
+  },
+  "saveBudget": "Сохранить бюджет",
+  "@saveBudget": {
+    "description": "Budget editor label: Save budget."
+  },
+  "deleteBudget": "Удалить бюджет",
+  "@deleteBudget": {
+    "description": "Budget editor label: Delete budget."
+  },
+  "overview": "Обзор",
+  "@overview": {
+    "description": "Bottom navigation label for the financial overview."
+  },
+  "transactions": "История",
+  "@transactions": {
+    "description": "Heading of the transaction history page."
+  },
+  "insights": "Аналитика",
+  "@insights": {
+    "description": "Bottom navigation label and heading for financial analytics."
+  },
+  "settings": "Настройки",
+  "@settings": {
+    "description": "Bottom navigation label and heading for app settings."
+  },
+  "storedOnYourDevice": "Хранится на устройстве",
+  "@storedOnYourDevice": {
+    "description": "Tracker navigation and reports label: Stored on your device."
+  },
+  "makeRoomForWhatMatters": "Больше места для важного",
+  "@makeRoomForWhatMatters": {
+    "description": "Short introductory subtitle on the overview page."
+  },
+  "everyLittleDetailInOnePlace": "Каждая операция — на своём месте",
+  "@everyLittleDetailInOnePlace": {
+    "description": "Introductory subtitle on the transaction history page."
+  },
+  "understandYourMoneyALittleBetter": "Ваши финансы становятся понятнее",
+  "@understandYourMoneyALittleBetter": {
+    "description": "Introductory subtitle on the analytics page."
+  },
+  "yourMoneyYourPreferences": "Ваши финансы. Ваши правила",
+  "@yourMoneyYourPreferences": {
+    "description": "Introductory subtitle on the settings page."
+  },
+  "recentTransactions": "Последние операции",
+  "@recentTransactions": {
+    "description": "Tracker navigation and reports label: Recent transactions."
+  },
+  "seeAll": "Все",
+  "@seeAll": {
+    "description": "Tracker navigation and reports label: See all."
+  },
+  "aFreshStart": "Начните с первой записи",
+  "@aFreshStart": {
+    "description": "Tracker navigation and reports label: A fresh start."
+  },
+  "addYourFirstExpenseOrIncomeTo": "Добавьте расход или доход, чтобы увидеть картину финансов",
+  "@addYourFirstExpenseOrIncomeTo": {
+    "description": "Empty-overview guidance to record the first transaction."
+  },
+  "addTransaction": "Добавить операцию",
+  "@addTransaction": {
+    "description": "Tracker navigation and reports label: Add transaction."
+  },
+  "addExpense": "Добавить расход",
+  "@addExpense": {
+    "description": "Tracker navigation and reports label: Add expense."
+  },
+  "history": "История",
+  "@history": {
+    "description": "Bottom navigation label for transaction history."
+  },
+  "searchNotes": "Поиск по комментарию",
+  "@searchNotes": {
+    "description": "Tracker navigation and reports label: Search notes."
+  },
+  "all": "Все",
+  "@all": {
+    "description": "History type filter that includes both income and expenses."
+  },
+  "allCategories": "Все категории",
+  "@allCategories": {
+    "description": "Tracker navigation and reports label: All categories."
+  },
+  "applyFilters": "Применить",
+  "@applyFilters": {
+    "description": "Button that applies the draft category multiselection and closes the history filter sheet."
+  },
+  "selectedCategoriesCount": "{count, plural, one{Выбрана {count} категория} few{Выбрано {count} категории} many{Выбрано {count} категорий} other{Выбрано {count} категории}}",
+  "@selectedCategoriesCount": {
+    "description": "Number of categories selected in the history filter button and category sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of explicitly selected categories."
+      }
+    }
+  },
+  "clearCategory": "Сбросить категории",
+  "@clearCategory": {
+    "description": "Action to clear all selected history categories while keeping the other filters."
+  },
+  "nothingHereYet": "Операций пока нет",
+  "@nothingHereYet": {
+    "description": "Tracker navigation and reports label: Nothing here yet."
+  },
+  "tryAnotherPeriodOrFilterOrAdd": "Выберите другой период, измените фильтры или добавьте операцию",
+  "@tryAnotherPeriodOrFilterOrAdd": {
+    "description": "Empty-history guidance to adjust filters or period, or add a transaction."
+  },
+  "month": "Месяц",
+  "@month": {
+    "description": "Period selector option for a calendar month."
+  },
+  "year": "Год",
+  "@year": {
+    "description": "Period selector option for a calendar year."
+  },
+  "previousPeriod": "Предыдущий период",
+  "@previousPeriod": {
+    "description": "Tracker navigation and reports label: Previous period."
+  },
+  "chooseAYear": "Выберите год",
+  "@chooseAYear": {
+    "description": "Tracker navigation and reports label: Choose a year."
+  },
+  "nextPeriod": "Следующий период",
+  "@nextPeriod": {
+    "description": "Tracker navigation and reports label: Next period."
+  },
+  "currentPeriod": "Текущий период",
+  "@currentPeriod": {
+    "description": "Tracker navigation and reports label: Current period."
+  },
+  "remainingThisPeriod": "Остаток за период",
+  "@remainingThisPeriod": {
+    "description": "Income minus expenses for the selected period; this is not a bank balance."
+  },
+  "whereItAllGoes": "На что уходят деньги",
+  "@whereItAllGoes": {
+    "description": "Heading of the chart showing expenses by category."
+  },
+  "totalSpent": "ВСЕГО РАСХОДОВ",
+  "@totalSpent": {
+    "description": "Caption for the total expense amount inside the spending donut chart."
+  },
+  "categories2": "Категорий: {value1}",
+  "@categories2": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Category count, already formatted as a string."
+      }
+    },
+    "description": "Legacy chart caption containing a preformatted category count."
+  },
+  "yourFirstExpenseWillBringThisChart": "Добавьте первый расход — и диаграмма оживёт",
+  "@yourFirstExpenseWillBringThisChart": {
+    "description": "Empty-chart guidance that an expense is required to display category spending."
+  },
+  "newTransaction": "Новая операция",
+  "@newTransaction": {
+    "description": "Transaction editor label: New transaction."
+  },
+  "editTransaction": "Изменить операцию",
+  "@editTransaction": {
+    "description": "Transaction editor label: Edit transaction."
+  },
+  "amount": "Сумма",
+  "@amount": {
+    "description": "Input label for the transaction amount in the accounting currency."
+  },
+  "category2": "КАТЕГОРИЯ",
+  "@category2": {
+    "description": "Compact section heading above the category picker in the transaction form."
+  },
+  "date": "Дата",
+  "@date": {
+    "description": "Input label for the calendar date of a transaction."
+  },
+  "noteOptional": "Комментарий (необязательно)",
+  "@noteOptional": {
+    "description": "Label for the optional transaction comment."
+  },
+  "saveTransaction": "Сохранить операцию",
+  "@saveTransaction": {
+    "description": "Transaction editor label: Save transaction."
+  },
+  "deleteTransaction": "Удалить операцию",
+  "deleteAction": "Удалить",
+  "@deleteAction": {
+    "description": "Short neutral action label in a transaction deletion confirmation dialog."
+  },
+  "@deleteTransaction": {
+    "description": "Transaction editor label: Delete transaction."
+  },
+  "deleteTransactionConfirmation": "Удалить эту операцию из истории?",
+  "@deleteTransactionConfirmation": {
+    "description": "Confirmation shown before deleting an existing transaction; cancelling keeps the transaction and editor draft."
+  },
+  "chooseACategory": "Выберите категорию",
+  "@chooseACategory": {
+    "description": "Validation hint requiring a category selection."
+  },
+  "transactionDeleted": "Операция удалена",
+  "@transactionDeleted": {
+    "description": "Transaction editor label: Transaction deleted."
+  },
+  "undo": "Отменить",
+  "@undo": {
+    "description": "Snackbar action that restores a deleted transaction."
+  },
+  "close": "Закрыть",
+  "@close": {
+    "description": "Tooltip and accessibility label for closing a screen or panel."
+  },
+  "makeSpaceForEveryPartOfYour": "Свои категории для всего, что важно",
+  "@makeSpaceForEveryPartOfYour": {
+    "description": "Premium offer subtitle when opened for additional custom categories."
+  },
+  "seeHowYourHabitsChangeOverTime": "Следите за тем, как меняются ваши привычки",
+  "@seeHowYourHabitsChangeOverTime": {
+    "description": "Premium offer subtitle when opened for period comparisons."
+  },
+  "giveEveryCategoryALittleDirection": "Планируйте расходы по категориям",
+  "@giveEveryCategoryALittleDirection": {
+    "description": "Premium offer subtitle when opened for category budgets."
+  },
+  "moreClarityMorePossibilities": "Больше ясности. Больше возможностей",
+  "@moreClarityMorePossibilities": {
+    "description": "Default Premium offer subtitle when no specific paid feature prompted it."
+  },
+  "unlimitedCustomCategories": "Свои категории без ограничений",
+  "@unlimitedCustomCategories": {
+    "description": "Premium offer label: Unlimited custom categories."
+  },
+  "periodComparisonsYearlyTrends": "Сравнение периодов и динамика за год",
+  "@periodComparisonsYearlyTrends": {
+    "description": "Premium offer label: Period comparisons & yearly trends."
+  },
+  "monthlyCategoryBudgets": "Месячные бюджеты по категориям",
+  "@monthlyCategoryBudgets": {
+    "description": "Premium offer label: Monthly category budgets."
+  },
+  "yearly": "Годовой",
+  "@yearly": {
+    "description": "Label of the annual subscription plan."
+  },
+  "monthly": "Месячный",
+  "@monthly": {
+    "description": "Label of the monthly subscription plan."
+  },
+  "demo": "Демо",
+  "@demo": {
+    "description": "Badge identifying a demonstration subscription plan."
+  },
+  "demoModeNoChargesStorePurchasesAre": "ДЕМОРЕЖИМ · Без списаний\nПокупки в магазинах не подключены. Цены появятся после настройки магазинов",
+  "@demoModeNoChargesStorePurchasesAre": {
+    "description": "Prominent paywall notice that billing is a demo and store prices are not configured."
+  },
+  "demoOnlyNoPaymentWasMadeAnd": "Это демонстрация. Оплаты и активации подписки не было",
+  "@demoOnlyNoPaymentWasMadeAnd": {
+    "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
+  },
+  "previewSubscription": "Посмотреть сценарий подписки",
+  "@previewSubscription": {
+    "description": "Premium offer label: Preview subscription."
+  },
+  "demoModeStoreRestorationIsNotConnected": "Деморежим: восстановление покупок ещё не подключено",
+  "@demoModeStoreRestorationIsNotConnected": {
+    "description": "Demo restoration feedback explaining that store restoration is not connected."
+  },
+  "noTrialPeriodRealSubscriptionManagementWill": "Без пробного периода. Управление реальной подпиской появится после подключения магазинов",
+  "@noTrialPeriodRealSubscriptionManagementWill": {
+    "description": "Paywall footer explaining the absence of a trial and future store subscription management."
+  },
+  "aLittleClarityALotMorePeace": "Больше ясности\nМеньше забот",
+  "@aLittleClarityALotMorePeace": {
+    "description": "Main onboarding headline. Preserve its intentional line break."
+  },
+  "trackAPurchaseInSecondsSeeWhere": "Записывайте покупки за секунды и следите за расходами. Ваши данные остаются на устройстве",
+  "@trackAPurchaseInSecondsSeeWhere": {
+    "description": "Onboarding description of quick transaction entry, reports and local data storage."
+  },
+  "yourCurrency": "Валюта учёта",
+  "@yourCurrency": {
+    "description": "Onboarding label: Your currency."
+  },
+  "tapEnterAnAmountAndChooseA": "Нажмите +, введите сумму и выберите категорию. Это всё, что нужно для первой записи",
+  "@tapEnterAnAmountAndChooseA": {
+    "description": "Onboarding instruction explaining the add button, amount and category."
+  },
+  "letSGetStarted": "Начать учёт",
+  "@letSGetStarted": {
+    "description": "Onboarding label: Let’s get started."
+  },
+  "noAccountNoAdsYoursToKeep": "Без регистрации и рекламы",
+  "@noAccountNoAdsYoursToKeep": {
+    "description": "Onboarding footer highlighting no registration, no ads and private local data."
+  },
+  "appName": "Cashify",
+  "@appName": {
+    "description": "Application brand name. Keep Cashify unchanged in every locale."
+  },
+  "continueFree": "Продолжить бесплатно",
+  "@continueFree": {
+    "description": "Action to dismiss the Premium offer immediately and continue using free features."
+  },
+  "categoryRequired": "Выберите категорию",
+  "@categoryRequired": {
+    "description": "Validation error requiring a category selection."
+  },
+  "errorAmount": "Введите сумму",
+  "@errorAmount": {
+    "description": "Validation error for a non-positive or unsupported transaction amount."
+  },
+  "errorPrecision": "Слишком много знаков после запятой для этой валюты",
+  "@errorPrecision": {
+    "description": "Validation error when a value has more fractional digits than the currency supports."
+  },
+  "errorRate": "Введите положительный курс (до 12 знаков после запятой)",
+  "@errorRate": {
+    "description": "Validation error for a non-positive or excessively precise manual exchange rate."
+  },
+  "errorBackup": "Резервная копия повреждена или имеет неподдерживаемый формат",
+  "@errorBackup": {
+    "description": "Error shown when a backup is corrupt or uses an unsupported format."
+  },
+  "errorStaleConversion": "Данные изменились. Выполните предварительный расчёт заново",
+  "@errorStaleConversion": {
+    "description": "Error when data changed after previewing a currency conversion; the preview must be refreshed."
+  },
+  "errorConversion": "Проверьте данные. После пересчёта суммы должны быть больше нуля и в допустимом диапазоне",
+  "@errorConversion": {
+    "description": "Validation error when conversion yields zero or an out-of-range amount."
+  },
+  "errorGeneric": "Не удалось выполнить действие. Сохранённые данные не потеряны. Попробуйте ещё раз",
+  "@errorGeneric": {
+    "description": "General operation failure message reassuring that saved data remains safe."
+  },
+  "errorUndo": "После смены валюты отмена недоступна. При необходимости восстановите копию",
+  "@errorUndo": {
+    "description": "Error when a deleted transaction cannot be restored after a currency change."
+  },
+  "uiKit": "UI kit",
+  "@uiKit": {
+    "description": "Shared components label: UI kit."
+  },
+  "uiKitDescription": "Общие компоненты и токены оформления",
+  "@uiKitDescription": {
+    "description": "Description of the shared component and design-token catalog."
+  },
+  "primaryAction": "Основное действие",
+  "@primaryAction": {
+    "description": "Shared components label: Primary action."
+  },
+  "secondaryAction": "Второстепенное действие",
+  "@secondaryAction": {
+    "description": "Shared components label: Secondary action."
+  },
+  "inputExample": "Пример поля ввода",
+  "@inputExample": {
+    "description": "Shared components label: Example input."
+  },
+  "loadingData": "Открываем ваши финансы…",
+  "@loadingData": {
+    "description": "Accessible loading text while the local tracker is initialized."
+  },
+  "noActiveCategories": "Верните категорию в настройках, чтобы добавить операцию",
+  "@noActiveCategories": {
+    "description": "Guidance to restore an archived category before recording a transaction."
+  },
+  "iconColor": "Цвет {number}",
+  "@iconColor": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "One-based index of the color in the category palette."
+      }
+    },
+    "description": "Accessibility label identifying a color swatch by its one-based palette number."
+  },
+  "demoPurchaseResult": "Это демонстрация. Оплаты и активации подписки не было",
+  "@demoPurchaseResult": {
+    "description": "Demo purchase feedback; no payment is made and Premium is not activated."
+  },
+  "demoRestoreResult": "Деморежим: восстановление покупок ещё не подключено",
+  "@demoRestoreResult": {
+    "description": "Demo restore feedback indicating that real store restoration is unavailable."
+  },
+  "backupSavedResult": "Резервная копия сохранена",
+  "@backupSavedResult": {
+    "description": "Action feedback label: Backup saved."
+  },
+  "backupCancelledResult": "Сохранение отменено",
+  "@backupCancelledResult": {
+    "description": "Feedback that saving a backup was cancelled."
+  },
+  "backupRestoredResult": "Данные восстановлены",
+  "@backupRestoredResult": {
+    "description": "Action feedback label: Backup restored."
+  },
+  "conversionSavedResult": "Валюта пересчитана. Копия сохранена",
+  "@conversionSavedResult": {
+    "description": "Action feedback label: Currency converted. Backup saved."
+  },
+  "conversionCancelledResult": "Сохранение копии отменено. Данные не изменены",
+  "@conversionCancelledResult": {
+    "description": "Feedback that currency conversion did not change data because the mandatory backup was cancelled."
+  },
+  "copiedBudgetsResult": "Предыдущий месяц скопирован. Существующие лимиты сохранены",
+  "@copiedBudgetsResult": {
+    "description": "Feedback that previous-month budgets were copied and existing limits retained."
+  },
+  "categoryExpenseGroceries": "Продукты",
+  "@categoryExpenseGroceries": {
+    "description": "Localized name of the built-in expense category: Groceries."
+  },
+  "categoryExpenseCafe": "Кафе и рестораны",
+  "@categoryExpenseCafe": {
+    "description": "Localized name of the built-in expense category: Cafés & dining."
+  },
+  "categoryExpenseTransport": "Транспорт",
+  "@categoryExpenseTransport": {
+    "description": "Localized name of the built-in expense category: Transport."
+  },
+  "categoryExpenseHome": "Жильё и счета",
+  "@categoryExpenseHome": {
+    "description": "Localized name of the built-in expense category: Home & bills."
+  },
+  "categoryExpenseShopping": "Покупки",
+  "@categoryExpenseShopping": {
+    "description": "Localized name of the built-in expense category: Shopping."
+  },
+  "categoryExpenseHealth": "Здоровье",
+  "@categoryExpenseHealth": {
+    "description": "Localized name of the built-in expense category: Health."
+  },
+  "categoryExpenseFun": "Развлечения",
+  "@categoryExpenseFun": {
+    "description": "Localized name of the built-in expense category: Entertainment."
+  },
+  "categoryExpenseEducation": "Образование",
+  "@categoryExpenseEducation": {
+    "description": "Localized name of the built-in expense category: Education."
+  },
+  "categoryExpenseTravel": "Путешествия",
+  "@categoryExpenseTravel": {
+    "description": "Localized name of the built-in expense category: Travel."
+  },
+  "categoryExpenseOther": "Другое",
+  "@categoryExpenseOther": {
+    "description": "Localized name of the built-in expense category: Other."
+  },
+  "categoryIncomeSalary": "Зарплата",
+  "@categoryIncomeSalary": {
+    "description": "Localized name of the built-in income category: Salary."
+  },
+  "categoryIncomeFreelance": "Подработка",
+  "@categoryIncomeFreelance": {
+    "description": "Localized name of the built-in income category: Freelance."
+  },
+  "categoryIncomeGift": "Подарки",
+  "@categoryIncomeGift": {
+    "description": "Localized name of the built-in income category: Gifts."
+  },
+  "categoryIncomeInvestments": "Инвестиции",
+  "@categoryIncomeInvestments": {
+    "description": "Localized name of the built-in income category: Investments."
+  },
+  "categoryIncomeOther": "Другие доходы",
+  "@categoryIncomeOther": {
+    "description": "Localized name of the built-in income category: Other income."
+  },
+  "categoriesCount": "{count, plural, =0{Нет категорий} one{{count} категория} few{{count} категории} many{{count} категорий} other{{count} категории}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of expense categories in the chart."
+      }
+    },
+    "description": "Pluralized number of expense categories displayed in the spending chart."
+  },
+  "continueAction": "Продолжить",
+  "@continueAction": {
+    "description": "Generic confirmation button used to continue an action."
+  },
+  "cashifyPremium": "Cashify Premium",
+  "@cashifyPremium": {
+    "description": "Name of the paid subscription tier. Keep the Cashify brand unchanged."
+  },
+  "couldNotOpenYourData": "Не удалось открыть данные",
+  "@couldNotOpenYourData": {
+    "description": "Heading on the recoverable database initialization error screen."
+  },
+  "yourDatabaseHasNotBeenResetRetry": "База данных не сброшена. Попробуйте открыть её снова",
+  "@yourDatabaseHasNotBeenResetRetry": {
+    "description": "Database-error reassurance that data was not reset and opening can be retried."
+  },
+  "retry": "Повторить",
+  "@retry": {
+    "description": "Action to retry opening the local database after initialization failed."
+  },
+  "exchangeRateEquation": "1 {from} = X {to}",
+  "@exchangeRateEquation": {
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "description": "Old ISO currency code."
+      },
+      "to": {
+        "type": "String",
+        "description": "New ISO currency code."
+      }
+    },
+    "description": "Manual-rate equation showing old and new ISO currency codes."
+  },
+  "budgetCategory": "Бюджет · {category}",
+  "@budgetCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "description": "Localized built-in category name or unchanged user-provided category name."
+      }
+    },
+    "description": "Conversion preview label for a particular category budget."
+  },
+  "searchCategories": "Поиск категории",
+  "@searchCategories": {
+    "description": "Search field hint in the history category selection panel."
+  },
+  "premiumBadgeLabel": "Premium",
+  "@premiumBadgeLabel": {
+    "description": "Compact header button label for opening the Premium offer when access is inactive."
+  },
+  "proBadgeLabel": "PRO",
+  "@proBadgeLabel": {
+    "description": "Compact outlined badge indicating active Premium access, including development access."
+  },
+  "clearSearch": "Очистить поиск",
+  "@clearSearch": {
+    "description": "Tooltip and accessibility label for clearing a search field."
+  },
+  "noMatchingCategories": "Категории не найдены",
+  "@noMatchingCategories": {
+    "description": "Empty result message when category search finds no matches."
+  },
+  "tryAnotherCategoryQuery": "Попробуйте другое название или очистите поиск",
+  "@tryAnotherCategoryQuery": {
+    "description": "Supporting guidance in the category search empty-state card."
+  },
+  "resetFilters": "Сбросить",
+  "@resetFilters": {
+    "description": "Action to reset history type, category and comment search while retaining the period."
+  },
+  "transactionsFound": "{count, plural, =0{Нет операций} one{{count} операция} few{{count} операции} many{{count} операций} other{{count} операции}}",
+  "@transactionsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of transactions matching the current history filters."
+      }
+    },
+    "description": "Pluralized number of transactions matching the history filters for the selected period."
+  },
+  "subscriptionTestMode": "Тестовый режим · Без реальных списаний",
+  "@subscriptionTestMode": {
+    "description": "Visible notice identifying RevenueCat Test Store purchases and the absence of real charges."
+  },
+  "subscriptionUnknown": "Статус подписки пока недоступен",
+  "@subscriptionUnknown": {
+    "description": "Status before customer information can be retrieved, without claiming the user is Free."
+  },
+  "subscriptionNetwork": "Не удалось связаться с сервисом подписок — проверьте подключение и повторите попытку",
+  "@subscriptionNetwork": {
+    "description": "Subscription network failure with a retry suggestion."
+  },
+  "subscriptionConfiguration": "Покупки не настроены для этой версии приложения",
+  "@subscriptionConfiguration": {
+    "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
+  },
+  "subscriptionUnavailable": "Тарифы подписки недоступны — попробуйте позже",
+  "@subscriptionUnavailable": {
+    "description": "Current offering or selected product is unavailable."
+  },
+  "subscriptionNotAllowed": "Магазин не смог выполнить покупку — проверьте аккаунт и настройки оплаты",
+  "@subscriptionNotAllowed": {
+    "description": "Store or purchase permission error."
+  },
+  "subscriptionUnsupported": "Подписки доступны в приложениях для iOS и Android",
+  "@subscriptionUnsupported": {
+    "description": "Billing operations are unsupported on the current platform."
+  },
+  "subscriptionBusy": "Операция с подпиской уже выполняется",
+  "@subscriptionBusy": {
+    "description": "Repeated billing operation was blocked."
+  },
+  "subscriptionError": "Не удалось выполнить действие с подпиской — повторите попытку",
+  "@subscriptionError": {
+    "description": "Fallback subscription error without exposing technical SDK messages."
+  },
+  "subscriptionPurchased": "Доступ к Premium активирован",
+  "@subscriptionPurchased": {
+    "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
+  },
+  "subscriptionRestored": "Доступ к Premium восстановлен",
+  "@subscriptionRestored": {
+    "description": "Restore completed with an active Premium entitlement."
+  },
+  "subscriptionNothingToRestore": "Активная покупка Premium не найдена",
+  "@subscriptionNothingToRestore": {
+    "description": "Restore completed but did not grant the Premium entitlement."
+  },
+  "subscriptionPending": "Платёж ожидает подтверждения — Premium включится после подтверждения",
+  "@subscriptionPending": {
+    "description": "Purchase is pending and access has not been granted."
+  },
+  "subscriptionEntitlementMissing": "Покупка завершена, но доступ к Premium не получен — попробуйте восстановить покупки",
+  "@subscriptionEntitlementMissing": {
+    "description": "Store transaction completed without granting the required entitlement."
+  },
+  "subscriptionRestoreDescription": "Вернуть доступ по предыдущим покупкам",
+  "@subscriptionRestoreDescription": {
+    "description": "Settings subtitle for user-initiated restore."
+  },
+  "subscriptionManageDescription": "Управление подпиской в Customer Center",
+  "@subscriptionManageDescription": {
+    "description": "Settings subtitle opening RevenueCat Customer Center."
+  },
+  "subscriptionRenewsOn": "Продление {date}",
+  "@subscriptionRenewsOn": {
+    "description": "Subscription renewal date, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "subscriptionEndsOn": "Доступ до {date}",
+  "@subscriptionEndsOn": {
+    "description": "Access expiration date when automatic renewal is off, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "weekly": "На неделю",
+  "@weekly": {
+    "description": "Label of the weekly subscription plan."
+  }
+}

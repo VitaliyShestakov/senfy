@@ -1,0 +1,106 @@
+import '../../ledger/domain/ledger.dart';
+
+enum PremiumStatus { unknown, free, active, expired }
+
+enum PremiumFeature { categories, comparisons, budgets }
+
+enum SubscriptionActionResult {
+  purchased,
+  restored,
+  nothingToRestore,
+  cancelled,
+  pending,
+  entitlementMissing,
+}
+
+enum SubscriptionPlan { weekly, monthly, annual }
+
+enum BillingEnvironment { testStore, store }
+
+class SubscriptionDetails {
+  const SubscriptionDetails({
+    required this.status,
+    required this.environment,
+    this.expiresAt,
+    this.willRenew = false,
+  });
+
+  final PremiumStatus status;
+  final BillingEnvironment environment;
+  final DateTime? expiresAt;
+  final bool willRenew;
+}
+
+class SubscriptionOption {
+  const SubscriptionOption({required this.plan, required this.price});
+
+  final SubscriptionPlan plan;
+  final String price;
+}
+
+class SubscriptionOffering {
+  SubscriptionOffering({
+    required this.identifier,
+    required List<SubscriptionOption> options,
+  }) : options = List<SubscriptionOption>.unmodifiable(options);
+
+  final String identifier;
+  final List<SubscriptionOption> options;
+}
+
+class PremiumRequired implements Exception {
+  const PremiumRequired(this.feature);
+
+  final PremiumFeature feature;
+}
+
+abstract interface class SubscriptionRepository {
+  PremiumStatus get status;
+
+  SubscriptionDetails get details;
+
+  List<SubscriptionPlan> get plans;
+
+  Stream<PremiumStatus> watchStatus();
+
+  Stream<SubscriptionDetails> watchDetails();
+
+  Future<void> initialize();
+
+  Future<void> refresh();
+
+  Future<SubscriptionOffering> loadOffering();
+
+  Future<SubscriptionActionResult> purchase(SubscriptionPlan plan);
+
+  Future<SubscriptionActionResult> restore();
+
+  Future<void> close();
+}
+
+class PremiumAccessPolicy {
+  PremiumAccessPolicy(this.currentStatus);
+
+  final PremiumStatus Function() currentStatus;
+
+  bool get isPremium => currentStatus() == .active;
+
+  void require(PremiumFeature feature) {
+    if (!isPremium) {
+      throw PremiumRequired(feature);
+    }
+  }
+
+  void allowCategory(Ledger ledger, Category category) {
+    if (category.builtIn || category.archived || isPremium) {
+      return;
+    }
+    final alreadyActive = ledger.categories.any(
+      (c) => c.id == category.id && !c.archived,
+    );
+    if (!alreadyActive &&
+        ledger.categories.where((c) => !c.builtIn && !c.archived).length >= 3) {
+      throw const PremiumRequired(.categories);
+    }
+  }
+}

@@ -1,0 +1,13 @@
+flutter_native_splash:
+  color: '#F4F7F6'
+  color_dark: '#131B1E'
+  image: assets/brand/mark.png
+  image_dark: assets/brand/mark-dark.png
+  android: true
+  ios: true
+  web: false
+  android_12:
+    color: '#F4F7F6'
+    color_dark: '#131B1E'
+    image: assets/brand/mark.png
+    image_dark: assets/brand/mark-dark.png

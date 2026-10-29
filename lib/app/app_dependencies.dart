@@ -1,0 +1,63 @@
+import '../core/platform/launch_preferences.dart';
+import '../features/ledger/data/backup_files.dart';
+import '../features/ledger/data/database.dart';
+import '../features/ledger/data/drift_ledger_repository.dart';
+import '../features/ledger/data/file_backup_repository.dart';
+import '../features/ledger/domain/backup_repository.dart';
+import '../features/ledger/domain/ledger_repository.dart';
+import '../features/ledger/domain/use_cases.dart';
+import '../features/subscription/data/revenue_cat_configuration.dart';
+import '../features/subscription/data/revenue_cat_subscription_repository.dart';
+import '../features/subscription/domain/subscription.dart';
+import '../features/subscription/presentation/revenue_cat_subscription_ui.dart';
+import '../features/subscription/presentation/subscription_ui.dart';
+import 'data/device_launch_preferences.dart';
+
+/// The single composition root. Features only receive domain contracts.
+class AppDependencies {
+  AppDependencies({
+    required this.ledger,
+    required this.backups,
+    required this.subscriptions,
+    required this.launchPreferences,
+    this.database,
+    this.subscriptionUi = const UnavailableSubscriptionUi(),
+  });
+
+  factory AppDependencies.production() {
+    final database = CashifyDatabase();
+    final subscriptions = RevenueCatSubscriptionRepository(
+      RevenueCatConfiguration.fromEnvironment(),
+    );
+    return AppDependencies(
+      database: database,
+      ledger: DriftLedgerRepository(
+        database,
+        PremiumAccessPolicy(() => subscriptions.status),
+      ),
+      backups: const FileBackupRepository(BackupFiles()),
+      subscriptions: subscriptions,
+      subscriptionUi: RevenueCatSubscriptionUi(subscriptions),
+      launchPreferences: DeviceLaunchPreferences(),
+    );
+  }
+
+  final CashifyDatabase? database;
+  final LedgerRepository ledger;
+  final BackupRepository backups;
+  final SubscriptionRepository subscriptions;
+  final SubscriptionUi subscriptionUi;
+  final LaunchPreferences launchPreferences;
+
+  PremiumAccessPolicy get access =>
+      PremiumAccessPolicy(() => subscriptions.status);
+
+  ConvertCurrency get convertCurrency => ConvertCurrency(ledger, backups);
+
+  RestoreBackup get restoreBackup => RestoreBackup(ledger, backups);
+
+  Future<void> close() async {
+    await subscriptions.close();
+    await database?.close();
+  }
+}

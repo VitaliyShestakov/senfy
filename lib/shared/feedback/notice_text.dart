@@ -1,0 +1,13 @@
+import 'package:flutter/widgets.dart';
+
+import '../localization.dart';
+import '../ui_notice.dart';
+
+String noticeText(BuildContext context, UiNotice notice) => switch (notice) {
+  .backupSaved => context.l10n.backupSavedResult,
+  .cancelled => context.l10n.backupCancelledResult,
+  .backupRestored => context.l10n.backupRestoredResult,
+  .conversionSaved => context.l10n.conversionSavedResult,
+  .conversionCancelled => context.l10n.conversionCancelledResult,
+  .budgetsCopied => context.l10n.copiedBudgetsResult,
+};

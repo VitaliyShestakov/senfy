@@ -1,0 +1,241 @@
+import 'package:cashify/app/app_bloc.dart';
+import 'package:cashify/app/presentation_effect.dart';
+import 'package:cashify/features/ledger/domain/ledger.dart';
+import 'package:cashify/features/ledger/domain/ledger_repository.dart';
+import 'package:cashify/features/subscription/presentation/paywall_screen.dart';
+import 'package:cashify/shared/feedback/notice_text.dart';
+import 'package:cashify/shared/localization.dart';
+import 'package:cashify/shared/theme/app_tokens.dart';
+import 'package:cashify/shared/ui_kit/app_widgets.dart';
+import 'package:cashify/shared/ui_kit/wrap_builder.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'category_form_bloc/category_form_bloc.dart';
+import 'category_visuals.dart';
+
+class CategoryEditor extends StatelessWidget {
+  const CategoryEditor({
+    super.key,
+    required this.type,
+    this.category,
+  });
+
+  final EntryType type;
+  final Category? category;
+
+  @override
+  Widget build(BuildContext context) => BlocProvider<CategoryFormBloc>(
+    create: (context) => CategoryFormBloc(
+      repository: context.read<LedgerRepository>(),
+      ledger: context.read<AppBloc>().state.ledger!,
+      type: type,
+      category: category,
+    ),
+    child: const _CategoryEditorView(),
+  );
+}
+
+class _CategoryEditorView extends StatefulWidget {
+  const _CategoryEditorView();
+
+  @override
+  State<_CategoryEditorView> createState() => _CategoryEditorState();
+}
+
+class _CategoryEditorState extends State<_CategoryEditorView> {
+  late final TextEditingController name = .new(text: bloc.state.name);
+
+  CategoryFormBloc get bloc => context.read<CategoryFormBloc>();
+
+  CategoryIcon get icon => bloc.state.icon;
+
+  int get color => bloc.state.color;
+
+  EntryType get type => bloc.state.type;
+
+  bool get busy => bloc.state.busy;
+
+  String? get error => bloc.state.error == null
+      ? null
+      : friendlyError(
+          context,
+          bloc.state.error!,
+        );
+
+  @override
+  void dispose() {
+    name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => BlocListener<AppBloc, AppState>(
+    listenWhen: (previous, current) =>
+        current.ledger != null && previous.ledger != current.ledger,
+    listener: (context, state) =>
+        bloc.add(CategoryFormLedgerUpdated(state.ledger!)),
+    child: BlocConsumer<CategoryFormBloc, CategoryFormState>(
+      listenWhen: (previous, current) =>
+          current.effect != null && previous.effect?.id != current.effect?.id,
+      listener: (context, state) {
+        final effect = state.effect!;
+        bloc.add(CategoryFormEffectHandled(effect.id));
+        if (effect is CloseFormEffect) {
+          Navigator.pop(context);
+        }
+        if (effect is PaywallRequestedEffect) {
+          showPremium(
+            context,
+            feature: effect.feature,
+          );
+        }
+        if (effect is NoticeEffect) {
+          showAppMessage(
+            context,
+            noticeText(
+              context,
+              effect.notice,
+            ),
+          );
+        }
+        if (effect is FailureEffect) {
+          showAppMessage(
+            context,
+            friendlyError(
+              context,
+              effect.failure,
+            ),
+          );
+        }
+      },
+      builder: (context, state) => AppSheetBody(
+        child: Column(
+          crossAxisAlignment: .start,
+          children: [
+            Text(
+              state.original == null
+                  ? context.l10n.newCategory
+                  : context.l10n.editCategory,
+              style: context.textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 24),
+            AppTextField(
+              controller: name,
+              enabled: !busy,
+              onChanged: (value) => bloc.add(CategoryNameChanged(value)),
+              maxLength: 60,
+              decoration: InputDecoration(labelText: context.l10n.name),
+            ),
+            if (state.original == null)
+              Padding(
+                padding: const .symmetric(vertical: 16),
+                child: AppSegmentedControl<EntryType>(
+                  segments: [
+                    ButtonSegment(
+                      value: .expense,
+                      label: Text(context.l10n.expense),
+                    ),
+                    ButtonSegment(
+                      value: .income,
+                      label: Text(context.l10n.income),
+                    ),
+                  ],
+                  selected: {type},
+                  onSelectionChanged: busy
+                      ? null
+                      : (value) => bloc.add(CategoryTypeSelected(value.first)),
+                ),
+              ),
+            const SizedBox(height: 12),
+            Text(
+              context.l10n.icon,
+              style: context.textTheme.labelSmall,
+            ),
+            const SizedBox(height: 12),
+            AppWrapBuilder(
+              spacing: 8,
+              runSpacing: 8,
+              items: categoryIcons.entries,
+              itemBuilder: (context, entry) => IconButton.filledTonal(
+                tooltip: iconLabel(
+                  entry.key,
+                  context.l10n,
+                ),
+                isSelected: icon == entry.key,
+                onPressed: busy
+                    ? null
+                    : () => bloc.add(CategoryIconSelected(entry.key)),
+                style: IconButton.styleFrom(
+                  backgroundColor: icon == entry.key
+                      ? Color(color).withValues(alpha: .25)
+                      : null,
+                ),
+                icon: Icon(
+                  entry.value,
+                  color: Color(color),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              context.l10n.color,
+              style: context.textTheme.labelSmall,
+            ),
+            const SizedBox(height: 12),
+            AppWrapBuilder(
+              spacing: 12,
+              runSpacing: 12,
+              items: categoryColors,
+              itemBuilder: (context, value) => Semantics(
+                label: context.l10n.iconColor(
+                  categoryColors.indexOf(value) + 1,
+                ),
+                selected: value == color,
+                button: true,
+                child: InkWell(
+                  onTap: busy
+                      ? null
+                      : () => bloc.add(CategoryColorSelected(value)),
+                  borderRadius: .circular(AppRadii.card),
+                  child: Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: Color(value),
+                      shape: .circle,
+                    ),
+                    child: value == color
+                        ? const Icon(
+                            Icons.check,
+                            color: AppColors.onBrand,
+                          )
+                        : null,
+                  ),
+                ),
+              ),
+            ),
+            if (error != null)
+              Padding(
+                padding: const .only(top: 16),
+                child: Text(
+                  error!,
+                  style: const TextStyle(color: AppColors.expense),
+                ),
+              ),
+            const SizedBox(height: 28),
+            SizedBox(
+              width: double.infinity,
+              child: AppPrimaryButton(
+                onPressed: busy
+                    ? null
+                    : () => bloc.add(const CategorySaveRequested()),
+                child: Text(context.l10n.saveCategory),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}

@@ -1,0 +1,20 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../core/platform/launch_preferences.dart';
+
+class DeviceLaunchPreferences implements LaunchPreferences {
+  DeviceLaunchPreferences() : _preferences = SharedPreferencesAsync();
+
+  final SharedPreferencesAsync _preferences;
+  static const _key = 'cashify.startup_paywall_seen.v1';
+
+  @override
+  Future<bool> wasPaywallShown() async =>
+      await _preferences.getBool(_key) ?? false;
+
+  @override
+  Future<void> markPaywallShown() => _preferences.setBool(
+    _key,
+    true,
+  );
+}

@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "settings": {
+    "currency": "USD",
+    "language": "ru",
+    "theme": "dark",
+    "onboarded": true
+  },
+  "categories": [
+    {
+      "id": "expense_groceries",
+      "type": "expense",
+      "name": "Groceries",
+      "nameRu": "Продукты",
+      "icon": "groceries",
+      "color": 4283545754,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "expense_cafe",
+      "type": "expense",
+      "name": "Cafés & dining",
+      "nameRu": "Кафе и рестораны",
+      "icon": "cafe",
+      "color": 4293438306,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "expense_transport",
+      "type": "expense",
+      "name": "Transport",
+      "nameRu": "Транспорт",
+      "icon": "transport",
+      "color": 4286029285,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "expense_home",
+      "type": "expense",
+      "name": "Home & bills",
+      "nameRu": "Жильё и счета",
+      "icon": "home",
+      "color": 4289498330,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "expense_shopping",
+      "type": "expense",
+      "name": "Shopping",
+      "nameRu": "Покупки",
+      "icon": "shopping",
+      "color": 4292838300,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "expense_health",
+      "type": "expense",
+      "name": "Health",
+      "nameRu": "Здоровье",
+      "icon": "health",
+      "color": 4293230710,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "expense_fun",
+      "type": "expense",
+      "name": "Entertainment",
+      "nameRu": "Развлечения",
+      "icon": "fun",
+      "color": 4286560712,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "expense_education",
+      "type": "expense",
+      "name": "Education",
+      "nameRu": "Образование",
+      "icon": "education",
+      "color": 4288521566,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "expense_travel",
+      "type": "expense",
+      "name": "Travel",
+      "nameRu": "Путешествия",
+      "icon": "travel",
+      "color": 4290157442,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "expense_other",
+      "type": "expense",
+      "name": "Other",
+      "nameRu": "Другое",
+      "icon": "other",
+      "color": 4287931570,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "income_salary",
+      "type": "income",
+      "name": "Salary",
+      "nameRu": "Зарплата",
+      "icon": "salary",
+      "color": 4283545754,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "income_freelance",
+      "type": "income",
+      "name": "Freelance",
+      "nameRu": "Подработка",
+      "icon": "freelance",
+      "color": 4293438306,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "income_gift",
+      "type": "income",
+      "name": "Gifts",
+      "nameRu": "Подарки",
+      "icon": "gift",
+      "color": 4286029285,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "income_investments",
+      "type": "income",
+      "name": "Investments",
+      "nameRu": "Инвестиции",
+      "icon": "investments",
+      "color": 4289498330,
+      "builtIn": true,
+      "archived": false
+    },
+    {
+      "id": "income_other",
+      "type": "income",
+      "name": "Other income",
+      "nameRu": "Другие доходы",
+      "icon": "other",
+      "color": 4292838300,
+      "builtIn": true,
+      "archived": false
+    }
+  ],
+  "entries": [
+    {
+      "id": "legacy-entry",
+      "type": "expense",
+      "amount": 12345,
+      "categoryId": "expense_cafe",
+      "date": "2026-10-28",
+      "note": "Before refactor"
+    }
+  ],
+  "budgets": [
+    {
+      "categoryId": "expense_cafe",
+      "month": "2026-10",
+      "amount": 20000
+    }
+  ]
+}
