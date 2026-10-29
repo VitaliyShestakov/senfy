@@ -1,8 +1,9 @@
 import '../../../../app/presentation_effect.dart';
+import '../../../../shared/presentation/failure_state.dart';
 import '../../../../shared/presentation/operation_status.dart';
 import '../../domain/ledger.dart';
 
-final class CategoriesState {
+final class CategoriesState implements AppFailureState {
   const CategoriesState({
     required this.ledger,
     this.type = .expense,
@@ -14,6 +15,7 @@ final class CategoriesState {
   final Ledger ledger;
   final EntryType type;
   final OperationStatus status;
+  @override
   final DomainFailure? error;
   final PresentationEffect? effect;
 

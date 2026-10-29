@@ -1,10 +1,11 @@
 import '../../../../app/presentation_effect.dart';
+import '../../../../shared/presentation/failure_state.dart';
 import '../../../../shared/presentation/operation_status.dart';
 import '../../domain/ledger.dart';
 import '../../domain/reports.dart';
 import '../../domain/use_cases.dart';
 
-final class CurrencyState {
+final class CurrencyState implements AppFailureState {
   const CurrencyState({
     required this.ledger,
     required this.target,
@@ -20,6 +21,7 @@ final class CurrencyState {
   final String rate;
   final ConversionPreview? preview;
   final OperationStatus status;
+  @override
   final DomainFailure? error;
   final PresentationEffect? effect;
 
@@ -37,16 +39,8 @@ final class CurrencyState {
     final original = PeriodSummary(before.entries);
     final converted = PeriodSummary(after.entries);
     return List<ConversionLine>.unmodifiable([
-      ConversionLine(
-        .expenses,
-        original.expense,
-        converted.expense,
-      ),
-      ConversionLine(
-        .income,
-        original.income,
-        converted.income,
-      ),
+      ConversionLine(.expenses, original.expense, converted.expense),
+      ConversionLine(.income, original.income, converted.income),
       for (var i = 0; i < before.entries.length && i < 2; i++)
         ConversionLine(
           .transaction,
@@ -89,12 +83,7 @@ final class CurrencyState {
 enum ConversionLineKind { expenses, income, transaction, budget }
 
 final class ConversionLine {
-  const ConversionLine(
-    this.kind,
-    this.before,
-    this.after, {
-    this.categoryId,
-  });
+  const ConversionLine(this.kind, this.before, this.after, {this.categoryId});
 
   final ConversionLineKind kind;
   final int before;

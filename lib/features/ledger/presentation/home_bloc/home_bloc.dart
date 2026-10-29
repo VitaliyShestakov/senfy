@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/presentation_effect.dart';
+import '../../../../core/platform/feature_discovery_preferences.dart';
 import '../../domain/ledger.dart';
 import '../../domain/ledger_repository.dart';
 import 'home_event.dart';
@@ -12,8 +13,16 @@ export 'home_state.dart';
 export 'home_tab.dart';
 
 final class HomeBloc extends Bloc<HomeEvent, HomeState> {
-  HomeBloc({required this._repository, required Ledger ledger, DateTime? now})
-    : super(HomeState.initial(ledger: ledger, now: now)) {
+  HomeBloc({
+    required this._repository,
+    required Ledger ledger,
+    this._discoveryPreferences = const DisabledFeatureDiscoveryPreferences(),
+    DateTime? now,
+  }) : super(HomeState.initial(ledger: ledger, now: now)) {
+    on<HomeDiscoveryRequested>(_onDiscoveryRequested);
+    on<HomeDiscoveryPresented>(_onDiscoveryPresented);
+    on<HomeDiscoveryDismissed>(_onDiscoveryDismissed);
+    on<HomeDiscoveryCompleted>(_onDiscoveryCompleted);
     on<HomeLedgerUpdated>(_onHomeLedgerUpdated);
     on<HomeTabSelected>(_onHomeTabSelected);
     on<HomePeriodSelected>(_onHomePeriodSelected);
@@ -28,7 +37,60 @@ final class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
 
   final LedgerRepository _repository;
+  final FeatureDiscoveryPreferences _discoveryPreferences;
+  bool _discoveryRequested = false;
   int _nextEffectId = 0;
+
+  Future<void> _onDiscoveryRequested(
+    HomeDiscoveryRequested event,
+    Emitter<HomeState> emit,
+  ) async {
+    if (_discoveryRequested) {
+      return;
+    }
+    _discoveryRequested = true;
+    var shown = true;
+    try {
+      shown = await _discoveryPreferences.wasShown(.addTransaction);
+    } catch (_) {
+      // Optional hints must not block access when preferences are unavailable.
+    }
+    if (!emit.isDone) {
+      emit(state.copyWith(discovery: shown ? .completed : .eligible));
+    }
+  }
+
+  void _onDiscoveryPresented(
+    HomeDiscoveryPresented event,
+    Emitter<HomeState> emit,
+  ) {
+    if (state.discovery != .eligible) {
+      return;
+    }
+    emit(state.copyWith(discovery: .presented));
+  }
+
+  Future<void> _onDiscoveryDismissed(
+    HomeDiscoveryDismissed event,
+    Emitter<HomeState> emit,
+  ) async {
+    if (state.discovery != .eligible && state.discovery != .presented) {
+      return;
+    }
+    emit(state.copyWith(discovery: .completed));
+    try {
+      await _discoveryPreferences.markShown(.addTransaction);
+    } catch (_) {
+      // The hint remains consumed in this session if device storage fails.
+    }
+  }
+
+  void _onDiscoveryCompleted(
+    HomeDiscoveryCompleted event,
+    Emitter<HomeState> emit,
+  ) {
+    emit(state.copyWith(discovery: .completed));
+  }
 
   void _onHomeLedgerUpdated(HomeLedgerUpdated event, Emitter<HomeState> emit) {
     emit(

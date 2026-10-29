@@ -1,0 +1,1 @@
+enum CategoryCollection { active, archived }

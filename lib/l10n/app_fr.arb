@@ -1,0 +1,1473 @@
+{
+  "@@locale": "fr",
+  "developmentAccessIsActive": "L'accès au développement est actif",
+  "@developmentAccessIsActive": {
+    "description": "Premium card status when debug-only Premium access is enabled."
+  },
+  "moreInsightIntoYourEveryday": "Des analyses détaillées et une application sans publicité",
+  "@moreInsightIntoYourEveryday": {
+    "description": "Premium settings card summary highlighting detailed analytics and an ad-free application."
+  },
+  "preferences": "Préférences",
+  "@preferences": {
+    "description": "Settings section heading for language, appearance, currency and categories."
+  },
+  "language": "Langue",
+  "@language": {
+    "description": "Settings row or form label for the interface language."
+  },
+  "appearance": "Apparence",
+  "@appearance": {
+    "description": "Settings label: Appearance."
+  },
+  "light": "Clair",
+  "@light": {
+    "description": "Label of the light appearance preference."
+  },
+  "dark": "Sombre",
+  "@dark": {
+    "description": "Label of the dark appearance preference."
+  },
+  "system": "Système",
+  "@system": {
+    "description": "Appearance preference that follows the device theme."
+  },
+  "currency": "Devise",
+  "@currency": {
+    "description": "Settings row label for the single accounting currency."
+  },
+  "categories": "Catégories",
+  "@categories": {
+    "description": "Title of the screen for managing transaction categories."
+  },
+  "personalizeYourTracker": "Personnalisez votre tracker",
+  "@personalizeYourTracker": {
+    "description": "Supporting text for the category management row in settings."
+  },
+  "yourData": "Vos données",
+  "@yourData": {
+    "description": "Settings section heading for backup and restore actions."
+  },
+  "saveBackup": "Enregistrer la sauvegarde",
+  "@saveBackup": {
+    "description": "Settings label: Save backup."
+  },
+  "keepACopyOutsideTheDatabase": "Conserver une copie en dehors de la base de données",
+  "@keepACopyOutsideTheDatabase": {
+    "description": "Supporting text for the save-backup settings action."
+  },
+  "restoreBackup": "Restaurer la sauvegarde",
+  "@restoreBackup": {
+    "description": "Settings label: Restore backup."
+  },
+  "replaceDataFromACashifyFile": "Remplacer les données d'un fichier Cashify",
+  "@replaceDataFromACashifyFile": {
+    "description": "Supporting text for the restore-backup settings action."
+  },
+  "onIphoneSavedBackupsAreInFiles": "Sur iPhone, les sauvegardes enregistrées se trouvent dans Fichiers → Sur mon iPhone → Cashify. Copiez-les ailleurs avant de supprimer l'application. Sur Android, choisissez une destination lors de l'enregistrement de",
+  "@onIphoneSavedBackupsAreInFiles": {
+    "description": "Explains where platform backup files are saved and that iPhone backups should be copied elsewhere before uninstalling."
+  },
+  "subscription": "Abonnement",
+  "@subscription": {
+    "description": "Settings section heading for Premium and purchase management."
+  },
+  "demoModeNoCharges": "Mode démo · Sans frais",
+  "@demoModeNoCharges": {
+    "description": "Short subscription status emphasizing demo mode and the absence of charges."
+  },
+  "restorePurchases": "Restaurer les achats",
+  "@restorePurchases": {
+    "description": "Settings label: Restore purchases."
+  },
+  "availableAfterStoreSetup": "Disponible après la configuration du magasin",
+  "@availableAfterStoreSetup": {
+    "description": "Supporting text explaining that purchase restoration needs store integration."
+  },
+  "demoModeRealPurchasesAreNotConnected": "Mode démo : les achats réels ne sont pas connectés",
+  "@demoModeRealPurchasesAreNotConnected": {
+    "description": "Explains that actual store purchases are not connected in this demo."
+  },
+  "manageSubscription": "Gérer l'abonnement",
+  "@manageSubscription": {
+    "description": "Settings label: Manage subscription."
+  },
+  "noActiveStoreSubscription": "Aucun abonnement actif au magasin",
+  "@noActiveStoreSubscription": {
+    "description": "Supporting text when no actual store subscription exists."
+  },
+  "thereIsNoStoreSubscriptionToManage": "Il n'y a pas d'abonnement boutique à gérer en mode démo",
+  "@thereIsNoStoreSubscriptionToManage": {
+    "description": "Feedback when subscription management is selected in demo mode."
+  },
+  "developmentTools": "Outils de développement",
+  "@developmentTools": {
+    "description": "Heading for controls visible only in debug builds."
+  },
+  "testPremiumAccess": "Test Premium accès",
+  "@testPremiumAccess": {
+    "description": "Settings label: Test Premium access."
+  },
+  "onlyVisibleInDebugBuildsDoesNot": "Visible uniquement dans les versions de débogage. Ne simule pas un achat réel et n'est pas inclus dans les sauvegardes",
+  "@onlyVisibleInDebugBuildsDoesNot": {
+    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  },
+  "free": "Gratuit",
+  "@free": {
+    "description": "Label for the free access tier in development controls."
+  },
+  "premiumActive": "Premium actif",
+  "@premiumActive": {
+    "description": "Settings label: Premium active."
+  },
+  "premiumExpired": "Premium expiré",
+  "@premiumExpired": {
+    "description": "Settings label: Premium expired."
+  },
+  "madeForAMoreMindfulEverydayV1": "Conçu pour un quotidien plus attentif · v1.0.0",
+  "@madeForAMoreMindfulEverydayV1": {
+    "description": "Brand footer and app version text at the end of settings."
+  },
+  "backupSaved": "Sauvegarde enregistrée",
+  "@backupSaved": {
+    "description": "Settings label: Backup saved."
+  },
+  "savingCancelled": "Sauvegarde annulée",
+  "@savingCancelled": {
+    "description": "Settings label: Saving cancelled."
+  },
+  "replaceYourData": "Remplacer vos données ?",
+  "@replaceYourData": {
+    "description": "Settings label: Replace your data."
+  },
+  "theBackupWillReplaceAllTransactionsCategories": "La sauvegarde remplacera toutes les transactions, catégories, budgets et paramètres. Enregistrer d'abord vos données actuelles ?",
+  "@theBackupWillReplaceAllTransactionsCategories": {
+    "description": "Restore confirmation explaining data replacement and offering to save current data first."
+  },
+  "cancel": "Annuler",
+  "@cancel": {
+    "description": "Action to close a dialog without applying changes."
+  },
+  "replaceWithoutSaving": "Remplacer sans enregistrer",
+  "@replaceWithoutSaving": {
+    "description": "Settings label: Replace without saving."
+  },
+  "saveAndRestore": "Enregistrer et restaurer",
+  "@saveAndRestore": {
+    "description": "Settings label: Save and restore."
+  },
+  "backupRestored": "Sauvegarde restaurée",
+  "@backupRestored": {
+    "description": "Settings label: Backup restored."
+  },
+  "newCategory": "Nouvelle catégorie",
+  "@newCategory": {
+    "description": "Category editor label: New category."
+  },
+  "expenses": "Dépenses",
+  "@expenses": {
+    "description": "Label for expense totals and the expense-only filter."
+  },
+  "income": "Revenus",
+  "@income": {
+    "description": "Label for income totals, transactions and category type."
+  },
+  "freeIncludes3ActiveCustomCategoriesArchived": "Free comprend 3 catégories personnalisées actives. Les catégories archivées restent dans vos rapports",
+  "@freeIncludes3ActiveCustomCategoriesArchived": {
+    "description": "Explains the free limit of three active custom categories and retention of archived history."
+  },
+  "archived": "Archivé",
+  "@archived": {
+    "description": "Heading or status label for an archived category that remains in history."
+  },
+  "builtIn": "intégré",
+  "@builtIn": {
+    "description": "Category status label for a predefined category."
+  },
+  "custom": "Personnalisée",
+  "@custom": {
+    "description": "Category status label for a user-created category."
+  },
+  "restoreCategory": "Restaurer la catégorie",
+  "@restoreCategory": {
+    "description": "Category editor label: Restore category."
+  },
+  "archiveCategory": "Archiver la catégorie",
+  "@archiveCategory": {
+    "description": "Category editor label: Archive category."
+  },
+  "editCategory": "Modifier la catégorie",
+  "@editCategory": {
+    "description": "Category editor label: Edit category."
+  },
+  "name": "Nom",
+  "@name": {
+    "description": "Input label for a custom category name."
+  },
+  "expense": "Dépense",
+  "@expense": {
+    "description": "Label for a single expense transaction or category type."
+  },
+  "icon": "ICÔNE",
+  "@icon": {
+    "description": "Section heading above the category icon palette."
+  },
+  "color": "COULEUR",
+  "@color": {
+    "description": "Section heading above the category color palette."
+  },
+  "color2": "Couleur",
+  "@color2": {
+    "description": "Accessible label for a category color."
+  },
+  "enterACategoryName": "Entrez un nom de catégorie",
+  "@enterACategoryName": {
+    "description": "Validation error for an empty custom category name."
+  },
+  "saveCategory": "Enregistrer la catégorie",
+  "@saveCategory": {
+    "description": "Category editor label: Save category."
+  },
+  "changeCurrency": "Changer la devise",
+  "@changeCurrency": {
+    "description": "Currency conversion label: Change currency."
+  },
+  "oneCurrencyAClearPicture": "Une devise. Une image claire",
+  "@oneCurrencyAClearPicture": {
+    "description": "Currency conversion label: One currency. A clear picture."
+  },
+  "allTransactionsAndBudgetsWillBeConverted": "Toutes les transactions et tous les budgets seront convertis en utilisant le taux que vous fournissez. Il ne s'agit pas d'une conversion à taux historique",
+  "@allTransactionsAndBudgetsWillBeConverted": {
+    "description": "Explains that all history and budgets use a single manually supplied conversion rate, not historical rates."
+  },
+  "chooseTheCurrencyForYourTransactionsAnd": "Choisissez la devise de vos transactions et rapports",
+  "@chooseTheCurrencyForYourTransactionsAnd": {
+    "description": "Explains that one currency applies to all transactions and reports."
+  },
+  "newCurrency": "Nouvelle devise",
+  "@newCurrency": {
+    "description": "Currency conversion label: New currency."
+  },
+  "exchangeRate": "Taux de change",
+  "@exchangeRate": {
+    "description": "Currency conversion label: Exchange rate."
+  },
+  "previewConversion": "Aperçu de la conversion",
+  "@previewConversion": {
+    "description": "Currency conversion label: Preview conversion."
+  },
+  "saveCurrency": "Enregistrer la devise",
+  "@saveCurrency": {
+    "description": "Currency conversion label: Save currency."
+  },
+  "beforeAfter": "Avant → Après",
+  "@beforeAfter": {
+    "description": "Heading for original and converted money values in the currency preview."
+  },
+  "transactionsBudgets": "Opérations : {value1} · Budgets : {value2}",
+  "@transactionsBudgets": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Transaction count, already formatted as a string."
+      },
+      "value2": {
+        "type": "String",
+        "description": "Budget count, already formatted as a string."
+      }
+    },
+    "description": "Currency conversion preview summary with transaction and budget counts."
+  },
+  "budget": "Budget",
+  "@budget": {
+    "description": "Label for a monthly category spending limit."
+  },
+  "eachAmountIsRoundedToTheNew": "Chaque montant est arrondi à la plus petite unité de la nouvelle devise. Une sauvegarde doit être enregistrée avant la conversion",
+  "@eachAmountIsRoundedToTheNew": {
+    "description": "Explains conversion rounding and the requirement to save a backup first."
+  },
+  "saveBackupConvert": "Enregistrer la sauvegarde et convertir",
+  "@saveBackupConvert": {
+    "description": "Currency conversion label: Save backup & convert."
+  },
+  "convertAllYourData": "Convertir toutes vos données ?",
+  "@convertAllYourData": {
+    "description": "Currency conversion label: Convert all your data."
+  },
+  "transactionsAndBudgetsWillChangeToUndo": "Les transactions et les budgets vont changer. Pour annuler cela plus tard, restaurez la sauvegarde. L'enregistrement d'une sauvegarde est requis",
+  "@transactionsAndBudgetsWillChangeToUndo": {
+    "description": "Confirmation warning that undoing a currency conversion requires restoring its mandatory backup."
+  },
+  "currencyConvertedBackupSaved": "Devise convertie. Sauvegarde enregistrée",
+  "@currencyConvertedBackupSaved": {
+    "description": "Currency conversion label: Currency converted. Backup saved."
+  },
+  "backupCancelledNothingWasChanged": "Sauvegarde annulée. Rien n'a été changé",
+  "@backupCancelledNothingWasChanged": {
+    "description": "Feedback when cancelling the mandatory backup prevents currency conversion."
+  },
+  "analyticsPremiumTitle": "Voyez plus dans votre argent",
+  "@analyticsPremiumTitle": {
+    "description": "Heading of the static Premium analytics introduction shown without paid access."
+  },
+  "analyticsPremiumDescription": "Premium déverrouille des rapports détaillés et des plans de dépenses mensuels. Voici ce que vous obtiendrez :",
+  "@analyticsPremiumDescription": {
+    "description": "Explains that the following analytics features require Premium, without interactive locked controls."
+  },
+  "analyticsComparisonTitle": "Comparer les périodes",
+  "@analyticsComparisonTitle": {
+    "description": "Feature heading for month and year comparisons in the Premium analytics introduction."
+  },
+  "analyticsComparisonDescription": "Découvrez l'évolution des revenus et des dépenses par mois, année et catégorie",
+  "@analyticsComparisonDescription": {
+    "description": "Brief explanation of the paid period comparison feature."
+  },
+  "analyticsTrendsTitle": "Tendances annuelles",
+  "@analyticsTrendsTitle": {
+    "description": "Feature heading for the annual chart in the Premium analytics introduction."
+  },
+  "analyticsTrendsDescription": "Repérez vos mois les plus dépensés dans un seul graphique",
+  "@analyticsTrendsDescription": {
+    "description": "Brief explanation of the paid monthly breakdown chart for a year."
+  },
+  "savedBudgets": "Budgets économisés",
+  "@savedBudgets": {
+    "description": "Heading for previously created budgets that remain visible without active Premium."
+  },
+  "savedBudgetsReadOnly": "Vos budgets sont toujours là. La création et la modification de budgets nécessitent Premium",
+  "@savedBudgetsReadOnly": {
+    "description": "Explains read-only access to all saved budgets after Premium ends."
+  },
+  "thisPeriodIsStillInProgress": "Cette période est toujours en cours",
+  "@thisPeriodIsStillInProgress": {
+    "description": "Notice that the selected current calendar period is incomplete."
+  },
+  "aBiggerPicture": "Une vue plus grande",
+  "@aBiggerPicture": {
+    "description": "Analytics label: A bigger picture."
+  },
+  "compareMonthsAndYearsSpotChangesBy": "Comparez les mois et les années, repérez les changements par catégorie et explorez vos tendances annuelles",
+  "@compareMonthsAndYearsSpotChangesBy": {
+    "description": "Premium comparison description covering periods, categories and yearly trends."
+  },
+  "yearAtAGlance": "Aperçu de l'année",
+  "@yearAtAGlance": {
+    "description": "Analytics label: Year at a glance."
+  },
+  "categoryBudgets": "Budgets des catégories",
+  "@categoryBudgets": {
+    "description": "Analytics label: Category budgets."
+  },
+  "addBudget": "Ajouter un budget",
+  "@addBudget": {
+    "description": "Analytics label: Add budget."
+  },
+  "previousMonth": "Mois précédent",
+  "@previousMonth": {
+    "description": "Analytics label: Previous month."
+  },
+  "nextMonth": "Le mois prochain",
+  "@nextMonth": {
+    "description": "Analytics label: Next month."
+  },
+  "spendWithAPlan": "Dépenser avec un plan",
+  "@spendWithAPlan": {
+    "description": "Analytics label: Spend with a plan."
+  },
+  "setMonthlyCategoryLimitsSeeWhatS": "Définir les limites mensuelles des catégories. Voyez ce qui reste avant votre prochain achat",
+  "@setMonthlyCategoryLimitsSeeWhatS": {
+    "description": "Premium budget description about category limits and remaining amounts."
+  },
+  "aPlanStartsHere": "Un plan commence ici",
+  "@aPlanStartsHere": {
+    "description": "Analytics label: A plan starts here."
+  },
+  "chooseACategoryAndAMonthlySpending": "Choisissez une catégorie et une limite de dépenses mensuelle",
+  "@chooseACategoryAndAMonthlySpending": {
+    "description": "Empty-budget guidance to choose a category and a monthly limit."
+  },
+  "createBudget": "Créer un budget",
+  "@createBudget": {
+    "description": "Analytics label: Create budget."
+  },
+  "previousMonthCopiedExistingLimitsWereKept": "Mois précédent copié. Les limites existantes ont été conservées",
+  "@previousMonthCopiedExistingLimitsWereKept": {
+    "description": "Feedback after copying previous-month budgets without replacing existing limits."
+  },
+  "copyPreviousMonth": "Copier le mois précédent",
+  "@copyPreviousMonth": {
+    "description": "Analytics label: Copy previous month."
+  },
+  "illustrationYourReportsUnlockWithPremium": "Illustration · Vos rapports se déverrouillent avec Premium",
+  "@illustrationYourReportsUnlockWithPremium": {
+    "description": "Caption distinguishing an illustrative Premium preview from actual user reports."
+  },
+  "explorePremium": "Explorer Premium",
+  "@explorePremium": {
+    "description": "Analytics label: Explore Premium."
+  },
+  "comparedWithThePreviousPeriod": "Par rapport à la période précédente",
+  "@comparedWithThePreviousPeriod": {
+    "description": "Analytics label: Compared with the previous period."
+  },
+  "byCategory": "PAR CATÉGORIE",
+  "@byCategory": {
+    "description": "Section heading for the previous-period comparison by expense category."
+  },
+  "noPreviousAmount": "Aucun montant précédent",
+  "@noPreviousAmount": {
+    "description": "Explanation shown when a percentage change cannot be calculated because the previous amount is zero."
+  },
+  "overBudgetBy": "Dépassement de {value1}",
+  "@overBudgetBy": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Excess amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted monetary excess above its limit."
+  },
+  "left": "Reste : {value1}",
+  "@left": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Remaining amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted remaining monetary amount."
+  },
+  "monthlyBudget": "Budget mensuel",
+  "@monthlyBudget": {
+    "description": "Budget editor label: Monthly budget."
+  },
+  "category": "Catégorie",
+  "@category": {
+    "description": "Label or title for choosing a transaction category."
+  },
+  "spendingLimit": "Limite de dépenses",
+  "@spendingLimit": {
+    "description": "Amount input label for a monthly category budget."
+  },
+  "saveBudget": "Économisez le budget",
+  "@saveBudget": {
+    "description": "Budget editor label: Save budget."
+  },
+  "deleteBudget": "Supprimer le budget",
+  "@deleteBudget": {
+    "description": "Budget editor label: Delete budget."
+  },
+  "overview": "Accueil",
+  "@overview": {
+    "description": "Bottom navigation label for the financial overview."
+  },
+  "transactions": "Transactions",
+  "@transactions": {
+    "description": "Heading of the transaction history page."
+  },
+  "insights": "Analyses",
+  "@insights": {
+    "description": "Bottom navigation label and heading for financial analytics."
+  },
+  "settings": "Réglages",
+  "@settings": {
+    "description": "Bottom navigation label and heading for app settings."
+  },
+  "storedOnYourDevice": "Stocké sur votre appareil",
+  "@storedOnYourDevice": {
+    "description": "Tracker navigation and reports label: Stored on your device."
+  },
+  "makeRoomForWhatMatters": "Faites de la place pour ce qui compte",
+  "@makeRoomForWhatMatters": {
+    "description": "Short introductory subtitle on the overview page."
+  },
+  "everyLittleDetailInOnePlace": "Chaque petit détail, au même endroit",
+  "@everyLittleDetailInOnePlace": {
+    "description": "Introductory subtitle on the transaction history page."
+  },
+  "understandYourMoneyALittleBetter": "Comprendre un peu mieux votre argent",
+  "@understandYourMoneyALittleBetter": {
+    "description": "Introductory subtitle on the analytics page."
+  },
+  "yourMoneyYourPreferences": "Votre argent. Vos préférences",
+  "@yourMoneyYourPreferences": {
+    "description": "Introductory subtitle on the settings page."
+  },
+  "recentTransactions": "Transactions récentes",
+  "@recentTransactions": {
+    "description": "Tracker navigation and reports label: Recent transactions."
+  },
+  "seeAll": "Tout voir",
+  "@seeAll": {
+    "description": "Tracker navigation and reports label: See all."
+  },
+  "aFreshStart": "Un nouveau départ",
+  "@aFreshStart": {
+    "description": "Tracker navigation and reports label: A fresh start."
+  },
+  "addYourFirstExpenseOrIncomeTo": "Ajoutez votre première dépense ou revenu pour voir votre argent en un coup d'œil",
+  "@addYourFirstExpenseOrIncomeTo": {
+    "description": "Empty-overview guidance to record the first transaction."
+  },
+  "addTransaction": "Ajouter une transaction",
+  "@addTransaction": {
+    "description": "Tracker navigation and reports label: Add transaction."
+  },
+  "addExpense": "Ajouter une dépense",
+  "@addExpense": {
+    "description": "Tracker navigation and reports label: Add expense."
+  },
+  "history": "Historique",
+  "@history": {
+    "description": "Bottom navigation label for transaction history."
+  },
+  "searchNotes": "Notes de recherche",
+  "@searchNotes": {
+    "description": "Tracker navigation and reports label: Search notes."
+  },
+  "all": "Tous les",
+  "@all": {
+    "description": "History type filter that includes both income and expenses."
+  },
+  "allCategories": "Toutes les catégories",
+  "@allCategories": {
+    "description": "Tracker navigation and reports label: All categories."
+  },
+  "applyFilters": "Appliquer",
+  "@applyFilters": {
+    "description": "Button that applies the draft category multiselection and closes the history filter sheet."
+  },
+  "selectedCategoriesCount": "{count, plural, one{{count} catégorie sélectionnée} other{{count} catégories sélectionnées}}",
+  "@selectedCategoriesCount": {
+    "description": "Number of categories selected in the history filter button and category sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of explicitly selected categories."
+      }
+    }
+  },
+  "clearCategory": "Effacer les catégories",
+  "@clearCategory": {
+    "description": "Action to clear all selected history categories while keeping the other filters."
+  },
+  "nothingHereYet": "Rien ici pour l'instant",
+  "@nothingHereYet": {
+    "description": "Tracker navigation and reports label: Nothing here yet."
+  },
+  "tryAnotherPeriodOrFilterOrAdd": "Essayez une autre période ou un autre filtre, ou ajoutez une transaction",
+  "@tryAnotherPeriodOrFilterOrAdd": {
+    "description": "Empty-history guidance to adjust filters or period, or add a transaction."
+  },
+  "month": "Mois",
+  "@month": {
+    "description": "Period selector option for a calendar month."
+  },
+  "year": "Année",
+  "@year": {
+    "description": "Period selector option for a calendar year."
+  },
+  "previousPeriod": "Période précédente",
+  "@previousPeriod": {
+    "description": "Tracker navigation and reports label: Previous period."
+  },
+  "chooseAYear": "Choisissez une année",
+  "@chooseAYear": {
+    "description": "Tracker navigation and reports label: Choose a year."
+  },
+  "nextPeriod": "Période suivante",
+  "@nextPeriod": {
+    "description": "Tracker navigation and reports label: Next period."
+  },
+  "currentPeriod": "Période actuelle",
+  "@currentPeriod": {
+    "description": "Tracker navigation and reports label: Current period."
+  },
+  "remainingThisPeriod": "Solde de la période",
+  "@remainingThisPeriod": {
+    "description": "Income minus expenses for the selected period; this is not a bank balance."
+  },
+  "whereItAllGoes": "Répartition des dépenses",
+  "@whereItAllGoes": {
+    "description": "Heading of the chart showing expenses by category."
+  },
+  "totalSpent": "TOTAL DÉPENSÉ",
+  "@totalSpent": {
+    "description": "Caption for the total expense amount inside the spending donut chart."
+  },
+  "categories2": "Catégories {value1}",
+  "@categories2": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Category count, already formatted as a string."
+      }
+    },
+    "description": "Legacy chart caption containing a preformatted category count."
+  },
+  "yourFirstExpenseWillBringThisChart": "Votre première dépense donnera vie à ce tableau",
+  "@yourFirstExpenseWillBringThisChart": {
+    "description": "Empty-chart guidance that an expense is required to display category spending."
+  },
+  "newTransaction": "Nouvelle transaction",
+  "@newTransaction": {
+    "description": "Transaction editor label: New transaction."
+  },
+  "editTransaction": "Modifier la transaction",
+  "@editTransaction": {
+    "description": "Transaction editor label: Edit transaction."
+  },
+  "amount": "Montant",
+  "@amount": {
+    "description": "Input label for the transaction amount in the accounting currency."
+  },
+  "category2": "CATÉGORIE",
+  "@category2": {
+    "description": "Compact section heading above the category picker in the transaction form."
+  },
+  "date": "Date",
+  "@date": {
+    "description": "Input label for the calendar date of a transaction."
+  },
+  "noteOptional": "Remarque (facultatif)",
+  "@noteOptional": {
+    "description": "Label for the optional transaction comment."
+  },
+  "saveTransaction": "Enregistrer la transaction",
+  "@saveTransaction": {
+    "description": "Transaction editor label: Save transaction."
+  },
+  "deleteTransaction": "Supprimer la transaction",
+  "deleteAction": "Supprimer",
+  "@deleteAction": {
+    "description": "Short neutral action label in a transaction deletion confirmation dialog."
+  },
+  "@deleteTransaction": {
+    "description": "Transaction editor label: Delete transaction."
+  },
+  "deleteTransactionConfirmation": "L’opération sera supprimée de l’historique et les totaux de la période seront recalculés",
+  "@deleteTransactionConfirmation": {
+    "description": "Explains that deleting a transaction removes it from history and recalculates the totals for the period."
+  },
+  "chooseACategory": "Choisissez une catégorie",
+  "@chooseACategory": {
+    "description": "Validation hint requiring a category selection."
+  },
+  "transactionDeleted": "Transaction supprimée",
+  "@transactionDeleted": {
+    "description": "Transaction editor label: Transaction deleted."
+  },
+  "undo": "Annuler",
+  "@undo": {
+    "description": "Snackbar action that restores a deleted transaction."
+  },
+  "close": "Fermer",
+  "@close": {
+    "description": "Tooltip and accessibility label for closing a screen or panel."
+  },
+  "makeSpaceForEveryPartOfYour": "Faites de la place pour chaque partie de votre vie",
+  "@makeSpaceForEveryPartOfYour": {
+    "description": "Premium offer subtitle when opened for additional custom categories."
+  },
+  "seeHowYourHabitsChangeOverTime": "Découvrez comment vos habitudes évoluent au fil du temps",
+  "@seeHowYourHabitsChangeOverTime": {
+    "description": "Premium offer subtitle when opened for period comparisons."
+  },
+  "giveEveryCategoryALittleDirection": "Donnez une petite direction à chaque catégorie",
+  "@giveEveryCategoryALittleDirection": {
+    "description": "Premium offer subtitle when opened for category budgets."
+  },
+  "moreClarityMorePossibilities": "Plus de clarté. Plus de possibilités",
+  "@moreClarityMorePossibilities": {
+    "description": "Default Premium offer subtitle when no specific paid feature prompted it."
+  },
+  "unlimitedCustomCategories": "Catégories personnalisées illimitées",
+  "@unlimitedCustomCategories": {
+    "description": "Premium offer label: Unlimited custom categories."
+  },
+  "periodComparisonsYearlyTrends": "Comparaisons de périodes et tendances annuelles",
+  "@periodComparisonsYearlyTrends": {
+    "description": "Premium offer label: Period comparisons & yearly trends."
+  },
+  "monthlyCategoryBudgets": "Budgets mensuels des catégories",
+  "@monthlyCategoryBudgets": {
+    "description": "Premium offer label: Monthly category budgets."
+  },
+  "yearly": "Annuel",
+  "@yearly": {
+    "description": "Label of the annual subscription plan."
+  },
+  "monthly": "Mensuel",
+  "@monthly": {
+    "description": "Label of the monthly subscription plan."
+  },
+  "demo": "Démo",
+  "@demo": {
+    "description": "Badge identifying a demonstration subscription plan."
+  },
+  "demoModeNoChargesStorePurchasesAre": "MODE DÉMO · Sans frais Les achats en magasin\nne sont pas connectés. Les prix apparaîtront après la configuration du magasin",
+  "@demoModeNoChargesStorePurchasesAre": {
+    "description": "Prominent paywall notice that billing is a demo and store prices are not configured."
+  },
+  "demoOnlyNoPaymentWasMadeAnd": "Démo uniquement. Aucun paiement n'a été effectué et aucun abonnement n'a été activé",
+  "@demoOnlyNoPaymentWasMadeAnd": {
+    "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
+  },
+  "previewSubscription": "Abonnement Aperçu",
+  "@previewSubscription": {
+    "description": "Premium offer label: Preview subscription."
+  },
+  "demoModeStoreRestorationIsNotConnected": "Mode démo : la restauration du magasin n'est pas connectée",
+  "@demoModeStoreRestorationIsNotConnected": {
+    "description": "Demo restoration feedback explaining that store restoration is not connected."
+  },
+  "noTrialPeriodRealSubscriptionManagementWill": "Aucune période d’essai. La véritable gestion des abonnements sera disponible lorsque les paiements en magasin seront connectés",
+  "@noTrialPeriodRealSubscriptionManagementWill": {
+    "description": "Paywall footer explaining the absence of a trial and future store subscription management."
+  },
+  "yourCurrency": "Votre devise",
+  "@yourCurrency": {
+    "description": "Onboarding label: Your currency."
+  },
+  "letSGetStarted": "Commençons",
+  "@letSGetStarted": {
+    "description": "Onboarding label: Let’s get started."
+  },
+  "noRegistrationRequired": "Sans inscription",
+  "@noRegistrationRequired": {
+    "description": "Onboarding footer stating that registration is not required, without promising an ad-free app."
+  },
+  "appName": "Cashify",
+  "@appName": {
+    "description": "Application brand name. Keep Cashify unchanged in every locale."
+  },
+  "continueFree": "Continuer gratuitement",
+  "@continueFree": {
+    "description": "Action to dismiss the Premium offer immediately and continue using free features."
+  },
+  "categoryRequired": "Choisissez une catégorie",
+  "@categoryRequired": {
+    "description": "Validation error requiring a category selection."
+  },
+  "errorAmount": "Entrez un montant",
+  "@errorAmount": {
+    "description": "Validation error for a non-positive or unsupported transaction amount."
+  },
+  "errorPrecision": "Utiliser le nombre de décimales pris en charge par cette devise",
+  "@errorPrecision": {
+    "description": "Validation error when a value has more fractional digits than the currency supports."
+  },
+  "errorRate": "Saisissez un taux de change positif (jusqu'à 12 décimales)",
+  "@errorRate": {
+    "description": "Validation error for a non-positive or excessively precise manual exchange rate."
+  },
+  "errorBackup": "Cette sauvegarde est endommagée ou utilise un format non pris en charge",
+  "@errorBackup": {
+    "description": "Error shown when a backup is corrupt or uses an unsupported format."
+  },
+  "errorStaleConversion": "Vos données ont changé. Veuillez prévisualiser à nouveau la conversion",
+  "@errorStaleConversion": {
+    "description": "Error when data changed after previewing a currency conversion; the preview must be refreshed."
+  },
+  "errorConversion": "Vérifiez vos données. Les montants convertis doivent rester au-dessus de zéro et dans la plage",
+  "@errorConversion": {
+    "description": "Validation error when conversion yields zero or an out-of-range amount."
+  },
+  "errorGeneric": "Impossible de terminer cette action. Vos données enregistrées sont en sécurité. Veuillez réessayer",
+  "@errorGeneric": {
+    "description": "General operation failure message reassuring that saved data remains safe."
+  },
+  "errorUndo": "Annulation impossible après un changement de devise. Restaurer une sauvegarde si nécessaire",
+  "@errorUndo": {
+    "description": "Error when a deleted transaction cannot be restored after a currency change."
+  },
+  "uiKit": "Kit d'interface utilisateur",
+  "@uiKit": {
+    "description": "Shared components label: UI kit."
+  },
+  "uiKitDescription": "Composants partagés et jetons de conception",
+  "@uiKitDescription": {
+    "description": "Description of the shared component and design-token catalog."
+  },
+  "primaryAction": "Action primaire",
+  "@primaryAction": {
+    "description": "Shared components label: Primary action."
+  },
+  "secondaryAction": "Action secondaire",
+  "@secondaryAction": {
+    "description": "Shared components label: Secondary action."
+  },
+  "inputExample": "Exemple d'entrée",
+  "@inputExample": {
+    "description": "Shared components label: Example input."
+  },
+  "loadingData": "Ouverture de votre tracker…",
+  "@loadingData": {
+    "description": "Accessible loading text while the local tracker is initialized."
+  },
+  "noActiveCategories": "Restaurer une catégorie dans Paramètres pour ajouter une transaction",
+  "@noActiveCategories": {
+    "description": "Guidance to restore an archived category before recording a transaction."
+  },
+  "iconColor": "Couleur {number}",
+  "@iconColor": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "One-based index of the color in the category palette."
+      }
+    },
+    "description": "Accessibility label identifying a color swatch by its one-based palette number."
+  },
+  "demoPurchaseResult": "Démo uniquement. Aucun paiement n'a été effectué et aucun abonnement n'a été activé",
+  "@demoPurchaseResult": {
+    "description": "Demo purchase feedback; no payment is made and Premium is not activated."
+  },
+  "demoRestoreResult": "Mode démo : la restauration du magasin n'est pas connectée",
+  "@demoRestoreResult": {
+    "description": "Demo restore feedback indicating that real store restoration is unavailable."
+  },
+  "backupSavedResult": "Sauvegarde enregistrée",
+  "@backupSavedResult": {
+    "description": "Action feedback label: Backup saved."
+  },
+  "backupCancelledResult": "Sauvegarde annulée",
+  "@backupCancelledResult": {
+    "description": "Feedback that saving a backup was cancelled."
+  },
+  "backupRestoredResult": "Sauvegarde restaurée",
+  "@backupRestoredResult": {
+    "description": "Action feedback label: Backup restored."
+  },
+  "conversionSavedResult": "Devise convertie. Sauvegarde enregistrée",
+  "@conversionSavedResult": {
+    "description": "Action feedback label: Currency converted. Backup saved."
+  },
+  "conversionCancelledResult": "Sauvegarde annulée. Rien n'a été changé",
+  "@conversionCancelledResult": {
+    "description": "Feedback that currency conversion did not change data because the mandatory backup was cancelled."
+  },
+  "copiedBudgetsResult": "Mois précédent copié. Les limites existantes ont été conservées",
+  "@copiedBudgetsResult": {
+    "description": "Feedback that previous-month budgets were copied and existing limits retained."
+  },
+  "categoryExpenseGroceries": "Épicerie",
+  "@categoryExpenseGroceries": {
+    "description": "Localized name of the built-in expense category: Groceries."
+  },
+  "categoryExpenseCafe": "Cafés et restaurants",
+  "@categoryExpenseCafe": {
+    "description": "Localized name of the built-in expense category: Cafés & dining."
+  },
+  "categoryExpenseTransport": "Transport",
+  "@categoryExpenseTransport": {
+    "description": "Localized name of the built-in expense category: Transport."
+  },
+  "categoryExpenseHome": "Logement et factures",
+  "@categoryExpenseHome": {
+    "description": "Localized name of the built-in expense category: Home & bills."
+  },
+  "categoryExpenseShopping": "Shopping",
+  "@categoryExpenseShopping": {
+    "description": "Localized name of the built-in expense category: Shopping."
+  },
+  "categoryExpenseHealth": "Santé",
+  "@categoryExpenseHealth": {
+    "description": "Localized name of the built-in expense category: Health."
+  },
+  "categoryExpenseFun": "Divertissement",
+  "@categoryExpenseFun": {
+    "description": "Localized name of the built-in expense category: Entertainment."
+  },
+  "categoryExpenseEducation": "Éducation",
+  "@categoryExpenseEducation": {
+    "description": "Localized name of the built-in expense category: Education."
+  },
+  "categoryExpenseTravel": "Voyage",
+  "@categoryExpenseTravel": {
+    "description": "Localized name of the built-in expense category: Travel."
+  },
+  "categoryExpenseOther": "Autre",
+  "@categoryExpenseOther": {
+    "description": "Localized name of the built-in expense category: Other."
+  },
+  "categoryIncomeSalary": "Salaire",
+  "@categoryIncomeSalary": {
+    "description": "Localized name of the built-in income category: Salary."
+  },
+  "categoryIncomeFreelance": "Travail indépendant",
+  "@categoryIncomeFreelance": {
+    "description": "Localized name of the built-in income category: Freelance."
+  },
+  "categoryIncomeGift": "Cadeaux",
+  "@categoryIncomeGift": {
+    "description": "Localized name of the built-in income category: Gifts."
+  },
+  "categoryIncomeInvestments": "Investissements",
+  "@categoryIncomeInvestments": {
+    "description": "Localized name of the built-in income category: Investments."
+  },
+  "categoryIncomeOther": "Autres revenus",
+  "@categoryIncomeOther": {
+    "description": "Localized name of the built-in income category: Other income."
+  },
+  "categoriesCount": "{count, plural, =0{Aucune catégorie} one{{count} catégorie} other{{count} catégories}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of expense categories in the chart."
+      }
+    },
+    "description": "Pluralized number of expense categories displayed in the spending chart."
+  },
+  "continueAction": "Continuer",
+  "@continueAction": {
+    "description": "Generic confirmation button used to continue an action."
+  },
+  "cashifyPremium": "Cashify Premium",
+  "@cashifyPremium": {
+    "description": "Name of the paid subscription tier. Keep the Cashify brand unchanged."
+  },
+  "couldNotOpenYourData": "Impossible d'ouvrir vos données",
+  "@couldNotOpenYourData": {
+    "description": "Heading on the recoverable database initialization error screen."
+  },
+  "yourDatabaseHasNotBeenResetRetry": "Votre base de données n'a pas été réinitialisée. Réessayez de l'ouvrir",
+  "@yourDatabaseHasNotBeenResetRetry": {
+    "description": "Database-error reassurance that data was not reset and opening can be retried."
+  },
+  "retry": "Réessayer",
+  "@retry": {
+    "description": "Action to retry opening the local database after initialization failed."
+  },
+  "exchangeRateEquation": "1 {from} = X {to}",
+  "@exchangeRateEquation": {
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "description": "Old ISO currency code."
+      },
+      "to": {
+        "type": "String",
+        "description": "New ISO currency code."
+      }
+    },
+    "description": "Manual-rate equation showing old and new ISO currency codes."
+  },
+  "budgetCategory": "Budget · {category}",
+  "@budgetCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "description": "Localized built-in category name or unchanged user-provided category name."
+      }
+    },
+    "description": "Conversion preview label for a particular category budget."
+  },
+  "searchCategories": "Catégories de recherche",
+  "@searchCategories": {
+    "description": "Search field hint in the history category selection panel."
+  },
+  "premiumBadgeLabel": "Premium",
+  "@premiumBadgeLabel": {
+    "description": "Compact header button label for opening the Premium offer when access is inactive."
+  },
+  "proBadgeLabel": "PRO",
+  "@proBadgeLabel": {
+    "description": "Compact outlined badge indicating active Premium access, including development access."
+  },
+  "clearSearch": "Effacer la recherche",
+  "@clearSearch": {
+    "description": "Tooltip and accessibility label for clearing a search field."
+  },
+  "noMatchingCategories": "Aucune catégorie correspondante",
+  "@noMatchingCategories": {
+    "description": "Empty result message when category search finds no matches."
+  },
+  "tryAnotherCategoryQuery": "Essayez un autre nom ou effacez la recherche",
+  "@tryAnotherCategoryQuery": {
+    "description": "Supporting guidance in the category search empty-state card."
+  },
+  "resetFilters": "Réinitialiser",
+  "@resetFilters": {
+    "description": "Action to reset history type, category and comment search while retaining the period."
+  },
+  "transactionsFound": "{count, plural, =0{Aucune opération} one{{count} opération} other{{count} opérations}}",
+  "@transactionsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of transactions matching the current history filters."
+      }
+    },
+    "description": "Pluralized number of transactions matching the history filters for the selected period."
+  },
+  "subscriptionTestMode": "Mode test · Pas de frais réels",
+  "@subscriptionTestMode": {
+    "description": "Visible notice identifying RevenueCat Test Store purchases and the absence of real charges."
+  },
+  "subscriptionUnknown": "Statut d'abonnement indisponible",
+  "@subscriptionUnknown": {
+    "description": "Status before customer information can be retrieved, without claiming the user is Free."
+  },
+  "subscriptionNetwork": "Impossible de se connecter au service d'abonnement — vérifiez votre connexion et réessayez",
+  "@subscriptionNetwork": {
+    "description": "Subscription network failure with a retry suggestion."
+  },
+  "subscriptionConfiguration": "Les achats ne sont pas configurés pour cette version de l'application",
+  "@subscriptionConfiguration": {
+    "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
+  },
+  "subscriptionUnavailable": "Les plans d'abonnement ne sont pas disponibles. Veuillez réessayer plus tard",
+  "@subscriptionUnavailable": {
+    "description": "Current offering or selected product is unavailable."
+  },
+  "subscriptionNotAllowed": "Le magasin n'a pas pu finaliser l'achat — vérifiez votre compte et vos paramètres de paiement",
+  "@subscriptionNotAllowed": {
+    "description": "Store or purchase permission error."
+  },
+  "subscriptionUnsupported": "Les abonnements sont disponibles dans les applications iOS et Android",
+  "@subscriptionUnsupported": {
+    "description": "Billing operations are unsupported on the current platform."
+  },
+  "subscriptionBusy": "Une opération de souscription est déjà en cours",
+  "@subscriptionBusy": {
+    "description": "Repeated billing operation was blocked."
+  },
+  "subscriptionError": "Impossible de finaliser l'action d'abonnement. Veuillez réessayer",
+  "@subscriptionError": {
+    "description": "Fallback subscription error without exposing technical SDK messages."
+  },
+  "subscriptionPurchased": "Premium accès activé",
+  "@subscriptionPurchased": {
+    "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
+  },
+  "subscriptionRestored": "Premium accès restauré",
+  "@subscriptionRestored": {
+    "description": "Restore completed with an active Premium entitlement."
+  },
+  "subscriptionNothingToRestore": "Aucun achat Premium actif n'a été trouvé",
+  "@subscriptionNothingToRestore": {
+    "description": "Restore completed but did not grant the Premium entitlement."
+  },
+  "subscriptionPending": "Le paiement est en attente d'approbation — Premium s'activera après confirmation",
+  "@subscriptionPending": {
+    "description": "Purchase is pending and access has not been granted."
+  },
+  "subscriptionEntitlementMissing": "L'achat est terminé, mais l'accès à Premium n'est pas disponible — essayez de restaurer les achats",
+  "@subscriptionEntitlementMissing": {
+    "description": "Store transaction completed without granting the required entitlement."
+  },
+  "subscriptionRestoreDescription": "Restaurer l'accès des achats précédents",
+  "@subscriptionRestoreDescription": {
+    "description": "Settings subtitle for user-initiated restore."
+  },
+  "subscriptionManageDescription": "Gérez votre abonnement dans l'Espace Client",
+  "@subscriptionManageDescription": {
+    "description": "Settings subtitle opening RevenueCat Customer Center."
+  },
+  "subscriptionRenewsOn": "renouvelle le {date}",
+  "@subscriptionRenewsOn": {
+    "description": "Subscription renewal date, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "subscriptionEndsOn": "Accès jusqu'à {date}",
+  "@subscriptionEndsOn": {
+    "description": "Access expiration date when automatic renewal is off, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "weekly": "Hebdomadaire",
+  "@weekly": {
+    "description": "Label of the weekly subscription plan."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Native name of English in the language selector; keep this autonym in every locale."
+  },
+  "languageBulgarian": "Български",
+  "@languageBulgarian": {
+    "description": "Native name of Bulgarian in the language selector; keep this autonym in every locale."
+  },
+  "languageCroatian": "Hrvatski",
+  "@languageCroatian": {
+    "description": "Native name of Croatian in the language selector; keep this autonym in every locale."
+  },
+  "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "Native name of French in the language selector; keep this autonym in every locale."
+  },
+  "languageGerman": "Deutsch",
+  "@languageGerman": {
+    "description": "Native name of German in the language selector; keep this autonym in every locale."
+  },
+  "languageGreek": "Ελληνικά",
+  "@languageGreek": {
+    "description": "Native name of Greek in the language selector; keep this autonym in every locale."
+  },
+  "languageItalian": "Italiano",
+  "@languageItalian": {
+    "description": "Native name of Italian in the language selector; keep this autonym in every locale."
+  },
+  "languageMalay": "Bahasa Melayu",
+  "@languageMalay": {
+    "description": "Native name of Malay in the language selector; keep this autonym in every locale."
+  },
+  "languageNorwegianBokmal": "Norsk bokmål",
+  "@languageNorwegianBokmal": {
+    "description": "Native name of NorwegianBokmal in the language selector; keep this autonym in every locale."
+  },
+  "languagePolish": "Polski",
+  "@languagePolish": {
+    "description": "Native name of Polish in the language selector; keep this autonym in every locale."
+  },
+  "languagePortuguese": "Português",
+  "@languagePortuguese": {
+    "description": "Native name of Portuguese in the language selector; keep this autonym in every locale."
+  },
+  "languageRussian": "Русский",
+  "@languageRussian": {
+    "description": "Native name of Russian in the language selector; keep this autonym in every locale."
+  },
+  "languageSimplifiedChinese": "简体中文",
+  "@languageSimplifiedChinese": {
+    "description": "Native name of SimplifiedChinese in the language selector; keep this autonym in every locale."
+  },
+  "languageSpanish": "Español",
+  "@languageSpanish": {
+    "description": "Native name of Spanish in the language selector; keep this autonym in every locale."
+  },
+  "languageTurkish": "Türkçe",
+  "@languageTurkish": {
+    "description": "Native name of Turkish in the language selector; keep this autonym in every locale."
+  },
+  "languageUkrainian": "Українська",
+  "@languageUkrainian": {
+    "description": "Native name of Ukrainian in the language selector; keep this autonym in every locale."
+  },
+  "historyFiltersTitle": "Filtres",
+  "@historyFiltersTitle": {
+    "description": "Heading of the history search and filters card, next to the reset action."
+  },
+  "currentLanguage": "Langue actuelle",
+  "@currentLanguage": {
+    "description": "Caption identifying the currently selected application language, including the onboarding draft before it is saved."
+  },
+  "searchLanguages": "Rechercher une langue",
+  "@searchLanguages": {
+    "description": "Search field hint for filtering languages by native name, English name or language code."
+  },
+  "noMatchingLanguages": "Aucune langue trouvée",
+  "@noMatchingLanguages": {
+    "description": "Empty search result title on the language selection screen."
+  },
+  "tryAnotherLanguageQuery": "Essayez un autre nom ou code de langue",
+  "@tryAnotherLanguageQuery": {
+    "description": "Suggestion to search using a different language name or language code."
+  },
+  "chooseAMonth": "Choisir un mois",
+  "@chooseAMonth": {
+    "description": "Title of the month-and-year picker, with no day selection."
+  },
+  "pickerDone": "Valider",
+  "@pickerDone": {
+    "description": "Action confirming the draft date or period chosen in a picker."
+  },
+  "undoSecondsRemaining": "Annulation possible pendant {seconds} s",
+  "@undoSecondsRemaining": {
+    "description": "Accessibility label for the remaining undo time in the transaction-deletion snackbar.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "description": "Remaining whole seconds before the undo notification disappears, from zero to five."
+      }
+    }
+  },
+  "currentMonth": "Mois en cours",
+  "@currentMonth": {
+    "description": "Noninteractive status indicating that the displayed monthly period is the current calendar month."
+  },
+  "currentYear": "Année en cours",
+  "@currentYear": {
+    "description": "Noninteractive status indicating that the displayed yearly period is the current calendar year."
+  },
+  "returnToCurrentMonth": "Revenir au mois en cours",
+  "@returnToCurrentMonth": {
+    "description": "Enabled action returning the selected period to the current calendar month."
+  },
+  "returnToCurrentYear": "Revenir à l’année en cours",
+  "@returnToCurrentYear": {
+    "description": "Enabled action returning the selected period to the current calendar year."
+  },
+  "searchCurrencies": "Code ou symbole de devise",
+  "@searchCurrencies": {
+    "description": "Search field hint for filtering currencies by ISO code or currency symbol."
+  },
+  "noMatchingCurrencies": "Aucune devise trouvée",
+  "@noMatchingCurrencies": {
+    "description": "Empty search result title on the currency selection screen."
+  },
+  "tryAnotherCurrencyQuery": "Essayez un autre code ou symbole de devise",
+  "@tryAnotherCurrencyQuery": {
+    "description": "Suggestion to search using a different currency ISO code or currency symbol."
+  },
+  "premiumAdFreeTitle": "Sans publicité",
+  "@premiumAdFreeTitle": {
+    "description": "Title of the Premium benefit that removes advertising."
+  },
+  "premiumAdFreeDescription": "Premium supprime les publicités dans toute l’application",
+  "@premiumAdFreeDescription": {
+    "description": "Premium benefit explaining that ads are removed throughout the application while Premium is active."
+  },
+  "addTransactionDiscoveryMessage": "Une dépense ou un revenu ? Notez-le en quelques gestes",
+  "@addTransactionDiscoveryMessage": {
+    "description": "Informational explanation of the central plus button in the navigation tour; advancing the tour never opens the transaction editor."
+  },
+  "onboardingQuickStartTitle": "Votre première opération en 3 étapes",
+  "@onboardingQuickStartTitle": {
+    "description": "Heading of the three numbered onboarding instructions for adding the first financial transaction."
+  },
+  "onboardingStartStep": "Appuyez sur « {buttonLabel} » ci-dessous",
+  "@onboardingStartStep": {
+    "description": "First onboarding instruction pointing to the real start button below the instructions card.",
+    "placeholders": {
+      "buttonLabel": {
+        "type": "String",
+        "description": "Localized caption of the start button shown below this card"
+      }
+    }
+  },
+  "onboardingAddStep": "Sur l’écran « {overviewLabel} », appuyez sur + en bas au centre",
+  "@onboardingAddStep": {
+    "description": "Second onboarding instruction locating the central plus button on the overview screen that appears after starting the app.",
+    "placeholders": {
+      "overviewLabel": {
+        "type": "String",
+        "description": "Localized name of the Overview tab where the central plus button is available"
+      }
+    }
+  },
+  "onboardingSaveStep": "Saisissez un montant, choisissez une catégorie et enregistrez l’opération",
+  "@onboardingSaveStep": {
+    "description": "Third onboarding instruction explaining the amount, category and save action in the transaction form."
+  },
+  "discoveryOverviewMessage": "Voyez ce qu’il reste et où va votre argent",
+  "@discoveryOverviewMessage": {
+    "description": "Short explanation of the Overview tab during the one-time navigation tour."
+  },
+  "discoveryHistoryMessage": "Toutes vos opérations à portée de main, avec recherche et filtres",
+  "@discoveryHistoryMessage": {
+    "description": "Short explanation of transaction search and filters in the History tab during the tour."
+  },
+  "discoveryAnalyticsMessage": "Suivez vos dépenses et préparez vos budgets avec Premium",
+  "@discoveryAnalyticsMessage": {
+    "description": "Short explanation of the Premium reports and budgets in the Analytics tab during the tour."
+  },
+  "discoverySettingsMessage": "Personnalisez Cashify et sauvegardez vos données",
+  "@discoverySettingsMessage": {
+    "description": "Short explanation of preferences, categories and backups in the Settings tab during the tour."
+  },
+  "discoveryNext": "Suivant",
+  "@discoveryNext": {
+    "description": "Button advancing to the next informational step without activating the highlighted navigation control."
+  },
+  "discoveryBack": "Retour",
+  "@discoveryBack": {
+    "description": "Button returning to the previous informational step of the navigation tour."
+  },
+  "discoverySkip": "Passer",
+  "@discoverySkip": {
+    "description": "Button dismissing the entire navigation tour and recording its acknowledgement."
+  },
+  "discoveryDone": "Terminer",
+  "@discoveryDone": {
+    "description": "Button completing and closing the last step of the navigation tour."
+  },
+  "discoveryStepProgress": "{current} sur {total}",
+  "@discoveryStepProgress": {
+    "description": "Current position in the one-time navigation tour.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "One-based index of the currently highlighted tour step"
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of steps in the navigation tour"
+      }
+    }
+  },
+  "categoryFilterCount": "{count, plural, one{{count} catégorie} other{{count} catégories}}",
+  "@categoryFilterCount": {
+    "description": "Compact category count in the history filter; omits the word selected to leave room for the clear button.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of selected categories in the history filter"
+      }
+    }
+  },
+  "categoryArchiveTitle": "Archives des catégories",
+  "@categoryArchiveTitle": {
+    "description": "Title of the separate screen for archived categories."
+  },
+  "categoryArchiveCount": "Archives ({count})",
+  "@categoryArchiveCount": {
+    "description": "Always-visible action in the category screen app bar opening the archive, with the total count of archived categories of all types.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Total number of archived income and expense categories"
+      }
+    }
+  },
+  "categoryArchiveDescription": "Ces catégories sont masquées lors de l’ajout d’opérations, mais restent dans l’historique et les rapports",
+  "@categoryArchiveDescription": {
+    "description": "Explains that archived categories are hidden from new transaction forms while historical entries and reports remain available."
+  },
+  "categoryArchiveEmpty": "Aucune catégorie archivée",
+  "@categoryArchiveEmpty": {
+    "description": "Empty state title for the currently selected transaction type in the category archive."
+  },
+  "categoryArchiveEmptyDescription": "Les catégories de ce type apparaîtront ici une fois archivées",
+  "@categoryArchiveEmptyDescription": {
+    "description": "Explains where archived categories of the selected transaction type will appear."
+  },
+  "categoryListEmptyDescription": "Ajoutez une catégorie avec + ou restaurez-en une depuis les archives",
+  "@categoryListEmptyDescription": {
+    "description": "Suggests adding a category with the plus button or restoring a category from the archive when the active list is empty."
+  },
+  "categoryArchivedResult": "Catégorie déplacée vers les archives",
+  "@categoryArchivedResult": {
+    "description": "Confirmation after a category has successfully been moved to the archive."
+  },
+  "categoryRestoredResult": "Catégorie rétablie dans la liste",
+  "@categoryRestoredResult": {
+    "description": "Confirmation after an archived category has successfully been restored to the active list."
+  },
+  "premiumUnlimitedCategoriesTitle": "Catégories personnalisées illimitées",
+  "@premiumUnlimitedCategoriesTitle": {
+    "description": "Premium benefit title stating that custom categories are unlimited."
+  },
+  "premiumUnlimitedCategoriesDescription": "Créez autant de catégories de dépenses et de revenus que nécessaire",
+  "@premiumUnlimitedCategoriesDescription": {
+    "description": "Premium benefit explaining that users can create as many expense and income categories as needed."
+  },
+  "freeCustomCategoryLimitTitle": "{limit, plural, one{Jusqu’à {limit} catégorie personnalisée} other{Jusqu’à {limit} catégories personnalisées}}",
+  "@freeCustomCategoryLimitTitle": {
+    "description": "Prominent title showing how many personalized categories are available in the basic version; used in category management and creation.",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryUsage": "Utilisées : {used} sur {limit}",
+  "@customCategoryUsage": {
+    "description": "Number of currently active custom categories used across both expense and income types, compared with the free limit.",
+    "placeholders": {
+      "used": {
+        "type": "int",
+        "description": "Current number of active user-created categories of both transaction types"
+      },
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryLimitDescription": "Version de base : limite commune aux dépenses et revenus, hors catégories archivées",
+  "@customCategoryLimitDescription": {
+    "description": "Explains that the basic version shares the active custom category allowance across expenses and income and excludes archived categories."
+  },
+  "expenseAdded": "Dépense ajoutée",
+  "@expenseAdded": {
+    "description": "Confirmation that a new expense was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "incomeAdded": "Revenu ajouté",
+  "@incomeAdded": {
+    "description": "Confirmation that a new income was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "keepTransaction": "Conserver",
+  "@keepTransaction": {
+    "description": "Non-destructive action that cancels transaction deletion and keeps the transaction and current editor draft unchanged."
+  },
+  "categoryAdded": "Catégorie ajoutée",
+  "@categoryAdded": {
+    "description": "Confirmation shown after a new category has been saved successfully and the category editor has fully closed."
+  },
+  "transactionUpdated": "Opération modifiée",
+  "@transactionUpdated": {
+    "description": "Confirmation shown after successfully saving changes to an existing transaction and fully closing the editor."
+  },
+  "transactionNoteLabel": "Commentaire",
+  "@transactionNoteLabel": {
+    "description": "Label for the transaction note row and the separate note editor."
+  },
+  "optionalFieldHint": "Facultatif",
+  "@optionalFieldHint": {
+    "description": "Placeholder for an optional transaction note that has not been entered."
+  },
+  "deleteAmountDigit": "Supprimer le dernier caractère",
+  "@deleteAmountDigit": {
+    "description": "Accessibility label for the custom amount keypad backspace key, which deletes the final character."
+  },
+  "clearAmount": "Maintenez pour effacer le montant",
+  "@clearAmount": {
+    "description": "Tooltip explaining that holding the custom keypad backspace key clears the entire amount."
+  },
+  "transactionDateToday": "Aujourd’hui, {date}",
+  "@transactionDateToday": {
+    "description": "Transaction date display when the selected date is today, followed by a localized month and day.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "The selected date formatted as a localized month and day, without a year"
+      }
+    }
+  },
+  "noAvailableCategories": "Aucune catégorie disponible",
+  "@noAvailableCategories": {
+    "description": "Empty state title when there are no categories available for the selected transaction type."
+  },
+  "manageCategoriesHint": "Ajoutez une catégorie ou restaurez une catégorie archivée dans les réglages",
+  "@manageCategoriesHint": {
+    "description": "Explains how to add or restore a category in Settings when no categories are available for transaction entry."
+  },
+  "saveNote": "Enregistrer le commentaire",
+  "@saveNote": {
+    "description": "Tooltip for saving the edited note back to the transaction draft without saving the transaction itself."
+  },
+  "welcomeHeadline": "Sachez où\nva votre argent",
+  "@welcomeHeadline": {
+    "description": "Main welcome headline expressing that Cashify helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts."
+  },
+  "welcomeDescription": "Revenus, dépenses et solde au même endroit",
+  "@welcomeDescription": {
+    "description": "Short welcome description listing income, expenses and remaining balance in one place."
+  },
+  "welcomePrivacy": "Vos opérations sont stockées sur votre appareil",
+  "@welcomePrivacy": {
+    "description": "Concise reassurance that financial transaction records are stored on the device; this does not claim that analytics or diagnostics stay on the device."
+  },
+  "addTransactionNote": "Ajouter une note",
+  "@addTransactionNote": {
+    "description": "Action label in the compact transaction date and note bar when no note has been entered."
+  },
+  "transactionActions": "Actions sur l’opération",
+  "@transactionActions": {
+    "description": "Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action."
+  }
+}

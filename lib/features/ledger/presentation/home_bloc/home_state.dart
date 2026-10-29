@@ -1,16 +1,20 @@
 import '../../../../app/presentation_effect.dart';
+import '../../../../shared/presentation/failure_state.dart';
 import '../../../../shared/presentation/operation_status.dart';
 import '../../domain/ledger.dart';
 import '../../domain/reports.dart';
 import 'home_period.dart';
 import 'home_tab.dart';
 
-final class HomeState {
+enum HomeDiscoveryStatus { checking, eligible, presented, completed }
+
+final class HomeState implements AppFailureState {
   HomeState({
     required this.ledger,
     required this.overviewPeriod,
     required this.historyPeriod,
     this.tab = .overview,
+    this.discovery = .checking,
     Set<String> categoryIds = const {},
     this.type,
     this.query = '',
@@ -29,10 +33,12 @@ final class HomeState {
   final HomePeriod overviewPeriod;
   final HomePeriod historyPeriod;
   final HomeTab tab;
+  final HomeDiscoveryStatus discovery;
   final Set<String> categoryIds;
   final EntryType? type;
   final String query;
   final OperationStatus status;
+  @override
   final DomainFailure? error;
   final PresentationEffect? effect;
 
@@ -105,6 +111,7 @@ final class HomeState {
     HomePeriod? overviewPeriod,
     HomePeriod? historyPeriod,
     HomeTab? tab,
+    HomeDiscoveryStatus? discovery,
     Set<String>? categoryIds,
     EntryType? type,
     bool clearType = false,
@@ -119,6 +126,7 @@ final class HomeState {
     overviewPeriod: overviewPeriod ?? this.overviewPeriod,
     historyPeriod: historyPeriod ?? this.historyPeriod,
     tab: tab ?? this.tab,
+    discovery: discovery ?? this.discovery,
     categoryIds: categoryIds ?? this.categoryIds,
     type: clearType ? null : type ?? this.type,
     query: query ?? this.query,

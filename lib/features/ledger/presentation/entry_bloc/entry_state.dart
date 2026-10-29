@@ -1,8 +1,10 @@
 import '../../../../app/presentation_effect.dart';
+import '../../../../core/amount_input.dart';
+import '../../../../shared/presentation/failure_state.dart';
 import '../../../../shared/presentation/operation_status.dart';
 import '../../domain/ledger.dart';
 
-final class EntryState {
+final class EntryState implements AppFailureState {
   const EntryState({
     required this.ledger,
     this.original,
@@ -28,6 +30,7 @@ final class EntryState {
   final String note;
   final bool validationRequested;
   final OperationStatus status;
+  @override
   final DomainFailure? error;
   final PresentationEffect? effect;
 
@@ -51,7 +54,7 @@ final class EntryState {
       return null;
     }
     try {
-      parseMoney(amount, ledger.currency);
+      parseMoney(amountInputForValidation(amount), ledger.currency);
       return null;
     } on DomainFailure catch (failure) {
       return failure;

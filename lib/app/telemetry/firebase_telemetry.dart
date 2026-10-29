@@ -1,0 +1,173 @@
+import 'dart:async';
+
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart';
+
+import '../../core/app_environment.dart';
+import '../../core/diagnostics/app_logger.dart';
+import '../../core/telemetry/app_analytics.dart';
+import '../../core/telemetry/app_crash_reporter.dart';
+import '../config/firebase_configuration.dart';
+import '../diagnostics/safe_error_description.dart';
+
+/// Optional telemetry must never block the financial database or throw into
+/// global error handlers when Firebase itself is unavailable.
+class FirebaseTelemetry implements AppAnalytics, AppCrashReporter {
+  FirebaseTelemetry({
+    required this.configuration,
+    required this.environment,
+    required this.logger,
+  });
+
+  final FirebaseConfiguration configuration;
+  final AppEnvironment environment;
+  final AppLogger logger;
+  Future<void>? _initializing;
+  FirebaseAnalytics? _analytics;
+  FirebaseCrashlytics? _crashlytics;
+  AppScreen? _lastScreen;
+
+  Future<void> initialize() => _initializing ??= _initialize();
+
+  Future<void> _initialize() async {
+    if (kIsWeb ||
+        (defaultTargetPlatform != .android && defaultTargetPlatform != .iOS)) {
+      return;
+    }
+    try {
+      await Firebase.initializeApp();
+    } catch (error, stackTrace) {
+      _logFailure('Firebase initialization failed', error, stackTrace);
+      return;
+    }
+    await _configureAnalytics();
+    await _configureCrashlytics();
+    logger.log(.info, 'Firebase initialization completed');
+  }
+
+  Future<void> _configureAnalytics() async {
+    try {
+      final analytics = FirebaseAnalytics.instance;
+      await analytics.setConsent(
+        analyticsStorageConsentGranted: configuration.analyticsEnabled,
+        adStorageConsentGranted: false,
+        adUserDataConsentGranted: false,
+        adPersonalizationSignalsConsentGranted: false,
+      );
+      await analytics.setAnalyticsCollectionEnabled(
+        configuration.analyticsEnabled,
+      );
+      if (configuration.analyticsEnabled) {
+        await analytics.setDefaultEventParameters(<String, Object?>{
+          'app_environment': environment.code,
+        });
+        _analytics = analytics;
+      }
+    } catch (error, stackTrace) {
+      _logFailure('Firebase Analytics setup failed', error, stackTrace);
+    }
+  }
+
+  Future<void> _configureCrashlytics() async {
+    try {
+      final crashlytics = FirebaseCrashlytics.instance;
+      await crashlytics.setCrashlyticsCollectionEnabled(
+        configuration.crashlyticsEnabled,
+      );
+      if (configuration.crashlyticsEnabled) {
+        await crashlytics.setCustomKey('app_environment', environment.code);
+        _crashlytics = crashlytics;
+      }
+    } catch (error, stackTrace) {
+      _logFailure('Firebase Crashlytics setup failed', error, stackTrace);
+    }
+  }
+
+  @override
+  void screenViewed(AppScreen screen) {
+    if (_lastScreen == screen) {
+      return;
+    }
+    _lastScreen = screen;
+    unawaited(
+      _withAnalytics(
+        (analytics) => analytics.logScreenView(
+          screenName: screen.code,
+          screenClass: 'Cashify',
+        ),
+      ),
+    );
+  }
+
+  @override
+  void appReady() {
+    unawaited(
+      _withAnalytics((analytics) => analytics.logEvent(name: 'app_ready')),
+    );
+  }
+
+  Future<void> _withAnalytics(
+    Future<void> Function(FirebaseAnalytics analytics) action,
+  ) async {
+    final initializing = _initializing;
+    if (initializing == null) {
+      return;
+    }
+    await initializing;
+    final analytics = _analytics;
+    if (analytics == null) {
+      return;
+    }
+    try {
+      await action(analytics);
+    } catch (error, stackTrace) {
+      _logFailure('Firebase Analytics event failed', error, stackTrace);
+    }
+  }
+
+  @override
+  void recordError(
+    Object error,
+    StackTrace? stackTrace, {
+    required AppLogSource source,
+    bool fatal = true,
+  }) {
+    // Sanitize immediately; never retain or serialize raw exception payloads.
+    final description = safeErrorDescription(error);
+    unawaited(_recordError(description, stackTrace, source, fatal));
+  }
+
+  Future<void> _recordError(
+    String description,
+    StackTrace? stackTrace,
+    AppLogSource source,
+    bool fatal,
+  ) async {
+    final initializing = _initializing;
+    if (initializing == null) {
+      return;
+    }
+    await initializing;
+    final crashlytics = _crashlytics;
+    if (crashlytics == null) {
+      return;
+    }
+    try {
+      await crashlytics.recordError(
+        description,
+        stackTrace,
+        reason: source.channel,
+        fatal: fatal,
+        printDetails: false,
+      );
+    } catch (error, stackTrace) {
+      _logFailure('Firebase Crashlytics report failed', error, stackTrace);
+    }
+  }
+
+  void _logFailure(String message, Object error, StackTrace stackTrace) {
+    logger.log(.warning, message, error: error, stackTrace: stackTrace);
+  }
+}

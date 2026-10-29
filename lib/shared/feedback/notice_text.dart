@@ -4,6 +4,8 @@ import '../localization.dart';
 import '../ui_notice.dart';
 
 String noticeText(BuildContext context, UiNotice notice) => switch (notice) {
+  .categoryArchived => context.l10n.categoryArchivedResult,
+  .categoryRestored => context.l10n.categoryRestoredResult,
   .backupSaved => context.l10n.backupSavedResult,
   .cancelled => context.l10n.backupCancelledResult,
   .backupRestored => context.l10n.backupRestoredResult,

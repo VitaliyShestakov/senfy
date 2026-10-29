@@ -14,7 +14,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get moreInsightIntoYourEveryday =>
-      'Больше возможностей для ваших финансов';
+      'Подробная аналитика и приложение без рекламы';
 
   @override
   String get preferences => 'Предпочтения';
@@ -23,7 +23,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get language => 'Язык';
 
   @override
-  String get appearance => 'Оформление';
+  String get appearance => 'Тема';
 
   @override
   String get light => 'Светлая';
@@ -515,7 +515,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteTransactionConfirmation =>
-      'Удалить эту операцию из истории?';
+      'Операция будет удалена из истории, а итоги за период пересчитаются';
 
   @override
   String get chooseACategory => 'Выберите категорию';
@@ -584,24 +584,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Без пробного периода. Управление реальной подпиской появится после подключения магазинов';
 
   @override
-  String get aLittleClarityALotMorePeace => 'Больше ясности\nМеньше забот';
-
-  @override
-  String get trackAPurchaseInSecondsSeeWhere =>
-      'Записывайте покупки за секунды и следите за расходами. Ваши данные остаются на устройстве';
-
-  @override
   String get yourCurrency => 'Валюта учёта';
-
-  @override
-  String get tapEnterAnAmountAndChooseA =>
-      'Нажмите +, введите сумму и выберите категорию. Это всё, что нужно для первой записи';
 
   @override
   String get letSGetStarted => 'Начать учёт';
 
   @override
-  String get noAccountNoAdsYoursToKeep => 'Без регистрации и рекламы';
+  String get noRegistrationRequired => 'Без регистрации';
 
   @override
   String get appName => 'Cashify';
@@ -890,4 +879,289 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get weekly => 'На неделю';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageBulgarian => 'Български';
+
+  @override
+  String get languageCroatian => 'Hrvatski';
+
+  @override
+  String get languageFrench => 'Français';
+
+  @override
+  String get languageGerman => 'Deutsch';
+
+  @override
+  String get languageGreek => 'Ελληνικά';
+
+  @override
+  String get languageItalian => 'Italiano';
+
+  @override
+  String get languageMalay => 'Bahasa Melayu';
+
+  @override
+  String get languageNorwegianBokmal => 'Norsk bokmål';
+
+  @override
+  String get languagePolish => 'Polski';
+
+  @override
+  String get languagePortuguese => 'Português';
+
+  @override
+  String get languageRussian => 'Русский';
+
+  @override
+  String get languageSimplifiedChinese => '简体中文';
+
+  @override
+  String get languageSpanish => 'Español';
+
+  @override
+  String get languageTurkish => 'Türkçe';
+
+  @override
+  String get languageUkrainian => 'Українська';
+
+  @override
+  String get historyFiltersTitle => 'Фильтры';
+
+  @override
+  String get currentLanguage => 'Текущий язык';
+
+  @override
+  String get searchLanguages => 'Поиск языка';
+
+  @override
+  String get noMatchingLanguages => 'Языки не найдены';
+
+  @override
+  String get tryAnotherLanguageQuery =>
+      'Попробуйте другое название или код языка';
+
+  @override
+  String get chooseAMonth => 'Выберите месяц';
+
+  @override
+  String get pickerDone => 'Готово';
+
+  @override
+  String undoSecondsRemaining(int seconds) {
+    return 'На отмену осталось $seconds с';
+  }
+
+  @override
+  String get currentMonth => 'Текущий месяц';
+
+  @override
+  String get currentYear => 'Текущий год';
+
+  @override
+  String get returnToCurrentMonth => 'К текущему месяцу';
+
+  @override
+  String get returnToCurrentYear => 'К текущему году';
+
+  @override
+  String get searchCurrencies => 'Код или символ валюты';
+
+  @override
+  String get noMatchingCurrencies => 'Валюты не найдены';
+
+  @override
+  String get tryAnotherCurrencyQuery =>
+      'Попробуйте другой код или символ валюты';
+
+  @override
+  String get premiumAdFreeTitle => 'Без рекламы';
+
+  @override
+  String get premiumAdFreeDescription =>
+      'Premium убирает рекламу во всём приложении';
+
+  @override
+  String get addTransactionDiscoveryMessage =>
+      'Покупка или доход? Запишите за пару касаний';
+
+  @override
+  String get onboardingQuickStartTitle => 'Первая операция — в 3 шага';
+
+  @override
+  String onboardingStartStep(String buttonLabel) {
+    return 'Нажмите «$buttonLabel» ниже';
+  }
+
+  @override
+  String onboardingAddStep(String overviewLabel) {
+    return 'На экране «$overviewLabel» нажмите «+» внизу по центру';
+  }
+
+  @override
+  String get onboardingSaveStep =>
+      'Введите сумму, выберите категорию и сохраните операцию';
+
+  @override
+  String get discoveryOverviewMessage =>
+      'Сколько осталось и куда уходят деньги — всё здесь';
+
+  @override
+  String get discoveryHistoryMessage =>
+      'Любая операция под рукой — с поиском и фильтрами';
+
+  @override
+  String get discoveryAnalyticsMessage =>
+      'Следите за тратами и планируйте бюджет с Premium';
+
+  @override
+  String get discoverySettingsMessage =>
+      'Настройте Cashify под себя и сохраните резервную копию';
+
+  @override
+  String get discoveryNext => 'Далее';
+
+  @override
+  String get discoveryBack => 'Назад';
+
+  @override
+  String get discoverySkip => 'Пропустить';
+
+  @override
+  String get discoveryDone => 'Готово';
+
+  @override
+  String discoveryStepProgress(int current, int total) {
+    return '$current из $total';
+  }
+
+  @override
+  String categoryFilterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count категории',
+      many: '$count категорий',
+      few: '$count категории',
+      one: '$count категория',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryArchiveTitle => 'Архив категорий';
+
+  @override
+  String categoryArchiveCount(int count) {
+    return 'Архив ($count)';
+  }
+
+  @override
+  String get categoryArchiveDescription =>
+      'Эти категории скрыты при добавлении операций, но остаются в истории и отчётах';
+
+  @override
+  String get categoryArchiveEmpty => 'В архиве пока пусто';
+
+  @override
+  String get categoryArchiveEmptyDescription =>
+      'Здесь появятся категории этого типа, которые вы отправите в архив';
+
+  @override
+  String get categoryListEmptyDescription =>
+      'Добавьте категорию кнопкой «+» или верните её из архива';
+
+  @override
+  String get categoryArchivedResult => 'Категория перемещена в архив';
+
+  @override
+  String get categoryRestoredResult => 'Категория возвращена в список';
+
+  @override
+  String get premiumUnlimitedCategoriesTitle =>
+      'Свои категории без ограничений';
+
+  @override
+  String get premiumUnlimitedCategoriesDescription =>
+      'Создавайте сколько угодно категорий для расходов и доходов';
+
+  @override
+  String freeCustomCategoryLimitTitle(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: 'До $limit персональных категорий',
+      one: 'До $limit персональной категории',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String customCategoryUsage(int used, int limit) {
+    return 'Использовано: $used из $limit';
+  }
+
+  @override
+  String get customCategoryLimitDescription =>
+      'Лимит базовой версии общий для расходов и доходов; архив не учитывается';
+
+  @override
+  String get expenseAdded => 'Расход добавлен';
+
+  @override
+  String get incomeAdded => 'Доход добавлен';
+
+  @override
+  String get keepTransaction => 'Оставить';
+
+  @override
+  String get categoryAdded => 'Категория добавлена';
+
+  @override
+  String get transactionUpdated => 'Операция изменена';
+
+  @override
+  String get transactionNoteLabel => 'Комментарий';
+
+  @override
+  String get optionalFieldHint => 'Необязательно';
+
+  @override
+  String get deleteAmountDigit => 'Удалить символ';
+
+  @override
+  String get clearAmount => 'Удерживайте, чтобы очистить сумму';
+
+  @override
+  String transactionDateToday(String date) {
+    return 'Сегодня, $date';
+  }
+
+  @override
+  String get noAvailableCategories => 'Нет доступных категорий';
+
+  @override
+  String get manageCategoriesHint =>
+      'Добавьте категорию или верните её из архива в настройках';
+
+  @override
+  String get saveNote => 'Сохранить комментарий';
+
+  @override
+  String get welcomeHeadline => 'Знайте, куда\nуходят деньги';
+
+  @override
+  String get welcomeDescription => 'Доходы, расходы и остаток — в одном месте';
+
+  @override
+  String get welcomePrivacy => 'Записи хранятся на устройстве';
+
+  @override
+  String get addTransactionNote => 'Добавить заметку';
+
+  @override
+  String get transactionActions => 'Действия с операцией';
 }

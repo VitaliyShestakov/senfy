@@ -1,12 +1,10 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/app_environment.dart';
 import '../../../core/failures.dart';
 import '../domain/subscription.dart';
 
 class RevenueCatConfiguration {
-  static const _testStoreCode = 'testStore';
-  static const _storeCode = 'store';
-
   const RevenueCatConfiguration({
     required this.environment,
     required this.apiKey,
@@ -15,26 +13,22 @@ class RevenueCatConfiguration {
     this.validEnvironment = true,
   });
 
-  factory RevenueCatConfiguration.fromEnvironment() {
-    const configuredEnvironment = String.fromEnvironment(
-      'REVENUECAT_ENVIRONMENT',
-    );
-    final environment = switch (configuredEnvironment) {
-      _testStoreCode => BillingEnvironment.testStore,
-      _storeCode => BillingEnvironment.store,
-      _ => kDebugMode ? BillingEnvironment.testStore : BillingEnvironment.store,
-    };
+  factory RevenueCatConfiguration.fromBuildSettings({
+    required AppEnvironment appEnvironment,
+    required BillingEnvironment environment,
+    required String testApiKey,
+    required String iosApiKey,
+    required String androidApiKey,
+    bool validEnvironment = true,
+  }) {
     final supported =
         !kIsWeb &&
         (defaultTargetPlatform == .iOS || defaultTargetPlatform == .android);
     final apiKey = switch (environment) {
-      .testStore => const String.fromEnvironment(
-        'REVENUECAT_TEST_API_KEY',
-        defaultValue: 'test_wgpOomFCqsCdlWoZPYKuuBqvxNb',
-      ),
+      .testStore => testApiKey,
       .store => switch (defaultTargetPlatform) {
-        .iOS => const String.fromEnvironment('REVENUECAT_IOS_API_KEY'),
-        .android => const String.fromEnvironment('REVENUECAT_ANDROID_API_KEY'),
+        .iOS => iosApiKey,
+        .android => androidApiKey,
         _ => '',
       },
     };
@@ -42,11 +36,8 @@ class RevenueCatConfiguration {
       environment: environment,
       apiKey: apiKey,
       supported: supported,
-      debug: kDebugMode,
-      validEnvironment:
-          configuredEnvironment.isEmpty ||
-          configuredEnvironment == _testStoreCode ||
-          configuredEnvironment == _storeCode,
+      debug: kDebugMode && appEnvironment == .dev,
+      validEnvironment: validEnvironment,
     );
   }
 

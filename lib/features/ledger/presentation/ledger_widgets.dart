@@ -1,6 +1,8 @@
 import 'package:cashify/features/ledger/domain/ledger.dart';
 import 'package:cashify/shared/formatting/formatters.dart';
 import 'package:cashify/shared/localization.dart';
+import 'package:cashify/shared/theme/app_tokens.dart';
+import 'package:cashify/shared/theme/app_typography.dart';
 import 'package:cashify/shared/ui_kit/app_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -11,7 +13,7 @@ class CategoryAvatar extends StatelessWidget {
   const CategoryAvatar(
     this.category, {
     super.key,
-    this.size = 44,
+    this.size = AppSizes.listLeadingSize,
   });
 
   final Category category;
@@ -31,30 +33,28 @@ class TransactionTile extends StatelessWidget {
     required this.entry,
     required this.ledger,
     this.onTap,
-    this.compact = false,
+    this.verticalPadding = 0,
   });
 
   final Transaction entry;
   final Ledger ledger;
   final VoidCallback? onTap;
-  final bool compact;
+  final double verticalPadding;
 
   @override
   Widget build(BuildContext context) {
     final category = ledger.category(entry.categoryId);
     final sign = entry.type == .income ? '+' : '−';
-    final amount = ledger.currency.format(
-      entry.amount,
-      context.localeName,
-    );
+    final amount = ledger.currency.format(entry.amount, context.localeName);
     return ListTile(
-      contentPadding: const .symmetric(
-        horizontal: 0,
-        vertical: 4,
+      contentPadding: .symmetric(
+        horizontal: AppSpacing.lg,
+        vertical: verticalPadding,
       ),
       onTap: onTap,
-      minTileHeight: compact ? 64 : null,
-      minVerticalPadding: compact ? 4 : null,
+      minTileHeight: AppSizes.listItemHeight,
+      minVerticalPadding: AppSpacing.xs,
+      horizontalTitleGap: AppSpacing.lg,
       leading: CategoryAvatar(category),
       title: Text(
         category.label(context.l10n),
@@ -68,15 +68,14 @@ class TransactionTile extends StatelessWidget {
         overflow: .ellipsis,
       ),
       trailing: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: context.screenSize.width * .38,
-        ),
-        child: Text(
+        constraints: BoxConstraints(maxWidth: context.screenSize.width * .38),
+        child: AppMoneyText(
           '$sign$amount',
           textAlign: .right,
-          style: TextStyle(
-            fontWeight: .w700,
-            color: entry.type == .income ? context.colors.income : null,
+          style: AppTypography.amountStyleFor(context).copyWith(
+            color: entry.type == .income
+                ? context.colors.income
+                : context.colorScheme.onSurface,
           ),
         ),
       ),

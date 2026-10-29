@@ -2,7 +2,9 @@ import 'package:cashify/app/presentation_effect.dart';
 import 'package:cashify/features/ledger/domain/ledger.dart';
 import 'package:cashify/features/ledger/domain/ledger_repository.dart';
 import 'package:cashify/shared/localization.dart';
+import 'package:cashify/shared/presentation/preference_dropdown_fields.dart';
 import 'package:cashify/shared/theme/app_tokens.dart';
+import 'package:cashify/shared/theme/welcome_tokens.dart';
 import 'package:cashify/shared/ui_kit/app_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,10 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'onboarding_bloc/onboarding_bloc.dart';
 
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({
-    super.key,
-    required this.ledger,
-  });
+  const WelcomeScreen({super.key, required this.ledger});
 
   final Ledger ledger;
 
@@ -60,10 +59,7 @@ class _WelcomeScreenState extends State<_WelcomeContent> {
                 if (effect is FailureEffect) {
                   showAppMessage(
                     context,
-                    friendlyError(
-                      context,
-                      effect.failure,
-                    ),
+                    friendlyError(context, effect.failure),
                   );
                 }
               },
@@ -77,104 +73,104 @@ class _WelcomeScreenState extends State<_WelcomeContent> {
     body: SafeArea(
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: SingleChildScrollView(
-            padding: const .all(28),
-            child: Column(
-              crossAxisAlignment: .start,
-              children: [
-                const AppBrandMark(size: 72),
-                const SizedBox(height: 30),
-                Text(
-                  context.l10n.appName,
-                  style: const TextStyle(
-                    fontSize: 40,
-                    fontWeight: .w800,
-                    letterSpacing: -1.5,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  context.l10n.aLittleClarityALotMorePeace,
-                  style: context.textTheme.headlineMedium?.copyWith(
-                    fontWeight: .w600,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(context.l10n.trackAPurchaseInSecondsSeeWhere),
-                const SizedBox(height: 32),
-                DropdownButtonFormField<AppLanguage>(
-                  initialValue: language,
-                  decoration: InputDecoration(labelText: context.l10n.language),
-                  items: List<DropdownMenuItem<AppLanguage>>.generate(
-                    AppLanguage.values.length,
-                    (index) {
-                      final language = AppLanguage.values[index];
-                      return DropdownMenuItem(
-                        value: language,
-                        child: Text(language.nativeName),
-                      );
-                    },
-                  ),
-                  onChanged: busy
-                      ? null
-                      : (value) => bloc.add(OnboardingLanguageSelected(value!)),
-                ),
-                const SizedBox(height: 16),
-                DropdownButtonFormField<Currency>(
-                  initialValue: currency,
-                  decoration: InputDecoration(
-                    labelText: context.l10n.yourCurrency,
-                  ),
-                  items: List<DropdownMenuItem<Currency>>.generate(
-                    Currency.values.length,
-                    (index) {
-                      final currency = Currency.values[index];
-                      return DropdownMenuItem(
-                        value: currency,
-                        child: Text('${currency.code}  ${currency.symbol}'),
-                      );
-                    },
-                  ),
-                  onChanged: busy
-                      ? null
-                      : (value) => bloc.add(OnboardingCurrencySelected(value!)),
-                ),
-                const SizedBox(height: 24),
-                AppCard(
-                  child: Row(
+          constraints: const BoxConstraints(
+            maxWidth: AppWelcomeTokens.contentWidth,
+          ),
+          child: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const .all(AppSpacing.xxl),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
                     crossAxisAlignment: .start,
                     children: [
-                      const Icon(
-                        Icons.add_circle_outline,
-                        color: AppColors.brand,
+                      Row(
+                        children: [
+                          const ExcludeSemantics(
+                            child: AppBrandMark(
+                              size: AppWelcomeTokens.brandSize,
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.md),
+                          Expanded(
+                            child: Text(
+                              context.l10n.appName,
+                              style: AppWelcomeTokens.brandFor(context),
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(context.l10n.tapEnterAnAmountAndChooseA),
+                      const SizedBox(height: AppSpacing.section),
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          context.l10n.welcomeHeadline,
+                          style: AppWelcomeTokens.headlineFor(context),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      Text(
+                        context.l10n.welcomeDescription,
+                        style: AppWelcomeTokens.descriptionFor(context),
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                      Row(
+                        crossAxisAlignment: .start,
+                        children: [
+                          ExcludeSemantics(
+                            child: Padding(
+                              padding: const .only(top: 1),
+                              child: Icon(
+                                Icons.phone_iphone_outlined,
+                                size: AppWelcomeTokens.privacyIconSize,
+                                color: context.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: Text(
+                              context.l10n.welcomePrivacy,
+                              style: AppWelcomeTokens.privacyFor(context),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.section),
+                      LanguagePreferenceDropdown(
+                        value: language,
+                        onChanged: busy
+                            ? null
+                            : (value) =>
+                                  bloc.add(OnboardingLanguageSelected(value)),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      CurrencyPreferenceDropdown(
+                        label: context.l10n.yourCurrency,
+                        value: currency,
+                        onChanged: busy
+                            ? null
+                            : (value) =>
+                                  bloc.add(OnboardingCurrencySelected(value)),
+                      ),
+                      const SizedBox(height: AppSpacing.xxl),
+                      SizedBox(
+                        width: double.infinity,
+                        child: AppPrimaryButton(
+                          style: AppWelcomeTokens.actionStyleFor(context),
+                          onPressed: busy
+                              ? null
+                              : () => bloc.add(
+                                  const OnboardingCompleteRequested(),
+                                ),
+                          child: Text(context.l10n.letSGetStarted),
+                        ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
-                SizedBox(
-                  width: double.infinity,
-                  child: AppPrimaryButton(
-                    onPressed: busy
-                        ? null
-                        : () => bloc.add(const OnboardingCompleteRequested()),
-                    child: Text(context.l10n.letSGetStarted),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Center(
-                  child: Text(
-                    context.l10n.noAccountNoAdsYoursToKeep,
-                    style: context.textTheme.bodySmall,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

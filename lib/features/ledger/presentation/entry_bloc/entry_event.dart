@@ -1,3 +1,4 @@
+import '../../../../core/amount_input.dart';
 import '../../domain/ledger.dart';
 
 sealed class EntryEvent {
@@ -8,6 +9,16 @@ final class EntryAmountChanged extends EntryEvent {
   const EntryAmountChanged(this.amount);
 
   final String amount;
+}
+
+final class EntryAmountKeyPressed extends EntryEvent {
+  const EntryAmountKeyPressed(this.key);
+
+  final AmountInputKey key;
+}
+
+final class EntryAmountCleared extends EntryEvent {
+  const EntryAmountCleared();
 }
 
 final class EntryNoteChanged extends EntryEvent {

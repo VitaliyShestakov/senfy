@@ -91,47 +91,37 @@ class Ledger {
 
   Currency get currency => settings.currency;
 
+  int get activeCustomCategoryCount => categories
+      .where((category) => !category.builtIn && !category.archived)
+      .length;
+
   Category category(String id) => categories.firstWhere((c) => c.id == id);
 
-  List<Transaction> inPeriod(
-    DateTime period,
-    bool yearly,
-  ) =>
-      entries
-          .where(
-            (e) => e.date.startsWith(
-              yearly ? '${period.year}-' : '${monthKey(period)}-',
-            ),
-          )
-          .toList()
-        ..sort(
-          (a, b) => b.date.compareTo(a.date),
-        );
+  List<Transaction> inPeriod(DateTime period, bool yearly) {
+    final prefix = yearly ? '${period.year}-' : '${monthKey(period)}-';
+    final records =
+        entries.indexed
+            .where((record) => record.$2.date.startsWith(prefix))
+            .toList()
+          ..sort((a, b) {
+            final byDate = b.$2.date.compareTo(a.$2.date);
+            // Entries retain insertion order; the latest one leads within a day.
+            return byDate != 0 ? byDate : b.$1.compareTo(a.$1);
+          });
+    return records.map((record) => record.$2).toList();
+  }
 
-  int total(
-    Iterable<Transaction> records,
-    EntryType type,
-  ) => records
-      .where((e) => e.type == type)
-      .fold(
-        0,
-        (sum, e) => sum + e.amount,
-      );
+  int total(Iterable<Transaction> records, EntryType type) =>
+      records.where((e) => e.type == type).fold(0, (sum, e) => sum + e.amount);
 
-  int spent(
-    String categoryId,
-    String month,
-  ) => entries
+  int spent(String categoryId, String month) => entries
       .where(
         (e) =>
             e.type == .expense &&
             e.categoryId == categoryId &&
             e.date.startsWith('$month-'),
       )
-      .fold(
-        0,
-        (sum, e) => sum + e.amount,
-      );
+      .fold(0, (sum, e) => sum + e.amount);
 
   void validate() {
     final ids = <String>{};

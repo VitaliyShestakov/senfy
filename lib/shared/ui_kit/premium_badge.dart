@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../localization.dart';
-import '../theme/app_tokens.dart';
-import 'app_widgets.dart';
+import 'premium_glass_button.dart';
 
 class AppPremiumBadge extends StatelessWidget {
   const AppPremiumBadge({
@@ -16,49 +15,23 @@ class AppPremiumBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final foreground = context.isDark
-        ? context.colors.premium
-        : AppColors.premiumForeground;
-
+    final hint = isActive
+        ? context.l10n.premiumActive
+        : context.l10n.explorePremium;
     return Tooltip(
-      message: isActive
-          ? context.l10n.premiumActive
-          : context.l10n.explorePremium,
-      child: AppCard(
-        padding: .zero,
-        border: BorderSide(color: context.colors.premium),
-        shadows: AppShadows.premiumGlow(context.colors.premium),
-        child: InkWell(
-          borderRadius: .circular(AppRadii.card),
-          onTap: onPressed,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48),
-            child: Padding(
-              padding: const .symmetric(horizontal: AppSpacing.md),
-              child: Row(
-                mainAxisSize: .min,
-                children: [
-                  Icon(
-                    Icons.auto_awesome_rounded,
-                    color: foreground,
-                    size: 20,
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    isActive
-                        ? context.l10n.proBadgeLabel
-                        : context.l10n.premiumBadgeLabel,
-                    style: context.textTheme.labelLarge?.copyWith(
-                      color: foreground,
-                      fontWeight: .w600,
-                      letterSpacing: isActive ? 1 : .1,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
+      message: hint,
+      excludeFromSemantics: true,
+      child: AppPremiumGlassButton(
+        variant: .badge,
+        label: isActive
+            ? context.l10n.proBadgeLabel
+            : context.l10n.premiumBadgeLabel,
+        semanticLabel: hint,
+        icon: isActive ? Icons.verified_rounded : Icons.diamond_outlined,
+        trailingIcon: isActive
+            ? Icons.check_rounded
+            : Icons.chevron_right_rounded,
+        onPressed: onPressed,
       ),
     );
   }

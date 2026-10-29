@@ -1,12 +1,13 @@
 import 'dart:math' as math;
 
 import '../../../../app/presentation_effect.dart';
+import '../../../../shared/presentation/failure_state.dart';
 import '../../../../shared/presentation/operation_status.dart';
 import '../../../subscription/domain/subscription.dart';
 import '../../domain/ledger.dart';
 import '../../domain/reports.dart';
 
-final class AnalyticsState {
+final class AnalyticsState implements AppFailureState {
   const AnalyticsState({
     required this.ledger,
     required this.period,
@@ -24,6 +25,7 @@ final class AnalyticsState {
   final DateTime budgetMonth;
   final PremiumStatus premium;
   final OperationStatus status;
+  @override
   final DomainFailure? error;
   final PresentationEffect? effect;
 

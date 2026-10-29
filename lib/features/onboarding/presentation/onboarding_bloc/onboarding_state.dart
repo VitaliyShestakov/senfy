@@ -1,8 +1,9 @@
 import '../../../../app/presentation_effect.dart';
+import '../../../../shared/presentation/failure_state.dart';
 import '../../../../shared/presentation/operation_status.dart';
 import '../../../ledger/domain/ledger.dart';
 
-final class OnboardingState {
+final class OnboardingState implements AppFailureState {
   const OnboardingState({
     required this.settings,
     required this.language,
@@ -16,6 +17,7 @@ final class OnboardingState {
   final AppLanguage language;
   final Currency currency;
   final OperationStatus status;
+  @override
   final DomainFailure? error;
   final PresentationEffect? effect;
 

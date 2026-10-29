@@ -13,7 +13,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get developmentAccessIsActive => 'Development access is active';
 
   @override
-  String get moreInsightIntoYourEveryday => 'More insight into your everyday';
+  String get moreInsightIntoYourEveryday =>
+      'Detailed insights and an ad-free app';
 
   @override
   String get preferences => 'Preferences';
@@ -512,7 +513,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteTransactionConfirmation =>
-      'Delete this transaction from your history?';
+      'The transaction will be removed from your history and the period totals will be recalculated';
 
   @override
   String get chooseACategory => 'Choose a category';
@@ -580,25 +581,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'No trial period. Real subscription management will be available when store payments are connected';
 
   @override
-  String get aLittleClarityALotMorePeace =>
-      'A little clarity\nA lot more peace of mind';
-
-  @override
-  String get trackAPurchaseInSecondsSeeWhere =>
-      'Track a purchase in seconds. See where your money goes. Your data stays on your device';
-
-  @override
   String get yourCurrency => 'Your currency';
-
-  @override
-  String get tapEnterAnAmountAndChooseA =>
-      'Tap +, enter an amount and choose a category. That’s your first step';
 
   @override
   String get letSGetStarted => 'Let’s get started';
 
   @override
-  String get noAccountNoAdsYoursToKeep => 'No account. No ads. Yours to keep';
+  String get noRegistrationRequired => 'No registration required';
 
   @override
   String get appName => 'Cashify';
@@ -883,4 +872,285 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekly => 'Weekly';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageBulgarian => 'Български';
+
+  @override
+  String get languageCroatian => 'Hrvatski';
+
+  @override
+  String get languageFrench => 'Français';
+
+  @override
+  String get languageGerman => 'Deutsch';
+
+  @override
+  String get languageGreek => 'Ελληνικά';
+
+  @override
+  String get languageItalian => 'Italiano';
+
+  @override
+  String get languageMalay => 'Bahasa Melayu';
+
+  @override
+  String get languageNorwegianBokmal => 'Norsk bokmål';
+
+  @override
+  String get languagePolish => 'Polski';
+
+  @override
+  String get languagePortuguese => 'Português';
+
+  @override
+  String get languageRussian => 'Русский';
+
+  @override
+  String get languageSimplifiedChinese => '简体中文';
+
+  @override
+  String get languageSpanish => 'Español';
+
+  @override
+  String get languageTurkish => 'Türkçe';
+
+  @override
+  String get languageUkrainian => 'Українська';
+
+  @override
+  String get historyFiltersTitle => 'Filters';
+
+  @override
+  String get currentLanguage => 'Current language';
+
+  @override
+  String get searchLanguages => 'Search languages';
+
+  @override
+  String get noMatchingLanguages => 'No languages found';
+
+  @override
+  String get tryAnotherLanguageQuery => 'Try another name or language code';
+
+  @override
+  String get chooseAMonth => 'Choose a month';
+
+  @override
+  String get pickerDone => 'Done';
+
+  @override
+  String undoSecondsRemaining(int seconds) {
+    return 'Undo available for $seconds s';
+  }
+
+  @override
+  String get currentMonth => 'This month';
+
+  @override
+  String get currentYear => 'This year';
+
+  @override
+  String get returnToCurrentMonth => 'Back to this month';
+
+  @override
+  String get returnToCurrentYear => 'Back to this year';
+
+  @override
+  String get searchCurrencies => 'Currency code or symbol';
+
+  @override
+  String get noMatchingCurrencies => 'No currencies found';
+
+  @override
+  String get tryAnotherCurrencyQuery => 'Try another currency code or symbol';
+
+  @override
+  String get premiumAdFreeTitle => 'Ad-free';
+
+  @override
+  String get premiumAdFreeDescription =>
+      'Premium removes ads throughout the app';
+
+  @override
+  String get addTransactionDiscoveryMessage =>
+      'An expense or income? Log it in a couple of taps';
+
+  @override
+  String get onboardingQuickStartTitle => 'Your first transaction in 3 steps';
+
+  @override
+  String onboardingStartStep(String buttonLabel) {
+    return 'Tap “$buttonLabel” below';
+  }
+
+  @override
+  String onboardingAddStep(String overviewLabel) {
+    return 'On the “$overviewLabel” screen, tap + at the bottom center';
+  }
+
+  @override
+  String get onboardingSaveStep =>
+      'Enter an amount, choose a category and save the transaction';
+
+  @override
+  String get discoveryOverviewMessage =>
+      'See what’s left and where your money goes';
+
+  @override
+  String get discoveryHistoryMessage =>
+      'Every transaction at your fingertips, with search and filters';
+
+  @override
+  String get discoveryAnalyticsMessage =>
+      'Track your spending and plan budgets with Premium';
+
+  @override
+  String get discoverySettingsMessage =>
+      'Make Cashify yours and back up your data';
+
+  @override
+  String get discoveryNext => 'Next';
+
+  @override
+  String get discoveryBack => 'Back';
+
+  @override
+  String get discoverySkip => 'Skip';
+
+  @override
+  String get discoveryDone => 'Done';
+
+  @override
+  String discoveryStepProgress(int current, int total) {
+    return '$current of $total';
+  }
+
+  @override
+  String categoryFilterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count categories',
+      one: '$count category',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryArchiveTitle => 'Category archive';
+
+  @override
+  String categoryArchiveCount(int count) {
+    return 'Archive ($count)';
+  }
+
+  @override
+  String get categoryArchiveDescription =>
+      'These categories are hidden when adding transactions but remain in history and reports';
+
+  @override
+  String get categoryArchiveEmpty => 'No archived categories yet';
+
+  @override
+  String get categoryArchiveEmptyDescription =>
+      'Categories of this type will appear here after you archive them';
+
+  @override
+  String get categoryListEmptyDescription =>
+      'Use + to add a category or restore one from the archive';
+
+  @override
+  String get categoryArchivedResult => 'Category moved to archive';
+
+  @override
+  String get categoryRestoredResult => 'Category restored to the list';
+
+  @override
+  String get premiumUnlimitedCategoriesTitle => 'Unlimited custom categories';
+
+  @override
+  String get premiumUnlimitedCategoriesDescription =>
+      'Create as many expense and income categories as you need';
+
+  @override
+  String freeCustomCategoryLimitTitle(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: 'Up to $limit custom categories',
+      one: 'Up to $limit custom category',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String customCategoryUsage(int used, int limit) {
+    return 'Used: $used of $limit';
+  }
+
+  @override
+  String get customCategoryLimitDescription =>
+      'Basic version: one limit for expenses and income; archived categories do not count';
+
+  @override
+  String get expenseAdded => 'Expense added';
+
+  @override
+  String get incomeAdded => 'Income added';
+
+  @override
+  String get keepTransaction => 'Keep';
+
+  @override
+  String get categoryAdded => 'Category added';
+
+  @override
+  String get transactionUpdated => 'Transaction updated';
+
+  @override
+  String get transactionNoteLabel => 'Note';
+
+  @override
+  String get optionalFieldHint => 'Optional';
+
+  @override
+  String get deleteAmountDigit => 'Delete last character';
+
+  @override
+  String get clearAmount => 'Hold to clear amount';
+
+  @override
+  String transactionDateToday(String date) {
+    return 'Today, $date';
+  }
+
+  @override
+  String get noAvailableCategories => 'No categories available';
+
+  @override
+  String get manageCategoriesHint =>
+      'Add a category or restore one from the archive in Settings';
+
+  @override
+  String get saveNote => 'Save note';
+
+  @override
+  String get welcomeHeadline => 'Know where\nyour money goes';
+
+  @override
+  String get welcomeDescription =>
+      'Income, spending and balance, all in one place';
+
+  @override
+  String get welcomePrivacy => 'Your records are stored on your device';
+
+  @override
+  String get addTransactionNote => 'Add note';
+
+  @override
+  String get transactionActions => 'Transaction actions';
 }

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/localization.dart';
 import '../../../shared/theme/app_tokens.dart';
+import '../../../shared/theme/premium_glass_tokens.dart';
 import '../../../shared/ui_kit/app_widgets.dart';
 import '../../../shared/ui_kit/embedded_list.dart';
+import '../../../shared/ui_kit/premium_glass_button.dart';
 
 class AnalyticsPremiumPreview extends StatelessWidget {
   const AnalyticsPremiumPreview({super.key, required this.onExplore});
@@ -22,7 +24,7 @@ class AnalyticsPremiumPreview extends StatelessWidget {
             AppTintedIcon(
               icon: Icons.auto_awesome_rounded,
               color: context.colors.premium,
-              size: 40,
+              size: 32,
             ),
             const SizedBox(width: AppSpacing.md),
             Expanded(
@@ -68,6 +70,16 @@ class AnalyticsPremiumPreview extends StatelessWidget {
               title: context.l10n.categoryBudgets,
               description: context.l10n.setMonthlyCategoryLimitsSeeWhatS,
             ),
+            (
+              icon: Icons.category_outlined,
+              title: context.l10n.premiumUnlimitedCategoriesTitle,
+              description: context.l10n.premiumUnlimitedCategoriesDescription,
+            ),
+            (
+              icon: Icons.block_rounded,
+              title: context.l10n.premiumAdFreeTitle,
+              description: context.l10n.premiumAdFreeDescription,
+            ),
           ],
           itemBuilder: (context, feature) => Padding(
             padding: const .only(bottom: AppSpacing.lg),
@@ -79,7 +91,7 @@ class AnalyticsPremiumPreview extends StatelessWidget {
                   child: Icon(
                     feature.icon,
                     size: 22,
-                    color: context.colorScheme.primary,
+                    color: AppPremiumGlassTokens.foregroundFor(context),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -101,10 +113,9 @@ class AnalyticsPremiumPreview extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.xs),
-        AppPrimaryButton.icon(
+        AppPremiumGlassButton(
           onPressed: onExplore,
-          icon: const Icon(Icons.auto_awesome_rounded, size: 18),
-          label: Text(context.l10n.explorePremium),
+          label: context.l10n.explorePremium,
         ),
       ],
     ),

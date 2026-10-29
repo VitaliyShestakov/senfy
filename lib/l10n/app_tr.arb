@@ -1,0 +1,1473 @@
+{
+  "@@locale": "tr",
+  "developmentAccessIsActive": "Geliştirme erişimi etkin",
+  "@developmentAccessIsActive": {
+    "description": "Premium card status when debug-only Premium access is enabled."
+  },
+  "moreInsightIntoYourEveryday": "Ayrıntılı analizler ve reklamsız bir uygulama",
+  "@moreInsightIntoYourEveryday": {
+    "description": "Premium settings card summary highlighting detailed analytics and an ad-free application."
+  },
+  "preferences": "Tercihler",
+  "@preferences": {
+    "description": "Settings section heading for language, appearance, currency and categories."
+  },
+  "language": "Dil",
+  "@language": {
+    "description": "Settings row or form label for the interface language."
+  },
+  "appearance": "Görünüm",
+  "@appearance": {
+    "description": "Settings label: Appearance."
+  },
+  "light": "Açık",
+  "@light": {
+    "description": "Label of the light appearance preference."
+  },
+  "dark": "Koyu",
+  "@dark": {
+    "description": "Label of the dark appearance preference."
+  },
+  "system": "Sistem",
+  "@system": {
+    "description": "Appearance preference that follows the device theme."
+  },
+  "currency": "Para Birimi",
+  "@currency": {
+    "description": "Settings row label for the single accounting currency."
+  },
+  "categories": "Kategoriler",
+  "@categories": {
+    "description": "Title of the screen for managing transaction categories."
+  },
+  "personalizeYourTracker": "Takipçinizi kişiselleştirin",
+  "@personalizeYourTracker": {
+    "description": "Supporting text for the category management row in settings."
+  },
+  "yourData": "Verileriniz",
+  "@yourData": {
+    "description": "Settings section heading for backup and restore actions."
+  },
+  "saveBackup": "Yedeği kaydet",
+  "@saveBackup": {
+    "description": "Settings label: Save backup."
+  },
+  "keepACopyOutsideTheDatabase": "Bir kopyasını veritabanının dışında tut",
+  "@keepACopyOutsideTheDatabase": {
+    "description": "Supporting text for the save-backup settings action."
+  },
+  "restoreBackup": "Yedeklemeyi geri yükle",
+  "@restoreBackup": {
+    "description": "Settings label: Restore backup."
+  },
+  "replaceDataFromACashifyFile": "Cashify dosyasındaki verileri değiştirin",
+  "@replaceDataFromACashifyFile": {
+    "description": "Supporting text for the restore-backup settings action."
+  },
+  "onIphoneSavedBackupsAreInFiles": "iPhone'da, kaydedilen yedeklemeler Dosyalar → iPhone'umda → Cashify konumundadır. Uygulamayı silmeden önce bunları başka bir yere kopyalayın. Android'de kaydederken bir hedef seçin",
+  "@onIphoneSavedBackupsAreInFiles": {
+    "description": "Explains where platform backup files are saved and that iPhone backups should be copied elsewhere before uninstalling."
+  },
+  "subscription": "Abonelik",
+  "@subscription": {
+    "description": "Settings section heading for Premium and purchase management."
+  },
+  "demoModeNoCharges": "Demo modu · Ücretsiz",
+  "@demoModeNoCharges": {
+    "description": "Short subscription status emphasizing demo mode and the absence of charges."
+  },
+  "restorePurchases": "Satın alınanları geri yükleme",
+  "@restorePurchases": {
+    "description": "Settings label: Restore purchases."
+  },
+  "availableAfterStoreSetup": "Mağaza kurulumundan sonra kullanılabilir",
+  "@availableAfterStoreSetup": {
+    "description": "Supporting text explaining that purchase restoration needs store integration."
+  },
+  "demoModeRealPurchasesAreNotConnected": "Demo modu: gerçek satın alımlar bağlı değil",
+  "@demoModeRealPurchasesAreNotConnected": {
+    "description": "Explains that actual store purchases are not connected in this demo."
+  },
+  "manageSubscription": "Aboneliği yönet",
+  "@manageSubscription": {
+    "description": "Settings label: Manage subscription."
+  },
+  "noActiveStoreSubscription": "Aktif mağaza aboneliği yok",
+  "@noActiveStoreSubscription": {
+    "description": "Supporting text when no actual store subscription exists."
+  },
+  "thereIsNoStoreSubscriptionToManage": "Demo modunda yönetilecek mağaza aboneliği yok",
+  "@thereIsNoStoreSubscriptionToManage": {
+    "description": "Feedback when subscription management is selected in demo mode."
+  },
+  "developmentTools": "Geliştirme araçları",
+  "@developmentTools": {
+    "description": "Heading for controls visible only in debug builds."
+  },
+  "testPremiumAccess": "Premium erişimini test edin",
+  "@testPremiumAccess": {
+    "description": "Settings label: Test Premium access."
+  },
+  "onlyVisibleInDebugBuildsDoesNot": "Yalnızca hata ayıklama yapılarında görünür. Gerçek bir satın alma işlemini simüle etmez ve yedeklemelerine dahil edilmez",
+  "@onlyVisibleInDebugBuildsDoesNot": {
+    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  },
+  "free": "Ücretsiz",
+  "@free": {
+    "description": "Label for the free access tier in development controls."
+  },
+  "premiumActive": "Premium aktif",
+  "@premiumActive": {
+    "description": "Settings label: Premium active."
+  },
+  "premiumExpired": "Premium'nin süresi dolmuş",
+  "@premiumExpired": {
+    "description": "Settings label: Premium expired."
+  },
+  "madeForAMoreMindfulEverydayV1": "Her gün daha bilinçli yaşamak için tasarlandı · v1.0.0",
+  "@madeForAMoreMindfulEverydayV1": {
+    "description": "Brand footer and app version text at the end of settings."
+  },
+  "backupSaved": "Yedekleme kaydedildi",
+  "@backupSaved": {
+    "description": "Settings label: Backup saved."
+  },
+  "savingCancelled": "Kaydetme iptal edildi",
+  "@savingCancelled": {
+    "description": "Settings label: Saving cancelled."
+  },
+  "replaceYourData": "Verileriniz değiştirilsin mi?",
+  "@replaceYourData": {
+    "description": "Settings label: Replace your data."
+  },
+  "theBackupWillReplaceAllTransactionsCategories": "Yedekleme tüm işlemlerin, kategorilerin, bütçelerin ve ayarların yerini alacaktır. Önce mevcut verileriniz kaydedilsin mi?",
+  "@theBackupWillReplaceAllTransactionsCategories": {
+    "description": "Restore confirmation explaining data replacement and offering to save current data first."
+  },
+  "cancel": "İptal",
+  "@cancel": {
+    "description": "Action to close a dialog without applying changes."
+  },
+  "replaceWithoutSaving": "Kaydetmeden değiştir",
+  "@replaceWithoutSaving": {
+    "description": "Settings label: Replace without saving."
+  },
+  "saveAndRestore": "Kaydet ve geri yükle",
+  "@saveAndRestore": {
+    "description": "Settings label: Save and restore."
+  },
+  "backupRestored": "Yedekleme geri yüklendi",
+  "@backupRestored": {
+    "description": "Settings label: Backup restored."
+  },
+  "newCategory": "Yeni kategori",
+  "@newCategory": {
+    "description": "Category editor label: New category."
+  },
+  "expenses": "Giderler",
+  "@expenses": {
+    "description": "Label for expense totals and the expense-only filter."
+  },
+  "income": "Gelir",
+  "@income": {
+    "description": "Label for income totals, transactions and category type."
+  },
+  "freeIncludes3ActiveCustomCategoriesArchived": "Ücretsiz, 3 aktif özel kategori içerir. Arşivlenen kategoriler raporlarınızda kalır",
+  "@freeIncludes3ActiveCustomCategoriesArchived": {
+    "description": "Explains the free limit of three active custom categories and retention of archived history."
+  },
+  "archived": "Arşivlendi",
+  "@archived": {
+    "description": "Heading or status label for an archived category that remains in history."
+  },
+  "builtIn": "Dahili",
+  "@builtIn": {
+    "description": "Category status label for a predefined category."
+  },
+  "custom": "Özel",
+  "@custom": {
+    "description": "Category status label for a user-created category."
+  },
+  "restoreCategory": "Kategoriyi geri yükle",
+  "@restoreCategory": {
+    "description": "Category editor label: Restore category."
+  },
+  "archiveCategory": "Kategoriyi arşivle",
+  "@archiveCategory": {
+    "description": "Category editor label: Archive category."
+  },
+  "editCategory": "Kategoriyi düzenle",
+  "@editCategory": {
+    "description": "Category editor label: Edit category."
+  },
+  "name": "Ad",
+  "@name": {
+    "description": "Input label for a custom category name."
+  },
+  "expense": "Gider",
+  "@expense": {
+    "description": "Label for a single expense transaction or category type."
+  },
+  "icon": "SİMGESİ",
+  "@icon": {
+    "description": "Section heading above the category icon palette."
+  },
+  "color": "RENK",
+  "@color": {
+    "description": "Section heading above the category color palette."
+  },
+  "color2": "Renkli",
+  "@color2": {
+    "description": "Accessible label for a category color."
+  },
+  "enterACategoryName": "Bir kategori adı girin",
+  "@enterACategoryName": {
+    "description": "Validation error for an empty custom category name."
+  },
+  "saveCategory": "Kategoriyi kaydet",
+  "@saveCategory": {
+    "description": "Category editor label: Save category."
+  },
+  "changeCurrency": "Para birimini değiştir",
+  "@changeCurrency": {
+    "description": "Currency conversion label: Change currency."
+  },
+  "oneCurrencyAClearPicture": "Tek para birimi. Net bir resim",
+  "@oneCurrencyAClearPicture": {
+    "description": "Currency conversion label: One currency. A clear picture."
+  },
+  "allTransactionsAndBudgetsWillBeConverted": "Tüm işlemler ve bütçeler, sağladığınız tek oran kullanılarak dönüştürülecektir. Bu geçmiş oranlı bir dönüşüm değil",
+  "@allTransactionsAndBudgetsWillBeConverted": {
+    "description": "Explains that all history and budgets use a single manually supplied conversion rate, not historical rates."
+  },
+  "chooseTheCurrencyForYourTransactionsAnd": "İşlemleriniz ve raporlarınız için para birimini seçin",
+  "@chooseTheCurrencyForYourTransactionsAnd": {
+    "description": "Explains that one currency applies to all transactions and reports."
+  },
+  "newCurrency": "Yeni para birimi",
+  "@newCurrency": {
+    "description": "Currency conversion label: New currency."
+  },
+  "exchangeRate": "Döviz kuru",
+  "@exchangeRate": {
+    "description": "Currency conversion label: Exchange rate."
+  },
+  "previewConversion": "Dönüşümü önizleyin",
+  "@previewConversion": {
+    "description": "Currency conversion label: Preview conversion."
+  },
+  "saveCurrency": "Para birimini kaydet",
+  "@saveCurrency": {
+    "description": "Currency conversion label: Save currency."
+  },
+  "beforeAfter": "Öncesi → Sonrası",
+  "@beforeAfter": {
+    "description": "Heading for original and converted money values in the currency preview."
+  },
+  "transactionsBudgets": "İşlemler: {value1} · Bütçeler: {value2}",
+  "@transactionsBudgets": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Transaction count, already formatted as a string."
+      },
+      "value2": {
+        "type": "String",
+        "description": "Budget count, already formatted as a string."
+      }
+    },
+    "description": "Currency conversion preview summary with transaction and budget counts."
+  },
+  "budget": "Bütçe",
+  "@budget": {
+    "description": "Label for a monthly category spending limit."
+  },
+  "eachAmountIsRoundedToTheNew": "Her tutar yeni para biriminin en küçük birimine yuvarlanır. Dönüştürmeden önce yedek kaydedilmelidir",
+  "@eachAmountIsRoundedToTheNew": {
+    "description": "Explains conversion rounding and the requirement to save a backup first."
+  },
+  "saveBackupConvert": "Yedeklemeyi kaydedin ve dönüştürün",
+  "@saveBackupConvert": {
+    "description": "Currency conversion label: Save backup & convert."
+  },
+  "convertAllYourData": "Tüm verileriniz dönüştürülsün mü?",
+  "@convertAllYourData": {
+    "description": "Currency conversion label: Convert all your data."
+  },
+  "transactionsAndBudgetsWillChangeToUndo": "İşlemler ve bütçeler değişecek. Bunu daha sonra geri almak için yedeği geri yükleyin. Yedeklemenin kaydedilmesi gerekiyor",
+  "@transactionsAndBudgetsWillChangeToUndo": {
+    "description": "Confirmation warning that undoing a currency conversion requires restoring its mandatory backup."
+  },
+  "currencyConvertedBackupSaved": "Dönüştürülmüş para birimi. Yedekleme kaydedildi",
+  "@currencyConvertedBackupSaved": {
+    "description": "Currency conversion label: Currency converted. Backup saved."
+  },
+  "backupCancelledNothingWasChanged": "Yedekleme iptal edildi. Hiçbir şey değişmedi",
+  "@backupCancelledNothingWasChanged": {
+    "description": "Feedback when cancelling the mandatory backup prevents currency conversion."
+  },
+  "analyticsPremiumTitle": "Paranızla daha fazlasını görün",
+  "@analyticsPremiumTitle": {
+    "description": "Heading of the static Premium analytics introduction shown without paid access."
+  },
+  "analyticsPremiumDescription": "Premium, ayrıntılı raporların ve aylık harcama planlarının kilidini açar. İşte alacağınız şey:",
+  "@analyticsPremiumDescription": {
+    "description": "Explains that the following analytics features require Premium, without interactive locked controls."
+  },
+  "analyticsComparisonTitle": "Dönemleri karşılaştırın",
+  "@analyticsComparisonTitle": {
+    "description": "Feature heading for month and year comparisons in the Premium analytics introduction."
+  },
+  "analyticsComparisonDescription": "Gelir ve giderlerin aya, yıla ve kategoriye göre nasıl değiştiğini görün",
+  "@analyticsComparisonDescription": {
+    "description": "Brief explanation of the paid period comparison feature."
+  },
+  "analyticsTrendsTitle": "Yıllık trendler",
+  "@analyticsTrendsTitle": {
+    "description": "Feature heading for the annual chart in the Premium analytics introduction."
+  },
+  "analyticsTrendsDescription": "En çok harcama yaptığınız ayları tek bir grafikte tespit edin",
+  "@analyticsTrendsDescription": {
+    "description": "Brief explanation of the paid monthly breakdown chart for a year."
+  },
+  "savedBudgets": "Tasarruf edilen bütçeler",
+  "@savedBudgets": {
+    "description": "Heading for previously created budgets that remain visible without active Premium."
+  },
+  "savedBudgetsReadOnly": "Bütçeleriniz hâlâ burada. Bütçe oluşturmak ve düzenlemek Premium gerektirir",
+  "@savedBudgetsReadOnly": {
+    "description": "Explains read-only access to all saved budgets after Premium ends."
+  },
+  "thisPeriodIsStillInProgress": "Bu dönem halen devam ediyor",
+  "@thisPeriodIsStillInProgress": {
+    "description": "Notice that the selected current calendar period is incomplete."
+  },
+  "aBiggerPicture": "Daha büyük bir resim",
+  "@aBiggerPicture": {
+    "description": "Analytics label: A bigger picture."
+  },
+  "compareMonthsAndYearsSpotChangesBy": "Ayları ve yılları karşılaştırın, değişiklikleri kategoriye göre tespit edin ve yıllık trendlerinizi keşfedin",
+  "@compareMonthsAndYearsSpotChangesBy": {
+    "description": "Premium comparison description covering periods, categories and yearly trends."
+  },
+  "yearAtAGlance": "Bir bakışta yıla",
+  "@yearAtAGlance": {
+    "description": "Analytics label: Year at a glance."
+  },
+  "categoryBudgets": "Kategori bütçeleri",
+  "@categoryBudgets": {
+    "description": "Analytics label: Category budgets."
+  },
+  "addBudget": "Bütçe ekleyin",
+  "@addBudget": {
+    "description": "Analytics label: Add budget."
+  },
+  "previousMonth": "Önceki ay",
+  "@previousMonth": {
+    "description": "Analytics label: Previous month."
+  },
+  "nextMonth": "Gelecek ay",
+  "@nextMonth": {
+    "description": "Analytics label: Next month."
+  },
+  "spendWithAPlan": "Bir planla harcayın",
+  "@spendWithAPlan": {
+    "description": "Analytics label: Spend with a plan."
+  },
+  "setMonthlyCategoryLimitsSeeWhatS": "Aylık kategori sınırlarını ayarlayın. Bir sonraki satın alma işleminizden önce ne kaldığını görün",
+  "@setMonthlyCategoryLimitsSeeWhatS": {
+    "description": "Premium budget description about category limits and remaining amounts."
+  },
+  "aPlanStartsHere": "Bir plan burada başlıyor",
+  "@aPlanStartsHere": {
+    "description": "Analytics label: A plan starts here."
+  },
+  "chooseACategoryAndAMonthlySpending": "Bir kategori ve aylık harcama limiti seçin",
+  "@chooseACategoryAndAMonthlySpending": {
+    "description": "Empty-budget guidance to choose a category and a monthly limit."
+  },
+  "createBudget": "Bütçe oluştur",
+  "@createBudget": {
+    "description": "Analytics label: Create budget."
+  },
+  "previousMonthCopiedExistingLimitsWereKept": "Önceki ay kopyalandı. Mevcut sınırlar korundu",
+  "@previousMonthCopiedExistingLimitsWereKept": {
+    "description": "Feedback after copying previous-month budgets without replacing existing limits."
+  },
+  "copyPreviousMonth": "Önceki ayı kopyala",
+  "@copyPreviousMonth": {
+    "description": "Analytics label: Copy previous month."
+  },
+  "illustrationYourReportsUnlockWithPremium": "Çizim · Raporlarınızın kilidini Premium ile açın",
+  "@illustrationYourReportsUnlockWithPremium": {
+    "description": "Caption distinguishing an illustrative Premium preview from actual user reports."
+  },
+  "explorePremium": "Premium'yi keşfedin",
+  "@explorePremium": {
+    "description": "Analytics label: Explore Premium."
+  },
+  "comparedWithThePreviousPeriod": "Önceki dönemle karşılaştırıldığında",
+  "@comparedWithThePreviousPeriod": {
+    "description": "Analytics label: Compared with the previous period."
+  },
+  "byCategory": "KATEGORİYE GÖRE",
+  "@byCategory": {
+    "description": "Section heading for the previous-period comparison by expense category."
+  },
+  "noPreviousAmount": "Önceki tutar yok",
+  "@noPreviousAmount": {
+    "description": "Explanation shown when a percentage change cannot be calculated because the previous amount is zero."
+  },
+  "overBudgetBy": "Bütçe aşımı: {value1}",
+  "@overBudgetBy": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Excess amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted monetary excess above its limit."
+  },
+  "left": "Kalan: {value1}",
+  "@left": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Remaining amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted remaining monetary amount."
+  },
+  "monthlyBudget": "Aylık bütçe",
+  "@monthlyBudget": {
+    "description": "Budget editor label: Monthly budget."
+  },
+  "category": "Kategori",
+  "@category": {
+    "description": "Label or title for choosing a transaction category."
+  },
+  "spendingLimit": "Harcama limiti",
+  "@spendingLimit": {
+    "description": "Amount input label for a monthly category budget."
+  },
+  "saveBudget": "Bütçeden tasarruf edin",
+  "@saveBudget": {
+    "description": "Budget editor label: Save budget."
+  },
+  "deleteBudget": "Bütçeyi sil",
+  "@deleteBudget": {
+    "description": "Budget editor label: Delete budget."
+  },
+  "overview": "Özet",
+  "@overview": {
+    "description": "Bottom navigation label for the financial overview."
+  },
+  "transactions": "İşlemler",
+  "@transactions": {
+    "description": "Heading of the transaction history page."
+  },
+  "insights": "Analiz",
+  "@insights": {
+    "description": "Bottom navigation label and heading for financial analytics."
+  },
+  "settings": "Ayarlar",
+  "@settings": {
+    "description": "Bottom navigation label and heading for app settings."
+  },
+  "storedOnYourDevice": "Cihazınızda depolanır",
+  "@storedOnYourDevice": {
+    "description": "Tracker navigation and reports label: Stored on your device."
+  },
+  "makeRoomForWhatMatters": "Önemli olana yer açın",
+  "@makeRoomForWhatMatters": {
+    "description": "Short introductory subtitle on the overview page."
+  },
+  "everyLittleDetailInOnePlace": "Her küçük ayrıntı tek bir yerde",
+  "@everyLittleDetailInOnePlace": {
+    "description": "Introductory subtitle on the transaction history page."
+  },
+  "understandYourMoneyALittleBetter": "Paranızı biraz daha iyi anlayın",
+  "@understandYourMoneyALittleBetter": {
+    "description": "Introductory subtitle on the analytics page."
+  },
+  "yourMoneyYourPreferences": "Sizin paranız. Tercihleriniz",
+  "@yourMoneyYourPreferences": {
+    "description": "Introductory subtitle on the settings page."
+  },
+  "recentTransactions": "Son işlemler",
+  "@recentTransactions": {
+    "description": "Tracker navigation and reports label: Recent transactions."
+  },
+  "seeAll": "Tümünü görün",
+  "@seeAll": {
+    "description": "Tracker navigation and reports label: See all."
+  },
+  "aFreshStart": "Yeni bir başlangıç",
+  "@aFreshStart": {
+    "description": "Tracker navigation and reports label: A fresh start."
+  },
+  "addYourFirstExpenseOrIncomeTo": "Paranızı bir bakışta görmek için ilk giderinizi veya gelirinizi ekleyin",
+  "@addYourFirstExpenseOrIncomeTo": {
+    "description": "Empty-overview guidance to record the first transaction."
+  },
+  "addTransaction": "İşlem ekle",
+  "@addTransaction": {
+    "description": "Tracker navigation and reports label: Add transaction."
+  },
+  "addExpense": "Gider ekle",
+  "@addExpense": {
+    "description": "Tracker navigation and reports label: Add expense."
+  },
+  "history": "Geçmiş",
+  "@history": {
+    "description": "Bottom navigation label for transaction history."
+  },
+  "searchNotes": "Arama notları",
+  "@searchNotes": {
+    "description": "Tracker navigation and reports label: Search notes."
+  },
+  "all": "Hepsi",
+  "@all": {
+    "description": "History type filter that includes both income and expenses."
+  },
+  "allCategories": "Tüm kategoriler",
+  "@allCategories": {
+    "description": "Tracker navigation and reports label: All categories."
+  },
+  "applyFilters": "Uygula",
+  "@applyFilters": {
+    "description": "Button that applies the draft category multiselection and closes the history filter sheet."
+  },
+  "selectedCategoriesCount": "{count, plural, other{{count} kategori seçildi}}",
+  "@selectedCategoriesCount": {
+    "description": "Number of categories selected in the history filter button and category sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of explicitly selected categories."
+      }
+    }
+  },
+  "clearCategory": "Kategorileri temizle",
+  "@clearCategory": {
+    "description": "Action to clear all selected history categories while keeping the other filters."
+  },
+  "nothingHereYet": "Burada henüz bir şey yok",
+  "@nothingHereYet": {
+    "description": "Tracker navigation and reports label: Nothing here yet."
+  },
+  "tryAnotherPeriodOrFilterOrAdd": "Başka bir dönemi veya filtreyi deneyin ya da bir işlem ekleyin",
+  "@tryAnotherPeriodOrFilterOrAdd": {
+    "description": "Empty-history guidance to adjust filters or period, or add a transaction."
+  },
+  "month": "Ay",
+  "@month": {
+    "description": "Period selector option for a calendar month."
+  },
+  "year": "Yıl",
+  "@year": {
+    "description": "Period selector option for a calendar year."
+  },
+  "previousPeriod": "Önceki dönem",
+  "@previousPeriod": {
+    "description": "Tracker navigation and reports label: Previous period."
+  },
+  "chooseAYear": "Bir yıl seçin",
+  "@chooseAYear": {
+    "description": "Tracker navigation and reports label: Choose a year."
+  },
+  "nextPeriod": "Sonraki dönem",
+  "@nextPeriod": {
+    "description": "Tracker navigation and reports label: Next period."
+  },
+  "currentPeriod": "Cari dönem",
+  "@currentPeriod": {
+    "description": "Tracker navigation and reports label: Current period."
+  },
+  "remainingThisPeriod": "Dönem bakiyesi",
+  "@remainingThisPeriod": {
+    "description": "Income minus expenses for the selected period; this is not a bank balance."
+  },
+  "whereItAllGoes": "Harcama dağılımı",
+  "@whereItAllGoes": {
+    "description": "Heading of the chart showing expenses by category."
+  },
+  "totalSpent": "TOPLAM HARCAMA",
+  "@totalSpent": {
+    "description": "Caption for the total expense amount inside the spending donut chart."
+  },
+  "categories2": "{value1} kategoriler",
+  "@categories2": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Category count, already formatted as a string."
+      }
+    },
+    "description": "Legacy chart caption containing a preformatted category count."
+  },
+  "yourFirstExpenseWillBringThisChart": "İlk harcamanız bu tabloyu hayata geçirecek",
+  "@yourFirstExpenseWillBringThisChart": {
+    "description": "Empty-chart guidance that an expense is required to display category spending."
+  },
+  "newTransaction": "Yeni işlem",
+  "@newTransaction": {
+    "description": "Transaction editor label: New transaction."
+  },
+  "editTransaction": "İşlemi düzenle",
+  "@editTransaction": {
+    "description": "Transaction editor label: Edit transaction."
+  },
+  "amount": "Tutar",
+  "@amount": {
+    "description": "Input label for the transaction amount in the accounting currency."
+  },
+  "category2": "KATEGORİ",
+  "@category2": {
+    "description": "Compact section heading above the category picker in the transaction form."
+  },
+  "date": "Tarih",
+  "@date": {
+    "description": "Input label for the calendar date of a transaction."
+  },
+  "noteOptional": "Not (isteğe bağlı)",
+  "@noteOptional": {
+    "description": "Label for the optional transaction comment."
+  },
+  "saveTransaction": "İşlemi kaydet",
+  "@saveTransaction": {
+    "description": "Transaction editor label: Save transaction."
+  },
+  "deleteTransaction": "işlemini sil",
+  "deleteAction": "Sil",
+  "@deleteAction": {
+    "description": "Short neutral action label in a transaction deletion confirmation dialog."
+  },
+  "@deleteTransaction": {
+    "description": "Transaction editor label: Delete transaction."
+  },
+  "deleteTransactionConfirmation": "İşlem geçmişten kaldırılacak ve dönem toplamları yeniden hesaplanacak",
+  "@deleteTransactionConfirmation": {
+    "description": "Explains that deleting a transaction removes it from history and recalculates the totals for the period."
+  },
+  "chooseACategory": "Bir kategori seçin",
+  "@chooseACategory": {
+    "description": "Validation hint requiring a category selection."
+  },
+  "transactionDeleted": "İşlem silindi",
+  "@transactionDeleted": {
+    "description": "Transaction editor label: Transaction deleted."
+  },
+  "undo": "geri al",
+  "@undo": {
+    "description": "Snackbar action that restores a deleted transaction."
+  },
+  "close": "Kapat",
+  "@close": {
+    "description": "Tooltip and accessibility label for closing a screen or panel."
+  },
+  "makeSpaceForEveryPartOfYour": "Hayatınızın her alanına yer açın",
+  "@makeSpaceForEveryPartOfYour": {
+    "description": "Premium offer subtitle when opened for additional custom categories."
+  },
+  "seeHowYourHabitsChangeOverTime": "Alışkanlıklarınızın zaman içinde nasıl değiştiğini görün",
+  "@seeHowYourHabitsChangeOverTime": {
+    "description": "Premium offer subtitle when opened for period comparisons."
+  },
+  "giveEveryCategoryALittleDirection": "Her kategoriye biraz yön verin",
+  "@giveEveryCategoryALittleDirection": {
+    "description": "Premium offer subtitle when opened for category budgets."
+  },
+  "moreClarityMorePossibilities": "Daha fazla netlik. Daha fazla olasılık",
+  "@moreClarityMorePossibilities": {
+    "description": "Default Premium offer subtitle when no specific paid feature prompted it."
+  },
+  "unlimitedCustomCategories": "Sınırsız özel kategoriler",
+  "@unlimitedCustomCategories": {
+    "description": "Premium offer label: Unlimited custom categories."
+  },
+  "periodComparisonsYearlyTrends": "Dönem karşılaştırmaları ve yıllık trendler",
+  "@periodComparisonsYearlyTrends": {
+    "description": "Premium offer label: Period comparisons & yearly trends."
+  },
+  "monthlyCategoryBudgets": "Aylık kategori bütçeleri",
+  "@monthlyCategoryBudgets": {
+    "description": "Premium offer label: Monthly category budgets."
+  },
+  "yearly": "Yıllık",
+  "@yearly": {
+    "description": "Label of the annual subscription plan."
+  },
+  "monthly": "Aylık",
+  "@monthly": {
+    "description": "Label of the monthly subscription plan."
+  },
+  "demo": "Demosu",
+  "@demo": {
+    "description": "Badge identifying a demonstration subscription plan."
+  },
+  "demoModeNoChargesStorePurchasesAre": "DEMO MODU · Ücretsiz\nMağazadan satın alınanlar bağlı değildir. Fiyatlar mağaza kurulumundan sonra görünecektir",
+  "@demoModeNoChargesStorePurchasesAre": {
+    "description": "Prominent paywall notice that billing is a demo and store prices are not configured."
+  },
+  "demoOnlyNoPaymentWasMadeAnd": "Yalnızca demo. Hiçbir ödeme yapılmadı ve hiçbir abonelik etkinleştirilmedi",
+  "@demoOnlyNoPaymentWasMadeAnd": {
+    "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
+  },
+  "previewSubscription": "Aboneliği önizleyin",
+  "@previewSubscription": {
+    "description": "Premium offer label: Preview subscription."
+  },
+  "demoModeStoreRestorationIsNotConnected": "Demo modu: mağaza restorasyonu bağlı değil",
+  "@demoModeStoreRestorationIsNotConnected": {
+    "description": "Demo restoration feedback explaining that store restoration is not connected."
+  },
+  "noTrialPeriodRealSubscriptionManagementWill": "Deneme süresi yok. Mağaza ödemeleri bağlandığında gerçek abonelik yönetimi mümkün olacak",
+  "@noTrialPeriodRealSubscriptionManagementWill": {
+    "description": "Paywall footer explaining the absence of a trial and future store subscription management."
+  },
+  "yourCurrency": "Para biriminiz",
+  "@yourCurrency": {
+    "description": "Onboarding label: Your currency."
+  },
+  "letSGetStarted": "Haydi başlayalım",
+  "@letSGetStarted": {
+    "description": "Onboarding label: Let’s get started."
+  },
+  "noRegistrationRequired": "Kayıt gerekmez",
+  "@noRegistrationRequired": {
+    "description": "Onboarding footer stating that registration is not required, without promising an ad-free app."
+  },
+  "appName": "Cashify",
+  "@appName": {
+    "description": "Application brand name. Keep Cashify unchanged in every locale."
+  },
+  "continueFree": "Ücretsiz devam edin",
+  "@continueFree": {
+    "description": "Action to dismiss the Premium offer immediately and continue using free features."
+  },
+  "categoryRequired": "Bir kategori seçin",
+  "@categoryRequired": {
+    "description": "Validation error requiring a category selection."
+  },
+  "errorAmount": "Bir tutar girin",
+  "@errorAmount": {
+    "description": "Validation error for a non-positive or unsupported transaction amount."
+  },
+  "errorPrecision": "Bu para biriminin desteklediği ondalık basamak sayısını kullanın",
+  "@errorPrecision": {
+    "description": "Validation error when a value has more fractional digits than the currency supports."
+  },
+  "errorRate": "Pozitif bir döviz kuru girin (en fazla 12 ondalık basamağa kadar)",
+  "@errorRate": {
+    "description": "Validation error for a non-positive or excessively precise manual exchange rate."
+  },
+  "errorBackup": "Bu yedek hasarlı veya desteklenmeyen bir biçim kullanıyor",
+  "@errorBackup": {
+    "description": "Error shown when a backup is corrupt or uses an unsupported format."
+  },
+  "errorStaleConversion": "Verileriniz değişti. Lütfen dönüşümü tekrar önizleyin",
+  "@errorStaleConversion": {
+    "description": "Error when data changed after previewing a currency conversion; the preview must be refreshed."
+  },
+  "errorConversion": "Verilerinizi kontrol edin. Dönüştürülen tutarlar sıfırdan büyük ve izin verilen aralıkta olmalıdır",
+  "@errorConversion": {
+    "description": "Validation error when conversion yields zero or an out-of-range amount."
+  },
+  "errorGeneric": "Bu işlem tamamlanamadı. Kaydedilen verileriniz güvende. Lütfen tekrar deneyin",
+  "@errorGeneric": {
+    "description": "General operation failure message reassuring that saved data remains safe."
+  },
+  "errorUndo": "Para birimi değiştirildikten sonra geri alınamaz. Gerekirse bir yedeği geri yükleyin",
+  "@errorUndo": {
+    "description": "Error when a deleted transaction cannot be restored after a currency change."
+  },
+  "uiKit": "UI kiti",
+  "@uiKit": {
+    "description": "Shared components label: UI kit."
+  },
+  "uiKitDescription": "Paylaşılan bileşenler ve tasarım belirteçleri",
+  "@uiKitDescription": {
+    "description": "Description of the shared component and design-token catalog."
+  },
+  "primaryAction": "Birincil eylem",
+  "@primaryAction": {
+    "description": "Shared components label: Primary action."
+  },
+  "secondaryAction": "İkincil işlem",
+  "@secondaryAction": {
+    "description": "Shared components label: Secondary action."
+  },
+  "inputExample": "Örnek giriş",
+  "@inputExample": {
+    "description": "Shared components label: Example input."
+  },
+  "loadingData": "Takip cihazınız açılıyor…",
+  "@loadingData": {
+    "description": "Accessible loading text while the local tracker is initialized."
+  },
+  "noActiveCategories": "Bir işlem eklemek için Ayarlar'da bir kategoriyi geri yükleyin",
+  "@noActiveCategories": {
+    "description": "Guidance to restore an archived category before recording a transaction."
+  },
+  "iconColor": "Renkli {number}",
+  "@iconColor": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "One-based index of the color in the category palette."
+      }
+    },
+    "description": "Accessibility label identifying a color swatch by its one-based palette number."
+  },
+  "demoPurchaseResult": "Yalnızca demo. Hiçbir ödeme yapılmadı ve hiçbir abonelik etkinleştirilmedi",
+  "@demoPurchaseResult": {
+    "description": "Demo purchase feedback; no payment is made and Premium is not activated."
+  },
+  "demoRestoreResult": "Demo modu: mağaza restorasyonu bağlı değil",
+  "@demoRestoreResult": {
+    "description": "Demo restore feedback indicating that real store restoration is unavailable."
+  },
+  "backupSavedResult": "Yedekleme kaydedildi",
+  "@backupSavedResult": {
+    "description": "Action feedback label: Backup saved."
+  },
+  "backupCancelledResult": "Kaydetme iptal edildi",
+  "@backupCancelledResult": {
+    "description": "Feedback that saving a backup was cancelled."
+  },
+  "backupRestoredResult": "Yedekleme geri yüklendi",
+  "@backupRestoredResult": {
+    "description": "Action feedback label: Backup restored."
+  },
+  "conversionSavedResult": "Para birimi dönüştürüldü. Yedekleme kaydedildi",
+  "@conversionSavedResult": {
+    "description": "Action feedback label: Currency converted. Backup saved."
+  },
+  "conversionCancelledResult": "Yedekleme iptal edildi. Hiçbir şey değişmedi",
+  "@conversionCancelledResult": {
+    "description": "Feedback that currency conversion did not change data because the mandatory backup was cancelled."
+  },
+  "copiedBudgetsResult": "Önceki ay kopyalandı. Mevcut sınırlar korundu",
+  "@copiedBudgetsResult": {
+    "description": "Feedback that previous-month budgets were copied and existing limits retained."
+  },
+  "categoryExpenseGroceries": "Bakkaliye",
+  "@categoryExpenseGroceries": {
+    "description": "Localized name of the built-in expense category: Groceries."
+  },
+  "categoryExpenseCafe": "Kafeler ve restoranlar",
+  "@categoryExpenseCafe": {
+    "description": "Localized name of the built-in expense category: Cafés & dining."
+  },
+  "categoryExpenseTransport": "Taşıma",
+  "@categoryExpenseTransport": {
+    "description": "Localized name of the built-in expense category: Transport."
+  },
+  "categoryExpenseHome": "Ev ve faturalar",
+  "@categoryExpenseHome": {
+    "description": "Localized name of the built-in expense category: Home & bills."
+  },
+  "categoryExpenseShopping": "Alışveriş",
+  "@categoryExpenseShopping": {
+    "description": "Localized name of the built-in expense category: Shopping."
+  },
+  "categoryExpenseHealth": "Sağlık",
+  "@categoryExpenseHealth": {
+    "description": "Localized name of the built-in expense category: Health."
+  },
+  "categoryExpenseFun": "Eğlence",
+  "@categoryExpenseFun": {
+    "description": "Localized name of the built-in expense category: Entertainment."
+  },
+  "categoryExpenseEducation": "Eğitim",
+  "@categoryExpenseEducation": {
+    "description": "Localized name of the built-in expense category: Education."
+  },
+  "categoryExpenseTravel": "Seyahat",
+  "@categoryExpenseTravel": {
+    "description": "Localized name of the built-in expense category: Travel."
+  },
+  "categoryExpenseOther": "Diğer",
+  "@categoryExpenseOther": {
+    "description": "Localized name of the built-in expense category: Other."
+  },
+  "categoryIncomeSalary": "Maaş",
+  "@categoryIncomeSalary": {
+    "description": "Localized name of the built-in income category: Salary."
+  },
+  "categoryIncomeFreelance": "Serbest çalışma",
+  "@categoryIncomeFreelance": {
+    "description": "Localized name of the built-in income category: Freelance."
+  },
+  "categoryIncomeGift": "Hediyeler",
+  "@categoryIncomeGift": {
+    "description": "Localized name of the built-in income category: Gifts."
+  },
+  "categoryIncomeInvestments": "Yatırımlar",
+  "@categoryIncomeInvestments": {
+    "description": "Localized name of the built-in income category: Investments."
+  },
+  "categoryIncomeOther": "Diğer gelirler",
+  "@categoryIncomeOther": {
+    "description": "Localized name of the built-in income category: Other income."
+  },
+  "categoriesCount": "{count, plural, =0{Kategori yok} other{{count} kategori}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of expense categories in the chart."
+      }
+    },
+    "description": "Pluralized number of expense categories displayed in the spending chart."
+  },
+  "continueAction": "Devam et",
+  "@continueAction": {
+    "description": "Generic confirmation button used to continue an action."
+  },
+  "cashifyPremium": "Cashify Premium",
+  "@cashifyPremium": {
+    "description": "Name of the paid subscription tier. Keep the Cashify brand unchanged."
+  },
+  "couldNotOpenYourData": "Verileriniz açılamadı",
+  "@couldNotOpenYourData": {
+    "description": "Heading on the recoverable database initialization error screen."
+  },
+  "yourDatabaseHasNotBeenResetRetry": "Veritabanınız sıfırlanmadı. Tekrar açmayı deneyin",
+  "@yourDatabaseHasNotBeenResetRetry": {
+    "description": "Database-error reassurance that data was not reset and opening can be retried."
+  },
+  "retry": "yeniden deneyin",
+  "@retry": {
+    "description": "Action to retry opening the local database after initialization failed."
+  },
+  "exchangeRateEquation": "1 {from} = X {to}",
+  "@exchangeRateEquation": {
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "description": "Old ISO currency code."
+      },
+      "to": {
+        "type": "String",
+        "description": "New ISO currency code."
+      }
+    },
+    "description": "Manual-rate equation showing old and new ISO currency codes."
+  },
+  "budgetCategory": "Bütçe · {category}",
+  "@budgetCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "description": "Localized built-in category name or unchanged user-provided category name."
+      }
+    },
+    "description": "Conversion preview label for a particular category budget."
+  },
+  "searchCategories": "Kategorileri ara",
+  "@searchCategories": {
+    "description": "Search field hint in the history category selection panel."
+  },
+  "premiumBadgeLabel": "Premium",
+  "@premiumBadgeLabel": {
+    "description": "Compact header button label for opening the Premium offer when access is inactive."
+  },
+  "proBadgeLabel": "PRO",
+  "@proBadgeLabel": {
+    "description": "Compact outlined badge indicating active Premium access, including development access."
+  },
+  "clearSearch": "Aramayı temizle",
+  "@clearSearch": {
+    "description": "Tooltip and accessibility label for clearing a search field."
+  },
+  "noMatchingCategories": "Eşleşen kategori yok",
+  "@noMatchingCategories": {
+    "description": "Empty result message when category search finds no matches."
+  },
+  "tryAnotherCategoryQuery": "Başka bir ad deneyin veya aramayı temizleyin",
+  "@tryAnotherCategoryQuery": {
+    "description": "Supporting guidance in the category search empty-state card."
+  },
+  "resetFilters": "sıfırla",
+  "@resetFilters": {
+    "description": "Action to reset history type, category and comment search while retaining the period."
+  },
+  "transactionsFound": "{count, plural, =0{İşlem yok} other{{count} işlem}}",
+  "@transactionsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of transactions matching the current history filters."
+      }
+    },
+    "description": "Pluralized number of transactions matching the history filters for the selected period."
+  },
+  "subscriptionTestMode": "Test modu · Gerçek ücret yok",
+  "@subscriptionTestMode": {
+    "description": "Visible notice identifying RevenueCat Test Store purchases and the absence of real charges."
+  },
+  "subscriptionUnknown": "Abonelik durumu kullanılamıyor",
+  "@subscriptionUnknown": {
+    "description": "Status before customer information can be retrieved, without claiming the user is Free."
+  },
+  "subscriptionNetwork": "Abonelik hizmetine bağlanılamadı — bağlantınızı kontrol edin ve yeniden deneyin",
+  "@subscriptionNetwork": {
+    "description": "Subscription network failure with a retry suggestion."
+  },
+  "subscriptionConfiguration": "Satın alma işlemleri uygulamanın bu sürümü için yapılandırılmadı",
+  "@subscriptionConfiguration": {
+    "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
+  },
+  "subscriptionUnavailable": "Abonelik planları kullanılamıyor — lütfen daha sonra tekrar deneyin",
+  "@subscriptionUnavailable": {
+    "description": "Current offering or selected product is unavailable."
+  },
+  "subscriptionNotAllowed": "Mağaza satın alma işlemini tamamlayamadı; hesabınızı ve ödeme ayarlarınızı kontrol edin",
+  "@subscriptionNotAllowed": {
+    "description": "Store or purchase permission error."
+  },
+  "subscriptionUnsupported": "Abonelikler iOS ve Android uygulamalarında mevcuttur",
+  "@subscriptionUnsupported": {
+    "description": "Billing operations are unsupported on the current platform."
+  },
+  "subscriptionBusy": "Bir abonelik işlemi zaten devam ediyor",
+  "@subscriptionBusy": {
+    "description": "Repeated billing operation was blocked."
+  },
+  "subscriptionError": "Abonelik işlemi tamamlanamadı — lütfen yeniden deneyin",
+  "@subscriptionError": {
+    "description": "Fallback subscription error without exposing technical SDK messages."
+  },
+  "subscriptionPurchased": "Premium erişim etkinleştirildi",
+  "@subscriptionPurchased": {
+    "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
+  },
+  "subscriptionRestored": "Premium erişim geri yüklendi",
+  "@subscriptionRestored": {
+    "description": "Restore completed with an active Premium entitlement."
+  },
+  "subscriptionNothingToRestore": "Aktif Premium satın alımı bulunamadı",
+  "@subscriptionNothingToRestore": {
+    "description": "Restore completed but did not grant the Premium entitlement."
+  },
+  "subscriptionPending": "Ödeme onay bekliyor — Premium, onaylandıktan sonra etkinleştirilecek",
+  "@subscriptionPending": {
+    "description": "Purchase is pending and access has not been granted."
+  },
+  "subscriptionEntitlementMissing": "Satın alma işlemi tamamlandı ancak Premium erişimi mevcut değil; satın alınanları geri yüklemeyi deneyin",
+  "@subscriptionEntitlementMissing": {
+    "description": "Store transaction completed without granting the required entitlement."
+  },
+  "subscriptionRestoreDescription": "Önceki satın alımlardan erişimi geri yükleyin",
+  "@subscriptionRestoreDescription": {
+    "description": "Settings subtitle for user-initiated restore."
+  },
+  "subscriptionManageDescription": "Aboneliğinizi Müşteri Merkezi'nde yönetin",
+  "@subscriptionManageDescription": {
+    "description": "Settings subtitle opening RevenueCat Customer Center."
+  },
+  "subscriptionRenewsOn": ", {date} Yeniliyor",
+  "@subscriptionRenewsOn": {
+    "description": "Subscription renewal date, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "subscriptionEndsOn": "{date} kadar erişim",
+  "@subscriptionEndsOn": {
+    "description": "Access expiration date when automatic renewal is off, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "weekly": "Haftalık",
+  "@weekly": {
+    "description": "Label of the weekly subscription plan."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Native name of English in the language selector; keep this autonym in every locale."
+  },
+  "languageBulgarian": "Български",
+  "@languageBulgarian": {
+    "description": "Native name of Bulgarian in the language selector; keep this autonym in every locale."
+  },
+  "languageCroatian": "Hrvatski",
+  "@languageCroatian": {
+    "description": "Native name of Croatian in the language selector; keep this autonym in every locale."
+  },
+  "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "Native name of French in the language selector; keep this autonym in every locale."
+  },
+  "languageGerman": "Deutsch",
+  "@languageGerman": {
+    "description": "Native name of German in the language selector; keep this autonym in every locale."
+  },
+  "languageGreek": "Ελληνικά",
+  "@languageGreek": {
+    "description": "Native name of Greek in the language selector; keep this autonym in every locale."
+  },
+  "languageItalian": "Italiano",
+  "@languageItalian": {
+    "description": "Native name of Italian in the language selector; keep this autonym in every locale."
+  },
+  "languageMalay": "Bahasa Melayu",
+  "@languageMalay": {
+    "description": "Native name of Malay in the language selector; keep this autonym in every locale."
+  },
+  "languageNorwegianBokmal": "Norsk bokmål",
+  "@languageNorwegianBokmal": {
+    "description": "Native name of NorwegianBokmal in the language selector; keep this autonym in every locale."
+  },
+  "languagePolish": "Polski",
+  "@languagePolish": {
+    "description": "Native name of Polish in the language selector; keep this autonym in every locale."
+  },
+  "languagePortuguese": "Português",
+  "@languagePortuguese": {
+    "description": "Native name of Portuguese in the language selector; keep this autonym in every locale."
+  },
+  "languageRussian": "Русский",
+  "@languageRussian": {
+    "description": "Native name of Russian in the language selector; keep this autonym in every locale."
+  },
+  "languageSimplifiedChinese": "简体中文",
+  "@languageSimplifiedChinese": {
+    "description": "Native name of SimplifiedChinese in the language selector; keep this autonym in every locale."
+  },
+  "languageSpanish": "Español",
+  "@languageSpanish": {
+    "description": "Native name of Spanish in the language selector; keep this autonym in every locale."
+  },
+  "languageTurkish": "Türkçe",
+  "@languageTurkish": {
+    "description": "Native name of Turkish in the language selector; keep this autonym in every locale."
+  },
+  "languageUkrainian": "Українська",
+  "@languageUkrainian": {
+    "description": "Native name of Ukrainian in the language selector; keep this autonym in every locale."
+  },
+  "historyFiltersTitle": "Filtreler",
+  "@historyFiltersTitle": {
+    "description": "Heading of the history search and filters card, next to the reset action."
+  },
+  "currentLanguage": "Geçerli dil",
+  "@currentLanguage": {
+    "description": "Caption identifying the currently selected application language, including the onboarding draft before it is saved."
+  },
+  "searchLanguages": "Dil ara",
+  "@searchLanguages": {
+    "description": "Search field hint for filtering languages by native name, English name or language code."
+  },
+  "noMatchingLanguages": "Dil bulunamadı",
+  "@noMatchingLanguages": {
+    "description": "Empty search result title on the language selection screen."
+  },
+  "tryAnotherLanguageQuery": "Başka bir ad veya dil kodu deneyin",
+  "@tryAnotherLanguageQuery": {
+    "description": "Suggestion to search using a different language name or language code."
+  },
+  "chooseAMonth": "Bir ay seçin",
+  "@chooseAMonth": {
+    "description": "Title of the month-and-year picker, with no day selection."
+  },
+  "pickerDone": "Bitti",
+  "@pickerDone": {
+    "description": "Action confirming the draft date or period chosen in a picker."
+  },
+  "undoSecondsRemaining": "Geri almak için {seconds} sn kaldı",
+  "@undoSecondsRemaining": {
+    "description": "Accessibility label for the remaining undo time in the transaction-deletion snackbar.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "description": "Remaining whole seconds before the undo notification disappears, from zero to five."
+      }
+    }
+  },
+  "currentMonth": "Bu ay",
+  "@currentMonth": {
+    "description": "Noninteractive status indicating that the displayed monthly period is the current calendar month."
+  },
+  "currentYear": "Bu yıl",
+  "@currentYear": {
+    "description": "Noninteractive status indicating that the displayed yearly period is the current calendar year."
+  },
+  "returnToCurrentMonth": "Bu aya dön",
+  "@returnToCurrentMonth": {
+    "description": "Enabled action returning the selected period to the current calendar month."
+  },
+  "returnToCurrentYear": "Bu yıla dön",
+  "@returnToCurrentYear": {
+    "description": "Enabled action returning the selected period to the current calendar year."
+  },
+  "searchCurrencies": "Para birimi kodu veya simgesi",
+  "@searchCurrencies": {
+    "description": "Search field hint for filtering currencies by ISO code or currency symbol."
+  },
+  "noMatchingCurrencies": "Para birimi bulunamadı",
+  "@noMatchingCurrencies": {
+    "description": "Empty search result title on the currency selection screen."
+  },
+  "tryAnotherCurrencyQuery": "Başka bir para birimi kodu veya simgesi deneyin",
+  "@tryAnotherCurrencyQuery": {
+    "description": "Suggestion to search using a different currency ISO code or currency symbol."
+  },
+  "premiumAdFreeTitle": "Reklamsız",
+  "@premiumAdFreeTitle": {
+    "description": "Title of the Premium benefit that removes advertising."
+  },
+  "premiumAdFreeDescription": "Premium, uygulamanın tamamındaki reklamları kaldırır",
+  "@premiumAdFreeDescription": {
+    "description": "Premium benefit explaining that ads are removed throughout the application while Premium is active."
+  },
+  "addTransactionDiscoveryMessage": "Gider mi, gelir mi? Birkaç dokunuşla kaydedin",
+  "@addTransactionDiscoveryMessage": {
+    "description": "Informational explanation of the central plus button in the navigation tour; advancing the tour never opens the transaction editor."
+  },
+  "onboardingQuickStartTitle": "3 adımda ilk işleminiz",
+  "@onboardingQuickStartTitle": {
+    "description": "Heading of the three numbered onboarding instructions for adding the first financial transaction."
+  },
+  "onboardingStartStep": "Aşağıdaki “{buttonLabel}” düğmesine dokunun",
+  "@onboardingStartStep": {
+    "description": "First onboarding instruction pointing to the real start button below the instructions card.",
+    "placeholders": {
+      "buttonLabel": {
+        "type": "String",
+        "description": "Localized caption of the start button shown below this card"
+      }
+    }
+  },
+  "onboardingAddStep": "“{overviewLabel}” ekranında alt ortadaki + düğmesine dokunun",
+  "@onboardingAddStep": {
+    "description": "Second onboarding instruction locating the central plus button on the overview screen that appears after starting the app.",
+    "placeholders": {
+      "overviewLabel": {
+        "type": "String",
+        "description": "Localized name of the Overview tab where the central plus button is available"
+      }
+    }
+  },
+  "onboardingSaveStep": "Tutarı girin, bir kategori seçin ve işlemi kaydedin",
+  "@onboardingSaveStep": {
+    "description": "Third onboarding instruction explaining the amount, category and save action in the transaction form."
+  },
+  "discoveryOverviewMessage": "Ne kadar kaldığını ve paranızın nereye gittiğini görün",
+  "@discoveryOverviewMessage": {
+    "description": "Short explanation of the Overview tab during the one-time navigation tour."
+  },
+  "discoveryHistoryMessage": "Arama ve filtrelerle her işlem elinizin altında",
+  "@discoveryHistoryMessage": {
+    "description": "Short explanation of transaction search and filters in the History tab during the tour."
+  },
+  "discoveryAnalyticsMessage": "Premium ile giderleri takip edin ve bütçenizi planlayın",
+  "@discoveryAnalyticsMessage": {
+    "description": "Short explanation of the Premium reports and budgets in the Analytics tab during the tour."
+  },
+  "discoverySettingsMessage": "Cashify’ı kendinize göre ayarlayın ve verilerinizi yedekleyin",
+  "@discoverySettingsMessage": {
+    "description": "Short explanation of preferences, categories and backups in the Settings tab during the tour."
+  },
+  "discoveryNext": "İleri",
+  "@discoveryNext": {
+    "description": "Button advancing to the next informational step without activating the highlighted navigation control."
+  },
+  "discoveryBack": "Geri",
+  "@discoveryBack": {
+    "description": "Button returning to the previous informational step of the navigation tour."
+  },
+  "discoverySkip": "Atla",
+  "@discoverySkip": {
+    "description": "Button dismissing the entire navigation tour and recording its acknowledgement."
+  },
+  "discoveryDone": "Bitti",
+  "@discoveryDone": {
+    "description": "Button completing and closing the last step of the navigation tour."
+  },
+  "discoveryStepProgress": "{current} / {total}",
+  "@discoveryStepProgress": {
+    "description": "Current position in the one-time navigation tour.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "One-based index of the currently highlighted tour step"
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of steps in the navigation tour"
+      }
+    }
+  },
+  "categoryFilterCount": "{count} kategori",
+  "@categoryFilterCount": {
+    "description": "Compact category count in the history filter; omits the word selected to leave room for the clear button.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of selected categories in the history filter"
+      }
+    }
+  },
+  "categoryArchiveTitle": "Kategori arşivi",
+  "@categoryArchiveTitle": {
+    "description": "Title of the separate screen for archived categories."
+  },
+  "categoryArchiveCount": "Arşiv ({count})",
+  "@categoryArchiveCount": {
+    "description": "Always-visible action in the category screen app bar opening the archive, with the total count of archived categories of all types.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Total number of archived income and expense categories"
+      }
+    }
+  },
+  "categoryArchiveDescription": "Bu kategoriler işlem eklerken gizlenir ancak geçmişte ve raporlarda kalır",
+  "@categoryArchiveDescription": {
+    "description": "Explains that archived categories are hidden from new transaction forms while historical entries and reports remain available."
+  },
+  "categoryArchiveEmpty": "Henüz arşivlenmiş kategori yok",
+  "@categoryArchiveEmpty": {
+    "description": "Empty state title for the currently selected transaction type in the category archive."
+  },
+  "categoryArchiveEmptyDescription": "Bu türdeki kategoriler arşivlendiğinde burada görünür",
+  "@categoryArchiveEmptyDescription": {
+    "description": "Explains where archived categories of the selected transaction type will appear."
+  },
+  "categoryListEmptyDescription": "+ ile kategori ekleyin veya arşivden birini geri yükleyin",
+  "@categoryListEmptyDescription": {
+    "description": "Suggests adding a category with the plus button or restoring a category from the archive when the active list is empty."
+  },
+  "categoryArchivedResult": "Kategori arşive taşındı",
+  "@categoryArchivedResult": {
+    "description": "Confirmation after a category has successfully been moved to the archive."
+  },
+  "categoryRestoredResult": "Kategori listeye geri yüklendi",
+  "@categoryRestoredResult": {
+    "description": "Confirmation after an archived category has successfully been restored to the active list."
+  },
+  "premiumUnlimitedCategoriesTitle": "Sınırsız özel kategori",
+  "@premiumUnlimitedCategoriesTitle": {
+    "description": "Premium benefit title stating that custom categories are unlimited."
+  },
+  "premiumUnlimitedCategoriesDescription": "İstediğiniz kadar gider ve gelir kategorisi oluşturun",
+  "@premiumUnlimitedCategoriesDescription": {
+    "description": "Premium benefit explaining that users can create as many expense and income categories as needed."
+  },
+  "freeCustomCategoryLimitTitle": "En fazla {limit} özel kategori",
+  "@freeCustomCategoryLimitTitle": {
+    "description": "Prominent title showing how many personalized categories are available in the basic version; used in category management and creation.",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryUsage": "Kullanılan: {used} / {limit}",
+  "@customCategoryUsage": {
+    "description": "Number of currently active custom categories used across both expense and income types, compared with the free limit.",
+    "placeholders": {
+      "used": {
+        "type": "int",
+        "description": "Current number of active user-created categories of both transaction types"
+      },
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryLimitDescription": "Temel sürümde giderler ve gelirler için ortak sınır; arşivlenmiş kategoriler sayılmaz",
+  "@customCategoryLimitDescription": {
+    "description": "Explains that the basic version shares the active custom category allowance across expenses and income and excludes archived categories."
+  },
+  "expenseAdded": "Gider eklendi",
+  "@expenseAdded": {
+    "description": "Confirmation that a new expense was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "incomeAdded": "Gelir eklendi",
+  "@incomeAdded": {
+    "description": "Confirmation that a new income was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "keepTransaction": "Kalsın",
+  "@keepTransaction": {
+    "description": "Non-destructive action that cancels transaction deletion and keeps the transaction and current editor draft unchanged."
+  },
+  "categoryAdded": "Kategori eklendi",
+  "@categoryAdded": {
+    "description": "Confirmation shown after a new category has been saved successfully and the category editor has fully closed."
+  },
+  "transactionUpdated": "İşlem güncellendi",
+  "@transactionUpdated": {
+    "description": "Confirmation shown after successfully saving changes to an existing transaction and fully closing the editor."
+  },
+  "transactionNoteLabel": "Not",
+  "@transactionNoteLabel": {
+    "description": "Label for the transaction note row and the separate note editor."
+  },
+  "optionalFieldHint": "İsteğe bağlı",
+  "@optionalFieldHint": {
+    "description": "Placeholder for an optional transaction note that has not been entered."
+  },
+  "deleteAmountDigit": "Son karakteri sil",
+  "@deleteAmountDigit": {
+    "description": "Accessibility label for the custom amount keypad backspace key, which deletes the final character."
+  },
+  "clearAmount": "Tutarı temizlemek için basılı tutun",
+  "@clearAmount": {
+    "description": "Tooltip explaining that holding the custom keypad backspace key clears the entire amount."
+  },
+  "transactionDateToday": "Bugün, {date}",
+  "@transactionDateToday": {
+    "description": "Transaction date display when the selected date is today, followed by a localized month and day.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "The selected date formatted as a localized month and day, without a year"
+      }
+    }
+  },
+  "noAvailableCategories": "Kullanılabilir kategori yok",
+  "@noAvailableCategories": {
+    "description": "Empty state title when there are no categories available for the selected transaction type."
+  },
+  "manageCategoriesHint": "Ayarlardan bir kategori ekleyin veya arşivden geri yükleyin",
+  "@manageCategoriesHint": {
+    "description": "Explains how to add or restore a category in Settings when no categories are available for transaction entry."
+  },
+  "saveNote": "Notu kaydet",
+  "@saveNote": {
+    "description": "Tooltip for saving the edited note back to the transaction draft without saving the transaction itself."
+  },
+  "welcomeHeadline": "Paranızın nereye\ngittiğini görün",
+  "@welcomeHeadline": {
+    "description": "Main welcome headline expressing that Cashify helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts."
+  },
+  "welcomeDescription": "Gelir, gider ve bakiye tek bir yerde",
+  "@welcomeDescription": {
+    "description": "Short welcome description listing income, expenses and remaining balance in one place."
+  },
+  "welcomePrivacy": "Kayıtlarınız cihazınızda saklanır",
+  "@welcomePrivacy": {
+    "description": "Concise reassurance that financial transaction records are stored on the device; this does not claim that analytics or diagnostics stay on the device."
+  },
+  "addTransactionNote": "Not ekle",
+  "@addTransactionNote": {
+    "description": "Action label in the compact transaction date and note bar when no note has been entered."
+  },
+  "transactionActions": "İşlem seçenekleri",
+  "@transactionActions": {
+    "description": "Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action."
+  }
+}

@@ -1,7 +1,7 @@
 # RevenueCat в Cashify
 
 В приложении подключены `purchases_flutter` и `purchases_ui_flutter` 11.0.0.
-Debug по умолчанию использует Test Store. Его покупки активируют тестовый Premium,
+Конфигурация dev использует Test Store. Его покупки активируют тестовый Premium,
 но не списывают реальные деньги. Магазинные покупки потребуют отдельной настройки
 App Store Connect / Google Play Console и платформенных ключей.
 
@@ -49,7 +49,11 @@ flutter pub add 'purchases_flutter:^11.0.0' 'purchases_ui_flutter:^11.0.0'
    из таблицы и привяжите к каждому соответствующий Test Store продукт.
    Назначьте offering текущим (**Current**).
 7. В **Paywalls** создайте paywall для этого offering, добавьте все три package,
-   выберите годовой первоначально, настройте RU/EN и опубликуйте изменения.
+   выберите годовой первоначально, настройте переводы на поддерживаемые языки Cashify и опубликуйте изменения.
+   В удалённом описании преимуществ также укажите отсутствие рекламы во всём
+   приложении и неограниченное создание своих категорий при активном Premium.
+   В локальных экранах Cashify оба пункта уже добавлены; содержимое paywall
+   в Dashboard редактируется отдельно вручную.
    Настройте оформление светлой/тёмной тем и доступность текста в редакторе.
    Дизайн и цены RevenueCat UI берёт из Dashboard; локальные фиктивные цены
    приложение не подставляет.
@@ -68,31 +72,45 @@ flutter pub add 'purchases_flutter:^11.0.0' 'purchases_ui_flutter:^11.0.0'
 
 ## 3. Конфигурация приложения
 
-`RevenueCatConfiguration.fromEnvironment()` собирается в composition root.
+`AppBuildConfiguration.fromEnvironment()` читает параметры один раз на запуске.
+Composition root передаёт `configuration.revenueCat` в репозиторий через
+`AppDependencies.fromConfiguration(configuration)`. Рабочие ключи хранятся только
+в игнорируемых `config/dev.env` и `config/prod.env`, без ключа по умолчанию в Dart.
+Подробная настройка — [конфигурации dev/prod](../config/README.md).
+
 Доступные параметры Dart defines:
 
 | Параметр | Значение по умолчанию |
 |---|---|
-| `REVENUECAT_ENVIRONMENT` | `testStore` в debug, `store` в profile/release |
-| `REVENUECAT_TEST_API_KEY` | `test_wgpOomFCqsCdlWoZPYKuuBqvxNb` |
+| `APP_ENVIRONMENT` | `dev` в debug, `prod` в profile/release |
+| `REVENUECAT_ENVIRONMENT` | `testStore` только в dev/debug, иначе `store` |
+| `REVENUECAT_TEST_API_KEY` | пусто; задан в локальном `config/dev.env` |
 | `REVENUECAT_IOS_API_KEY` | пусто до настройки App Store |
 | `REVENUECAT_ANDROID_API_KEY` | пусто до настройки Google Play |
 
-Для ручного запуска из IDE используйте debug-конфигурацию. Дополнительные параметры
-для Test Store не нужны. Если запускаете сами из терминала:
+Для ручного запуска из VS Code выберите `Cashify Dev`. Если запускаете сами из
+терминала:
 
 ```sh
-flutter run --debug --dart-define=REVENUECAT_ENVIRONMENT=testStore
+flutter run --debug --dart-define-from-file=config/dev.env
 ```
 
-Будущие магазинные конфигурации передают такие аргументы (ключи — public SDK keys
-из Apps & providers, не secret API keys):
+Для магазинов заполните `config/prod.env` (ключи — public SDK keys из
+Apps & providers, не secret API keys):
 
-```text
---dart-define=REVENUECAT_ENVIRONMENT=store
---dart-define=REVENUECAT_IOS_API_KEY=appl_YOUR_PUBLIC_SDK_KEY
---dart-define=REVENUECAT_ANDROID_API_KEY=goog_YOUR_PUBLIC_SDK_KEY
+```dotenv
+APP_ENVIRONMENT=prod
+LOG_LEVEL=warning
+LOG_TO_CONSOLE=true
+REVENUECAT_ENVIRONMENT=store
+REVENUECAT_TEST_API_KEY=
+REVENUECAT_IOS_API_KEY=appl_YOUR_PUBLIC_SDK_KEY
+REVENUECAT_ANDROID_API_KEY=goog_YOUR_PUBLIC_SDK_KEY
 ```
+
+Передавайте `--dart-define-from-file=config/prod.env` при release-сборке.
+Prod блокирует Test Store даже в debug. Debug-логи SDK RevenueCat включены только
+в dev/debug.
 
 Для TestFlight и тестовых треков Google Play нужны платформенные ключи и sandbox
 соответствующего магазина: эти приложения собираются в release. Test Store ключ
@@ -118,7 +136,8 @@ SDK RevenueCat; в Cashify сейчас нет авторизации. Не вы
 
 Domain содержит только Dart-модели. В Bloc передаются `SubscriptionDetails`,
 `SubscriptionOffering`, `SubscriptionPlan` и `SubscriptionActionResult`, а не
-`CustomerInfo`/`Package`. Зависимости собираются в `AppDependencies.production()`.
+`CustomerInfo`/`Package`. Зависимости собираются в
+`AppDependencies.fromConfiguration(configuration)`.
 
 Следующие функции — законченные примеры низкоуровневых SDK-вызовов. В Cashify
 они уже реализованы адаптерами; не запускайте вторую инициализацию рядом с ними.
@@ -283,7 +302,7 @@ Google: полноценное управление магазинной под�
    подтверждённая магазином покупка обновляет Premium через listener.
 10. Customer Center: открытие, закрытие, restore, доступные действия управления;
     отдельно проверить отсутствие конфигурации/доступного тарифа RevenueCat.
-11. Проверить RU/EN, крупный текст, светлую/тёмную темы, сохранение черновика формы
+11. Проверить выбранные языки Cashify, крупный текст, светлую/тёмную темы, сохранение черновика формы
     при открытии Premium и экспорт резервной копии на Android.
 12. Будущая release-конфигурация без ключа или с `test_` не вызывает SDK с таким
     ключом: приложение работает, покупка сообщает об ошибке конфигурации.

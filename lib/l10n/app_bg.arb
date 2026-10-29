@@ -1,0 +1,1473 @@
+{
+  "@@locale": "bg",
+  "developmentAccessIsActive": "Достъпът за разработка е активен",
+  "@developmentAccessIsActive": {
+    "description": "Premium card status when debug-only Premium access is enabled."
+  },
+  "moreInsightIntoYourEveryday": "Подробни анализи и приложение без реклами",
+  "@moreInsightIntoYourEveryday": {
+    "description": "Premium settings card summary highlighting detailed analytics and an ad-free application."
+  },
+  "preferences": "Предпочитания",
+  "@preferences": {
+    "description": "Settings section heading for language, appearance, currency and categories."
+  },
+  "language": "Език",
+  "@language": {
+    "description": "Settings row or form label for the interface language."
+  },
+  "appearance": "Външен вид",
+  "@appearance": {
+    "description": "Settings label: Appearance."
+  },
+  "light": "Светла",
+  "@light": {
+    "description": "Label of the light appearance preference."
+  },
+  "dark": "Тъмна",
+  "@dark": {
+    "description": "Label of the dark appearance preference."
+  },
+  "system": "Системна",
+  "@system": {
+    "description": "Appearance preference that follows the device theme."
+  },
+  "currency": "Валута",
+  "@currency": {
+    "description": "Settings row label for the single accounting currency."
+  },
+  "categories": "Категории",
+  "@categories": {
+    "description": "Title of the screen for managing transaction categories."
+  },
+  "personalizeYourTracker": "Персонализирайте своя тракер",
+  "@personalizeYourTracker": {
+    "description": "Supporting text for the category management row in settings."
+  },
+  "yourData": "Вашите данни",
+  "@yourData": {
+    "description": "Settings section heading for backup and restore actions."
+  },
+  "saveBackup": "Запазете резервно копие",
+  "@saveBackup": {
+    "description": "Settings label: Save backup."
+  },
+  "keepACopyOutsideTheDatabase": "Съхранявайте копие извън базата данни",
+  "@keepACopyOutsideTheDatabase": {
+    "description": "Supporting text for the save-backup settings action."
+  },
+  "restoreBackup": "Възстановете резервно копие",
+  "@restoreBackup": {
+    "description": "Settings label: Restore backup."
+  },
+  "replaceDataFromACashifyFile": "Замяна на данни от Cashify файл",
+  "@replaceDataFromACashifyFile": {
+    "description": "Supporting text for the restore-backup settings action."
+  },
+  "onIphoneSavedBackupsAreInFiles": "На iPhone запазените резервни копия са във Файлове → На моя iPhone → Cashify. Копирайте ги другаде, преди да изтриете приложението. На Android изберете дестинация, когато запазвате",
+  "@onIphoneSavedBackupsAreInFiles": {
+    "description": "Explains where platform backup files are saved and that iPhone backups should be copied elsewhere before uninstalling."
+  },
+  "subscription": "Абонамент",
+  "@subscription": {
+    "description": "Settings section heading for Premium and purchase management."
+  },
+  "demoModeNoCharges": "Демо режим · Без такси",
+  "@demoModeNoCharges": {
+    "description": "Short subscription status emphasizing demo mode and the absence of charges."
+  },
+  "restorePurchases": "Възстановяване на покупки",
+  "@restorePurchases": {
+    "description": "Settings label: Restore purchases."
+  },
+  "availableAfterStoreSetup": "Наличен след настройка на магазина",
+  "@availableAfterStoreSetup": {
+    "description": "Supporting text explaining that purchase restoration needs store integration."
+  },
+  "demoModeRealPurchasesAreNotConnected": "Демо режим: реалните покупки не са свързани",
+  "@demoModeRealPurchasesAreNotConnected": {
+    "description": "Explains that actual store purchases are not connected in this demo."
+  },
+  "manageSubscription": "Управление на абонамент",
+  "@manageSubscription": {
+    "description": "Settings label: Manage subscription."
+  },
+  "noActiveStoreSubscription": "Няма активен абонамент за магазин",
+  "@noActiveStoreSubscription": {
+    "description": "Supporting text when no actual store subscription exists."
+  },
+  "thereIsNoStoreSubscriptionToManage": "Няма абонамент за магазин за управление в демо режим",
+  "@thereIsNoStoreSubscriptionToManage": {
+    "description": "Feedback when subscription management is selected in demo mode."
+  },
+  "developmentTools": "Инструменти за разработка",
+  "@developmentTools": {
+    "description": "Heading for controls visible only in debug builds."
+  },
+  "testPremiumAccess": "Тествайте Premium достъп",
+  "@testPremiumAccess": {
+    "description": "Settings label: Test Premium access."
+  },
+  "onlyVisibleInDebugBuildsDoesNot": "Вижда се само в компилации за отстраняване на грешки. Не симулира реална покупка и не е включен в архивите",
+  "@onlyVisibleInDebugBuildsDoesNot": {
+    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  },
+  "free": "Безплатен",
+  "@free": {
+    "description": "Label for the free access tier in development controls."
+  },
+  "premiumActive": "Premium активен",
+  "@premiumActive": {
+    "description": "Settings label: Premium active."
+  },
+  "premiumExpired": "Premium изтекъл",
+  "@premiumExpired": {
+    "description": "Settings label: Premium expired."
+  },
+  "madeForAMoreMindfulEverydayV1": "Създаден за по-внимателно ежедневие · v1.0.0",
+  "@madeForAMoreMindfulEverydayV1": {
+    "description": "Brand footer and app version text at the end of settings."
+  },
+  "backupSaved": "Резервно копие запазено",
+  "@backupSaved": {
+    "description": "Settings label: Backup saved."
+  },
+  "savingCancelled": "Запазването е отменено",
+  "@savingCancelled": {
+    "description": "Settings label: Saving cancelled."
+  },
+  "replaceYourData": "Замяна на вашите данни?",
+  "@replaceYourData": {
+    "description": "Settings label: Replace your data."
+  },
+  "theBackupWillReplaceAllTransactionsCategories": "Резервното копие ще замени всички операции, категории, бюджети и настройки. Да се запазят ли първо текущите данни?",
+  "@theBackupWillReplaceAllTransactionsCategories": {
+    "description": "Restore confirmation explaining data replacement and offering to save current data first."
+  },
+  "cancel": "Отказ",
+  "@cancel": {
+    "description": "Action to close a dialog without applying changes."
+  },
+  "replaceWithoutSaving": "Замени без запазване",
+  "@replaceWithoutSaving": {
+    "description": "Settings label: Replace without saving."
+  },
+  "saveAndRestore": "Запази и възстанови",
+  "@saveAndRestore": {
+    "description": "Settings label: Save and restore."
+  },
+  "backupRestored": "Резервно копие възстановено",
+  "@backupRestored": {
+    "description": "Settings label: Backup restored."
+  },
+  "newCategory": "Нова категория",
+  "@newCategory": {
+    "description": "Category editor label: New category."
+  },
+  "expenses": "Разходи",
+  "@expenses": {
+    "description": "Label for expense totals and the expense-only filter."
+  },
+  "income": "Приходи",
+  "@income": {
+    "description": "Label for income totals, transactions and category type."
+  },
+  "freeIncludes3ActiveCustomCategoriesArchived": "Free включва 3 активни персонализирани категории. Архивираните категории остават във вашите отчети",
+  "@freeIncludes3ActiveCustomCategoriesArchived": {
+    "description": "Explains the free limit of three active custom categories and retention of archived history."
+  },
+  "archived": "Архивиран",
+  "@archived": {
+    "description": "Heading or status label for an archived category that remains in history."
+  },
+  "builtIn": "Вграден",
+  "@builtIn": {
+    "description": "Category status label for a predefined category."
+  },
+  "custom": "Собствена",
+  "@custom": {
+    "description": "Category status label for a user-created category."
+  },
+  "restoreCategory": "Възстанови категорията",
+  "@restoreCategory": {
+    "description": "Category editor label: Restore category."
+  },
+  "archiveCategory": "Архивирай категорията",
+  "@archiveCategory": {
+    "description": "Category editor label: Archive category."
+  },
+  "editCategory": "Редактиране на категория",
+  "@editCategory": {
+    "description": "Category editor label: Edit category."
+  },
+  "name": "Име",
+  "@name": {
+    "description": "Input label for a custom category name."
+  },
+  "expense": "Разход",
+  "@expense": {
+    "description": "Label for a single expense transaction or category type."
+  },
+  "icon": "ИКОНА",
+  "@icon": {
+    "description": "Section heading above the category icon palette."
+  },
+  "color": "ЦВЯТ",
+  "@color": {
+    "description": "Section heading above the category color palette."
+  },
+  "color2": "Цвят",
+  "@color2": {
+    "description": "Accessible label for a category color."
+  },
+  "enterACategoryName": "Въведете име на категория",
+  "@enterACategoryName": {
+    "description": "Validation error for an empty custom category name."
+  },
+  "saveCategory": "Запази категорията",
+  "@saveCategory": {
+    "description": "Category editor label: Save category."
+  },
+  "changeCurrency": "Промяна на валутата",
+  "@changeCurrency": {
+    "description": "Currency conversion label: Change currency."
+  },
+  "oneCurrencyAClearPicture": "Една валута. Ясна картина",
+  "@oneCurrencyAClearPicture": {
+    "description": "Currency conversion label: One currency. A clear picture."
+  },
+  "allTransactionsAndBudgetsWillBeConverted": "Всички транзакции и бюджети ще бъдат преобразувани с един курс, който предоставяте. Това не е преобразуване на исторически курс",
+  "@allTransactionsAndBudgetsWillBeConverted": {
+    "description": "Explains that all history and budgets use a single manually supplied conversion rate, not historical rates."
+  },
+  "chooseTheCurrencyForYourTransactionsAnd": "Изберете валутата за вашите транзакции и отчети",
+  "@chooseTheCurrencyForYourTransactionsAnd": {
+    "description": "Explains that one currency applies to all transactions and reports."
+  },
+  "newCurrency": "Нова валута",
+  "@newCurrency": {
+    "description": "Currency conversion label: New currency."
+  },
+  "exchangeRate": "Обменен курс",
+  "@exchangeRate": {
+    "description": "Currency conversion label: Exchange rate."
+  },
+  "previewConversion": "Преглед на преобразуването",
+  "@previewConversion": {
+    "description": "Currency conversion label: Preview conversion."
+  },
+  "saveCurrency": "Запазете валута",
+  "@saveCurrency": {
+    "description": "Currency conversion label: Save currency."
+  },
+  "beforeAfter": "Преди → След",
+  "@beforeAfter": {
+    "description": "Heading for original and converted money values in the currency preview."
+  },
+  "transactionsBudgets": "Транзакции: {value1} · Бюджети: {value2}",
+  "@transactionsBudgets": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Transaction count, already formatted as a string."
+      },
+      "value2": {
+        "type": "String",
+        "description": "Budget count, already formatted as a string."
+      }
+    },
+    "description": "Currency conversion preview summary with transaction and budget counts."
+  },
+  "budget": "Бюджет",
+  "@budget": {
+    "description": "Label for a monthly category spending limit."
+  },
+  "eachAmountIsRoundedToTheNew": "Всяка сума се закръгля до най-малката единица на новата валута. Трябва да се запази резервно копие преди преобразуването",
+  "@eachAmountIsRoundedToTheNew": {
+    "description": "Explains conversion rounding and the requirement to save a backup first."
+  },
+  "saveBackupConvert": "Запазете резервно копие и конвертирайте",
+  "@saveBackupConvert": {
+    "description": "Currency conversion label: Save backup & convert."
+  },
+  "convertAllYourData": "Да конвертирате всичките си данни?",
+  "@convertAllYourData": {
+    "description": "Currency conversion label: Convert all your data."
+  },
+  "transactionsAndBudgetsWillChangeToUndo": "Транзакциите и бюджетите ще се променят. За да отмените това по-късно, възстановете резервното копие. Изисква се запазване на резервно копие",
+  "@transactionsAndBudgetsWillChangeToUndo": {
+    "description": "Confirmation warning that undoing a currency conversion requires restoring its mandatory backup."
+  },
+  "currencyConvertedBackupSaved": "Преобразувана валута. Резервно копие запазено",
+  "@currencyConvertedBackupSaved": {
+    "description": "Currency conversion label: Currency converted. Backup saved."
+  },
+  "backupCancelledNothingWasChanged": "Архивирането е отменено. Нищо не е променено",
+  "@backupCancelledNothingWasChanged": {
+    "description": "Feedback when cancelling the mandatory backup prevents currency conversion."
+  },
+  "analyticsPremiumTitle": "Вижте повече с вашите пари",
+  "@analyticsPremiumTitle": {
+    "description": "Heading of the static Premium analytics introduction shown without paid access."
+  },
+  "analyticsPremiumDescription": "Premium отключва подробни отчети и месечни планове за разходи. Ето какво ще получите:",
+  "@analyticsPremiumDescription": {
+    "description": "Explains that the following analytics features require Premium, without interactive locked controls."
+  },
+  "analyticsComparisonTitle": "Сравнете периоди",
+  "@analyticsComparisonTitle": {
+    "description": "Feature heading for month and year comparisons in the Premium analytics introduction."
+  },
+  "analyticsComparisonDescription": "Вижте как се променят приходите и разходите по месец, година и категория",
+  "@analyticsComparisonDescription": {
+    "description": "Brief explanation of the paid period comparison feature."
+  },
+  "analyticsTrendsTitle": "Годишни тенденции",
+  "@analyticsTrendsTitle": {
+    "description": "Feature heading for the annual chart in the Premium analytics introduction."
+  },
+  "analyticsTrendsDescription": "Открийте месеците си с най-много разходи в една диаграма",
+  "@analyticsTrendsDescription": {
+    "description": "Brief explanation of the paid monthly breakdown chart for a year."
+  },
+  "savedBudgets": "Запазени бюджети",
+  "@savedBudgets": {
+    "description": "Heading for previously created budgets that remain visible without active Premium."
+  },
+  "savedBudgetsReadOnly": "Вашите бюджети са все още тук. Създаването и редактирането на бюджети изисква Premium",
+  "@savedBudgetsReadOnly": {
+    "description": "Explains read-only access to all saved budgets after Premium ends."
+  },
+  "thisPeriodIsStillInProgress": "Този период все още е в ход",
+  "@thisPeriodIsStillInProgress": {
+    "description": "Notice that the selected current calendar period is incomplete."
+  },
+  "aBiggerPicture": "По-голяма снимка",
+  "@aBiggerPicture": {
+    "description": "Analytics label: A bigger picture."
+  },
+  "compareMonthsAndYearsSpotChangesBy": "Сравнете месеци и години, забележете промените по категория и проучете годишните си тенденции",
+  "@compareMonthsAndYearsSpotChangesBy": {
+    "description": "Premium comparison description covering periods, categories and yearly trends."
+  },
+  "yearAtAGlance": "Годината с един поглед",
+  "@yearAtAGlance": {
+    "description": "Analytics label: Year at a glance."
+  },
+  "categoryBudgets": "Категория бюджети",
+  "@categoryBudgets": {
+    "description": "Analytics label: Category budgets."
+  },
+  "addBudget": "Добавете бюджет",
+  "@addBudget": {
+    "description": "Analytics label: Add budget."
+  },
+  "previousMonth": "Предишния месец",
+  "@previousMonth": {
+    "description": "Analytics label: Previous month."
+  },
+  "nextMonth": "Следващия месец",
+  "@nextMonth": {
+    "description": "Analytics label: Next month."
+  },
+  "spendWithAPlan": "Похарчете с план",
+  "@spendWithAPlan": {
+    "description": "Analytics label: Spend with a plan."
+  },
+  "setMonthlyCategoryLimitsSeeWhatS": "Задайте месечни лимити за категории. Вижте какво остава преди следващата ви покупка",
+  "@setMonthlyCategoryLimitsSeeWhatS": {
+    "description": "Premium budget description about category limits and remaining amounts."
+  },
+  "aPlanStartsHere": "Планът започва тук",
+  "@aPlanStartsHere": {
+    "description": "Analytics label: A plan starts here."
+  },
+  "chooseACategoryAndAMonthlySpending": "Изберете категория и месечен лимит на разходите",
+  "@chooseACategoryAndAMonthlySpending": {
+    "description": "Empty-budget guidance to choose a category and a monthly limit."
+  },
+  "createBudget": "Създайте бюджет",
+  "@createBudget": {
+    "description": "Analytics label: Create budget."
+  },
+  "previousMonthCopiedExistingLimitsWereKept": "Предходният месец е копиран. Съществуващите ограничения бяха запазени",
+  "@previousMonthCopiedExistingLimitsWereKept": {
+    "description": "Feedback after copying previous-month budgets without replacing existing limits."
+  },
+  "copyPreviousMonth": "Копиране на предишния месец",
+  "@copyPreviousMonth": {
+    "description": "Analytics label: Copy previous month."
+  },
+  "illustrationYourReportsUnlockWithPremium": "Илюстрация · Вашите отчети се отключват с Premium",
+  "@illustrationYourReportsUnlockWithPremium": {
+    "description": "Caption distinguishing an illustrative Premium preview from actual user reports."
+  },
+  "explorePremium": "Разгледайте Premium",
+  "@explorePremium": {
+    "description": "Analytics label: Explore Premium."
+  },
+  "comparedWithThePreviousPeriod": "В сравнение с предходния период",
+  "@comparedWithThePreviousPeriod": {
+    "description": "Analytics label: Compared with the previous period."
+  },
+  "byCategory": "ПО КАТЕГОРИЯ",
+  "@byCategory": {
+    "description": "Section heading for the previous-period comparison by expense category."
+  },
+  "noPreviousAmount": "Няма предишна сума",
+  "@noPreviousAmount": {
+    "description": "Explanation shown when a percentage change cannot be calculated because the previous amount is zero."
+  },
+  "overBudgetBy": "Над бюджета с {value1}",
+  "@overBudgetBy": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Excess amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted monetary excess above its limit."
+  },
+  "left": "Остават {value1}",
+  "@left": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Remaining amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted remaining monetary amount."
+  },
+  "monthlyBudget": "Месечен бюджет",
+  "@monthlyBudget": {
+    "description": "Budget editor label: Monthly budget."
+  },
+  "category": "Категория",
+  "@category": {
+    "description": "Label or title for choosing a transaction category."
+  },
+  "spendingLimit": "Лимит на разходите",
+  "@spendingLimit": {
+    "description": "Amount input label for a monthly category budget."
+  },
+  "saveBudget": "Спестете бюджет",
+  "@saveBudget": {
+    "description": "Budget editor label: Save budget."
+  },
+  "deleteBudget": "Изтриване на бюджет",
+  "@deleteBudget": {
+    "description": "Budget editor label: Delete budget."
+  },
+  "overview": "Обзор",
+  "@overview": {
+    "description": "Bottom navigation label for the financial overview."
+  },
+  "transactions": "Транзакции",
+  "@transactions": {
+    "description": "Heading of the transaction history page."
+  },
+  "insights": "Анализи",
+  "@insights": {
+    "description": "Bottom navigation label and heading for financial analytics."
+  },
+  "settings": "Настройки",
+  "@settings": {
+    "description": "Bottom navigation label and heading for app settings."
+  },
+  "storedOnYourDevice": "Съхранява се на вашето устройство",
+  "@storedOnYourDevice": {
+    "description": "Tracker navigation and reports label: Stored on your device."
+  },
+  "makeRoomForWhatMatters": "Направете място за това, което има значение",
+  "@makeRoomForWhatMatters": {
+    "description": "Short introductory subtitle on the overview page."
+  },
+  "everyLittleDetailInOnePlace": "Всеки малък детайл, на едно място",
+  "@everyLittleDetailInOnePlace": {
+    "description": "Introductory subtitle on the transaction history page."
+  },
+  "understandYourMoneyALittleBetter": "Разберете парите си малко по-добре",
+  "@understandYourMoneyALittleBetter": {
+    "description": "Introductory subtitle on the analytics page."
+  },
+  "yourMoneyYourPreferences": "Вашите пари. Вашите предпочитания",
+  "@yourMoneyYourPreferences": {
+    "description": "Introductory subtitle on the settings page."
+  },
+  "recentTransactions": "Последни транзакции",
+  "@recentTransactions": {
+    "description": "Tracker navigation and reports label: Recent transactions."
+  },
+  "seeAll": "Вижте всички",
+  "@seeAll": {
+    "description": "Tracker navigation and reports label: See all."
+  },
+  "aFreshStart": "Ново начало",
+  "@aFreshStart": {
+    "description": "Tracker navigation and reports label: A fresh start."
+  },
+  "addYourFirstExpenseOrIncomeTo": "Добавете първия си разход или доход, за да видите парите си с един поглед",
+  "@addYourFirstExpenseOrIncomeTo": {
+    "description": "Empty-overview guidance to record the first transaction."
+  },
+  "addTransaction": "Добавете транзакция",
+  "@addTransaction": {
+    "description": "Tracker navigation and reports label: Add transaction."
+  },
+  "addExpense": "Добавете разход",
+  "@addExpense": {
+    "description": "Tracker navigation and reports label: Add expense."
+  },
+  "history": "История",
+  "@history": {
+    "description": "Bottom navigation label for transaction history."
+  },
+  "searchNotes": "Бележки за търсене",
+  "@searchNotes": {
+    "description": "Tracker navigation and reports label: Search notes."
+  },
+  "all": "Всички",
+  "@all": {
+    "description": "History type filter that includes both income and expenses."
+  },
+  "allCategories": "Всички категории",
+  "@allCategories": {
+    "description": "Tracker navigation and reports label: All categories."
+  },
+  "applyFilters": "Приложете",
+  "@applyFilters": {
+    "description": "Button that applies the draft category multiselection and closes the history filter sheet."
+  },
+  "selectedCategoriesCount": "{count, plural, one{{count} избрана категория} other{{count} избрани категории}}",
+  "@selectedCategoriesCount": {
+    "description": "Number of categories selected in the history filter button and category sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of explicitly selected categories."
+      }
+    }
+  },
+  "clearCategory": "Изчистване на категориите",
+  "@clearCategory": {
+    "description": "Action to clear all selected history categories while keeping the other filters."
+  },
+  "nothingHereYet": "Тук все още няма нищо",
+  "@nothingHereYet": {
+    "description": "Tracker navigation and reports label: Nothing here yet."
+  },
+  "tryAnotherPeriodOrFilterOrAdd": "Опитайте друг период или филтър, или добавете транзакция",
+  "@tryAnotherPeriodOrFilterOrAdd": {
+    "description": "Empty-history guidance to adjust filters or period, or add a transaction."
+  },
+  "month": "Месец",
+  "@month": {
+    "description": "Period selector option for a calendar month."
+  },
+  "year": "Година",
+  "@year": {
+    "description": "Period selector option for a calendar year."
+  },
+  "previousPeriod": "Предишен период",
+  "@previousPeriod": {
+    "description": "Tracker navigation and reports label: Previous period."
+  },
+  "chooseAYear": "Изберете година",
+  "@chooseAYear": {
+    "description": "Tracker navigation and reports label: Choose a year."
+  },
+  "nextPeriod": "Следващ период",
+  "@nextPeriod": {
+    "description": "Tracker navigation and reports label: Next period."
+  },
+  "currentPeriod": "Текущ период",
+  "@currentPeriod": {
+    "description": "Tracker navigation and reports label: Current period."
+  },
+  "remainingThisPeriod": "Остатък за периода",
+  "@remainingThisPeriod": {
+    "description": "Income minus expenses for the selected period; this is not a bank balance."
+  },
+  "whereItAllGoes": "За какво харчите",
+  "@whereItAllGoes": {
+    "description": "Heading of the chart showing expenses by category."
+  },
+  "totalSpent": "ОБЩО ПОХАРЧЕНО",
+  "@totalSpent": {
+    "description": "Caption for the total expense amount inside the spending donut chart."
+  },
+  "categories2": "{value1} категории",
+  "@categories2": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Category count, already formatted as a string."
+      }
+    },
+    "description": "Legacy chart caption containing a preformatted category count."
+  },
+  "yourFirstExpenseWillBringThisChart": "Първият ви разход ще даде живот на тази диаграма",
+  "@yourFirstExpenseWillBringThisChart": {
+    "description": "Empty-chart guidance that an expense is required to display category spending."
+  },
+  "newTransaction": "Нова транзакция",
+  "@newTransaction": {
+    "description": "Transaction editor label: New transaction."
+  },
+  "editTransaction": "Редактиране на транзакция",
+  "@editTransaction": {
+    "description": "Transaction editor label: Edit transaction."
+  },
+  "amount": "Сума",
+  "@amount": {
+    "description": "Input label for the transaction amount in the accounting currency."
+  },
+  "category2": "КАТЕГОРИЯ",
+  "@category2": {
+    "description": "Compact section heading above the category picker in the transaction form."
+  },
+  "date": "Дата",
+  "@date": {
+    "description": "Input label for the calendar date of a transaction."
+  },
+  "noteOptional": "Забележка (по избор)",
+  "@noteOptional": {
+    "description": "Label for the optional transaction comment."
+  },
+  "saveTransaction": "Запазване на транзакцията",
+  "@saveTransaction": {
+    "description": "Transaction editor label: Save transaction."
+  },
+  "deleteTransaction": "Изтриване на транзакция",
+  "deleteAction": "Изтриване на",
+  "@deleteAction": {
+    "description": "Short neutral action label in a transaction deletion confirmation dialog."
+  },
+  "@deleteTransaction": {
+    "description": "Transaction editor label: Delete transaction."
+  },
+  "deleteTransactionConfirmation": "Операцията ще бъде премахната от историята, а сумите за периода ще бъдат преизчислени",
+  "@deleteTransactionConfirmation": {
+    "description": "Explains that deleting a transaction removes it from history and recalculates the totals for the period."
+  },
+  "chooseACategory": "Изберете категория",
+  "@chooseACategory": {
+    "description": "Validation hint requiring a category selection."
+  },
+  "transactionDeleted": "Транзакцията е изтрита",
+  "@transactionDeleted": {
+    "description": "Transaction editor label: Transaction deleted."
+  },
+  "undo": "Отмяна на",
+  "@undo": {
+    "description": "Snackbar action that restores a deleted transaction."
+  },
+  "close": "Затворете",
+  "@close": {
+    "description": "Tooltip and accessibility label for closing a screen or panel."
+  },
+  "makeSpaceForEveryPartOfYour": "Направете място за всяка част от живота си",
+  "@makeSpaceForEveryPartOfYour": {
+    "description": "Premium offer subtitle when opened for additional custom categories."
+  },
+  "seeHowYourHabitsChangeOverTime": "Вижте как вашите навици се променят с времето",
+  "@seeHowYourHabitsChangeOverTime": {
+    "description": "Premium offer subtitle when opened for period comparisons."
+  },
+  "giveEveryCategoryALittleDirection": "Дайте малко насока на всяка категория",
+  "@giveEveryCategoryALittleDirection": {
+    "description": "Premium offer subtitle when opened for category budgets."
+  },
+  "moreClarityMorePossibilities": "Повече яснота. Повече възможности",
+  "@moreClarityMorePossibilities": {
+    "description": "Default Premium offer subtitle when no specific paid feature prompted it."
+  },
+  "unlimitedCustomCategories": "Неограничени персонализирани категории",
+  "@unlimitedCustomCategories": {
+    "description": "Premium offer label: Unlimited custom categories."
+  },
+  "periodComparisonsYearlyTrends": "Сравнения на периоди и годишни тенденции",
+  "@periodComparisonsYearlyTrends": {
+    "description": "Premium offer label: Period comparisons & yearly trends."
+  },
+  "monthlyCategoryBudgets": "Месечни бюджети за категории",
+  "@monthlyCategoryBudgets": {
+    "description": "Premium offer label: Monthly category budgets."
+  },
+  "yearly": "Годишно",
+  "@yearly": {
+    "description": "Label of the annual subscription plan."
+  },
+  "monthly": "Месечен",
+  "@monthly": {
+    "description": "Label of the monthly subscription plan."
+  },
+  "demo": "Демо",
+  "@demo": {
+    "description": "Badge identifying a demonstration subscription plan."
+  },
+  "demoModeNoChargesStorePurchasesAre": "ДЕМО РЕЖИМ · Без такси\nПокупките в магазина не са свързани. Цените ще се покажат след настройката на магазина",
+  "@demoModeNoChargesStorePurchasesAre": {
+    "description": "Prominent paywall notice that billing is a demo and store prices are not configured."
+  },
+  "demoOnlyNoPaymentWasMadeAnd": "Само демо. Не е извършено плащане и не е активиран абонамент",
+  "@demoOnlyNoPaymentWasMadeAnd": {
+    "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
+  },
+  "previewSubscription": "Преглед на абонамент",
+  "@previewSubscription": {
+    "description": "Premium offer label: Preview subscription."
+  },
+  "demoModeStoreRestorationIsNotConnected": "Демо режим: възстановяването на магазина не е свързано",
+  "@demoModeStoreRestorationIsNotConnected": {
+    "description": "Demo restoration feedback explaining that store restoration is not connected."
+  },
+  "noTrialPeriodRealSubscriptionManagementWill": "Без пробен период. Истинското управление на абонамента ще бъде достъпно, когато плащанията в магазина са свързани",
+  "@noTrialPeriodRealSubscriptionManagementWill": {
+    "description": "Paywall footer explaining the absence of a trial and future store subscription management."
+  },
+  "yourCurrency": "Вашата валута",
+  "@yourCurrency": {
+    "description": "Onboarding label: Your currency."
+  },
+  "letSGetStarted": "Да започваме",
+  "@letSGetStarted": {
+    "description": "Onboarding label: Let’s get started."
+  },
+  "noRegistrationRequired": "Без регистрация",
+  "@noRegistrationRequired": {
+    "description": "Onboarding footer stating that registration is not required, without promising an ad-free app."
+  },
+  "appName": "Cashify",
+  "@appName": {
+    "description": "Application brand name. Keep Cashify unchanged in every locale."
+  },
+  "continueFree": "Продължете безплатно",
+  "@continueFree": {
+    "description": "Action to dismiss the Premium offer immediately and continue using free features."
+  },
+  "categoryRequired": "Изберете категория",
+  "@categoryRequired": {
+    "description": "Validation error requiring a category selection."
+  },
+  "errorAmount": "Въведете сума",
+  "@errorAmount": {
+    "description": "Validation error for a non-positive or unsupported transaction amount."
+  },
+  "errorPrecision": "Използвайте броя десетични знаци, поддържан от тази валута",
+  "@errorPrecision": {
+    "description": "Validation error when a value has more fractional digits than the currency supports."
+  },
+  "errorRate": "Въведете положителен обменен курс (до 12 знака след десетичната запетая)",
+  "@errorRate": {
+    "description": "Validation error for a non-positive or excessively precise manual exchange rate."
+  },
+  "errorBackup": "Този архив е повреден или използва неподдържан формат",
+  "@errorBackup": {
+    "description": "Error shown when a backup is corrupt or uses an unsupported format."
+  },
+  "errorStaleConversion": "Вашите данни са променени. Моля, прегледайте преобразуването отново",
+  "@errorStaleConversion": {
+    "description": "Error when data changed after previewing a currency conversion; the preview must be refreshed."
+  },
+  "errorConversion": "Проверете вашите данни. Преобразуваните суми трябва да останат над нулата и в диапазона",
+  "@errorConversion": {
+    "description": "Validation error when conversion yields zero or an out-of-range amount."
+  },
+  "errorGeneric": "Не може да завърши това действие. Вашите запазени данни са в безопасност. Моля, опитайте отново",
+  "@errorGeneric": {
+    "description": "General operation failure message reassuring that saved data remains safe."
+  },
+  "errorUndo": "Не може да се отмени след промяна на валутата. Възстановете резервно копие, ако е необходимо",
+  "@errorUndo": {
+    "description": "Error when a deleted transaction cannot be restored after a currency change."
+  },
+  "uiKit": "UI комплект",
+  "@uiKit": {
+    "description": "Shared components label: UI kit."
+  },
+  "uiKitDescription": "Споделени компоненти и жетони за дизайн",
+  "@uiKitDescription": {
+    "description": "Description of the shared component and design-token catalog."
+  },
+  "primaryAction": "Основно действие",
+  "@primaryAction": {
+    "description": "Shared components label: Primary action."
+  },
+  "secondaryAction": "Второстепенно действие",
+  "@secondaryAction": {
+    "description": "Shared components label: Secondary action."
+  },
+  "inputExample": "Примерен вход",
+  "@inputExample": {
+    "description": "Shared components label: Example input."
+  },
+  "loadingData": "Отваряне на вашия тракер…",
+  "@loadingData": {
+    "description": "Accessible loading text while the local tracker is initialized."
+  },
+  "noActiveCategories": "Възстановете категория в Настройки, за да добавите транзакция",
+  "@noActiveCategories": {
+    "description": "Guidance to restore an archived category before recording a transaction."
+  },
+  "iconColor": "Цвят {number}",
+  "@iconColor": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "One-based index of the color in the category palette."
+      }
+    },
+    "description": "Accessibility label identifying a color swatch by its one-based palette number."
+  },
+  "demoPurchaseResult": "Само демо. Не е извършено плащане и не е активиран абонамент",
+  "@demoPurchaseResult": {
+    "description": "Demo purchase feedback; no payment is made and Premium is not activated."
+  },
+  "demoRestoreResult": "Демо режим: възстановяването на магазина не е свързано",
+  "@demoRestoreResult": {
+    "description": "Demo restore feedback indicating that real store restoration is unavailable."
+  },
+  "backupSavedResult": "Резервно копие запазено",
+  "@backupSavedResult": {
+    "description": "Action feedback label: Backup saved."
+  },
+  "backupCancelledResult": "Запазването е отменено",
+  "@backupCancelledResult": {
+    "description": "Feedback that saving a backup was cancelled."
+  },
+  "backupRestoredResult": "Резервно копие възстановено",
+  "@backupRestoredResult": {
+    "description": "Action feedback label: Backup restored."
+  },
+  "conversionSavedResult": "Преобразувана валута. Резервно копие запазено",
+  "@conversionSavedResult": {
+    "description": "Action feedback label: Currency converted. Backup saved."
+  },
+  "conversionCancelledResult": "Архивирането е отменено. Нищо не е променено",
+  "@conversionCancelledResult": {
+    "description": "Feedback that currency conversion did not change data because the mandatory backup was cancelled."
+  },
+  "copiedBudgetsResult": "Предходният месец е копиран. Съществуващите ограничения бяха запазени",
+  "@copiedBudgetsResult": {
+    "description": "Feedback that previous-month budgets were copied and existing limits retained."
+  },
+  "categoryExpenseGroceries": "Хранителни стоки",
+  "@categoryExpenseGroceries": {
+    "description": "Localized name of the built-in expense category: Groceries."
+  },
+  "categoryExpenseCafe": "Кафенета и заведения за хранене",
+  "@categoryExpenseCafe": {
+    "description": "Localized name of the built-in expense category: Cafés & dining."
+  },
+  "categoryExpenseTransport": "Транспорт",
+  "@categoryExpenseTransport": {
+    "description": "Localized name of the built-in expense category: Transport."
+  },
+  "categoryExpenseHome": "Дом и сметки",
+  "@categoryExpenseHome": {
+    "description": "Localized name of the built-in expense category: Home & bills."
+  },
+  "categoryExpenseShopping": "Пазаруване",
+  "@categoryExpenseShopping": {
+    "description": "Localized name of the built-in expense category: Shopping."
+  },
+  "categoryExpenseHealth": "Здраве",
+  "@categoryExpenseHealth": {
+    "description": "Localized name of the built-in expense category: Health."
+  },
+  "categoryExpenseFun": "Развлечение",
+  "@categoryExpenseFun": {
+    "description": "Localized name of the built-in expense category: Entertainment."
+  },
+  "categoryExpenseEducation": "Образование",
+  "@categoryExpenseEducation": {
+    "description": "Localized name of the built-in expense category: Education."
+  },
+  "categoryExpenseTravel": "Пътувания",
+  "@categoryExpenseTravel": {
+    "description": "Localized name of the built-in expense category: Travel."
+  },
+  "categoryExpenseOther": "Други",
+  "@categoryExpenseOther": {
+    "description": "Localized name of the built-in expense category: Other."
+  },
+  "categoryIncomeSalary": "Заплата",
+  "@categoryIncomeSalary": {
+    "description": "Localized name of the built-in income category: Salary."
+  },
+  "categoryIncomeFreelance": "Свободна практика",
+  "@categoryIncomeFreelance": {
+    "description": "Localized name of the built-in income category: Freelance."
+  },
+  "categoryIncomeGift": "Подаръци",
+  "@categoryIncomeGift": {
+    "description": "Localized name of the built-in income category: Gifts."
+  },
+  "categoryIncomeInvestments": "Инвестиции",
+  "@categoryIncomeInvestments": {
+    "description": "Localized name of the built-in income category: Investments."
+  },
+  "categoryIncomeOther": "Други приходи",
+  "@categoryIncomeOther": {
+    "description": "Localized name of the built-in income category: Other income."
+  },
+  "categoriesCount": "{count, plural, =0{Няма категории} one{{count} категория} other{{count} категории}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of expense categories in the chart."
+      }
+    },
+    "description": "Pluralized number of expense categories displayed in the spending chart."
+  },
+  "continueAction": "Продължете",
+  "@continueAction": {
+    "description": "Generic confirmation button used to continue an action."
+  },
+  "cashifyPremium": "Cashify Premium",
+  "@cashifyPremium": {
+    "description": "Name of the paid subscription tier. Keep the Cashify brand unchanged."
+  },
+  "couldNotOpenYourData": "Не можах да отворя вашите данни",
+  "@couldNotOpenYourData": {
+    "description": "Heading on the recoverable database initialization error screen."
+  },
+  "yourDatabaseHasNotBeenResetRetry": "Вашата база данни не е нулирана. Опитайте да го отворите отново",
+  "@yourDatabaseHasNotBeenResetRetry": {
+    "description": "Database-error reassurance that data was not reset and opening can be retried."
+  },
+  "retry": "Опитайте отново",
+  "@retry": {
+    "description": "Action to retry opening the local database after initialization failed."
+  },
+  "exchangeRateEquation": "1 {from} = X {to}",
+  "@exchangeRateEquation": {
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "description": "Old ISO currency code."
+      },
+      "to": {
+        "type": "String",
+        "description": "New ISO currency code."
+      }
+    },
+    "description": "Manual-rate equation showing old and new ISO currency codes."
+  },
+  "budgetCategory": "Бюджет · {category}",
+  "@budgetCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "description": "Localized built-in category name or unchanged user-provided category name."
+      }
+    },
+    "description": "Conversion preview label for a particular category budget."
+  },
+  "searchCategories": "Категории за търсене",
+  "@searchCategories": {
+    "description": "Search field hint in the history category selection panel."
+  },
+  "premiumBadgeLabel": "Premium",
+  "@premiumBadgeLabel": {
+    "description": "Compact header button label for opening the Premium offer when access is inactive."
+  },
+  "proBadgeLabel": "PRO",
+  "@proBadgeLabel": {
+    "description": "Compact outlined badge indicating active Premium access, including development access."
+  },
+  "clearSearch": "Изчистване на търсенето",
+  "@clearSearch": {
+    "description": "Tooltip and accessibility label for clearing a search field."
+  },
+  "noMatchingCategories": "Няма съответстващи категории",
+  "@noMatchingCategories": {
+    "description": "Empty result message when category search finds no matches."
+  },
+  "tryAnotherCategoryQuery": "Опитайте с друго име или изчистете търсенето",
+  "@tryAnotherCategoryQuery": {
+    "description": "Supporting guidance in the category search empty-state card."
+  },
+  "resetFilters": "Нулирайте",
+  "@resetFilters": {
+    "description": "Action to reset history type, category and comment search while retaining the period."
+  },
+  "transactionsFound": "{count, plural, =0{Няма операции} one{{count} операция} other{{count} операции}}",
+  "@transactionsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of transactions matching the current history filters."
+      }
+    },
+    "description": "Pluralized number of transactions matching the history filters for the selected period."
+  },
+  "subscriptionTestMode": "Тестов режим · Без реални такси",
+  "@subscriptionTestMode": {
+    "description": "Visible notice identifying RevenueCat Test Store purchases and the absence of real charges."
+  },
+  "subscriptionUnknown": "Състоянието на абонамента е недостъпно",
+  "@subscriptionUnknown": {
+    "description": "Status before customer information can be retrieved, without claiming the user is Free."
+  },
+  "subscriptionNetwork": "Не може да се свърже с абонаментната услуга — проверете връзката си и опитайте отново",
+  "@subscriptionNetwork": {
+    "description": "Subscription network failure with a retry suggestion."
+  },
+  "subscriptionConfiguration": "Покупките не са конфигурирани за тази версия на приложението",
+  "@subscriptionConfiguration": {
+    "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
+  },
+  "subscriptionUnavailable": "Абонаментните планове не са налични — моля, опитайте отново по-късно",
+  "@subscriptionUnavailable": {
+    "description": "Current offering or selected product is unavailable."
+  },
+  "subscriptionNotAllowed": "Магазинът не можа да завърши покупката — проверете акаунта и настройките си за плащане",
+  "@subscriptionNotAllowed": {
+    "description": "Store or purchase permission error."
+  },
+  "subscriptionUnsupported": "Абонаментите са налични в приложенията за iOS и Android",
+  "@subscriptionUnsupported": {
+    "description": "Billing operations are unsupported on the current platform."
+  },
+  "subscriptionBusy": "Операция по абонамент вече е в ход",
+  "@subscriptionBusy": {
+    "description": "Repeated billing operation was blocked."
+  },
+  "subscriptionError": "Не можа да завърши действието за абониране — моля, опитайте отново",
+  "@subscriptionError": {
+    "description": "Fallback subscription error without exposing technical SDK messages."
+  },
+  "subscriptionPurchased": "Premium активиран достъп",
+  "@subscriptionPurchased": {
+    "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
+  },
+  "subscriptionRestored": "Premium достъпът е възстановен",
+  "@subscriptionRestored": {
+    "description": "Restore completed with an active Premium entitlement."
+  },
+  "subscriptionNothingToRestore": "Не беше открита активна Premium покупка",
+  "@subscriptionNothingToRestore": {
+    "description": "Restore completed but did not grant the Premium entitlement."
+  },
+  "subscriptionPending": "Плащането чака одобрение — Premium ще се активира след потвърждение",
+  "@subscriptionPending": {
+    "description": "Purchase is pending and access has not been granted."
+  },
+  "subscriptionEntitlementMissing": "Покупката е завършена, но достъпът до Premium не е наличен — опитайте да възстановите покупките",
+  "@subscriptionEntitlementMissing": {
+    "description": "Store transaction completed without granting the required entitlement."
+  },
+  "subscriptionRestoreDescription": "Възстановяване на достъпа от предишни покупки",
+  "@subscriptionRestoreDescription": {
+    "description": "Settings subtitle for user-initiated restore."
+  },
+  "subscriptionManageDescription": "Управлявайте абонамента си в Центъра за клиенти",
+  "@subscriptionManageDescription": {
+    "description": "Settings subtitle opening RevenueCat Customer Center."
+  },
+  "subscriptionRenewsOn": "Подновява на {date}",
+  "@subscriptionRenewsOn": {
+    "description": "Subscription renewal date, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "subscriptionEndsOn": "Достъп до {date}",
+  "@subscriptionEndsOn": {
+    "description": "Access expiration date when automatic renewal is off, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "weekly": "Седмичен",
+  "@weekly": {
+    "description": "Label of the weekly subscription plan."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Native name of English in the language selector; keep this autonym in every locale."
+  },
+  "languageBulgarian": "Български",
+  "@languageBulgarian": {
+    "description": "Native name of Bulgarian in the language selector; keep this autonym in every locale."
+  },
+  "languageCroatian": "Hrvatski",
+  "@languageCroatian": {
+    "description": "Native name of Croatian in the language selector; keep this autonym in every locale."
+  },
+  "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "Native name of French in the language selector; keep this autonym in every locale."
+  },
+  "languageGerman": "Deutsch",
+  "@languageGerman": {
+    "description": "Native name of German in the language selector; keep this autonym in every locale."
+  },
+  "languageGreek": "Ελληνικά",
+  "@languageGreek": {
+    "description": "Native name of Greek in the language selector; keep this autonym in every locale."
+  },
+  "languageItalian": "Italiano",
+  "@languageItalian": {
+    "description": "Native name of Italian in the language selector; keep this autonym in every locale."
+  },
+  "languageMalay": "Bahasa Melayu",
+  "@languageMalay": {
+    "description": "Native name of Malay in the language selector; keep this autonym in every locale."
+  },
+  "languageNorwegianBokmal": "Norsk bokmål",
+  "@languageNorwegianBokmal": {
+    "description": "Native name of NorwegianBokmal in the language selector; keep this autonym in every locale."
+  },
+  "languagePolish": "Polski",
+  "@languagePolish": {
+    "description": "Native name of Polish in the language selector; keep this autonym in every locale."
+  },
+  "languagePortuguese": "Português",
+  "@languagePortuguese": {
+    "description": "Native name of Portuguese in the language selector; keep this autonym in every locale."
+  },
+  "languageRussian": "Русский",
+  "@languageRussian": {
+    "description": "Native name of Russian in the language selector; keep this autonym in every locale."
+  },
+  "languageSimplifiedChinese": "简体中文",
+  "@languageSimplifiedChinese": {
+    "description": "Native name of SimplifiedChinese in the language selector; keep this autonym in every locale."
+  },
+  "languageSpanish": "Español",
+  "@languageSpanish": {
+    "description": "Native name of Spanish in the language selector; keep this autonym in every locale."
+  },
+  "languageTurkish": "Türkçe",
+  "@languageTurkish": {
+    "description": "Native name of Turkish in the language selector; keep this autonym in every locale."
+  },
+  "languageUkrainian": "Українська",
+  "@languageUkrainian": {
+    "description": "Native name of Ukrainian in the language selector; keep this autonym in every locale."
+  },
+  "historyFiltersTitle": "Филтри",
+  "@historyFiltersTitle": {
+    "description": "Heading of the history search and filters card, next to the reset action."
+  },
+  "currentLanguage": "Текущ език",
+  "@currentLanguage": {
+    "description": "Caption identifying the currently selected application language, including the onboarding draft before it is saved."
+  },
+  "searchLanguages": "Търсене на език",
+  "@searchLanguages": {
+    "description": "Search field hint for filtering languages by native name, English name or language code."
+  },
+  "noMatchingLanguages": "Няма намерени езици",
+  "@noMatchingLanguages": {
+    "description": "Empty search result title on the language selection screen."
+  },
+  "tryAnotherLanguageQuery": "Опитайте друго име или код на език",
+  "@tryAnotherLanguageQuery": {
+    "description": "Suggestion to search using a different language name or language code."
+  },
+  "chooseAMonth": "Изберете месец",
+  "@chooseAMonth": {
+    "description": "Title of the month-and-year picker, with no day selection."
+  },
+  "pickerDone": "Готово",
+  "@pickerDone": {
+    "description": "Action confirming the draft date or period chosen in a picker."
+  },
+  "undoSecondsRemaining": "Остават {seconds} сек за отмяна",
+  "@undoSecondsRemaining": {
+    "description": "Accessibility label for the remaining undo time in the transaction-deletion snackbar.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "description": "Remaining whole seconds before the undo notification disappears, from zero to five."
+      }
+    }
+  },
+  "currentMonth": "Текущ месец",
+  "@currentMonth": {
+    "description": "Noninteractive status indicating that the displayed monthly period is the current calendar month."
+  },
+  "currentYear": "Текуща година",
+  "@currentYear": {
+    "description": "Noninteractive status indicating that the displayed yearly period is the current calendar year."
+  },
+  "returnToCurrentMonth": "Към текущия месец",
+  "@returnToCurrentMonth": {
+    "description": "Enabled action returning the selected period to the current calendar month."
+  },
+  "returnToCurrentYear": "Към текущата година",
+  "@returnToCurrentYear": {
+    "description": "Enabled action returning the selected period to the current calendar year."
+  },
+  "searchCurrencies": "Код или символ на валутата",
+  "@searchCurrencies": {
+    "description": "Search field hint for filtering currencies by ISO code or currency symbol."
+  },
+  "noMatchingCurrencies": "Няма намерени валути",
+  "@noMatchingCurrencies": {
+    "description": "Empty search result title on the currency selection screen."
+  },
+  "tryAnotherCurrencyQuery": "Опитайте друг код или символ на валутата",
+  "@tryAnotherCurrencyQuery": {
+    "description": "Suggestion to search using a different currency ISO code or currency symbol."
+  },
+  "premiumAdFreeTitle": "Без реклами",
+  "@premiumAdFreeTitle": {
+    "description": "Title of the Premium benefit that removes advertising."
+  },
+  "premiumAdFreeDescription": "Premium премахва рекламите в цялото приложение",
+  "@premiumAdFreeDescription": {
+    "description": "Premium benefit explaining that ads are removed throughout the application while Premium is active."
+  },
+  "addTransactionDiscoveryMessage": "Разход или приход? Запишете го с няколко докосвания",
+  "@addTransactionDiscoveryMessage": {
+    "description": "Informational explanation of the central plus button in the navigation tour; advancing the tour never opens the transaction editor."
+  },
+  "onboardingQuickStartTitle": "Първата операция в 3 стъпки",
+  "@onboardingQuickStartTitle": {
+    "description": "Heading of the three numbered onboarding instructions for adding the first financial transaction."
+  },
+  "onboardingStartStep": "Натиснете «{buttonLabel}» по-долу",
+  "@onboardingStartStep": {
+    "description": "First onboarding instruction pointing to the real start button below the instructions card.",
+    "placeholders": {
+      "buttonLabel": {
+        "type": "String",
+        "description": "Localized caption of the start button shown below this card"
+      }
+    }
+  },
+  "onboardingAddStep": "На екрана «{overviewLabel}» натиснете «+» долу в средата",
+  "@onboardingAddStep": {
+    "description": "Second onboarding instruction locating the central plus button on the overview screen that appears after starting the app.",
+    "placeholders": {
+      "overviewLabel": {
+        "type": "String",
+        "description": "Localized name of the Overview tab where the central plus button is available"
+      }
+    }
+  },
+  "onboardingSaveStep": "Въведете сума, изберете категория и запазете операцията",
+  "@onboardingSaveStep": {
+    "description": "Third onboarding instruction explaining the amount, category and save action in the transaction form."
+  },
+  "discoveryOverviewMessage": "Вижте колко остава и къде отиват парите ви",
+  "@discoveryOverviewMessage": {
+    "description": "Short explanation of the Overview tab during the one-time navigation tour."
+  },
+  "discoveryHistoryMessage": "Всяка операция е подръка — с търсене и филтри",
+  "@discoveryHistoryMessage": {
+    "description": "Short explanation of transaction search and filters in the History tab during the tour."
+  },
+  "discoveryAnalyticsMessage": "Следете разходите и планирайте бюджета с Premium",
+  "@discoveryAnalyticsMessage": {
+    "description": "Short explanation of the Premium reports and budgets in the Analytics tab during the tour."
+  },
+  "discoverySettingsMessage": "Настройте Cashify по свой вкус и запазете резервно копие",
+  "@discoverySettingsMessage": {
+    "description": "Short explanation of preferences, categories and backups in the Settings tab during the tour."
+  },
+  "discoveryNext": "Напред",
+  "@discoveryNext": {
+    "description": "Button advancing to the next informational step without activating the highlighted navigation control."
+  },
+  "discoveryBack": "Назад",
+  "@discoveryBack": {
+    "description": "Button returning to the previous informational step of the navigation tour."
+  },
+  "discoverySkip": "Пропускане",
+  "@discoverySkip": {
+    "description": "Button dismissing the entire navigation tour and recording its acknowledgement."
+  },
+  "discoveryDone": "Готово",
+  "@discoveryDone": {
+    "description": "Button completing and closing the last step of the navigation tour."
+  },
+  "discoveryStepProgress": "{current} от {total}",
+  "@discoveryStepProgress": {
+    "description": "Current position in the one-time navigation tour.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "One-based index of the currently highlighted tour step"
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of steps in the navigation tour"
+      }
+    }
+  },
+  "categoryFilterCount": "{count, plural, one{{count} категория} other{{count} категории}}",
+  "@categoryFilterCount": {
+    "description": "Compact category count in the history filter; omits the word selected to leave room for the clear button.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of selected categories in the history filter"
+      }
+    }
+  },
+  "categoryArchiveTitle": "Архив на категориите",
+  "@categoryArchiveTitle": {
+    "description": "Title of the separate screen for archived categories."
+  },
+  "categoryArchiveCount": "Архив ({count})",
+  "@categoryArchiveCount": {
+    "description": "Always-visible action in the category screen app bar opening the archive, with the total count of archived categories of all types.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Total number of archived income and expense categories"
+      }
+    }
+  },
+  "categoryArchiveDescription": "Тези категории са скрити при добавяне на операции, но остават в историята и отчетите",
+  "@categoryArchiveDescription": {
+    "description": "Explains that archived categories are hidden from new transaction forms while historical entries and reports remain available."
+  },
+  "categoryArchiveEmpty": "Архивът е празен",
+  "@categoryArchiveEmpty": {
+    "description": "Empty state title for the currently selected transaction type in the category archive."
+  },
+  "categoryArchiveEmptyDescription": "Тук ще се появят категориите от този тип, които архивирате",
+  "@categoryArchiveEmptyDescription": {
+    "description": "Explains where archived categories of the selected transaction type will appear."
+  },
+  "categoryListEmptyDescription": "Добавете категория с «+» или върнете някоя от архива",
+  "@categoryListEmptyDescription": {
+    "description": "Suggests adding a category with the plus button or restoring a category from the archive when the active list is empty."
+  },
+  "categoryArchivedResult": "Категорията е преместена в архива",
+  "@categoryArchivedResult": {
+    "description": "Confirmation after a category has successfully been moved to the archive."
+  },
+  "categoryRestoredResult": "Категорията е върната в списъка",
+  "@categoryRestoredResult": {
+    "description": "Confirmation after an archived category has successfully been restored to the active list."
+  },
+  "premiumUnlimitedCategoriesTitle": "Свои категории без ограничения",
+  "@premiumUnlimitedCategoriesTitle": {
+    "description": "Premium benefit title stating that custom categories are unlimited."
+  },
+  "premiumUnlimitedCategoriesDescription": "Създавайте колкото категории за разходи и приходи ви трябват",
+  "@premiumUnlimitedCategoriesDescription": {
+    "description": "Premium benefit explaining that users can create as many expense and income categories as needed."
+  },
+  "freeCustomCategoryLimitTitle": "{limit, plural, one{До {limit} персонализирана категория} other{До {limit} персонализирани категории}}",
+  "@freeCustomCategoryLimitTitle": {
+    "description": "Prominent title showing how many personalized categories are available in the basic version; used in category management and creation.",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryUsage": "Използвани: {used} от {limit}",
+  "@customCategoryUsage": {
+    "description": "Number of currently active custom categories used across both expense and income types, compared with the free limit.",
+    "placeholders": {
+      "used": {
+        "type": "int",
+        "description": "Current number of active user-created categories of both transaction types"
+      },
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryLimitDescription": "Общ лимит в базовата версия за разходи и приходи; архивираните категории не се броят",
+  "@customCategoryLimitDescription": {
+    "description": "Explains that the basic version shares the active custom category allowance across expenses and income and excludes archived categories."
+  },
+  "expenseAdded": "Разходът е добавен",
+  "@expenseAdded": {
+    "description": "Confirmation that a new expense was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "incomeAdded": "Приходът е добавен",
+  "@incomeAdded": {
+    "description": "Confirmation that a new income was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "keepTransaction": "Остави",
+  "@keepTransaction": {
+    "description": "Non-destructive action that cancels transaction deletion and keeps the transaction and current editor draft unchanged."
+  },
+  "categoryAdded": "Категорията е добавена",
+  "@categoryAdded": {
+    "description": "Confirmation shown after a new category has been saved successfully and the category editor has fully closed."
+  },
+  "transactionUpdated": "Операцията е променена",
+  "@transactionUpdated": {
+    "description": "Confirmation shown after successfully saving changes to an existing transaction and fully closing the editor."
+  },
+  "transactionNoteLabel": "Бележка",
+  "@transactionNoteLabel": {
+    "description": "Label for the transaction note row and the separate note editor."
+  },
+  "optionalFieldHint": "Незадължително",
+  "@optionalFieldHint": {
+    "description": "Placeholder for an optional transaction note that has not been entered."
+  },
+  "deleteAmountDigit": "Изтриване на последния символ",
+  "@deleteAmountDigit": {
+    "description": "Accessibility label for the custom amount keypad backspace key, which deletes the final character."
+  },
+  "clearAmount": "Задръжте, за да изчистите сумата",
+  "@clearAmount": {
+    "description": "Tooltip explaining that holding the custom keypad backspace key clears the entire amount."
+  },
+  "transactionDateToday": "Днес, {date}",
+  "@transactionDateToday": {
+    "description": "Transaction date display when the selected date is today, followed by a localized month and day.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "The selected date formatted as a localized month and day, without a year"
+      }
+    }
+  },
+  "noAvailableCategories": "Няма налични категории",
+  "@noAvailableCategories": {
+    "description": "Empty state title when there are no categories available for the selected transaction type."
+  },
+  "manageCategoriesHint": "Добавете категория или възстановете архивирана категория от настройките",
+  "@manageCategoriesHint": {
+    "description": "Explains how to add or restore a category in Settings when no categories are available for transaction entry."
+  },
+  "saveNote": "Запазване на бележката",
+  "@saveNote": {
+    "description": "Tooltip for saving the edited note back to the transaction draft without saving the transaction itself."
+  },
+  "welcomeHeadline": "Вижте къде\nотиват парите ви",
+  "@welcomeHeadline": {
+    "description": "Main welcome headline expressing that Cashify helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts."
+  },
+  "welcomeDescription": "Приходи, разходи и баланс на едно място",
+  "@welcomeDescription": {
+    "description": "Short welcome description listing income, expenses and remaining balance in one place."
+  },
+  "welcomePrivacy": "Записите се съхраняват на устройството",
+  "@welcomePrivacy": {
+    "description": "Concise reassurance that financial transaction records are stored on the device; this does not claim that analytics or diagnostics stay on the device."
+  },
+  "addTransactionNote": "Добавяне на бележка",
+  "@addTransactionNote": {
+    "description": "Action label in the compact transaction date and note bar when no note has been entered."
+  },
+  "transactionActions": "Действия с операцията",
+  "@transactionActions": {
+    "description": "Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action."
+  }
+}

@@ -14,12 +14,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../shared/presentation/language_selection_screen.dart';
 import '../../../shared/ui_kit/catalog_screen.dart';
+import '../../../shared/ui_kit/preference_badge.dart';
+import '../../../shared/ui_kit/preference_field.dart';
 import '../../../shared/ui_kit/settings_tile.dart';
 import '../../ledger/domain/backup_repository.dart';
 import '../../ledger/presentation/categories_screen.dart';
 import '../../ledger/presentation/currency_screen.dart';
-import 'language_preference_dialog.dart';
 import 'settings_bloc/settings_bloc.dart';
 import 'settings_premium_card.dart';
 import 'theme_preference_dialog.dart';
@@ -49,6 +51,8 @@ class _SettingsContent extends StatefulWidget {
 }
 
 class _SettingsViewState extends State<_SettingsContent> {
+  bool _preferenceRouteOpen = false;
+
   SettingsBloc get bloc => context.read<SettingsBloc>();
 
   bool get busy => bloc.state.busy;
@@ -92,43 +96,44 @@ class _SettingsViewState extends State<_SettingsContent> {
                 onTap: () => showPremium(context),
               ),
               _SettingsSectionTitle(context.l10n.preferences),
-              AppSettingsGroup(
-                items: [
-                  _settingsItem(
-                    Icons.translate,
-                    context.l10n.language,
-                    ledger.settings.language.nativeName,
-                    () => _language(context),
-                  ),
-                  _settingsItem(
-                    Icons.brightness_6_outlined,
-                    context.l10n.appearance,
-                    ledger.settings.theme.label(context.l10n),
-                    () => _theme(context),
-                  ),
-                  _settingsItem(
-                    Icons.payments_outlined,
-                    context.l10n.currency,
-                    ledger.settings.currency.code,
-                    () => Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (_) => CurrencyScreen(ledger: ledger),
+              AppPreferenceField(
+                label: context.l10n.language,
+                value: ledger.settings.language.label(context.l10n),
+                leading: AppLanguageBadge(language: ledger.settings.language),
+                onTap: busy ? null : () => _language(context),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              AppPreferenceField(
+                label: context.l10n.currency,
+                value:
+                    '${ledger.settings.currency.code}  ${ledger.settings.currency.symbol}',
+                leading: AppCurrencyBadge(currency: ledger.settings.currency),
+                onTap: busy ? null : () => _currency(context),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              AppPreferenceField(
+                label: context.l10n.appearance,
+                value: ledger.settings.theme.label(context.l10n),
+                leading: AppPreferenceIconBadge(
+                  icon: ledger.settings.theme.icon,
+                ),
+                onTap: busy ? null : () => _theme(context),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              AppPreferenceField(
+                label: context.l10n.categories,
+                value: context.l10n.personalizeYourTracker,
+                leading: const AppPreferenceIconBadge(
+                  icon: Icons.category_outlined,
+                ),
+                onTap: busy
+                    ? null
+                    : () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const CategoriesScreen(),
+                        ),
                       ),
-                    ),
-                  ),
-                  _settingsItem(
-                    Icons.category_outlined,
-                    context.l10n.categories,
-                    context.l10n.personalizeYourTracker,
-                    () => Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (_) => const CategoriesScreen(),
-                      ),
-                    ),
-                  ),
-                ],
               ),
               _SettingsSectionTitle(context.l10n.yourData),
               AppSettingsGroup(
@@ -246,13 +251,37 @@ class _SettingsViewState extends State<_SettingsContent> {
   );
 
   Future<void> _language(BuildContext context) async {
-    final selected = bloc.state.ledger.settings.language;
-    final value = await showDialog<AppLanguage>(
-      context: context,
-      builder: (context) => LanguagePreferenceDialog(selected: selected),
-    );
-    if (value != null && mounted) {
-      bloc.add(SettingsLanguageSelected(value));
+    if (busy || _preferenceRouteOpen) {
+      return;
+    }
+    _preferenceRouteOpen = true;
+    try {
+      final selected = bloc.state.ledger.settings.language;
+      final value = await Navigator.of(context).push<AppLanguage>(
+        MaterialPageRoute<AppLanguage>(
+          builder: (_) => LanguageSelectionScreen(selected: selected),
+        ),
+      );
+      if (mounted && value != null && value != selected && !busy) {
+        bloc.add(SettingsLanguageSelected(value));
+      }
+    } finally {
+      _preferenceRouteOpen = false;
+    }
+  }
+
+  Future<void> _currency(BuildContext context) async {
+    if (busy || _preferenceRouteOpen) {
+      return;
+    }
+    _preferenceRouteOpen = true;
+    try {
+      final ledger = bloc.state.ledger;
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(builder: (_) => CurrencyScreen(ledger: ledger)),
+      );
+    } finally {
+      _preferenceRouteOpen = false;
     }
   }
 

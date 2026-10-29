@@ -1,0 +1,1473 @@
+{
+  "@@locale": "el",
+  "developmentAccessIsActive": "Η πρόσβαση ανάπτυξης είναι ενεργή",
+  "@developmentAccessIsActive": {
+    "description": "Premium card status when debug-only Premium access is enabled."
+  },
+  "moreInsightIntoYourEveryday": "Αναλυτικά στοιχεία και εφαρμογή χωρίς διαφημίσεις",
+  "@moreInsightIntoYourEveryday": {
+    "description": "Premium settings card summary highlighting detailed analytics and an ad-free application."
+  },
+  "preferences": "Προτιμήσεις",
+  "@preferences": {
+    "description": "Settings section heading for language, appearance, currency and categories."
+  },
+  "language": "Γλώσσα",
+  "@language": {
+    "description": "Settings row or form label for the interface language."
+  },
+  "appearance": "Εμφάνιση",
+  "@appearance": {
+    "description": "Settings label: Appearance."
+  },
+  "light": "Φωτεινό",
+  "@light": {
+    "description": "Label of the light appearance preference."
+  },
+  "dark": "Σκούρο",
+  "@dark": {
+    "description": "Label of the dark appearance preference."
+  },
+  "system": "Συστήματος",
+  "@system": {
+    "description": "Appearance preference that follows the device theme."
+  },
+  "currency": "Νόμισμα",
+  "@currency": {
+    "description": "Settings row label for the single accounting currency."
+  },
+  "categories": "Κατηγορίες",
+  "@categories": {
+    "description": "Title of the screen for managing transaction categories."
+  },
+  "personalizeYourTracker": "Εξατομικεύστε τον ιχνηλάτη",
+  "@personalizeYourTracker": {
+    "description": "Supporting text for the category management row in settings."
+  },
+  "yourData": "Τα δεδομένα σας",
+  "@yourData": {
+    "description": "Settings section heading for backup and restore actions."
+  },
+  "saveBackup": "Αποθήκευση αντιγράφου ασφαλείας",
+  "@saveBackup": {
+    "description": "Settings label: Save backup."
+  },
+  "keepACopyOutsideTheDatabase": "Κρατήστε ένα αντίγραφο εκτός της βάσης δεδομένων",
+  "@keepACopyOutsideTheDatabase": {
+    "description": "Supporting text for the save-backup settings action."
+  },
+  "restoreBackup": "Επαναφορά αντιγράφου ασφαλείας",
+  "@restoreBackup": {
+    "description": "Settings label: Restore backup."
+  },
+  "replaceDataFromACashifyFile": "Αντικαταστήστε τα δεδομένα από ένα αρχείο Cashify",
+  "@replaceDataFromACashifyFile": {
+    "description": "Supporting text for the restore-backup settings action."
+  },
+  "onIphoneSavedBackupsAreInFiles": "Στο iPhone, τα αποθηκευμένα αντίγραφα ασφαλείας βρίσκονται στα Αρχεία → Στο iPhone μου → Cashify. Αντιγράψτε τα αλλού πριν διαγράψετε την εφαρμογή. Στο Android, επιλέξτε έναν προορισμό κατά την αποθήκευση του",
+  "@onIphoneSavedBackupsAreInFiles": {
+    "description": "Explains where platform backup files are saved and that iPhone backups should be copied elsewhere before uninstalling."
+  },
+  "subscription": "Συνδρομή",
+  "@subscription": {
+    "description": "Settings section heading for Premium and purchase management."
+  },
+  "demoModeNoCharges": "Λειτουργία επίδειξης · Χωρίς χρεώσεις",
+  "@demoModeNoCharges": {
+    "description": "Short subscription status emphasizing demo mode and the absence of charges."
+  },
+  "restorePurchases": "Επαναφορά αγορών",
+  "@restorePurchases": {
+    "description": "Settings label: Restore purchases."
+  },
+  "availableAfterStoreSetup": "Διαθέσιμο μετά την εγκατάσταση του καταστήματος",
+  "@availableAfterStoreSetup": {
+    "description": "Supporting text explaining that purchase restoration needs store integration."
+  },
+  "demoModeRealPurchasesAreNotConnected": "Λειτουργία επίδειξης: οι πραγματικές αγορές δεν συνδέονται",
+  "@demoModeRealPurchasesAreNotConnected": {
+    "description": "Explains that actual store purchases are not connected in this demo."
+  },
+  "manageSubscription": "Διαχείριση συνδρομής",
+  "@manageSubscription": {
+    "description": "Settings label: Manage subscription."
+  },
+  "noActiveStoreSubscription": "Δεν υπάρχει ενεργή συνδρομή καταστήματος",
+  "@noActiveStoreSubscription": {
+    "description": "Supporting text when no actual store subscription exists."
+  },
+  "thereIsNoStoreSubscriptionToManage": "Δεν υπάρχει συνδρομή καταστήματος για διαχείριση σε λειτουργία επίδειξης",
+  "@thereIsNoStoreSubscriptionToManage": {
+    "description": "Feedback when subscription management is selected in demo mode."
+  },
+  "developmentTools": "Εργαλεία ανάπτυξης",
+  "@developmentTools": {
+    "description": "Heading for controls visible only in debug builds."
+  },
+  "testPremiumAccess": "Δοκιμή Premium πρόσβαση",
+  "@testPremiumAccess": {
+    "description": "Settings label: Test Premium access."
+  },
+  "onlyVisibleInDebugBuildsDoesNot": "Ορατό μόνο σε εκδόσεις εντοπισμού σφαλμάτων. Δεν προσομοιώνει πραγματική αγορά και δεν περιλαμβάνεται στα αντίγραφα ασφαλείας",
+  "@onlyVisibleInDebugBuildsDoesNot": {
+    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  },
+  "free": "Δωρεάν",
+  "@free": {
+    "description": "Label for the free access tier in development controls."
+  },
+  "premiumActive": "Premium ενεργό",
+  "@premiumActive": {
+    "description": "Settings label: Premium active."
+  },
+  "premiumExpired": "Premium έληξε",
+  "@premiumExpired": {
+    "description": "Settings label: Premium expired."
+  },
+  "madeForAMoreMindfulEverydayV1": "Φτιαγμένο για μια πιο προσεκτική καθημερινότητα · v1.0.0",
+  "@madeForAMoreMindfulEverydayV1": {
+    "description": "Brand footer and app version text at the end of settings."
+  },
+  "backupSaved": "Το αντίγραφο ασφαλείας αποθηκεύτηκε",
+  "@backupSaved": {
+    "description": "Settings label: Backup saved."
+  },
+  "savingCancelled": "Η αποθήκευση ακυρώθηκε",
+  "@savingCancelled": {
+    "description": "Settings label: Saving cancelled."
+  },
+  "replaceYourData": "Αντικατάσταση των δεδομένων σας;",
+  "@replaceYourData": {
+    "description": "Settings label: Replace your data."
+  },
+  "theBackupWillReplaceAllTransactionsCategories": "Το αντίγραφο ασφαλείας θα αντικαταστήσει όλες τις συναλλαγές, τις κατηγορίες, τους προϋπολογισμούς και τις ρυθμίσεις. Να αποθηκεύσετε πρώτα τα τρέχοντα δεδομένα σας;",
+  "@theBackupWillReplaceAllTransactionsCategories": {
+    "description": "Restore confirmation explaining data replacement and offering to save current data first."
+  },
+  "cancel": "Ακύρωση",
+  "@cancel": {
+    "description": "Action to close a dialog without applying changes."
+  },
+  "replaceWithoutSaving": "Αντικατάσταση χωρίς αποθήκευση",
+  "@replaceWithoutSaving": {
+    "description": "Settings label: Replace without saving."
+  },
+  "saveAndRestore": "Αποθήκευση και επαναφορά",
+  "@saveAndRestore": {
+    "description": "Settings label: Save and restore."
+  },
+  "backupRestored": "Αποκαταστάθηκε το αντίγραφο ασφαλείας",
+  "@backupRestored": {
+    "description": "Settings label: Backup restored."
+  },
+  "newCategory": "Νέα κατηγορία",
+  "@newCategory": {
+    "description": "Category editor label: New category."
+  },
+  "expenses": "Έξοδα",
+  "@expenses": {
+    "description": "Label for expense totals and the expense-only filter."
+  },
+  "income": "Έσοδα",
+  "@income": {
+    "description": "Label for income totals, transactions and category type."
+  },
+  "freeIncludes3ActiveCustomCategoriesArchived": "Το Free περιλαμβάνει 3 ενεργές προσαρμοσμένες κατηγορίες. Οι αρχειοθετημένες κατηγορίες παραμένουν στις αναφορές σας",
+  "@freeIncludes3ActiveCustomCategoriesArchived": {
+    "description": "Explains the free limit of three active custom categories and retention of archived history."
+  },
+  "archived": "Αρχειοθετήθηκε",
+  "@archived": {
+    "description": "Heading or status label for an archived category that remains in history."
+  },
+  "builtIn": "Ενσωματωμένο",
+  "@builtIn": {
+    "description": "Category status label for a predefined category."
+  },
+  "custom": "Προσαρμοσμένη",
+  "@custom": {
+    "description": "Category status label for a user-created category."
+  },
+  "restoreCategory": "Επαναφορά κατηγορίας",
+  "@restoreCategory": {
+    "description": "Category editor label: Restore category."
+  },
+  "archiveCategory": "Αρχειοθέτηση κατηγορίας",
+  "@archiveCategory": {
+    "description": "Category editor label: Archive category."
+  },
+  "editCategory": "Επεξεργασία κατηγορίας",
+  "@editCategory": {
+    "description": "Category editor label: Edit category."
+  },
+  "name": "Όνομα",
+  "@name": {
+    "description": "Input label for a custom category name."
+  },
+  "expense": "Δαπάνη",
+  "@expense": {
+    "description": "Label for a single expense transaction or category type."
+  },
+  "icon": "ΕΙΚΟΝΙΔΙΟ",
+  "@icon": {
+    "description": "Section heading above the category icon palette."
+  },
+  "color": "ΧΡΩΜΑ",
+  "@color": {
+    "description": "Section heading above the category color palette."
+  },
+  "color2": "Χρώμα",
+  "@color2": {
+    "description": "Accessible label for a category color."
+  },
+  "enterACategoryName": "Εισαγάγετε ένα όνομα κατηγορίας",
+  "@enterACategoryName": {
+    "description": "Validation error for an empty custom category name."
+  },
+  "saveCategory": "Αποθήκευση κατηγορίας",
+  "@saveCategory": {
+    "description": "Category editor label: Save category."
+  },
+  "changeCurrency": "Αλλαγή νομίσματος",
+  "@changeCurrency": {
+    "description": "Currency conversion label: Change currency."
+  },
+  "oneCurrencyAClearPicture": "Ένα νόμισμα. Μια καθαρή εικόνα",
+  "@oneCurrencyAClearPicture": {
+    "description": "Currency conversion label: One currency. A clear picture."
+  },
+  "allTransactionsAndBudgetsWillBeConverted": "Όλες οι συναλλαγές και οι προϋπολογισμοί θα μετατραπούν χρησιμοποιώντας μία τιμή που παρέχετε. Δεν πρόκειται για μετατροπή ιστορικού ποσοστού",
+  "@allTransactionsAndBudgetsWillBeConverted": {
+    "description": "Explains that all history and budgets use a single manually supplied conversion rate, not historical rates."
+  },
+  "chooseTheCurrencyForYourTransactionsAnd": "Επιλέξτε το νόμισμα για τις συναλλαγές και τις αναφορές σας",
+  "@chooseTheCurrencyForYourTransactionsAnd": {
+    "description": "Explains that one currency applies to all transactions and reports."
+  },
+  "newCurrency": "Νέο νόμισμα",
+  "@newCurrency": {
+    "description": "Currency conversion label: New currency."
+  },
+  "exchangeRate": "Συναλλαγματική ισοτιμία",
+  "@exchangeRate": {
+    "description": "Currency conversion label: Exchange rate."
+  },
+  "previewConversion": "Προεπισκόπηση μετατροπής",
+  "@previewConversion": {
+    "description": "Currency conversion label: Preview conversion."
+  },
+  "saveCurrency": "Αποθήκευση νομίσματος",
+  "@saveCurrency": {
+    "description": "Currency conversion label: Save currency."
+  },
+  "beforeAfter": "Πριν → Μετά το",
+  "@beforeAfter": {
+    "description": "Heading for original and converted money values in the currency preview."
+  },
+  "transactionsBudgets": "Συναλλαγές: {value1} · Προϋπολογισμοί: {value2}",
+  "@transactionsBudgets": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Transaction count, already formatted as a string."
+      },
+      "value2": {
+        "type": "String",
+        "description": "Budget count, already formatted as a string."
+      }
+    },
+    "description": "Currency conversion preview summary with transaction and budget counts."
+  },
+  "budget": "Προϋπολογισμός",
+  "@budget": {
+    "description": "Label for a monthly category spending limit."
+  },
+  "eachAmountIsRoundedToTheNew": "Κάθε ποσό στρογγυλοποιείται στη μικρότερη μονάδα του νέου νομίσματος. Πρέπει να αποθηκευτεί ένα αντίγραφο ασφαλείας πριν από τη μετατροπή",
+  "@eachAmountIsRoundedToTheNew": {
+    "description": "Explains conversion rounding and the requirement to save a backup first."
+  },
+  "saveBackupConvert": "Αποθήκευση αντιγράφων ασφαλείας και μετατροπή",
+  "@saveBackupConvert": {
+    "description": "Currency conversion label: Save backup & convert."
+  },
+  "convertAllYourData": "Μετατροπή όλων των δεδομένων σας;",
+  "@convertAllYourData": {
+    "description": "Currency conversion label: Convert all your data."
+  },
+  "transactionsAndBudgetsWillChangeToUndo": "Οι συναλλαγές και οι προϋπολογισμοί θα αλλάξουν. Για να το αναιρέσετε αργότερα, επαναφέρετε το αντίγραφο ασφαλείας. Απαιτείται αποθήκευση αντιγράφου ασφαλείας",
+  "@transactionsAndBudgetsWillChangeToUndo": {
+    "description": "Confirmation warning that undoing a currency conversion requires restoring its mandatory backup."
+  },
+  "currencyConvertedBackupSaved": "Το νόμισμα μετατράπηκε. Το αντίγραφο ασφαλείας αποθηκεύτηκε",
+  "@currencyConvertedBackupSaved": {
+    "description": "Currency conversion label: Currency converted. Backup saved."
+  },
+  "backupCancelledNothingWasChanged": "Η δημιουργία αντιγράφων ασφαλείας ακυρώθηκε. Δεν άλλαξε τίποτα",
+  "@backupCancelledNothingWasChanged": {
+    "description": "Feedback when cancelling the mandatory backup prevents currency conversion."
+  },
+  "analyticsPremiumTitle": "Δείτε περισσότερα στα χρήματά σας",
+  "@analyticsPremiumTitle": {
+    "description": "Heading of the static Premium analytics introduction shown without paid access."
+  },
+  "analyticsPremiumDescription": "Το Premium ξεκλειδώνει λεπτομερείς αναφορές και μηνιαία σχέδια δαπανών. Να τι θα πάρετε:",
+  "@analyticsPremiumDescription": {
+    "description": "Explains that the following analytics features require Premium, without interactive locked controls."
+  },
+  "analyticsComparisonTitle": "Συγκρίνετε περιόδους",
+  "@analyticsComparisonTitle": {
+    "description": "Feature heading for month and year comparisons in the Premium analytics introduction."
+  },
+  "analyticsComparisonDescription": "Δείτε πώς αλλάζουν τα έσοδα και τα έξοδα ανά μήνα, έτος και κατηγορία",
+  "@analyticsComparisonDescription": {
+    "description": "Brief explanation of the paid period comparison feature."
+  },
+  "analyticsTrendsTitle": "Ετήσιες τάσεις",
+  "@analyticsTrendsTitle": {
+    "description": "Feature heading for the annual chart in the Premium analytics introduction."
+  },
+  "analyticsTrendsDescription": "Εντοπίστε τους μήνες με τις υψηλότερες δαπάνες σας σε ένα ενιαίο γράφημα",
+  "@analyticsTrendsDescription": {
+    "description": "Brief explanation of the paid monthly breakdown chart for a year."
+  },
+  "savedBudgets": "Αποθηκευμένοι προϋπολογισμοί",
+  "@savedBudgets": {
+    "description": "Heading for previously created budgets that remain visible without active Premium."
+  },
+  "savedBudgetsReadOnly": "Οι προϋπολογισμοί σας είναι ακόμα εδώ. Η δημιουργία και η επεξεργασία προϋπολογισμών απαιτεί Premium",
+  "@savedBudgetsReadOnly": {
+    "description": "Explains read-only access to all saved budgets after Premium ends."
+  },
+  "thisPeriodIsStillInProgress": "Αυτή η περίοδος είναι ακόμη σε εξέλιξη",
+  "@thisPeriodIsStillInProgress": {
+    "description": "Notice that the selected current calendar period is incomplete."
+  },
+  "aBiggerPicture": "Μια μεγαλύτερη εικόνα",
+  "@aBiggerPicture": {
+    "description": "Analytics label: A bigger picture."
+  },
+  "compareMonthsAndYearsSpotChangesBy": "Συγκρίνετε μήνες και χρόνια, εντοπίστε τις αλλαγές ανά κατηγορία και εξερευνήστε τις ετήσιες τάσεις σας",
+  "@compareMonthsAndYearsSpotChangesBy": {
+    "description": "Premium comparison description covering periods, categories and yearly trends."
+  },
+  "yearAtAGlance": "Έτος με μια ματιά",
+  "@yearAtAGlance": {
+    "description": "Analytics label: Year at a glance."
+  },
+  "categoryBudgets": "Προϋπολογισμοί κατηγορίας",
+  "@categoryBudgets": {
+    "description": "Analytics label: Category budgets."
+  },
+  "addBudget": "Προσθήκη προϋπολογισμού",
+  "@addBudget": {
+    "description": "Analytics label: Add budget."
+  },
+  "previousMonth": "Προηγούμενος μήνας",
+  "@previousMonth": {
+    "description": "Analytics label: Previous month."
+  },
+  "nextMonth": "Τον επόμενο μήνα",
+  "@nextMonth": {
+    "description": "Analytics label: Next month."
+  },
+  "spendWithAPlan": "Δαπάνες με πρόγραμμα",
+  "@spendWithAPlan": {
+    "description": "Analytics label: Spend with a plan."
+  },
+  "setMonthlyCategoryLimitsSeeWhatS": "Ορίστε μηνιαία όρια κατηγορίας. Δείτε τι απομένει πριν από την επόμενη αγορά",
+  "@setMonthlyCategoryLimitsSeeWhatS": {
+    "description": "Premium budget description about category limits and remaining amounts."
+  },
+  "aPlanStartsHere": "Ένα σχέδιο ξεκινά εδώ",
+  "@aPlanStartsHere": {
+    "description": "Analytics label: A plan starts here."
+  },
+  "chooseACategoryAndAMonthlySpending": "Επιλέξτε μια κατηγορία και ένα μηνιαίο όριο δαπανών",
+  "@chooseACategoryAndAMonthlySpending": {
+    "description": "Empty-budget guidance to choose a category and a monthly limit."
+  },
+  "createBudget": "Δημιουργία προϋπολογισμού",
+  "@createBudget": {
+    "description": "Analytics label: Create budget."
+  },
+  "previousMonthCopiedExistingLimitsWereKept": "Αντιγράφηκε ο προηγούμενος μήνας. Τα υπάρχοντα όρια διατηρήθηκαν",
+  "@previousMonthCopiedExistingLimitsWereKept": {
+    "description": "Feedback after copying previous-month budgets without replacing existing limits."
+  },
+  "copyPreviousMonth": "Αντιγράψτε τον προηγούμενο μήνα",
+  "@copyPreviousMonth": {
+    "description": "Analytics label: Copy previous month."
+  },
+  "illustrationYourReportsUnlockWithPremium": "Εικονογράφηση · Οι αναφορές σας ξεκλειδώνουν με Premium",
+  "@illustrationYourReportsUnlockWithPremium": {
+    "description": "Caption distinguishing an illustrative Premium preview from actual user reports."
+  },
+  "explorePremium": "Εξερευνήστε το Premium",
+  "@explorePremium": {
+    "description": "Analytics label: Explore Premium."
+  },
+  "comparedWithThePreviousPeriod": "Σε σύγκριση με την προηγούμενη περίοδο",
+  "@comparedWithThePreviousPeriod": {
+    "description": "Analytics label: Compared with the previous period."
+  },
+  "byCategory": "ΚΑΤΑ ΚΑΤΗΓΟΡΙΑ",
+  "@byCategory": {
+    "description": "Section heading for the previous-period comparison by expense category."
+  },
+  "noPreviousAmount": "Δεν υπάρχει προηγούμενο ποσό",
+  "@noPreviousAmount": {
+    "description": "Explanation shown when a percentage change cannot be calculated because the previous amount is zero."
+  },
+  "overBudgetBy": "Υπέρβαση κατά {value1}",
+  "@overBudgetBy": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Excess amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted monetary excess above its limit."
+  },
+  "left": "Απομένουν {value1}",
+  "@left": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Remaining amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted remaining monetary amount."
+  },
+  "monthlyBudget": "Μηνιαίος προϋπολογισμός",
+  "@monthlyBudget": {
+    "description": "Budget editor label: Monthly budget."
+  },
+  "category": "Κατηγορία",
+  "@category": {
+    "description": "Label or title for choosing a transaction category."
+  },
+  "spendingLimit": "Όριο δαπανών",
+  "@spendingLimit": {
+    "description": "Amount input label for a monthly category budget."
+  },
+  "saveBudget": "Εξοικονόμηση προϋπολογισμού",
+  "@saveBudget": {
+    "description": "Budget editor label: Save budget."
+  },
+  "deleteBudget": "Διαγραφή προϋπολογισμού",
+  "@deleteBudget": {
+    "description": "Budget editor label: Delete budget."
+  },
+  "overview": "Σύνοψη",
+  "@overview": {
+    "description": "Bottom navigation label for the financial overview."
+  },
+  "transactions": "Συναλλαγές",
+  "@transactions": {
+    "description": "Heading of the transaction history page."
+  },
+  "insights": "Ανάλυση",
+  "@insights": {
+    "description": "Bottom navigation label and heading for financial analytics."
+  },
+  "settings": "Ρυθμίσεις",
+  "@settings": {
+    "description": "Bottom navigation label and heading for app settings."
+  },
+  "storedOnYourDevice": "Αποθηκευμένο στη συσκευή σας",
+  "@storedOnYourDevice": {
+    "description": "Tracker navigation and reports label: Stored on your device."
+  },
+  "makeRoomForWhatMatters": "Κάντε χώρο για ό,τι έχει σημασία",
+  "@makeRoomForWhatMatters": {
+    "description": "Short introductory subtitle on the overview page."
+  },
+  "everyLittleDetailInOnePlace": "Κάθε μικρή λεπτομέρεια, σε ένα μέρος",
+  "@everyLittleDetailInOnePlace": {
+    "description": "Introductory subtitle on the transaction history page."
+  },
+  "understandYourMoneyALittleBetter": "Κατανοήστε τα χρήματά σας λίγο καλύτερα",
+  "@understandYourMoneyALittleBetter": {
+    "description": "Introductory subtitle on the analytics page."
+  },
+  "yourMoneyYourPreferences": "Τα χρήματά σας. Οι προτιμήσεις σας",
+  "@yourMoneyYourPreferences": {
+    "description": "Introductory subtitle on the settings page."
+  },
+  "recentTransactions": "Πρόσφατες συναλλαγές",
+  "@recentTransactions": {
+    "description": "Tracker navigation and reports label: Recent transactions."
+  },
+  "seeAll": "Δείτε όλα τα",
+  "@seeAll": {
+    "description": "Tracker navigation and reports label: See all."
+  },
+  "aFreshStart": "Μια νέα αρχή",
+  "@aFreshStart": {
+    "description": "Tracker navigation and reports label: A fresh start."
+  },
+  "addYourFirstExpenseOrIncomeTo": "Προσθέστε τα πρώτα σας έξοδα ή έσοδα για να δείτε τα χρήματά σας με μια ματιά",
+  "@addYourFirstExpenseOrIncomeTo": {
+    "description": "Empty-overview guidance to record the first transaction."
+  },
+  "addTransaction": "Προσθήκη συναλλαγής",
+  "@addTransaction": {
+    "description": "Tracker navigation and reports label: Add transaction."
+  },
+  "addExpense": "Προσθήκη εξόδων",
+  "@addExpense": {
+    "description": "Tracker navigation and reports label: Add expense."
+  },
+  "history": "Ιστορικό",
+  "@history": {
+    "description": "Bottom navigation label for transaction history."
+  },
+  "searchNotes": "Σημειώσεις αναζήτησης",
+  "@searchNotes": {
+    "description": "Tracker navigation and reports label: Search notes."
+  },
+  "all": "Όλα",
+  "@all": {
+    "description": "History type filter that includes both income and expenses."
+  },
+  "allCategories": "Όλες οι κατηγορίες",
+  "@allCategories": {
+    "description": "Tracker navigation and reports label: All categories."
+  },
+  "applyFilters": "Εφαρμόστε",
+  "@applyFilters": {
+    "description": "Button that applies the draft category multiselection and closes the history filter sheet."
+  },
+  "selectedCategoriesCount": "{count, plural, one{Επιλέχθηκε {count} κατηγορία} other{Επιλέχθηκαν {count} κατηγορίες}}",
+  "@selectedCategoriesCount": {
+    "description": "Number of categories selected in the history filter button and category sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of explicitly selected categories."
+      }
+    }
+  },
+  "clearCategory": "Εκκαθάριση κατηγοριών",
+  "@clearCategory": {
+    "description": "Action to clear all selected history categories while keeping the other filters."
+  },
+  "nothingHereYet": "Τίποτα εδώ ακόμα",
+  "@nothingHereYet": {
+    "description": "Tracker navigation and reports label: Nothing here yet."
+  },
+  "tryAnotherPeriodOrFilterOrAdd": "Δοκιμάστε άλλη περίοδο ή φίλτρο ή προσθέστε μια συναλλαγή",
+  "@tryAnotherPeriodOrFilterOrAdd": {
+    "description": "Empty-history guidance to adjust filters or period, or add a transaction."
+  },
+  "month": "Μήνας",
+  "@month": {
+    "description": "Period selector option for a calendar month."
+  },
+  "year": "Έτος",
+  "@year": {
+    "description": "Period selector option for a calendar year."
+  },
+  "previousPeriod": "Προηγούμενη περίοδος",
+  "@previousPeriod": {
+    "description": "Tracker navigation and reports label: Previous period."
+  },
+  "chooseAYear": "Επιλέξτε ένα χρόνο",
+  "@chooseAYear": {
+    "description": "Tracker navigation and reports label: Choose a year."
+  },
+  "nextPeriod": "Επόμενη περίοδος",
+  "@nextPeriod": {
+    "description": "Tracker navigation and reports label: Next period."
+  },
+  "currentPeriod": "Τρέχουσα περίοδος",
+  "@currentPeriod": {
+    "description": "Tracker navigation and reports label: Current period."
+  },
+  "remainingThisPeriod": "Υπόλοιπο περιόδου",
+  "@remainingThisPeriod": {
+    "description": "Income minus expenses for the selected period; this is not a bank balance."
+  },
+  "whereItAllGoes": "Κατανομή εξόδων",
+  "@whereItAllGoes": {
+    "description": "Heading of the chart showing expenses by category."
+  },
+  "totalSpent": "ΣΥΝΟΛΙΚΑ ΕΞΟΔΑ",
+  "@totalSpent": {
+    "description": "Caption for the total expense amount inside the spending donut chart."
+  },
+  "categories2": "Κατηγορίες {value1}",
+  "@categories2": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Category count, already formatted as a string."
+      }
+    },
+    "description": "Legacy chart caption containing a preformatted category count."
+  },
+  "yourFirstExpenseWillBringThisChart": "Η πρώτη σας δαπάνη θα ζωντανέψει αυτό το γράφημα",
+  "@yourFirstExpenseWillBringThisChart": {
+    "description": "Empty-chart guidance that an expense is required to display category spending."
+  },
+  "newTransaction": "Νέα συναλλαγή",
+  "@newTransaction": {
+    "description": "Transaction editor label: New transaction."
+  },
+  "editTransaction": "Επεξεργασία συναλλαγής",
+  "@editTransaction": {
+    "description": "Transaction editor label: Edit transaction."
+  },
+  "amount": "Ποσό",
+  "@amount": {
+    "description": "Input label for the transaction amount in the accounting currency."
+  },
+  "category2": "ΚΑΤΗΓΟΡΙΑ",
+  "@category2": {
+    "description": "Compact section heading above the category picker in the transaction form."
+  },
+  "date": "Ημερομηνία",
+  "@date": {
+    "description": "Input label for the calendar date of a transaction."
+  },
+  "noteOptional": "Σημείωση (προαιρετικό)",
+  "@noteOptional": {
+    "description": "Label for the optional transaction comment."
+  },
+  "saveTransaction": "Αποθήκευση συναλλαγής",
+  "@saveTransaction": {
+    "description": "Transaction editor label: Save transaction."
+  },
+  "deleteTransaction": "Διαγραφή συναλλαγής",
+  "deleteAction": "Διαγραφή",
+  "@deleteAction": {
+    "description": "Short neutral action label in a transaction deletion confirmation dialog."
+  },
+  "@deleteTransaction": {
+    "description": "Transaction editor label: Delete transaction."
+  },
+  "deleteTransactionConfirmation": "Η συναλλαγή θα αφαιρεθεί από το ιστορικό και τα σύνολα της περιόδου θα υπολογιστούν ξανά",
+  "@deleteTransactionConfirmation": {
+    "description": "Explains that deleting a transaction removes it from history and recalculates the totals for the period."
+  },
+  "chooseACategory": "Επιλέξτε μια κατηγορία",
+  "@chooseACategory": {
+    "description": "Validation hint requiring a category selection."
+  },
+  "transactionDeleted": "Η συναλλαγή διαγράφηκε",
+  "@transactionDeleted": {
+    "description": "Transaction editor label: Transaction deleted."
+  },
+  "undo": "Αναίρεση",
+  "@undo": {
+    "description": "Snackbar action that restores a deleted transaction."
+  },
+  "close": "Κλείσιμο",
+  "@close": {
+    "description": "Tooltip and accessibility label for closing a screen or panel."
+  },
+  "makeSpaceForEveryPartOfYour": "Κάντε χώρο για κάθε μέρος της ζωής σας",
+  "@makeSpaceForEveryPartOfYour": {
+    "description": "Premium offer subtitle when opened for additional custom categories."
+  },
+  "seeHowYourHabitsChangeOverTime": "Δείτε πώς αλλάζουν οι συνήθειές σας με την πάροδο του χρόνου",
+  "@seeHowYourHabitsChangeOverTime": {
+    "description": "Premium offer subtitle when opened for period comparisons."
+  },
+  "giveEveryCategoryALittleDirection": "Δώστε σε κάθε κατηγορία μια μικρή κατεύθυνση",
+  "@giveEveryCategoryALittleDirection": {
+    "description": "Premium offer subtitle when opened for category budgets."
+  },
+  "moreClarityMorePossibilities": "Περισσότερη ευκρίνεια. Περισσότερες δυνατότητες",
+  "@moreClarityMorePossibilities": {
+    "description": "Default Premium offer subtitle when no specific paid feature prompted it."
+  },
+  "unlimitedCustomCategories": "Απεριόριστες προσαρμοσμένες κατηγορίες",
+  "@unlimitedCustomCategories": {
+    "description": "Premium offer label: Unlimited custom categories."
+  },
+  "periodComparisonsYearlyTrends": "Συγκρίσεις περιόδων & ετήσιες τάσεις",
+  "@periodComparisonsYearlyTrends": {
+    "description": "Premium offer label: Period comparisons & yearly trends."
+  },
+  "monthlyCategoryBudgets": "Μηνιαίοι προϋπολογισμοί κατηγορίας",
+  "@monthlyCategoryBudgets": {
+    "description": "Premium offer label: Monthly category budgets."
+  },
+  "yearly": "Ετήσιο",
+  "@yearly": {
+    "description": "Label of the annual subscription plan."
+  },
+  "monthly": "Μηνιαίο",
+  "@monthly": {
+    "description": "Label of the monthly subscription plan."
+  },
+  "demo": "Επίδειξη",
+  "@demo": {
+    "description": "Badge identifying a demonstration subscription plan."
+  },
+  "demoModeNoChargesStorePurchasesAre": "DEMO MODE · Χωρίς χρεώσεις\nΟι αγορές στο κατάστημα δεν είναι συνδεδεμένες. Οι τιμές θα εμφανιστούν μετά τη ρύθμιση του καταστήματος",
+  "@demoModeNoChargesStorePurchasesAre": {
+    "description": "Prominent paywall notice that billing is a demo and store prices are not configured."
+  },
+  "demoOnlyNoPaymentWasMadeAnd": "Μόνο επίδειξη. Δεν έγινε πληρωμή και δεν ενεργοποιήθηκε καμία συνδρομή",
+  "@demoOnlyNoPaymentWasMadeAnd": {
+    "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
+  },
+  "previewSubscription": "Προεπισκόπηση συνδρομής",
+  "@previewSubscription": {
+    "description": "Premium offer label: Preview subscription."
+  },
+  "demoModeStoreRestorationIsNotConnected": "Λειτουργία επίδειξης: η επαναφορά καταστήματος δεν είναι συνδεδεμένη",
+  "@demoModeStoreRestorationIsNotConnected": {
+    "description": "Demo restoration feedback explaining that store restoration is not connected."
+  },
+  "noTrialPeriodRealSubscriptionManagementWill": "Χωρίς δοκιμαστική περίοδο. Η πραγματική διαχείριση συνδρομών θα είναι διαθέσιμη όταν συνδεθούν οι πληρωμές καταστήματος",
+  "@noTrialPeriodRealSubscriptionManagementWill": {
+    "description": "Paywall footer explaining the absence of a trial and future store subscription management."
+  },
+  "yourCurrency": "Το νόμισμά σας",
+  "@yourCurrency": {
+    "description": "Onboarding label: Your currency."
+  },
+  "letSGetStarted": "Ας ξεκινήσουμε",
+  "@letSGetStarted": {
+    "description": "Onboarding label: Let’s get started."
+  },
+  "noRegistrationRequired": "Χωρίς εγγραφή",
+  "@noRegistrationRequired": {
+    "description": "Onboarding footer stating that registration is not required, without promising an ad-free app."
+  },
+  "appName": "Cashify",
+  "@appName": {
+    "description": "Application brand name. Keep Cashify unchanged in every locale."
+  },
+  "continueFree": "Συνεχίστε δωρεάν",
+  "@continueFree": {
+    "description": "Action to dismiss the Premium offer immediately and continue using free features."
+  },
+  "categoryRequired": "Επιλέξτε μια κατηγορία",
+  "@categoryRequired": {
+    "description": "Validation error requiring a category selection."
+  },
+  "errorAmount": "Εισαγάγετε ένα ποσό",
+  "@errorAmount": {
+    "description": "Validation error for a non-positive or unsupported transaction amount."
+  },
+  "errorPrecision": "Χρησιμοποιήστε τον αριθμό των δεκαδικών ψηφίων που υποστηρίζονται από αυτό το νόμισμα",
+  "@errorPrecision": {
+    "description": "Validation error when a value has more fractional digits than the currency supports."
+  },
+  "errorRate": "Εισαγάγετε μια θετική συναλλαγματική ισοτιμία (έως 12 δεκαδικά ψηφία)",
+  "@errorRate": {
+    "description": "Validation error for a non-positive or excessively precise manual exchange rate."
+  },
+  "errorBackup": "Αυτό το αντίγραφο ασφαλείας είναι κατεστραμμένο ή χρησιμοποιεί μη υποστηριζόμενη μορφή",
+  "@errorBackup": {
+    "description": "Error shown when a backup is corrupt or uses an unsupported format."
+  },
+  "errorStaleConversion": "Τα δεδομένα σας άλλαξαν. Παρακαλούμε δείτε ξανά τη μετατροπή",
+  "@errorStaleConversion": {
+    "description": "Error when data changed after previewing a currency conversion; the preview must be refreshed."
+  },
+  "errorConversion": "Ελέγξτε τα δεδομένα σας. Τα ποσά που έχουν μετατραπεί πρέπει να παραμένουν πάνω από το μηδέν και εντός του εύρους",
+  "@errorConversion": {
+    "description": "Validation error when conversion yields zero or an out-of-range amount."
+  },
+  "errorGeneric": "Δεν ήταν δυνατή η ολοκλήρωση αυτής της ενέργειας. Τα αποθηκευμένα δεδομένα σας είναι ασφαλή. Δοκιμάστε ξανά",
+  "@errorGeneric": {
+    "description": "General operation failure message reassuring that saved data remains safe."
+  },
+  "errorUndo": "Δεν είναι δυνατή η αναίρεση μετά την αλλαγή νομίσματος. Επαναφέρετε ένα αντίγραφο ασφαλείας εάν χρειάζεται",
+  "@errorUndo": {
+    "description": "Error when a deleted transaction cannot be restored after a currency change."
+  },
+  "uiKit": "κιτ διεπαφής χρήστη",
+  "@uiKit": {
+    "description": "Shared components label: UI kit."
+  },
+  "uiKitDescription": "Κοινόχρηστα εξαρτήματα και διακριτικά σχεδίασης",
+  "@uiKitDescription": {
+    "description": "Description of the shared component and design-token catalog."
+  },
+  "primaryAction": "Κύρια δράση",
+  "@primaryAction": {
+    "description": "Shared components label: Primary action."
+  },
+  "secondaryAction": "Δευτερεύουσα δράση",
+  "@secondaryAction": {
+    "description": "Shared components label: Secondary action."
+  },
+  "inputExample": "Παράδειγμα εισόδου",
+  "@inputExample": {
+    "description": "Shared components label: Example input."
+  },
+  "loadingData": "Άνοιγμα του ιχνηλάτη σας…",
+  "@loadingData": {
+    "description": "Accessible loading text while the local tracker is initialized."
+  },
+  "noActiveCategories": "Επαναφέρετε μια κατηγορία στις Ρυθμίσεις για να προσθέσετε μια συναλλαγή",
+  "@noActiveCategories": {
+    "description": "Guidance to restore an archived category before recording a transaction."
+  },
+  "iconColor": "Χρώμα {number}",
+  "@iconColor": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "One-based index of the color in the category palette."
+      }
+    },
+    "description": "Accessibility label identifying a color swatch by its one-based palette number."
+  },
+  "demoPurchaseResult": "Μόνο επίδειξη. Δεν έγινε πληρωμή και δεν ενεργοποιήθηκε καμία συνδρομή",
+  "@demoPurchaseResult": {
+    "description": "Demo purchase feedback; no payment is made and Premium is not activated."
+  },
+  "demoRestoreResult": "Λειτουργία επίδειξης: η επαναφορά καταστήματος δεν είναι συνδεδεμένη",
+  "@demoRestoreResult": {
+    "description": "Demo restore feedback indicating that real store restoration is unavailable."
+  },
+  "backupSavedResult": "Το αντίγραφο ασφαλείας αποθηκεύτηκε",
+  "@backupSavedResult": {
+    "description": "Action feedback label: Backup saved."
+  },
+  "backupCancelledResult": "Η αποθήκευση ακυρώθηκε",
+  "@backupCancelledResult": {
+    "description": "Feedback that saving a backup was cancelled."
+  },
+  "backupRestoredResult": "Αποκαταστάθηκε το αντίγραφο ασφαλείας",
+  "@backupRestoredResult": {
+    "description": "Action feedback label: Backup restored."
+  },
+  "conversionSavedResult": "Το νόμισμα μετατράπηκε. Το αντίγραφο ασφαλείας αποθηκεύτηκε",
+  "@conversionSavedResult": {
+    "description": "Action feedback label: Currency converted. Backup saved."
+  },
+  "conversionCancelledResult": "Η δημιουργία αντιγράφων ασφαλείας ακυρώθηκε. Δεν άλλαξε τίποτα",
+  "@conversionCancelledResult": {
+    "description": "Feedback that currency conversion did not change data because the mandatory backup was cancelled."
+  },
+  "copiedBudgetsResult": "Αντιγράφηκε ο προηγούμενος μήνας. Τα υπάρχοντα όρια διατηρήθηκαν",
+  "@copiedBudgetsResult": {
+    "description": "Feedback that previous-month budgets were copied and existing limits retained."
+  },
+  "categoryExpenseGroceries": "Παντοπωλεία",
+  "@categoryExpenseGroceries": {
+    "description": "Localized name of the built-in expense category: Groceries."
+  },
+  "categoryExpenseCafe": "Καφετέριες και εστιατόρια",
+  "@categoryExpenseCafe": {
+    "description": "Localized name of the built-in expense category: Cafés & dining."
+  },
+  "categoryExpenseTransport": "Μεταφορές",
+  "@categoryExpenseTransport": {
+    "description": "Localized name of the built-in expense category: Transport."
+  },
+  "categoryExpenseHome": "Σπίτι και λογαριασμοί",
+  "@categoryExpenseHome": {
+    "description": "Localized name of the built-in expense category: Home & bills."
+  },
+  "categoryExpenseShopping": "Αγορές",
+  "@categoryExpenseShopping": {
+    "description": "Localized name of the built-in expense category: Shopping."
+  },
+  "categoryExpenseHealth": "Υγεία",
+  "@categoryExpenseHealth": {
+    "description": "Localized name of the built-in expense category: Health."
+  },
+  "categoryExpenseFun": "Ψυχαγωγία",
+  "@categoryExpenseFun": {
+    "description": "Localized name of the built-in expense category: Entertainment."
+  },
+  "categoryExpenseEducation": "Εκπαίδευση",
+  "@categoryExpenseEducation": {
+    "description": "Localized name of the built-in expense category: Education."
+  },
+  "categoryExpenseTravel": "Ταξίδι",
+  "@categoryExpenseTravel": {
+    "description": "Localized name of the built-in expense category: Travel."
+  },
+  "categoryExpenseOther": "Άλλο",
+  "@categoryExpenseOther": {
+    "description": "Localized name of the built-in expense category: Other."
+  },
+  "categoryIncomeSalary": "Μισθός",
+  "@categoryIncomeSalary": {
+    "description": "Localized name of the built-in income category: Salary."
+  },
+  "categoryIncomeFreelance": "Ελεύθερο επάγγελμα",
+  "@categoryIncomeFreelance": {
+    "description": "Localized name of the built-in income category: Freelance."
+  },
+  "categoryIncomeGift": "Δώρα",
+  "@categoryIncomeGift": {
+    "description": "Localized name of the built-in income category: Gifts."
+  },
+  "categoryIncomeInvestments": "Επενδύσεις",
+  "@categoryIncomeInvestments": {
+    "description": "Localized name of the built-in income category: Investments."
+  },
+  "categoryIncomeOther": "Λοιπά έσοδα",
+  "@categoryIncomeOther": {
+    "description": "Localized name of the built-in income category: Other income."
+  },
+  "categoriesCount": "{count, plural, =0{Δεν υπάρχουν κατηγορίες} one{{count} κατηγορία} other{{count} κατηγορίες}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of expense categories in the chart."
+      }
+    },
+    "description": "Pluralized number of expense categories displayed in the spending chart."
+  },
+  "continueAction": "Συνέχεια",
+  "@continueAction": {
+    "description": "Generic confirmation button used to continue an action."
+  },
+  "cashifyPremium": "Cashify Premium",
+  "@cashifyPremium": {
+    "description": "Name of the paid subscription tier. Keep the Cashify brand unchanged."
+  },
+  "couldNotOpenYourData": "Δεν ήταν δυνατό το άνοιγμα των δεδομένων σας",
+  "@couldNotOpenYourData": {
+    "description": "Heading on the recoverable database initialization error screen."
+  },
+  "yourDatabaseHasNotBeenResetRetry": "Δεν έχει γίνει επαναφορά της βάσης δεδομένων σας. Δοκιμάστε ξανά να το ανοίξετε",
+  "@yourDatabaseHasNotBeenResetRetry": {
+    "description": "Database-error reassurance that data was not reset and opening can be retried."
+  },
+  "retry": "Δοκιμάστε ξανά το",
+  "@retry": {
+    "description": "Action to retry opening the local database after initialization failed."
+  },
+  "exchangeRateEquation": "1 {from} = X {to}",
+  "@exchangeRateEquation": {
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "description": "Old ISO currency code."
+      },
+      "to": {
+        "type": "String",
+        "description": "New ISO currency code."
+      }
+    },
+    "description": "Manual-rate equation showing old and new ISO currency codes."
+  },
+  "budgetCategory": "Προϋπολογισμός · {category}",
+  "@budgetCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "description": "Localized built-in category name or unchanged user-provided category name."
+      }
+    },
+    "description": "Conversion preview label for a particular category budget."
+  },
+  "searchCategories": "Κατηγορίες αναζήτησης",
+  "@searchCategories": {
+    "description": "Search field hint in the history category selection panel."
+  },
+  "premiumBadgeLabel": "Premium",
+  "@premiumBadgeLabel": {
+    "description": "Compact header button label for opening the Premium offer when access is inactive."
+  },
+  "proBadgeLabel": "PRO",
+  "@proBadgeLabel": {
+    "description": "Compact outlined badge indicating active Premium access, including development access."
+  },
+  "clearSearch": "Εκκαθάριση αναζήτησης",
+  "@clearSearch": {
+    "description": "Tooltip and accessibility label for clearing a search field."
+  },
+  "noMatchingCategories": "Δεν υπάρχουν κατηγορίες που να ταιριάζουν",
+  "@noMatchingCategories": {
+    "description": "Empty result message when category search finds no matches."
+  },
+  "tryAnotherCategoryQuery": "Δοκιμάστε άλλο όνομα ή διαγράψτε την αναζήτηση",
+  "@tryAnotherCategoryQuery": {
+    "description": "Supporting guidance in the category search empty-state card."
+  },
+  "resetFilters": "Επαναφορά",
+  "@resetFilters": {
+    "description": "Action to reset history type, category and comment search while retaining the period."
+  },
+  "transactionsFound": "{count, plural, =0{Δεν υπάρχουν συναλλαγές} one{{count} συναλλαγή} other{{count} συναλλαγές}}",
+  "@transactionsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of transactions matching the current history filters."
+      }
+    },
+    "description": "Pluralized number of transactions matching the history filters for the selected period."
+  },
+  "subscriptionTestMode": "Δοκιμαστική λειτουργία · Χωρίς πραγματικές χρεώσεις",
+  "@subscriptionTestMode": {
+    "description": "Visible notice identifying RevenueCat Test Store purchases and the absence of real charges."
+  },
+  "subscriptionUnknown": "Η κατάσταση συνδρομής δεν είναι διαθέσιμη",
+  "@subscriptionUnknown": {
+    "description": "Status before customer information can be retrieved, without claiming the user is Free."
+  },
+  "subscriptionNetwork": "Δεν ήταν δυνατή η σύνδεση στη συνδρομητική υπηρεσία — ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά το",
+  "@subscriptionNetwork": {
+    "description": "Subscription network failure with a retry suggestion."
+  },
+  "subscriptionConfiguration": "Οι αγορές δεν έχουν διαμορφωθεί για αυτήν την έκδοση της εφαρμογής",
+  "@subscriptionConfiguration": {
+    "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
+  },
+  "subscriptionUnavailable": "Τα προγράμματα συνδρομής δεν είναι διαθέσιμα — δοκιμάστε ξανά αργότερα",
+  "@subscriptionUnavailable": {
+    "description": "Current offering or selected product is unavailable."
+  },
+  "subscriptionNotAllowed": "Το κατάστημα δεν μπόρεσε να ολοκληρώσει την αγορά — ελέγξτε τον λογαριασμό σας και τις ρυθμίσεις πληρωμής",
+  "@subscriptionNotAllowed": {
+    "description": "Store or purchase permission error."
+  },
+  "subscriptionUnsupported": "Οι συνδρομές είναι διαθέσιμες στις εφαρμογές iOS και Android",
+  "@subscriptionUnsupported": {
+    "description": "Billing operations are unsupported on the current platform."
+  },
+  "subscriptionBusy": "Μια λειτουργία συνδρομής βρίσκεται ήδη σε εξέλιξη",
+  "@subscriptionBusy": {
+    "description": "Repeated billing operation was blocked."
+  },
+  "subscriptionError": "Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας συνδρομής — δοκιμάστε ξανά το",
+  "@subscriptionError": {
+    "description": "Fallback subscription error without exposing technical SDK messages."
+  },
+  "subscriptionPurchased": "Η πρόσβαση Premium ενεργοποιήθηκε",
+  "@subscriptionPurchased": {
+    "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
+  },
+  "subscriptionRestored": "Η πρόσβαση Premium αποκαταστάθηκε",
+  "@subscriptionRestored": {
+    "description": "Restore completed with an active Premium entitlement."
+  },
+  "subscriptionNothingToRestore": "Δεν βρέθηκε ενεργή αγορά Premium",
+  "@subscriptionNothingToRestore": {
+    "description": "Restore completed but did not grant the Premium entitlement."
+  },
+  "subscriptionPending": "Η πληρωμή εκκρεμεί έγκριση — Το Premium θα ενεργοποιηθεί μετά την επιβεβαίωση",
+  "@subscriptionPending": {
+    "description": "Purchase is pending and access has not been granted."
+  },
+  "subscriptionEntitlementMissing": "Η αγορά ολοκληρώθηκε, αλλά η πρόσβαση Premium δεν είναι διαθέσιμη — δοκιμάστε να επαναφέρετε τις αγορές",
+  "@subscriptionEntitlementMissing": {
+    "description": "Store transaction completed without granting the required entitlement."
+  },
+  "subscriptionRestoreDescription": "Επαναφορά πρόσβασης από προηγούμενες αγορές",
+  "@subscriptionRestoreDescription": {
+    "description": "Settings subtitle for user-initiated restore."
+  },
+  "subscriptionManageDescription": "Διαχειριστείτε τη συνδρομή σας στο Κέντρο Πελατών",
+  "@subscriptionManageDescription": {
+    "description": "Settings subtitle opening RevenueCat Customer Center."
+  },
+  "subscriptionRenewsOn": "Το Ανανεώνει στο {date}",
+  "@subscriptionRenewsOn": {
+    "description": "Subscription renewal date, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "subscriptionEndsOn": "Πρόσβαση μέχρι {date}",
+  "@subscriptionEndsOn": {
+    "description": "Access expiration date when automatic renewal is off, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "weekly": "Εβδομαδιαία",
+  "@weekly": {
+    "description": "Label of the weekly subscription plan."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Native name of English in the language selector; keep this autonym in every locale."
+  },
+  "languageBulgarian": "Български",
+  "@languageBulgarian": {
+    "description": "Native name of Bulgarian in the language selector; keep this autonym in every locale."
+  },
+  "languageCroatian": "Hrvatski",
+  "@languageCroatian": {
+    "description": "Native name of Croatian in the language selector; keep this autonym in every locale."
+  },
+  "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "Native name of French in the language selector; keep this autonym in every locale."
+  },
+  "languageGerman": "Deutsch",
+  "@languageGerman": {
+    "description": "Native name of German in the language selector; keep this autonym in every locale."
+  },
+  "languageGreek": "Ελληνικά",
+  "@languageGreek": {
+    "description": "Native name of Greek in the language selector; keep this autonym in every locale."
+  },
+  "languageItalian": "Italiano",
+  "@languageItalian": {
+    "description": "Native name of Italian in the language selector; keep this autonym in every locale."
+  },
+  "languageMalay": "Bahasa Melayu",
+  "@languageMalay": {
+    "description": "Native name of Malay in the language selector; keep this autonym in every locale."
+  },
+  "languageNorwegianBokmal": "Norsk bokmål",
+  "@languageNorwegianBokmal": {
+    "description": "Native name of NorwegianBokmal in the language selector; keep this autonym in every locale."
+  },
+  "languagePolish": "Polski",
+  "@languagePolish": {
+    "description": "Native name of Polish in the language selector; keep this autonym in every locale."
+  },
+  "languagePortuguese": "Português",
+  "@languagePortuguese": {
+    "description": "Native name of Portuguese in the language selector; keep this autonym in every locale."
+  },
+  "languageRussian": "Русский",
+  "@languageRussian": {
+    "description": "Native name of Russian in the language selector; keep this autonym in every locale."
+  },
+  "languageSimplifiedChinese": "简体中文",
+  "@languageSimplifiedChinese": {
+    "description": "Native name of SimplifiedChinese in the language selector; keep this autonym in every locale."
+  },
+  "languageSpanish": "Español",
+  "@languageSpanish": {
+    "description": "Native name of Spanish in the language selector; keep this autonym in every locale."
+  },
+  "languageTurkish": "Türkçe",
+  "@languageTurkish": {
+    "description": "Native name of Turkish in the language selector; keep this autonym in every locale."
+  },
+  "languageUkrainian": "Українська",
+  "@languageUkrainian": {
+    "description": "Native name of Ukrainian in the language selector; keep this autonym in every locale."
+  },
+  "historyFiltersTitle": "Φίλτρα",
+  "@historyFiltersTitle": {
+    "description": "Heading of the history search and filters card, next to the reset action."
+  },
+  "currentLanguage": "Τρέχουσα γλώσσα",
+  "@currentLanguage": {
+    "description": "Caption identifying the currently selected application language, including the onboarding draft before it is saved."
+  },
+  "searchLanguages": "Αναζήτηση γλώσσας",
+  "@searchLanguages": {
+    "description": "Search field hint for filtering languages by native name, English name or language code."
+  },
+  "noMatchingLanguages": "Δεν βρέθηκαν γλώσσες",
+  "@noMatchingLanguages": {
+    "description": "Empty search result title on the language selection screen."
+  },
+  "tryAnotherLanguageQuery": "Δοκιμάστε άλλο όνομα ή κωδικό γλώσσας",
+  "@tryAnotherLanguageQuery": {
+    "description": "Suggestion to search using a different language name or language code."
+  },
+  "chooseAMonth": "Επιλέξτε μήνα",
+  "@chooseAMonth": {
+    "description": "Title of the month-and-year picker, with no day selection."
+  },
+  "pickerDone": "Τέλος",
+  "@pickerDone": {
+    "description": "Action confirming the draft date or period chosen in a picker."
+  },
+  "undoSecondsRemaining": "Απομένουν {seconds} δ για αναίρεση",
+  "@undoSecondsRemaining": {
+    "description": "Accessibility label for the remaining undo time in the transaction-deletion snackbar.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "description": "Remaining whole seconds before the undo notification disappears, from zero to five."
+      }
+    }
+  },
+  "currentMonth": "Τρέχων μήνας",
+  "@currentMonth": {
+    "description": "Noninteractive status indicating that the displayed monthly period is the current calendar month."
+  },
+  "currentYear": "Τρέχον έτος",
+  "@currentYear": {
+    "description": "Noninteractive status indicating that the displayed yearly period is the current calendar year."
+  },
+  "returnToCurrentMonth": "Στον τρέχοντα μήνα",
+  "@returnToCurrentMonth": {
+    "description": "Enabled action returning the selected period to the current calendar month."
+  },
+  "returnToCurrentYear": "Στο τρέχον έτος",
+  "@returnToCurrentYear": {
+    "description": "Enabled action returning the selected period to the current calendar year."
+  },
+  "searchCurrencies": "Κωδικός ή σύμβολο νομίσματος",
+  "@searchCurrencies": {
+    "description": "Search field hint for filtering currencies by ISO code or currency symbol."
+  },
+  "noMatchingCurrencies": "Δεν βρέθηκαν νομίσματα",
+  "@noMatchingCurrencies": {
+    "description": "Empty search result title on the currency selection screen."
+  },
+  "tryAnotherCurrencyQuery": "Δοκιμάστε άλλον κωδικό ή σύμβολο νομίσματος",
+  "@tryAnotherCurrencyQuery": {
+    "description": "Suggestion to search using a different currency ISO code or currency symbol."
+  },
+  "premiumAdFreeTitle": "Χωρίς διαφημίσεις",
+  "@premiumAdFreeTitle": {
+    "description": "Title of the Premium benefit that removes advertising."
+  },
+  "premiumAdFreeDescription": "Το Premium αφαιρεί τις διαφημίσεις από όλη την εφαρμογή",
+  "@premiumAdFreeDescription": {
+    "description": "Premium benefit explaining that ads are removed throughout the application while Premium is active."
+  },
+  "addTransactionDiscoveryMessage": "Έξοδο ή έσοδο; Καταγράψτε το με λίγα αγγίγματα",
+  "@addTransactionDiscoveryMessage": {
+    "description": "Informational explanation of the central plus button in the navigation tour; advancing the tour never opens the transaction editor."
+  },
+  "onboardingQuickStartTitle": "Η πρώτη σας συναλλαγή σε 3 βήματα",
+  "@onboardingQuickStartTitle": {
+    "description": "Heading of the three numbered onboarding instructions for adding the first financial transaction."
+  },
+  "onboardingStartStep": "Πατήστε «{buttonLabel}» παρακάτω",
+  "@onboardingStartStep": {
+    "description": "First onboarding instruction pointing to the real start button below the instructions card.",
+    "placeholders": {
+      "buttonLabel": {
+        "type": "String",
+        "description": "Localized caption of the start button shown below this card"
+      }
+    }
+  },
+  "onboardingAddStep": "Στην οθόνη «{overviewLabel}», πατήστε + κάτω στο κέντρο",
+  "@onboardingAddStep": {
+    "description": "Second onboarding instruction locating the central plus button on the overview screen that appears after starting the app.",
+    "placeholders": {
+      "overviewLabel": {
+        "type": "String",
+        "description": "Localized name of the Overview tab where the central plus button is available"
+      }
+    }
+  },
+  "onboardingSaveStep": "Εισαγάγετε ένα ποσό, επιλέξτε κατηγορία και αποθηκεύστε τη συναλλαγή",
+  "@onboardingSaveStep": {
+    "description": "Third onboarding instruction explaining the amount, category and save action in the transaction form."
+  },
+  "discoveryOverviewMessage": "Δείτε τι απομένει και πού πηγαίνουν τα χρήματά σας",
+  "@discoveryOverviewMessage": {
+    "description": "Short explanation of the Overview tab during the one-time navigation tour."
+  },
+  "discoveryHistoryMessage": "Κάθε συναλλαγή στη διάθεσή σας, με αναζήτηση και φίλτρα",
+  "@discoveryHistoryMessage": {
+    "description": "Short explanation of transaction search and filters in the History tab during the tour."
+  },
+  "discoveryAnalyticsMessage": "Παρακολουθήστε έξοδα και σχεδιάστε προϋπολογισμούς με το Premium",
+  "@discoveryAnalyticsMessage": {
+    "description": "Short explanation of the Premium reports and budgets in the Analytics tab during the tour."
+  },
+  "discoverySettingsMessage": "Προσαρμόστε το Cashify και κρατήστε αντίγραφο των δεδομένων σας",
+  "@discoverySettingsMessage": {
+    "description": "Short explanation of preferences, categories and backups in the Settings tab during the tour."
+  },
+  "discoveryNext": "Επόμενο",
+  "@discoveryNext": {
+    "description": "Button advancing to the next informational step without activating the highlighted navigation control."
+  },
+  "discoveryBack": "Πίσω",
+  "@discoveryBack": {
+    "description": "Button returning to the previous informational step of the navigation tour."
+  },
+  "discoverySkip": "Παράλειψη",
+  "@discoverySkip": {
+    "description": "Button dismissing the entire navigation tour and recording its acknowledgement."
+  },
+  "discoveryDone": "Τέλος",
+  "@discoveryDone": {
+    "description": "Button completing and closing the last step of the navigation tour."
+  },
+  "discoveryStepProgress": "{current} από {total}",
+  "@discoveryStepProgress": {
+    "description": "Current position in the one-time navigation tour.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "One-based index of the currently highlighted tour step"
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of steps in the navigation tour"
+      }
+    }
+  },
+  "categoryFilterCount": "{count, plural, one{{count} κατηγορία} other{{count} κατηγορίες}}",
+  "@categoryFilterCount": {
+    "description": "Compact category count in the history filter; omits the word selected to leave room for the clear button.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of selected categories in the history filter"
+      }
+    }
+  },
+  "categoryArchiveTitle": "Αρχείο κατηγοριών",
+  "@categoryArchiveTitle": {
+    "description": "Title of the separate screen for archived categories."
+  },
+  "categoryArchiveCount": "Αρχείο ({count})",
+  "@categoryArchiveCount": {
+    "description": "Always-visible action in the category screen app bar opening the archive, with the total count of archived categories of all types.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Total number of archived income and expense categories"
+      }
+    }
+  },
+  "categoryArchiveDescription": "Αυτές οι κατηγορίες κρύβονται κατά την προσθήκη συναλλαγών, αλλά παραμένουν στο ιστορικό και στις αναφορές",
+  "@categoryArchiveDescription": {
+    "description": "Explains that archived categories are hidden from new transaction forms while historical entries and reports remain available."
+  },
+  "categoryArchiveEmpty": "Δεν υπάρχουν αρχειοθετημένες κατηγορίες",
+  "@categoryArchiveEmpty": {
+    "description": "Empty state title for the currently selected transaction type in the category archive."
+  },
+  "categoryArchiveEmptyDescription": "Οι κατηγορίες αυτού του τύπου θα εμφανιστούν εδώ όταν τις αρχειοθετήσετε",
+  "@categoryArchiveEmptyDescription": {
+    "description": "Explains where archived categories of the selected transaction type will appear."
+  },
+  "categoryListEmptyDescription": "Προσθέστε κατηγορία με το + ή επαναφέρετε μία από το αρχείο",
+  "@categoryListEmptyDescription": {
+    "description": "Suggests adding a category with the plus button or restoring a category from the archive when the active list is empty."
+  },
+  "categoryArchivedResult": "Η κατηγορία μεταφέρθηκε στο αρχείο",
+  "@categoryArchivedResult": {
+    "description": "Confirmation after a category has successfully been moved to the archive."
+  },
+  "categoryRestoredResult": "Η κατηγορία επανήλθε στη λίστα",
+  "@categoryRestoredResult": {
+    "description": "Confirmation after an archived category has successfully been restored to the active list."
+  },
+  "premiumUnlimitedCategoriesTitle": "Απεριόριστες δικές σας κατηγορίες",
+  "@premiumUnlimitedCategoriesTitle": {
+    "description": "Premium benefit title stating that custom categories are unlimited."
+  },
+  "premiumUnlimitedCategoriesDescription": "Δημιουργήστε όσες κατηγορίες εξόδων και εσόδων χρειάζεστε",
+  "@premiumUnlimitedCategoriesDescription": {
+    "description": "Premium benefit explaining that users can create as many expense and income categories as needed."
+  },
+  "freeCustomCategoryLimitTitle": "{limit, plural, one{Έως {limit} προσωπική κατηγορία} other{Έως {limit} προσωπικές κατηγορίες}}",
+  "@freeCustomCategoryLimitTitle": {
+    "description": "Prominent title showing how many personalized categories are available in the basic version; used in category management and creation.",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryUsage": "Σε χρήση: {used} από {limit}",
+  "@customCategoryUsage": {
+    "description": "Number of currently active custom categories used across both expense and income types, compared with the free limit.",
+    "placeholders": {
+      "used": {
+        "type": "int",
+        "description": "Current number of active user-created categories of both transaction types"
+      },
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryLimitDescription": "Βασική έκδοση: κοινό όριο για έξοδα και έσοδα· οι αρχειοθετημένες κατηγορίες δεν μετρούν",
+  "@customCategoryLimitDescription": {
+    "description": "Explains that the basic version shares the active custom category allowance across expenses and income and excludes archived categories."
+  },
+  "expenseAdded": "Το έξοδο προστέθηκε",
+  "@expenseAdded": {
+    "description": "Confirmation that a new expense was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "incomeAdded": "Το έσοδο προστέθηκε",
+  "@incomeAdded": {
+    "description": "Confirmation that a new income was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "keepTransaction": "Διατήρηση",
+  "@keepTransaction": {
+    "description": "Non-destructive action that cancels transaction deletion and keeps the transaction and current editor draft unchanged."
+  },
+  "categoryAdded": "Η κατηγορία προστέθηκε",
+  "@categoryAdded": {
+    "description": "Confirmation shown after a new category has been saved successfully and the category editor has fully closed."
+  },
+  "transactionUpdated": "Η συναλλαγή ενημερώθηκε",
+  "@transactionUpdated": {
+    "description": "Confirmation shown after successfully saving changes to an existing transaction and fully closing the editor."
+  },
+  "transactionNoteLabel": "Σημείωση",
+  "@transactionNoteLabel": {
+    "description": "Label for the transaction note row and the separate note editor."
+  },
+  "optionalFieldHint": "Προαιρετικό",
+  "@optionalFieldHint": {
+    "description": "Placeholder for an optional transaction note that has not been entered."
+  },
+  "deleteAmountDigit": "Διαγραφή τελευταίου χαρακτήρα",
+  "@deleteAmountDigit": {
+    "description": "Accessibility label for the custom amount keypad backspace key, which deletes the final character."
+  },
+  "clearAmount": "Πατήστε παρατεταμένα για εκκαθάριση του ποσού",
+  "@clearAmount": {
+    "description": "Tooltip explaining that holding the custom keypad backspace key clears the entire amount."
+  },
+  "transactionDateToday": "Σήμερα, {date}",
+  "@transactionDateToday": {
+    "description": "Transaction date display when the selected date is today, followed by a localized month and day.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "The selected date formatted as a localized month and day, without a year"
+      }
+    }
+  },
+  "noAvailableCategories": "Δεν υπάρχουν διαθέσιμες κατηγορίες",
+  "@noAvailableCategories": {
+    "description": "Empty state title when there are no categories available for the selected transaction type."
+  },
+  "manageCategoriesHint": "Προσθέστε μια κατηγορία ή επαναφέρετε μια από το αρχείο στις ρυθμίσεις",
+  "@manageCategoriesHint": {
+    "description": "Explains how to add or restore a category in Settings when no categories are available for transaction entry."
+  },
+  "saveNote": "Αποθήκευση σημείωσης",
+  "@saveNote": {
+    "description": "Tooltip for saving the edited note back to the transaction draft without saving the transaction itself."
+  },
+  "welcomeHeadline": "Δείτε πού\nπηγαίνουν τα χρήματά σας",
+  "@welcomeHeadline": {
+    "description": "Main welcome headline expressing that Cashify helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts."
+  },
+  "welcomeDescription": "Έσοδα, έξοδα και υπόλοιπο σε ένα μέρος",
+  "@welcomeDescription": {
+    "description": "Short welcome description listing income, expenses and remaining balance in one place."
+  },
+  "welcomePrivacy": "Οι εγγραφές αποθηκεύονται στη συσκευή σας",
+  "@welcomePrivacy": {
+    "description": "Concise reassurance that financial transaction records are stored on the device; this does not claim that analytics or diagnostics stay on the device."
+  },
+  "addTransactionNote": "Προσθήκη σημείωσης",
+  "@addTransactionNote": {
+    "description": "Action label in the compact transaction date and note bar when no note has been entered."
+  },
+  "transactionActions": "Ενέργειες συναλλαγής",
+  "@transactionActions": {
+    "description": "Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action."
+  }
+}

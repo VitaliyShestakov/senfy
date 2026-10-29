@@ -1,3 +1,5 @@
+import '../core/diagnostics/app_logger.dart';
+import '../core/platform/feature_discovery_preferences.dart';
 import '../core/platform/launch_preferences.dart';
 import '../features/ledger/data/backup_files.dart';
 import '../features/ledger/data/database.dart';
@@ -6,11 +8,11 @@ import '../features/ledger/data/file_backup_repository.dart';
 import '../features/ledger/domain/backup_repository.dart';
 import '../features/ledger/domain/ledger_repository.dart';
 import '../features/ledger/domain/use_cases.dart';
-import '../features/subscription/data/revenue_cat_configuration.dart';
 import '../features/subscription/data/revenue_cat_subscription_repository.dart';
 import '../features/subscription/domain/subscription.dart';
 import '../features/subscription/presentation/revenue_cat_subscription_ui.dart';
 import '../features/subscription/presentation/subscription_ui.dart';
+import 'config/app_build_configuration.dart';
 import 'data/device_launch_preferences.dart';
 
 /// The single composition root. Features only receive domain contracts.
@@ -20,14 +22,20 @@ class AppDependencies {
     required this.backups,
     required this.subscriptions,
     required this.launchPreferences,
+    this.logger = const NoopAppLogger(),
+    this.discoveryPreferences = const DisabledFeatureDiscoveryPreferences(),
     this.database,
     this.subscriptionUi = const UnavailableSubscriptionUi(),
   });
 
-  factory AppDependencies.production() {
+  factory AppDependencies.fromConfiguration(
+    AppBuildConfiguration configuration, {
+    AppLogger logger = const NoopAppLogger(),
+  }) {
     final database = CashifyDatabase();
+    final preferences = DeviceLaunchPreferences();
     final subscriptions = RevenueCatSubscriptionRepository(
-      RevenueCatConfiguration.fromEnvironment(),
+      configuration.revenueCat,
     );
     return AppDependencies(
       database: database,
@@ -38,7 +46,9 @@ class AppDependencies {
       backups: const FileBackupRepository(BackupFiles()),
       subscriptions: subscriptions,
       subscriptionUi: RevenueCatSubscriptionUi(subscriptions),
-      launchPreferences: DeviceLaunchPreferences(),
+      launchPreferences: preferences,
+      discoveryPreferences: preferences,
+      logger: logger,
     );
   }
 
@@ -48,6 +58,8 @@ class AppDependencies {
   final SubscriptionRepository subscriptions;
   final SubscriptionUi subscriptionUi;
   final LaunchPreferences launchPreferences;
+  final FeatureDiscoveryPreferences discoveryPreferences;
+  final AppLogger logger;
 
   PremiumAccessPolicy get access =>
       PremiumAccessPolicy(() => subscriptions.status);

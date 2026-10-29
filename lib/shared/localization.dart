@@ -4,6 +4,7 @@ import '../core/failures.dart';
 import 'extensions/build_context_extensions.dart';
 
 export 'extensions/build_context_extensions.dart';
+export 'language_labels.dart';
 
 String friendlyError(BuildContext context, Object error) {
   final l10n = context.l10n;

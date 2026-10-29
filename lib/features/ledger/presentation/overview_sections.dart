@@ -1,14 +1,17 @@
 import 'package:cashify/shared/ui_kit/embedded_list.dart';
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/formatting/formatters.dart';
 import '../../../shared/localization.dart';
+import '../../../shared/theme/app_tokens.dart';
+import '../../../shared/theme/app_typography.dart';
+import '../../../shared/theme/chart_tokens.dart';
+import '../../../shared/theme/summary_card_tokens.dart';
 import '../../../shared/ui_kit/app_widgets.dart';
+import '../../../shared/ui_kit/donut_chart.dart';
 import '../domain/ledger.dart';
 import '../domain/reports.dart';
-import 'category_visuals.dart';
-import 'ledger_widgets.dart';
+import 'spending_category_tile.dart';
 
 class SummaryCards extends StatelessWidget {
   const SummaryCards({super.key, required this.ledger, required this.summary});
@@ -17,65 +20,159 @@ class SummaryCards extends StatelessWidget {
   final PeriodSummary summary;
 
   @override
-  Widget build(BuildContext context) => AppCard(
-    padding: const .all(20),
-    child: Column(
-      crossAxisAlignment: .start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                context.l10n.remainingThisPeriod,
-                style: context.textTheme.bodyMedium,
-              ),
-            ),
-            Icon(
-              Icons.account_balance_wallet_outlined,
-              size: 20,
-              color: context.colorScheme.primary,
-            ),
-          ],
+  Widget build(BuildContext context) {
+    final balance = ledger.currency.format(
+      summary.remaining,
+      context.localeName,
+    );
+    final income = ledger.currency.format(summary.income, context.localeName);
+    final expenses = ledger.currency.format(
+      summary.expense,
+      context.localeName,
+    );
+    return AppCard(
+      padding: .zero,
+      border: BorderSide(color: AppSummaryCardTokens.outlineFor(context)),
+      shadows: AppSummaryCardTokens.shadowsFor(context),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: AppSummaryCardTokens.sheenFor(context),
         ),
-        const SizedBox(height: 8),
-        AppMoneyText(
-          ledger.currency.format(summary.remaining, context.localeName),
-          style: context.textTheme.headlineLarge,
-        ),
-        const SizedBox(height: 16),
-        const Divider(),
-        const SizedBox(height: 16),
-        Row(
-          crossAxisAlignment: .start,
-          children: [
-            Expanded(
-              child: _SummaryMetric(
-                label: context.l10n.income,
-                value: ledger.currency.format(
-                  summary.income,
-                  context.localeName,
-                ),
-                icon: Icons.south_west_rounded,
-                color: context.colors.income,
+        child: Padding(
+          padding: const .all(AppSpacing.xl),
+          child: Column(
+            crossAxisAlignment: .stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      context.l10n.remainingThisPeriod,
+                      style: AppSummaryCardTokens.labelFor(context),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  ExcludeSemantics(
+                    child: Icon(
+                      Icons.account_balance_wallet_outlined,
+                      size: AppSummaryCardTokens.walletSize,
+                      color: context.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: _SummaryMetric(
-                label: context.l10n.expenses,
-                value: ledger.currency.format(
-                  summary.expense,
-                  context.localeName,
-                ),
-                icon: Icons.north_east_rounded,
-                color: context.colors.expense,
+              const SizedBox(height: AppSpacing.md),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final style = AppSummaryCardTokens.balanceFor(
+                    context,
+                    negative: summary.remaining < 0,
+                  );
+                  final width = _textWidth(context, balance, style);
+                  final amountStyle = width > constraints.maxWidth
+                      ? style.copyWith(
+                          fontSize:
+                              (AppSummaryCardTokens.balanceSize *
+                                      constraints.maxWidth /
+                                      width)
+                                  .clamp(
+                                    AppSummaryCardTokens.compactBalanceSize,
+                                    AppSummaryCardTokens.balanceSize,
+                                  )
+                                  .toDouble(),
+                        )
+                      : style;
+                  return AppMoneyText(balance, style: amountStyle);
+                },
               ),
-            ),
-          ],
+              const SizedBox(height: AppSpacing.xl),
+              Divider(
+                height: 1,
+                color: AppSummaryCardTokens.dividerFor(context),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final incomeTile = _SummaryMetric(
+                    label: context.l10n.income,
+                    value: income,
+                    icon: Icons.south_west_rounded,
+                    color: context.colors.income,
+                  );
+                  final expenseTile = _SummaryMetric(
+                    label: context.l10n.expenses,
+                    value: expenses,
+                    icon: Icons.north_east_rounded,
+                    color: context.colors.expense,
+                  );
+                  final halfWidth = (constraints.maxWidth - AppSpacing.xl) / 2;
+                  final amountStyle = AppSummaryCardTokens.metricFor(context);
+                  final labelStyle = AppSummaryCardTokens.metricLabelFor(
+                    context,
+                  );
+                  final labelWidth =
+                      halfWidth -
+                      AppSummaryCardTokens.metricIconSize -
+                      AppSpacing.sm;
+                  final stacked =
+                      _textWidth(context, income, amountStyle) > halfWidth ||
+                      _textWidth(context, expenses, amountStyle) > halfWidth ||
+                      _textWidth(context, context.l10n.income, labelStyle) >
+                          labelWidth ||
+                      _textWidth(context, context.l10n.expenses, labelStyle) >
+                          labelWidth ||
+                      context.textScaler.scale(16) > 24;
+                  if (stacked) {
+                    return Column(
+                      crossAxisAlignment: .stretch,
+                      children: [
+                        incomeTile,
+                        const SizedBox(height: AppSpacing.lg),
+                        Divider(
+                          height: 1,
+                          color: AppSummaryCardTokens.dividerFor(context),
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                        expenseTile,
+                      ],
+                    );
+                  }
+                  return Row(
+                    crossAxisAlignment: .start,
+                    children: [
+                      Expanded(child: incomeTile),
+                      SizedBox(
+                        height: AppSummaryCardTokens.metricDividerHeightFor(
+                          context,
+                        ),
+                        child: VerticalDivider(
+                          width: AppSpacing.xl,
+                          color: AppSummaryCardTokens.dividerFor(context),
+                        ),
+                      ),
+                      Expanded(child: expenseTile),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
         ),
-      ],
-    ),
-  );
+      ),
+    );
+  }
+
+  double _textWidth(BuildContext context, String value, TextStyle style) {
+    final measure = TextPainter(
+      text: TextSpan(text: value, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: context.textScaler,
+      maxLines: 1,
+    )..layout();
+    final width = measure.width;
+    measure.dispose();
+    return width;
+  }
 }
 
 class _SummaryMetric extends StatelessWidget {
@@ -92,19 +189,32 @@ class _SummaryMetric extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: .start,
-    children: [
-      Row(
-        children: [
-          Icon(icon, size: 14, color: color),
-          const SizedBox(width: 6),
-          Expanded(child: Text(label, style: context.textTheme.bodySmall)),
-        ],
-      ),
-      const SizedBox(height: 4),
-      AppMoneyText(value, style: context.textTheme.titleMedium),
-    ],
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Column(
+      crossAxisAlignment: .start,
+      children: [
+        Row(
+          children: [
+            ExcludeSemantics(
+              child: Icon(
+                icon,
+                color: color,
+                size: AppSummaryCardTokens.metricIconSize,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Text(
+                label,
+                style: AppSummaryCardTokens.metricLabelFor(context),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AppMoneyText(value, style: AppSummaryCardTokens.metricFor(context)),
+      ],
+    ),
   );
 }
 
@@ -125,153 +235,137 @@ class SpendingChart extends StatelessWidget {
     final sorted = summary.categories;
     final total = summary.expense;
     return AppCard(
+      padding: .zero,
       child: Column(
-        crossAxisAlignment: .start,
+        crossAxisAlignment: .stretch,
         children: [
-          Text(
-            context.l10n.whereItAllGoes,
-            style: context.textTheme.titleMedium?.copyWith(fontWeight: .w700),
-          ),
-          const SizedBox(height: 16),
-          SizedBox(
-            height: 188,
-            child: Stack(
-              alignment: Alignment.center,
+          Padding(
+            padding: const .fromLTRB(
+              AppSpacing.xl,
+              AppSpacing.xl,
+              AppSpacing.xl,
+              AppSpacing.md,
+            ),
+            child: Column(
+              crossAxisAlignment: .start,
               children: [
-                PieChart(
-                  PieChartData(
-                    centerSpaceRadius: 66,
-                    sectionsSpace: 3,
-                    startDegreeOffset: -90,
-                    pieTouchData: PieTouchData(
-                      touchCallback: (event, response) {
-                        if (event is! FlTapUpEvent ||
-                            response?.touchedSection == null) {
-                          return;
-                        }
-                        final index =
-                            response!.touchedSection!.touchedSectionIndex;
-                        if (index >= 0 && index < sorted.length) {
-                          onCategory(sorted[index].categoryId);
-                        }
-                      },
+                Text(
+                  context.l10n.whereItAllGoes,
+                  style: context.textTheme.titleMedium?.copyWith(
+                    fontWeight: .w700,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                _SpendingRing(
+                  ledger: ledger,
+                  shares: sorted,
+                  total: total,
+                  onCategory: onCategory,
+                ),
+                if (sorted.isEmpty)
+                  Padding(
+                    padding: const .symmetric(vertical: 8),
+                    child: Text(
+                      context.l10n.yourFirstExpenseWillBringThisChart,
+                      textAlign: .center,
                     ),
-                    sections: sorted.isEmpty
-                        ? [
-                            PieChartSectionData(
-                              value: 1,
-                              radius: 22,
-                              showTitle: false,
-                              color: context.colorScheme.outlineVariant
-                                  .withValues(alpha: .45),
-                            ),
-                          ]
-                        : [
-                            ...List.generate((sorted).length, (index) {
-                              final e = (sorted).elementAt(index);
-                              return PieChartSectionData(
-                                value: e.amount.toDouble(),
-                                radius: 22,
-                                color: Color(
-                                  ledger.category(e.categoryId).color,
-                                ),
-                                showTitle: false,
-                              );
-                            }, growable: false),
-                          ],
                   ),
-                ),
-                SizedBox(
-                  width: 122,
-                  child: Column(
-                    mainAxisSize: .min,
-                    children: [
-                      Text(
-                        context.l10n.totalSpent,
-                        textAlign: .center,
-                        style: context.textTheme.labelSmall,
-                      ),
-                      const SizedBox(height: 8),
-                      FittedBox(
-                        fit: .scaleDown,
-                        child: Text(
-                          ledger.currency.format(total, context.localeName),
-                          style: const TextStyle(
-                            fontSize: 22,
-                            fontWeight: .w800,
-                            letterSpacing: -.6,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        context.l10n.categoriesCount(sorted.length),
-                        style: context.textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
               ],
             ),
           ),
-          const SizedBox(height: 12),
-          if (sorted.isEmpty)
-            Padding(
-              padding: const .symmetric(vertical: 8),
-              child: Text(
-                context.l10n.yourFirstExpenseWillBringThisChart,
-                textAlign: .center,
-              ),
-            ),
-          AppEmbeddedList(
+          AppEmbeddedList<SpendingShare>(
             items: sorted,
-            itemBuilder: (context, e) => InkWell(
-              borderRadius: .circular(12),
-              onTap: () => onCategory(e.categoryId),
-              child: Padding(
-                padding: const .symmetric(vertical: 10),
-                child: Row(
-                  children: [
-                    CategoryAvatar(ledger.category(e.categoryId), size: 38),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        ledger.category(e.categoryId).label(context.l10n),
-                        style: const TextStyle(fontWeight: .w500),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: .end,
-                        children: [
-                          Text(
-                            ledger.currency.format(
-                              e.amount,
-                              context.localeName,
-                            ),
-                            textAlign: .right,
-                            style: const TextStyle(fontWeight: .w700),
-                          ),
-                          Text(
-                            '${e.percentage.toStringAsFixed(1)}%',
-                            textAlign: .right,
-                            style: context.textTheme.bodySmall,
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 24,
-                      child: Icon(Icons.chevron_right, size: 18),
-                    ),
-                  ],
-                ),
-              ),
+            separatorBuilder: (context, index) => const Divider(
+              indent: AppSpacing.lg * 2 + AppSizes.listLeadingSize,
+              endIndent: AppSpacing.lg,
+            ),
+            itemBuilder: (context, share) => SpendingCategoryTile(
+              share: share,
+              ledger: ledger,
+              last: share == sorted.last,
+              onTap: () => onCategory(share.categoryId),
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _SpendingRing extends StatelessWidget {
+  const _SpendingRing({
+    required this.ledger,
+    required this.shares,
+    required this.total,
+    required this.onCategory,
+  });
+
+  final Ledger ledger;
+  final List<SpendingShare> shares;
+  final int total;
+  final ValueChanged<String> onCategory;
+
+  @override
+  Widget build(BuildContext context) {
+    final amount = ledger.currency.format(total, context.localeName);
+    final amountStyle = AppTypography.amountStyleFor(context)
+        .copyWith(fontSize: 20, fontWeight: .w700);
+    final measure = TextPainter(
+      text: TextSpan(text: amount, style: amountStyle),
+      textDirection: Directionality.of(context),
+      textScaler: context.textScaler,
+      maxLines: 1,
+    )..layout();
+    final amountBelow = measure.width > AppChartTokens.centerWidth;
+    measure.dispose();
+    return Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        Center(
+          child: AppDonutChart(
+            sections: List<AppDonutSection>.unmodifiable(
+              shares.map(
+                (share) => AppDonutSection(
+                  share: total == 0 ? 0 : share.amount / total,
+                  color: Color(ledger.category(share.categoryId).color),
+                ),
+              ),
+            ),
+            onSelected: (index) => onCategory(shares[index].categoryId),
+            child: SizedBox(
+              width: AppChartTokens.centerWidth,
+              child: Column(
+                mainAxisSize: .min,
+                children: [
+                  Text(
+                    context.l10n.totalSpent,
+                    textAlign: .center,
+                    style: context.textTheme.labelSmall,
+                  ),
+                  if (!amountBelow) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    AppMoneyText(
+                      amount,
+                      textAlign: .center,
+                      style: amountStyle,
+                    ),
+                  ],
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    context.l10n.categoriesCount(shares.length),
+                    textAlign: .center,
+                    style: context.textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (amountBelow) ...[
+          const SizedBox(height: AppSpacing.md),
+          AppMoneyText(amount, textAlign: .center, style: amountStyle),
+        ],
+      ],
     );
   }
 }

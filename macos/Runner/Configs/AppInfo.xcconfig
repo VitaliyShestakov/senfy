@@ -8,7 +8,7 @@
 PRODUCT_NAME = cashify
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.example.cashify
+PRODUCT_BUNDLE_IDENTIFIER = com.company.cashify
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.example. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 com.company. All rights reserved.

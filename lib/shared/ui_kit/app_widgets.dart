@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:g1455/g1455.dart';
 
 import '../localization.dart';
 import '../theme/app_tokens.dart';
+import '../theme/app_typography.dart';
+import '../theme/glass_control_tokens.dart';
+import '../theme/glass_navigation_tokens.dart';
+import '../theme/neutral_surface_theme.dart';
+import '../theme/snack_bar_motion_tokens.dart';
+import 'animated_snack_bar.dart';
+import 'delete_confirmation_dialog.dart';
 
 class AppCard extends StatelessWidget {
   const AppCard({
@@ -118,74 +126,38 @@ Future<bool> showAppConfirmation(
     await showDialog<bool>(
       context: context,
       builder: (dialog) {
-        final emphasizeCancel = emphasis == .cancel;
+        if (emphasis == .cancel) {
+          return Theme(
+            data: AppNeutralSurfaceTheme.build(dialog.theme),
+            child: AppDeleteConfirmationDialog(
+              title: title,
+              body: body,
+              actionLabel: action ?? dialog.l10n.continueAction,
+            ),
+          );
+        }
         return AlertDialog(
-          backgroundColor: emphasizeCancel ? dialog.colorScheme.surface : null,
-          titleTextStyle: emphasizeCancel
-              ? dialog.textTheme.titleLarge?.copyWith(fontWeight: .w500)
-              : null,
-          contentTextStyle: emphasizeCancel
-              ? dialog.textTheme.bodyMedium?.copyWith(
-                  color: dialog.colorScheme.onSurfaceVariant,
-                )
-              : null,
-          actionsPadding: emphasizeCancel
-              ? const .fromLTRB(16, 0, 16, 16)
-              : null,
           title: Text(title),
           content: Text(body),
-          actions: emphasizeCancel
-              ? [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextButton(
-                          autofocus: true,
-                          onPressed: () => Navigator.pop(dialog, false),
-                          style: TextButton.styleFrom(
-                            foregroundColor: dialog.colorScheme.primary,
-                            minimumSize: const Size.fromHeight(48),
-                            textStyle: dialog.textTheme.labelLarge?.copyWith(
-                              fontWeight: .w600,
-                            ),
-                          ),
-                          child: Text(dialog.l10n.cancel, textAlign: .center),
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(
-                        child: TextButton(
-                          onPressed: () => Navigator.pop(dialog, true),
-                          style: TextButton.styleFrom(
-                            foregroundColor:
-                                dialog.colorScheme.onSurfaceVariant,
-                            minimumSize: const Size.fromHeight(48),
-                          ),
-                          child: Text(
-                            action ?? dialog.l10n.continueAction,
-                            textAlign: .center,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ]
-              : [
-                  TextButton(
-                    onPressed: () => Navigator.pop(dialog, false),
-                    child: Text(context.l10n.cancel),
-                  ),
-                  FilledButton(
-                    onPressed: () => Navigator.pop(dialog, true),
-                    child: Text(action ?? context.l10n.continueAction),
-                  ),
-                ],
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, false),
+              child: Text(dialog.l10n.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialog, true),
+              child: Text(action ?? dialog.l10n.continueAction),
+            ),
+          ],
         );
       },
     ) ??
     false;
 void showAppMessage(BuildContext context, String text) =>
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      AppAnimatedSnackBar(content: Text(text)),
+      snackBarAnimationStyle: AppSnackBarMotion.style,
+    );
 
 class AppSheetBody extends StatelessWidget {
   const AppSheetBody({
@@ -279,6 +251,7 @@ class AppSecondaryButton extends StatelessWidget {
     super.key,
     required this.onPressed,
     required this.child,
+    this.style,
   }) : icon = null;
 
   const AppSecondaryButton.icon({
@@ -286,16 +259,23 @@ class AppSecondaryButton extends StatelessWidget {
     required this.onPressed,
     required Widget label,
     required this.icon,
+    this.style,
   }) : child = label;
 
   final VoidCallback? onPressed;
   final Widget child;
   final Widget? icon;
+  final ButtonStyle? style;
 
   @override
   Widget build(BuildContext context) => icon == null
-      ? OutlinedButton(onPressed: onPressed, child: child)
-      : OutlinedButton.icon(onPressed: onPressed, icon: icon!, label: child);
+      ? OutlinedButton(onPressed: onPressed, style: style, child: child)
+      : OutlinedButton.icon(
+          onPressed: onPressed,
+          style: style,
+          icon: icon!,
+          label: child,
+        );
 }
 
 class AppTextButton extends StatelessWidget {
@@ -343,12 +323,71 @@ class AppSegmentedControl<T> extends StatelessWidget {
   final ValueChanged<Set<T>>? onSelectionChanged;
 
   @override
-  Widget build(BuildContext context) => SegmentedButton<T>(
-    segments: segments,
-    selected: selected,
-    onSelectionChanged: onSelectionChanged,
-    showSelectedIcon: false,
-  );
+  Widget build(BuildContext context) {
+    final selectedIndex = segments.indexWhere(
+      (segment) => selected.contains(segment.value),
+    );
+    // Keep the existing contract for per-segment disabled states and selections
+    // the single-selection glass control cannot express.
+    if (segments.length < 2 ||
+        selected.length != 1 ||
+        selectedIndex < 0 ||
+        segments.any((segment) => !segment.enabled)) {
+      return SegmentedButton<T>(
+        segments: segments,
+        selected: selected,
+        onSelectionChanged: onSelectionChanged,
+        showSelectedIcon: false,
+      );
+    }
+    final reducedMotion = AppGlassNavigationTokens.reduceMotionFor(context);
+    return DefaultTextStyle(
+      style: AppGlassControlTokens.labelFor(context),
+      maxLines: 1,
+      softWrap: false,
+      child: IconTheme.merge(
+        data: IconThemeData(
+          size: AppGlassControlTokens.iconSize,
+          color: context.colorScheme.onSurface,
+        ),
+        child: GlassSegmentedControl(
+          key: reducedMotion ? ValueKey(selectedIndex) : null,
+          trackColor: AppGlassControlTokens.trackFor(context),
+          thumbColor: AppGlassControlTokens.thumbFor(context),
+          dropMotion: reducedMotion ? GlassDropMotion.none : null,
+          segments: List<Widget>.generate(segments.length, (index) {
+            final segment = segments[index];
+            final label = Padding(
+              padding: const .symmetric(
+                horizontal: AppGlassControlTokens.horizontalPadding,
+              ),
+              child: FittedBox(
+                fit: .scaleDown,
+                child: Row(
+                  mainAxisSize: .min,
+                  children: [
+                    if (segment.icon case final icon?) ...[
+                      icon,
+                      const SizedBox(width: AppGlassControlTokens.labelGap),
+                    ],
+                    ?segment.label,
+                  ],
+                ),
+              ),
+            );
+            final tooltip = segment.tooltip;
+            return tooltip == null
+                ? label
+                : Tooltip(message: tooltip, child: label);
+          }, growable: false),
+          selectedIndex: selectedIndex,
+          onSelected: onSelectionChanged == null
+              ? null
+              : (index) => onSelectionChanged!(<T>{segments[index].value}),
+        ),
+      ),
+    );
+  }
 }
 
 class AppTintedIcon extends StatelessWidget {
@@ -396,6 +435,8 @@ class AppTextField extends TextField {
     super.decoration,
     super.enabled,
     super.keyboardType,
+    super.textInputAction,
+    super.autocorrect,
     super.inputFormatters,
     super.style,
     super.autofocus,
@@ -512,7 +553,9 @@ class AppMoneyText extends StatelessWidget {
     textAlign: textAlign,
     softWrap: true,
     style: (style ?? context.textTheme.titleMedium)?.copyWith(
-      fontFeatures: const [FontFeature.tabularFigures()],
+      fontFamily: AppTypography.family,
+      letterSpacing: 0,
+      fontFeatures: AppTypography.figures,
     ),
   );
 }

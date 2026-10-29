@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/localization.dart';
 import '../../../shared/theme/app_tokens.dart';
+import '../../../shared/theme/neutral_surface_theme.dart';
 import '../../../shared/ui_kit/app_widgets.dart';
 import '../domain/app_settings.dart';
 
@@ -21,43 +22,40 @@ extension ThemePreferenceVisuals on AppThemePreference {
 }
 
 class ThemePreferenceDialog extends StatelessWidget {
-  const ThemePreferenceDialog({
-    super.key,
-    required this.selected,
-  });
+  const ThemePreferenceDialog({super.key, required this.selected});
 
   final AppThemePreference selected;
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) => Theme(
+    data: AppNeutralSurfaceTheme.build(context.theme),
+    child: Builder(builder: _buildDialog),
+  );
+
+  Widget _buildDialog(BuildContext context) => AlertDialog(
+    backgroundColor: context.colorScheme.surface,
+    surfaceTintColor: AppColors.transparent,
     title: Text(context.l10n.appearance),
-    contentPadding: const .fromLTRB(
-      16,
-      16,
-      16,
-      8,
-    ),
+    contentPadding: const .fromLTRB(16, 16, 16, 8),
     content: SizedBox(
       width: 360,
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: .min,
           children: [
-            ...List<Widget>.generate(
-              (AppThemePreference.values).length,
-              (index) {
-                final preference = (AppThemePreference.values).elementAt(index);
-                return Padding(
-                  padding: const .only(bottom: AppSpacing.sm),
-                  child: _ThemeOption(
-                    preference: preference,
-                    selected: preference == selected,
-                    onTap: () => Navigator.pop(context, preference),
-                  ),
-                );
-              },
-              growable: false,
-            ),
+            ...List<Widget>.generate((AppThemePreference.values).length, (
+              index,
+            ) {
+              final preference = (AppThemePreference.values).elementAt(index);
+              return Padding(
+                padding: const .only(bottom: AppSpacing.sm),
+                child: _ThemeOption(
+                  preference: preference,
+                  selected: preference == selected,
+                  onTap: () => Navigator.pop(context, preference),
+                ),
+              );
+            }, growable: false),
           ],
         ),
       ),
@@ -88,9 +86,7 @@ class _ThemeOption extends StatelessWidget {
     return Semantics(
       selected: selected,
       child: Material(
-        color: selected
-            ? scheme.primary.withValues(alpha: .08)
-            : scheme.surface,
+        color: selected ? scheme.surface : scheme.surfaceContainerLow,
         shape: RoundedRectangleBorder(
           borderRadius: .circular(AppRadii.control),
           side: BorderSide(
@@ -107,10 +103,7 @@ class _ThemeOption extends StatelessWidget {
               children: [
                 _ThemePreview(preference: preference),
                 const SizedBox(width: AppSpacing.md),
-                Icon(
-                  preference.icon,
-                  size: 20,
-                ),
+                Icon(preference.icon, size: 20),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(

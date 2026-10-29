@@ -1,0 +1,507 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:g1455/g1455.dart';
+
+import '../theme/app_tokens.dart';
+import '../theme/floating_glass_tokens.dart';
+import '../theme/glass_navigation_tokens.dart';
+import 'floating_navigation_selection.dart';
+import 'navigation_glass_drop.dart';
+import 'navigation_item.dart';
+
+class LiquidGlassBottomNavigationBar<T extends Enum> extends StatefulWidget {
+  const LiquidGlassBottomNavigationBar({
+    super.key,
+    required this.items,
+    required this.selected,
+    required this.onSelected,
+    required this.actionLabel,
+    required this.onAction,
+    this.actionKey,
+  }) : assert(items.length >= 2 && items.length % 2 == 0);
+
+  final List<AppNavigationItem<T>> items;
+  final T selected;
+  final ValueChanged<T> onSelected;
+  final String actionLabel;
+  final VoidCallback onAction;
+  final Key? actionKey;
+
+  @override
+  State<LiquidGlassBottomNavigationBar<T>> createState() =>
+      _LiquidGlassBottomNavigationBarState<T>();
+}
+
+class _LiquidGlassBottomNavigationBarState<T extends Enum>
+    extends State<LiquidGlassBottomNavigationBar<T>> {
+  final ValueNotifier<({double start, bool tracking})?> _dropPosition = .new(
+    null,
+  );
+  T? _pendingSelection;
+  int? _pressedSlot;
+  int? _pointer;
+  int? _downSlot;
+  double _downX = 0;
+  Offset _downPosition = Offset.zero;
+
+  T get _visualSelection => _pendingSelection ?? widget.selected;
+
+  @override
+  void didUpdateWidget(LiquidGlassBottomNavigationBar<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_pendingSelection == widget.selected) {
+      _pendingSelection = null;
+    }
+  }
+
+  @override
+  void dispose() {
+    _dropPosition.dispose();
+    super.dispose();
+  }
+
+  void _onPointerDown(PointerDownEvent event, _NavigationGeometry geometry) {
+    if (_pointer != null || event.buttons != kPrimaryButton) {
+      return;
+    }
+    _pointer = event.pointer;
+    _downPosition = event.localPosition;
+    _downX = geometry.logicalX(event.localPosition);
+    final slot = geometry.slotAt(_downX);
+    _downSlot = slot;
+    // The central action never starts a tab-selection gesture.
+    if (slot == geometry.center) {
+      return;
+    }
+    _dropPosition.value = (start: geometry.startFor(slot), tracking: false);
+    setState(() => _pressedSlot = slot);
+  }
+
+  void _onPointerMove(PointerMoveEvent event, _NavigationGeometry geometry) {
+    if (_pointer != event.pointer || _downSlot == geometry.center) {
+      return;
+    }
+    final x = geometry.logicalX(event.localPosition);
+    final slot = geometry.slotAt(x);
+    if ((x - _downX).abs() < AppGlassNavigationTokens.dragSlop &&
+        _dropPosition.value?.tracking != true) {
+      return;
+    }
+    if (_pressedSlot != slot) {
+      setState(() => _pressedSlot = slot);
+    }
+    _dropPosition.value = (
+      start: (x - geometry.dropWidthFor(slot) / 2)
+          .clamp(0.0, geometry.width - geometry.dropWidthFor(slot))
+          .toDouble(),
+      tracking: true,
+    );
+  }
+
+  void _onPointerUp(PointerUpEvent event, _NavigationGeometry geometry) {
+    if (_pointer != event.pointer) {
+      return;
+    }
+    final dragging = _dropPosition.value?.tracking ?? false;
+    final slot = dragging
+        ? geometry.slotAt(geometry.logicalX(event.localPosition))
+        : _downSlot;
+    if (!geometry.contains(event.localPosition) || slot == null) {
+      _clearPress();
+      return;
+    }
+    if (slot == geometry.center) {
+      // Crossing the action while dragging never opens an editor.
+      if (dragging ||
+          geometry.slotAt(geometry.logicalX(event.localPosition)) !=
+              geometry.center ||
+          (event.localPosition - _downPosition).distance > kTouchSlop) {
+        _clearPress();
+      } else {
+        _activateAction();
+      }
+      return;
+    }
+    final index = slot < geometry.center ? slot : slot - 1;
+    _select(widget.items[index].value);
+  }
+
+  void _onPointerCancel(PointerCancelEvent event) {
+    if (_pointer == event.pointer) {
+      _clearPress();
+    }
+  }
+
+  void _clearPress() {
+    _pointer = null;
+    _downSlot = null;
+    if (_pressedSlot != null) {
+      setState(() => _pressedSlot = null);
+    }
+    _dropPosition.value = null;
+  }
+
+  void _activateAction() {
+    _clearPress();
+    widget.onAction();
+  }
+
+  void _select(T value) {
+    final changed = value != _visualSelection || value != widget.selected;
+    // Commit the visual destination before releasing the pointer position.
+    // Bloc confirmation may arrive on a later rebuild.
+    setState(() {
+      _pendingSelection = value == widget.selected ? null : value;
+    });
+    _clearPress();
+    if (changed) {
+      widget.onSelected(value);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final height = AppGlassNavigationTokens.heightFor(context);
+    final radius = BorderRadius.circular(height / 2);
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const .symmetric(
+          horizontal: AppGlassNavigationTokens.horizontalMargin,
+          vertical: AppGlassNavigationTokens.verticalMargin,
+        ),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: AppSizes.contentWidth),
+            child: SizedBox(
+              width: double.infinity,
+              height: height,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: radius,
+                  boxShadow: AppGlassNavigationTokens.shadowsFor(context),
+                ),
+                child: DecoratedBox(
+                  position: .foreground,
+                  decoration: BoxDecoration(
+                    borderRadius: radius,
+                    border: Border.fromBorderSide(
+                      AppGlassNavigationTokens.outlineFor(context),
+                    ),
+                  ),
+                  child: GlassSurface(
+                    borderRadius: radius,
+                    finish: AppFloatingGlassTokens.finishFor(context),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: radius,
+                        color: AppFloatingGlassTokens.overlayFor(context),
+                      ),
+                      child: Material(
+                        type: .transparency,
+                        child: Padding(
+                          padding: const .all(AppGlassNavigationTokens.inset),
+                          child: LayoutBuilder(
+                            builder: (context, constraints) =>
+                                _contents(context, constraints),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _contents(BuildContext context, BoxConstraints constraints) {
+    final geometry = _NavigationGeometry(
+      width: constraints.maxWidth,
+      height: constraints.maxHeight,
+      itemCount: widget.items.length,
+      direction: Directionality.of(context),
+    );
+    final center = geometry.center;
+    final slotCount = widget.items.length + 1;
+    final actionWidth = geometry.actionWidth;
+    final slotWidth = geometry.slotWidth;
+    final selectedIndex = widget.items.indexWhere(
+      (item) => item.value == _visualSelection,
+    );
+    final selectedSlot = selectedIndex < center
+        ? selectedIndex
+        : selectedIndex + 1;
+    final selectionStart = geometry.startFor(selectedSlot);
+    final dropSlot = _pressedSlot ?? selectedSlot;
+    final actionPressed = dropSlot == center;
+    return Listener(
+      behavior: .opaque,
+      onPointerDown: (event) => _onPointerDown(event, geometry),
+      onPointerMove: (event) => _onPointerMove(event, geometry),
+      onPointerUp: (event) => _onPointerUp(event, geometry),
+      onPointerCancel: _onPointerCancel,
+      child: Stack(
+        clipBehavior: .none,
+        children: [
+          if (selectedIndex >= 0)
+            ValueListenableBuilder<({double start, bool tracking})?>(
+              valueListenable: _dropPosition,
+              builder: (context, position, child) =>
+                  FloatingNavigationSelection(
+                    start: position?.start ?? selectionStart,
+                    tracking: position?.tracking ?? false,
+                    width: slotWidth,
+                    availableWidth: constraints.maxWidth,
+                    height: constraints.maxHeight,
+                    visible:
+                        _pressedSlot == null ||
+                        AppGlassNavigationTokens.reduceMotionFor(context),
+                  ),
+            ),
+          RepaintBoundary(
+            child: Row(
+              children: List<Widget>.generate(slotCount, (slot) {
+                if (slot == center) {
+                  return SizedBox(
+                    width: actionWidth,
+                    child: Center(
+                      child: Tooltip(
+                        message: widget.actionLabel,
+                        triggerMode: .manual,
+                        excludeFromSemantics: true,
+                        child: SizedBox.square(
+                          key: widget.actionKey,
+                          dimension: AppGlassNavigationTokens.actionSize,
+                          child: Semantics(
+                            button: true,
+                            label: widget.actionLabel,
+                            onTap: _activateAction,
+                            excludeSemantics: true,
+                            child: IgnorePointer(
+                              child: _GlassNavigationAction(
+                                onPressed: _activateAction,
+                                label: widget.actionLabel,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }
+                final index = slot < center ? slot : slot - 1;
+                final item = widget.items[index];
+                return Expanded(
+                  child: _GlassNavigationItem<T>(
+                    key: item.targetKey,
+                    item: item,
+                    selected: item.value == _visualSelection,
+                    highlighted: _pressedSlot == null
+                        ? item.value == _visualSelection
+                        : slot == _pressedSlot,
+                    onTap: () => _select(item.value),
+                  ),
+                );
+              }, growable: false),
+            ),
+          ),
+          if (selectedIndex >= 0)
+            Positioned.fill(
+              left: -AppGlassNavigationTokens.dropMargin,
+              right: -AppGlassNavigationTokens.dropMargin,
+              top: -AppGlassNavigationTokens.dropMargin,
+              bottom: -AppGlassNavigationTokens.dropMargin,
+              child: ValueListenableBuilder<({double start, bool tracking})?>(
+                valueListenable: _dropPosition,
+                builder: (context, position, child) => NavigationGlassDrop(
+                  start: position?.start ?? geometry.startFor(dropSlot),
+                  width: actionPressed
+                      ? AppGlassNavigationTokens.actionSize
+                      : slotWidth,
+                  height: actionPressed
+                      ? AppGlassNavigationTokens.actionSize
+                      : constraints.maxHeight,
+                  stageHeight:
+                      constraints.maxHeight +
+                      AppGlassNavigationTokens.dropMargin * 2,
+                  stageWidth:
+                      constraints.maxWidth +
+                      AppGlassNavigationTokens.dropMargin * 2,
+                  pressed: _pressedSlot != null,
+                  tracking: position?.tracking ?? false,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _GlassNavigationAction extends StatelessWidget {
+  const _GlassNavigationAction({required this.onPressed, required this.label});
+
+  final VoidCallback onPressed;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: AppGlassNavigationTokens.actionShadowFor(context),
+    child: DecoratedBox(
+      position: .foreground,
+      decoration: AppGlassNavigationTokens.actionOutlineFor(context),
+      child: GlassButton(
+        onPressed: onPressed,
+        semanticLabel: label,
+        padding: .zero,
+        minSize: const .square(AppGlassNavigationTokens.actionSize),
+        child: Icon(
+          Icons.add_rounded,
+          size: AppGlassNavigationTokens.actionIconSize,
+          color: AppGlassNavigationTokens.actionForegroundFor(context),
+        ),
+      ),
+    ),
+  );
+}
+
+class _GlassNavigationItem<T extends Enum> extends StatelessWidget {
+  const _GlassNavigationItem({
+    super.key,
+    required this.item,
+    required this.selected,
+    required this.highlighted,
+    required this.onTap,
+  });
+
+  final AppNavigationItem<T> item;
+  final bool selected;
+  final bool highlighted;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: item.label,
+    // Long-press tooltip recognition would cancel a held drag on touch.
+    triggerMode: .manual,
+    excludeFromSemantics: true,
+    child: Semantics(
+      container: true,
+      excludeSemantics: true,
+      role: .tab,
+      selected: selected,
+      label: item.label,
+      onTap: onTap,
+      // The bar owns pointer input; InkWell retains keyboard activation.
+      child: IgnorePointer(
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: .circular(
+            AppGlassNavigationTokens.heightFor(context) / 2,
+          ),
+          splashFactory: NoSplash.splashFactory,
+          highlightColor: AppColors.transparent,
+          child: SizedBox.expand(
+            child: Padding(
+              padding: AppGlassNavigationTokens.itemPadding,
+              child: Column(
+                mainAxisAlignment: .center,
+                children: [
+                  AnimatedSwitcher(
+                    duration: AppGlassNavigationTokens.reduceMotionFor(context)
+                        ? Duration.zero
+                        : AppGlassNavigationTokens.iconTransitionDuration,
+                    child: Icon(
+                      highlighted ? item.selectedIcon : item.icon,
+                      key: ValueKey(highlighted),
+                      size: AppGlassNavigationTokens.iconSize,
+                      color: AppGlassNavigationTokens.foregroundFor(context),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FittedBox(
+                      fit: .scaleDown,
+                      child: Text(
+                        item.label,
+                        textAlign: .center,
+                        maxLines: 1,
+                        softWrap: false,
+                        style: AppGlassNavigationTokens.labelStyleFor(
+                          context,
+                          selected: highlighted,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Shared hit geometry for the unequal tab and central-action widths.
+class _NavigationGeometry {
+  const _NavigationGeometry({
+    required this.width,
+    required this.height,
+    required this.itemCount,
+    required this.direction,
+  });
+
+  final double width;
+  final double height;
+  final int itemCount;
+  final TextDirection direction;
+
+  int get center => itemCount ~/ 2;
+
+  double get actionWidth => AppGlassNavigationTokens.actionSlotWidth;
+
+  double get slotWidth => (width - actionWidth) / itemCount;
+
+  double logicalX(Offset position) =>
+      direction == .rtl ? width - position.dx : position.dx;
+
+  bool contains(Offset position) =>
+      (Offset.zero & Size(width, height)).contains(position);
+
+  int slotAt(double x) {
+    final actionStart = center * slotWidth;
+    if (x < actionStart) {
+      return (x / slotWidth).floor().clamp(0, center - 1);
+    }
+    if (x < actionStart + actionWidth) {
+      return center;
+    }
+    return ((x - actionWidth) / slotWidth).floor().clamp(
+          center,
+          itemCount - 1,
+        ) +
+        1;
+  }
+
+  double startFor(int slot) {
+    if (slot < center) {
+      return slot * slotWidth;
+    }
+    if (slot == center) {
+      return center * slotWidth +
+          (actionWidth - AppGlassNavigationTokens.actionSize) / 2;
+    }
+    return (slot - 1) * slotWidth + actionWidth;
+  }
+
+  double dropWidthFor(int slot) =>
+      slot == center ? AppGlassNavigationTokens.actionSize : slotWidth;
+}

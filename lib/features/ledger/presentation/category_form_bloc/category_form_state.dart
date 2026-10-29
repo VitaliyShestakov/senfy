@@ -1,8 +1,9 @@
 import '../../../../app/presentation_effect.dart';
+import '../../../../shared/presentation/failure_state.dart';
 import '../../../../shared/presentation/operation_status.dart';
 import '../../domain/ledger.dart';
 
-final class CategoryFormState {
+final class CategoryFormState implements AppFailureState {
   const CategoryFormState({
     required this.ledger,
     this.original,
@@ -24,6 +25,7 @@ final class CategoryFormState {
   final CategoryIcon icon;
   final int color;
   final OperationStatus status;
+  @override
   final DomainFailure? error;
   final PresentationEffect? effect;
 

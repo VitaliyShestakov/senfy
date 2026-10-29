@@ -1,8 +1,9 @@
 import '../../../app/presentation_effect.dart';
 import '../../../core/failures.dart';
+import '../../../shared/presentation/failure_state.dart';
 import '../domain/subscription.dart';
 
-final class SubscriptionState {
+final class SubscriptionState implements AppFailureState {
   const SubscriptionState({
     required this.details,
     required this.plans,
@@ -20,6 +21,7 @@ final class SubscriptionState {
   final bool loadingOffering;
   final SubscriptionPlan selectedPlan;
   final bool busy;
+  @override
   final DomainFailure? error;
   final PresentationEffect? effect;
 

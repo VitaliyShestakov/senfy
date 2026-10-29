@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' show OrderingTerm, RowIdExtension;
+
 import '../../subscription/domain/subscription.dart';
 import '../domain/ledger.dart';
 import '../domain/ledger_repository.dart';
@@ -10,10 +12,7 @@ import 'database.dart';
 import 'dtos.dart';
 
 class DriftLedgerRepository implements LedgerRepository {
-  DriftLedgerRepository(
-    this.database,
-    this.access,
-  );
+  DriftLedgerRepository(this.database, this.access);
 
   static const _settingsRowId = 'settings';
 
@@ -59,7 +58,10 @@ class DriftLedgerRepository implements LedgerRepository {
   @override
   Future<Ledger> read() => database.transaction(() async {
     final categories = await database.select(database.categoryRows).get();
-    final entries = await database.select(database.entryRows).get();
+    // Keep insertion order explicit for the domain's newest-first display.
+    final entries = await (database.select(
+      database.entryRows,
+    )..orderBy([(table) => OrderingTerm.asc(table.rowId)])).get();
     final budgets = await database.select(database.budgetRows).get();
     final settings = await database.select(database.settingRows).getSingle();
     return Ledger(
@@ -137,10 +139,7 @@ class DriftLedgerRepository implements LedgerRepository {
   @override
   Future<void> saveEntry(Transaction entry) => database.transaction(() async {
     final ledger = await read();
-    LedgerRules.entryChange(
-      ledger,
-      entry,
-    );
+    LedgerRules.entryChange(ledger, entry);
     await database
         .into(database.entryRows)
         .insertOnConflictUpdate(
@@ -152,25 +151,19 @@ class DriftLedgerRepository implements LedgerRepository {
   });
 
   @override
-  Future<void> undoDelete(
-    Transaction entry,
-    Currency originalCurrency,
-  ) => database.transaction(() async {
-    final ledger = await read();
-    LedgerRules.undoDelete(
-      ledger,
-      entry,
-      originalCurrency,
-    );
-    await database
-        .into(database.entryRows)
-        .insert(
-          EntryRowsCompanion.insert(
-            id: entry.id,
-            payload: jsonEncode(TransactionDto.encode(entry)),
-          ),
-        );
-  });
+  Future<void> undoDelete(Transaction entry, Currency originalCurrency) =>
+      database.transaction(() async {
+        final ledger = await read();
+        LedgerRules.undoDelete(ledger, entry, originalCurrency);
+        await database
+            .into(database.entryRows)
+            .insert(
+              EntryRowsCompanion.insert(
+                id: entry.id,
+                payload: jsonEncode(TransactionDto.encode(entry)),
+              ),
+            );
+      });
 
   @override
   Future<void> deleteEntry(String id) =>
@@ -180,10 +173,7 @@ class DriftLedgerRepository implements LedgerRepository {
   Future<void> saveSettings(AppSettings settings) =>
       database.transaction(() async {
         final current = await read();
-        LedgerRules.settingsChange(
-          current,
-          settings,
-        );
+        LedgerRules.settingsChange(current, settings);
         await database
             .into(database.settingRows)
             .insertOnConflictUpdate(
@@ -198,14 +188,8 @@ class DriftLedgerRepository implements LedgerRepository {
   Future<void> saveCategory(Category category) =>
       database.transaction(() async {
         final ledger = await read();
-        access.allowCategory(
-          ledger,
-          category,
-        );
-        LedgerRules.categoryChange(
-          ledger,
-          category,
-        );
+        access.allowCategory(ledger, category);
+        LedgerRules.categoryChange(ledger, category);
         await database
             .into(database.categoryRows)
             .insertOnConflictUpdate(
@@ -221,10 +205,7 @@ class DriftLedgerRepository implements LedgerRepository {
       database.transaction(() async {
         access.require(.budgets);
         final ledger = await read();
-        LedgerRules.budgetChange(
-          ledger,
-          budget,
-        );
+        LedgerRules.budgetChange(ledger, budget);
         await database
             .into(database.budgetRows)
             .insertOnConflictUpdate(
@@ -247,10 +228,7 @@ class DriftLedgerRepository implements LedgerRepository {
   Future<void> copyBudgets(DateTime month) => database.transaction(() async {
     access.require(.budgets);
     final ledger = await read();
-    for (final budget in LedgerRules.previousMonthBudgets(
-      ledger,
-      month,
-    )) {
+    for (final budget in LedgerRules.previousMonthBudgets(ledger, month)) {
       await saveBudget(budget);
     }
   });
@@ -265,23 +243,18 @@ class DriftLedgerRepository implements LedgerRepository {
     return ledger.inPeriod(
       yearly
           ? DateTime(period.year - 1)
-          : DateTime(
-              period.year,
-              period.month - 1,
-            ),
+          : DateTime(period.year, period.month - 1),
       yearly,
     );
   }
 
   @override
-  Future<void> replace(
-    Ledger ledger, {
-    Ledger? expected,
-  }) => database.transaction(() async {
-    if (expected != null &&
-        BackupCodec.encode(await read()) != BackupCodec.encode(expected)) {
-      throw const DomainFailure(.staleConversion);
-    }
-    await _replace(ledger);
-  });
+  Future<void> replace(Ledger ledger, {Ledger? expected}) =>
+      database.transaction(() async {
+        if (expected != null &&
+            BackupCodec.encode(await read()) != BackupCodec.encode(expected)) {
+          throw const DomainFailure(.staleConversion);
+        }
+        await _replace(ledger);
+      });
 }

@@ -1,10 +1,16 @@
-import 'package:cashify/shared/ui_kit/embedded_list.dart';
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
 import '../../../shared/localization.dart';
 import '../../../shared/theme/app_tokens.dart';
+import '../../../shared/theme/filter_tokens.dart';
+import '../../../shared/theme/neutral_surface_theme.dart';
+import '../../../shared/ui_kit/animated_embedded_list.dart';
+import '../../../shared/ui_kit/animated_empty_state.dart';
 import '../../../shared/ui_kit/app_widgets.dart';
 import '../domain/ledger.dart';
 import 'category_visuals.dart';
@@ -39,172 +45,365 @@ class _HistorySectionState extends State<HistorySection> {
     final bloc = context.read<HomeBloc>();
     final ledger = state.ledger;
     final groups = state.history;
+    final animationScope = _HistoryAnimationScope(
+      period: state.historyPeriod.date,
+      yearly: state.historyPeriod.yearly,
+      type: state.type,
+      query: state.query,
+      categoryIds: state.categoryIds,
+    );
     final selectedCategories = state.selectedHistoryCategories;
     final categoryLabel = switch (selectedCategories.length) {
       0 => context.l10n.allCategories,
       1 => selectedCategories.single.label(context.l10n),
-      _ => context.l10n.selectedCategoriesCount(selectedCategories.length),
+      _ => context.l10n.categoryFilterCount(selectedCategories.length),
     };
     return Column(
       crossAxisAlignment: .start,
       children: [
-        AppCard(
-          padding: const .fromLTRB(
-            AppSpacing.md,
-            AppSpacing.xxl,
-            AppSpacing.md,
-            AppSpacing.md,
-          ),
-          child: Column(
-            children: [
-              AppTextField(
-                controller: search,
-                focusNode: _searchFocus,
-                onChanged: (value) => bloc.add(HomeSearchChanged(value)),
-                decoration: InputDecoration(
-                  label: AppFloatingFieldLabel(
-                    text: context.l10n.searchNotes,
+        Theme(
+          data: AppNeutralSurfaceTheme.build(context.theme),
+          child: Semantics(
+            container: true,
+            label: context.l10n.historyFiltersTitle,
+            child: AppCard(
+              padding: const .all(AppFilterTokens.inset),
+              child: Column(
+                crossAxisAlignment: .stretch,
+                children: [
+                  AppTextField(
                     controller: search,
                     focusNode: _searchFocus,
-                  ),
-                  floatingLabelBehavior: .auto,
-                  prefixIcon: const Icon(Icons.search_rounded),
-                  contentPadding: const .symmetric(
-                    horizontal: AppSpacing.md,
-                    vertical: AppSpacing.md,
-                  ),
-                  suffixIcon: state.query.isEmpty
-                      ? null
-                      : IconButton(
-                          tooltip: context.l10n.clearSearch,
-                          onPressed: () {
-                            search.clear();
-                            bloc.add(const HomeSearchChanged(''));
-                          },
-                          icon: const Icon(Icons.close_rounded),
-                        ),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              SizedBox(
-                width: double.infinity,
-                child: AppSegmentedControl<EntryType?>(
-                  segments: [
-                    ButtonSegment<EntryType?>(
-                      value: null,
-                      label: Text(context.l10n.all),
-                    ),
-                    ButtonSegment<EntryType?>(
-                      value: .expense,
-                      label: Text(context.l10n.expenses),
-                    ),
-                    ButtonSegment<EntryType?>(
-                      value: .income,
-                      label: Text(context.l10n.income),
-                    ),
-                  ],
-                  selected: <EntryType?>{state.type},
-                  onSelectionChanged: (selection) =>
-                      bloc.add(HomeTypeFilterSelected(selection.first)),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Row(
-                children: [
-                  Expanded(
-                    child: _CategoryFilterButton(
-                      label: categoryLabel,
-                      selected: state.categoryIds.isNotEmpty,
-                      onTap: () async {
-                        final selection = await showHistoryCategoryFilter(
-                          context,
-                        );
-                        if (selection != null && context.mounted) {
-                          bloc.add(
-                            HomeCategoriesFilterSelected(selection.categoryIds),
-                          );
-                        }
-                      },
-                    ),
-                  ),
-                  if (state.categoryIds.isNotEmpty)
-                    IconButton(
-                      tooltip: context.l10n.clearCategory,
-                      onPressed: () => bloc.add(
-                        HomeCategoriesFilterSelected(const <String>{}),
+                    style: AppFilterTokens.labelFor(context),
+                    textInputAction: .search,
+                    onChanged: (value) => bloc.add(HomeSearchChanged(value)),
+                    decoration: InputDecoration(
+                      hintText: context.l10n.searchNotes,
+                      isDense: true,
+                      prefixIcon: const Icon(
+                        Icons.search_rounded,
+                        size: AppFilterTokens.iconSize,
                       ),
-                      icon: const Icon(Icons.close_rounded),
+                      prefixIconConstraints: const BoxConstraints(
+                        minWidth: AppFilterTokens.minHeight,
+                        minHeight: AppFilterTokens.minHeight,
+                      ),
+                      suffixIconConstraints: const BoxConstraints(
+                        minWidth: AppFilterTokens.minHeight,
+                        minHeight: AppFilterTokens.minHeight,
+                      ),
+                      contentPadding: const .symmetric(
+                        horizontal: AppSpacing.md,
+                        vertical: AppSpacing.sm,
+                      ),
+                      suffixIcon: state.query.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: context.l10n.clearSearch,
+                              onPressed: () {
+                                search.clear();
+                                bloc.add(const HomeSearchChanged(''));
+                              },
+                              icon: const Icon(
+                                Icons.close_rounded,
+                                size: AppFilterTokens.iconSize,
+                              ),
+                            ),
                     ),
+                  ),
+                  const SizedBox(height: AppFilterTokens.gap),
+                  SizedBox(
+                    width: double.infinity,
+                    child: AppSegmentedControl<EntryType?>(
+                      segments: [
+                        ButtonSegment<EntryType?>(
+                          value: null,
+                          label: Text(context.l10n.all),
+                        ),
+                        ButtonSegment<EntryType?>(
+                          value: .expense,
+                          label: Text(context.l10n.expenses),
+                        ),
+                        ButtonSegment<EntryType?>(
+                          value: .income,
+                          label: Text(context.l10n.income),
+                        ),
+                      ],
+                      selected: <EntryType?>{state.type},
+                      onSelectionChanged: (selection) =>
+                          bloc.add(HomeTypeFilterSelected(selection.first)),
+                    ),
+                  ),
+                  const SizedBox(height: AppFilterTokens.gap),
+                  _HistoryFilterActions(
+                    label: categoryLabel,
+                    selected: state.categoryIds.isNotEmpty,
+                    onReset: state.hasHistoryFilters
+                        ? () {
+                            _searchFocus.unfocus();
+                            search.clear();
+                            bloc.add(const HomeFiltersResetRequested());
+                          }
+                        : null,
+                    onClear: () => bloc.add(
+                      HomeCategoriesFilterSelected(const <String>{}),
+                    ),
+                    onTap: () async {
+                      final selection = await showHistoryCategoryFilter(
+                        context,
+                      );
+                      if (selection != null && context.mounted) {
+                        bloc.add(
+                          HomeCategoriesFilterSelected(selection.categoryIds),
+                        );
+                      }
+                    },
+                  ),
                 ],
               ),
-            ],
+            ),
           ),
         ),
-        Padding(
-          padding: const .only(
-            left: AppSpacing.xs,
-            top: AppSpacing.sm,
-            bottom: AppSpacing.xs,
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  context.l10n.transactionsFound(state.historyCount),
-                  style: context.textTheme.bodySmall,
-                ),
-              ),
-              if (state.hasHistoryFilters)
-                AppTextButton(
-                  onPressed: () {
-                    search.clear();
-                    bloc.add(const HomeFiltersResetRequested());
-                  },
-                  child: Text(context.l10n.resetFilters),
-                ),
-            ],
-          ),
-        ),
-        if (groups.isEmpty)
-          AppEmptyState(
+        _HistoryResultsHeader(count: state.historyCount),
+        AppAnimatedEmptyState(
+          key: ValueKey<_HistoryAnimationScope>(animationScope),
+          isEmpty: groups.isEmpty,
+          emptyChild: AppEmptyState(
             title: context.l10n.nothingHereYet,
             message: context.l10n.tryAnotherPeriodOrFilterOrAdd,
           ),
-        AppEmbeddedList(
-          items: groups.entries,
-          itemBuilder: (context, group) => Column(
-            crossAxisAlignment: .stretch,
-            children: [
-              Padding(
-                padding: const .fromLTRB(4, 12, 4, 8),
-                child: Text(
-                  DateFormat.yMMMd(context.localeName)
-                      .format(parseDate(group.key)),
-                  style: context.textTheme.bodySmall?.copyWith(
-                    fontWeight: .w600,
-                  ),
+          child:
+              AppAnimatedEmbeddedList<
+                MapEntry<String, List<Transaction>>,
+                String
+              >(
+                items: groups.entries,
+                itemKey: (group) => group.key,
+                itemBuilder: (context, group) => Column(
+                  crossAxisAlignment: .stretch,
+                  children: [
+                    Padding(
+                      padding: const .fromLTRB(4, 12, 4, 8),
+                      child: Text(
+                        DateFormat.yMMMd(context.localeName)
+                            .format(parseDate(group.key)),
+                        style: context.textTheme.bodySmall?.copyWith(
+                          fontWeight: .w600,
+                        ),
+                      ),
+                    ),
+                    AppCard(
+                      padding: .zero,
+                      child: AppAnimatedEmbeddedList<Transaction, String>(
+                        items: group.value,
+                        itemKey: (entry) => entry.id,
+                        separatorBuilder: (context, index) => const Divider(
+                          indent: AppSpacing.lg * 2 + AppSizes.listLeadingSize,
+                          endIndent: AppSpacing.lg,
+                        ),
+                        itemBuilder: (context, entry) => TransactionTile(
+                          entry: entry,
+                          ledger: ledger,
+                          verticalPadding: AppSpacing.xs,
+                          onTap: () =>
+                              openEditor(context, ledger, entry: entry),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              AppCard(
-                padding: const .symmetric(horizontal: AppSpacing.md),
-                child: AppEmbeddedList<Transaction>(
-                  items: group.value,
-                  separatorBuilder: (context, index) =>
-                      const Divider(indent: 52),
-                  itemBuilder: (context, entry) => TransactionTile(
-                    entry: entry,
-                    ledger: ledger,
-                    compact: true,
-                    onTap: () => openEditor(context, ledger, entry: entry),
-                  ),
-                ),
-              ),
-            ],
-          ),
         ),
       ],
     );
   }
+}
+
+/// A filter/period change starts a fresh static view, rather than replaying rows.
+class _HistoryAnimationScope {
+  const _HistoryAnimationScope({
+    required this.period,
+    required this.yearly,
+    required this.type,
+    required this.query,
+    required this.categoryIds,
+  });
+
+  final DateTime period;
+  final bool yearly;
+  final EntryType? type;
+  final String query;
+  final Set<String> categoryIds;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _HistoryAnimationScope &&
+      period == other.period &&
+      yearly == other.yearly &&
+      type == other.type &&
+      query == other.query &&
+      setEquals<String>(categoryIds, other.categoryIds);
+
+  @override
+  int get hashCode => Object.hash(
+    period,
+    yearly,
+    type,
+    query,
+    Object.hashAllUnordered(categoryIds),
+  );
+}
+
+class _HistoryFilterActions extends StatelessWidget {
+  const _HistoryFilterActions({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    required this.onClear,
+    required this.onReset,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final VoidCallback onClear;
+  final VoidCallback? onReset;
+
+  @override
+  Widget build(BuildContext context) {
+    final category = _CategoryFilterButton(
+      label: label,
+      selected: selected,
+      onTap: onTap,
+      onClear: onClear,
+    );
+    final reset = onReset;
+    if (reset == null) {
+      return category;
+    }
+    final labelStyle = AppFilterTokens.resetLabelFor(context);
+    final measure = TextPainter(
+      text: TextSpan(text: context.l10n.resetFilters, style: labelStyle),
+      textDirection: Directionality.of(context),
+      textScaler: context.textScaler,
+      maxLines: 1,
+    )..layout();
+    final resetWidth =
+        measure.width +
+        AppFilterTokens.iconSize +
+        AppSpacing.sm +
+        AppSpacing.md * 2 +
+        4;
+    measure.dispose();
+    final button = OutlinedButton.icon(
+      onPressed: reset,
+      style: OutlinedButton.styleFrom(
+        foregroundColor: context.colorScheme.primary,
+        backgroundColor: context.colorScheme.surface,
+        side: BorderSide(color: context.colorScheme.primary, width: 1.2),
+        minimumSize: const Size(0, AppFilterTokens.minHeight),
+        padding: const .symmetric(horizontal: AppSpacing.md),
+        textStyle: labelStyle,
+      ),
+      icon: const Icon(
+        Icons.restart_alt_rounded,
+        size: AppFilterTokens.iconSize,
+      ),
+      label: Text(context.l10n.resetFilters),
+    );
+    final categoryMeasure = TextPainter(
+      text: TextSpan(text: label, style: AppFilterTokens.labelFor(context)),
+      textDirection: Directionality.of(context),
+      textScaler: context.textScaler,
+      maxLines: 1,
+    )..layout();
+    final minimumCategoryWidth = math.max(
+      AppFilterTokens.minimumCategoryWidth,
+      categoryMeasure.width +
+          AppSpacing.md +
+          AppFilterTokens.iconSize +
+          AppFilterTokens.gap +
+          (selected
+              ? AppFilterTokens.minHeight
+              : AppFilterTokens.iconSize + AppSpacing.md) +
+          2,
+    );
+    categoryMeasure.dispose();
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth <
+            minimumCategoryWidth + resetWidth + AppFilterTokens.gap) {
+          return Column(
+            crossAxisAlignment: .stretch,
+            children: [
+              category,
+              const SizedBox(height: AppFilterTokens.gap),
+              Align(alignment: .centerRight, child: button),
+            ],
+          );
+        }
+        return Row(
+          children: [
+            Expanded(child: category),
+            const SizedBox(width: AppFilterTokens.gap),
+            button,
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _HistoryResultsHeader extends StatelessWidget {
+  const _HistoryResultsHeader({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const .fromLTRB(
+      AppSpacing.xs,
+      AppSpacing.xxl,
+      AppSpacing.xs,
+      AppSpacing.md,
+    ),
+    child: SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: .spaceBetween,
+        crossAxisAlignment: .center,
+        spacing: AppSpacing.md,
+        runSpacing: AppSpacing.sm,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              context.l10n.transactions,
+              style: AppFilterTokens.resultsTitleFor(context),
+            ),
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: context.isDark
+                  ? AppColors.inputDark
+                  : AppColors.inputLight,
+              borderRadius: .circular(AppRadii.badge),
+            ),
+            child: Padding(
+              padding: const .symmetric(
+                horizontal: AppSpacing.md,
+                vertical: AppSpacing.xs,
+              ),
+              child: Text(
+                context.l10n.transactionsFound(count),
+                style: AppFilterTokens.resultsCountFor(context),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _CategoryFilterButton extends StatelessWidget {
@@ -212,19 +411,19 @@ class _CategoryFilterButton extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    required this.onClear,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final VoidCallback onClear;
 
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
     return Material(
-      color: selected
-          ? scheme.primary.withValues(alpha: .08)
-          : scheme.surfaceContainerLow,
+      color: selected ? scheme.surfaceContainerLow : scheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: .circular(AppRadii.control),
         side: BorderSide(
@@ -235,19 +434,58 @@ class _CategoryFilterButton extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
+          constraints: const BoxConstraints(
+            minHeight: AppFilterTokens.minHeight,
+          ),
           child: Padding(
-            padding: const .symmetric(
-              horizontal: AppSpacing.md,
-              vertical: AppSpacing.sm,
-            ),
+            padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
             child: Row(
               children: [
-                Icon(Icons.category_outlined, color: scheme.primary, size: 20),
+                Icon(
+                  Icons.category_outlined,
+                  color: selected ? scheme.primary : scheme.onSurfaceVariant,
+                  size: AppFilterTokens.iconSize,
+                ),
                 const SizedBox(width: AppSpacing.sm),
-                Expanded(child: Text(label, maxLines: 2, overflow: .ellipsis)),
-                const SizedBox(width: AppSpacing.sm),
-                const Icon(Icons.expand_more_rounded, size: 20),
+                Expanded(
+                  child: Padding(
+                    padding: const .symmetric(vertical: AppSpacing.sm),
+                    child: Text(
+                      label,
+                      maxLines: 2,
+                      overflow: .ellipsis,
+                      style: AppFilterTokens.labelFor(context),
+                    ),
+                  ),
+                ),
+                if (selected)
+                  IconButton(
+                    tooltip: context.l10n.clearCategory,
+                    onPressed: onClear,
+                    alignment: AlignmentDirectional.centerEnd,
+                    padding: const EdgeInsetsDirectional.only(
+                      end: AppSpacing.md,
+                    ),
+                    constraints: const BoxConstraints.tightFor(
+                      width: AppFilterTokens.minHeight,
+                      height: AppFilterTokens.minHeight,
+                    ),
+                    icon: const Icon(
+                      Icons.close_rounded,
+                      size: AppFilterTokens.iconSize,
+                    ),
+                  )
+                else
+                  const Padding(
+                    padding: EdgeInsetsDirectional.only(
+                      start: AppSpacing.sm,
+                      end: AppSpacing.md,
+                    ),
+                    child: Icon(
+                      Icons.expand_more_rounded,
+                      size: AppFilterTokens.iconSize,
+                    ),
+                  ),
               ],
             ),
           ),

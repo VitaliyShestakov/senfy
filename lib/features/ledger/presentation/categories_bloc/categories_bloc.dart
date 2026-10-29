@@ -14,7 +14,8 @@ final class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
   CategoriesBloc({
     required this._repository,
     required Ledger ledger,
-  }) : super(CategoriesState(ledger: ledger)) {
+    EntryType initialType = .expense,
+  }) : super(CategoriesState(ledger: ledger, type: initialType)) {
     on<CategoriesTypeSelected>(_onCategoriesTypeSelected);
     on<CategoriesLedgerUpdated>(_onCategoriesLedgerUpdated);
     on<CategoryArchiveToggled>(_onCategoryArchiveToggled);
@@ -31,12 +32,7 @@ final class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
     if (state.busy) {
       return;
     }
-    emit(
-      state.copyWith(
-        type: event.type,
-        clearError: true,
-      ),
-    );
+    emit(state.copyWith(type: event.type, clearError: true));
   }
 
   void _onCategoriesLedgerUpdated(
@@ -53,25 +49,24 @@ final class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
     if (state.busy) {
       return;
     }
-    emit(
-      state.copyWith(
-        status: .submitting,
-        clearError: true,
-      ),
-    );
+    emit(state.copyWith(status: .submitting, clearError: true));
     try {
       await _repository.saveCategory(
         event.category.copyWith(archived: !event.category.archived),
       );
       if (!emit.isDone) {
-        emit(state.copyWith(status: .idle));
+        emit(
+          state.copyWith(
+            status: .idle,
+            effect: NoticeEffect(
+              ++_nextEffectId,
+              event.category.archived ? .categoryRestored : .categoryArchived,
+            ),
+          ),
+        );
       }
     } catch (error) {
-      _emitFailure(
-        error,
-        emit,
-        notify: true,
-      );
+      _emitFailure(error, emit, notify: true);
     }
   }
 
@@ -98,10 +93,7 @@ final class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
         state.copyWith(
           status: .idle,
           clearError: true,
-          effect: PaywallRequestedEffect(
-            ++_nextEffectId,
-            error.feature,
-          ),
+          effect: PaywallRequestedEffect(++_nextEffectId, error.feature),
         ),
       );
       return;
@@ -111,12 +103,7 @@ final class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
       state.copyWith(
         status: .failure,
         error: failure,
-        effect: notify
-            ? FailureEffect(
-                ++_nextEffectId,
-                failure,
-              )
-            : null,
+        effect: notify ? FailureEffect(++_nextEffectId, failure) : null,
       ),
     );
   }

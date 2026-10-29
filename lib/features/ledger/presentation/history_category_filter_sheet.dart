@@ -1,11 +1,16 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/localization.dart';
 import '../../../shared/theme/app_tokens.dart';
+import '../../../shared/theme/category_filter_sheet_tokens.dart';
+import '../../../shared/theme/neutral_surface_theme.dart';
 import '../../../shared/ui_kit/app_widgets.dart';
-import '../../../shared/ui_kit/input_decorations.dart';
+import '../../../shared/ui_kit/selection_tile.dart';
 import 'category_visuals.dart';
 import 'history_category_filter_bloc/history_category_filter_bloc.dart';
 import 'home_bloc/home_bloc.dart';
@@ -19,18 +24,26 @@ Future<HistoryCategorySelection?> showHistoryCategoryFilter(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
+    sheetAnimationStyle: AppMotion.quickSheet,
+    backgroundColor: AppNeutralSurfaceTheme.backgroundFor(
+      context.theme.brightness,
+    ),
+    elevation: 0,
     constraints: const BoxConstraints(maxWidth: AppSizes.sheetWidth),
     builder: (context) {
       final state = home.state;
       final options = _categoryOptions(state, context.l10n);
-      return BlocProvider<HomeBloc>.value(
-        value: home,
-        child: BlocProvider<HistoryCategoryFilterBloc>(
-          create: (_) => HistoryCategoryFilterBloc(
-            options: options,
-            selectedCategoryIds: state.categoryIds,
+      return Theme(
+        data: AppNeutralSurfaceTheme.build(context.theme),
+        child: BlocProvider<HomeBloc>.value(
+          value: home,
+          child: BlocProvider<HistoryCategoryFilterBloc>(
+            create: (_) => HistoryCategoryFilterBloc(
+              options: options,
+              selectedCategoryIds: state.categoryIds,
+            ),
+            child: const _HistoryCategoryFilterSheet(),
           ),
-          child: const _HistoryCategoryFilterSheet(),
         ),
       );
     },
@@ -60,11 +73,112 @@ class _HistoryCategoryFilterSheet extends StatefulWidget {
 class _HistoryCategoryFilterSheetState
     extends State<_HistoryCategoryFilterSheet> {
   final TextEditingController search = .new();
+  final DraggableScrollableController _sheetController = .new();
+  double? _dragStartSize;
+  double _dragDistance = 0;
+  bool _closing = false;
 
   @override
   void dispose() {
     search.dispose();
+    _sheetController.dispose();
     super.dispose();
+  }
+
+  void _startHeaderDrag(DragStartDetails details) {
+    if (!_sheetController.isAttached || _closing) {
+      return;
+    }
+    _dragStartSize = _sheetController.size;
+    _dragDistance = 0;
+    _sheetController.jumpTo(_sheetController.size);
+    FocusScope.of(context).unfocus();
+  }
+
+  void _updateHeaderDrag(
+    DragUpdateDetails details,
+    double height,
+    double minimumSize,
+  ) {
+    if (_dragStartSize == null ||
+        !_sheetController.isAttached ||
+        _closing ||
+        height <= 0) {
+      return;
+    }
+    _dragDistance += details.delta.dy;
+    _sheetController.jumpTo(
+      (_sheetController.size - details.delta.dy / height)
+          .clamp(minimumSize, 1.0)
+          .toDouble(),
+    );
+  }
+
+  void _endHeaderDrag(
+    DragEndDetails details,
+    double initialSize,
+    double minimumSize,
+  ) {
+    final startSize = _dragStartSize;
+    _dragStartSize = null;
+    if (startSize == null || !_sheetController.isAttached || _closing) {
+      return;
+    }
+    final size = _sheetController.size;
+    final velocity = details.velocity.pixelsPerSecond.dy;
+    final atInitial =
+        size <= initialSize + AppCategoryFilterSheetTokens.extentTolerance;
+    final startedAtInitial =
+        startSize <= initialSize + AppCategoryFilterSheetTokens.extentTolerance;
+    if (size < (minimumSize + initialSize) / 2 ||
+        (atInitial && velocity > AppCategoryFilterSheetTokens.flingVelocity) ||
+        (startedAtInitial &&
+            atInitial &&
+            _dragDistance > AppCategoryFilterSheetTokens.closeDistance)) {
+      _close();
+      return;
+    }
+    final destination = switch (velocity) {
+      < -AppCategoryFilterSheetTokens.flingVelocity => 1.0,
+      > AppCategoryFilterSheetTokens.flingVelocity => initialSize,
+      _ => size >= (initialSize + 1) / 2 ? 1.0 : initialSize,
+    };
+    _snapTo(destination);
+  }
+
+  void _cancelHeaderDrag(double minimumSize) {
+    final startSize = _dragStartSize;
+    _dragStartSize = null;
+    if (startSize != null) {
+      _snapTo(startSize.clamp(minimumSize, 1.0).toDouble());
+    }
+  }
+
+  void _snapTo(double size) {
+    if (!_sheetController.isAttached ||
+        _closing ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    if (AppCategoryFilterSheetTokens.reduceMotionFor(context)) {
+      _sheetController.jumpTo(size);
+    } else {
+      unawaited(
+        _sheetController.animateTo(
+          size,
+          duration: AppCategoryFilterSheetTokens.snapDuration,
+          curve: AppCategoryFilterSheetTokens.snapCurve,
+        ),
+      );
+    }
+  }
+
+  void _close() {
+    if (_closing || !mounted || ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    _closing = true;
+    Navigator.pop<HistoryCategorySelection>(context);
   }
 
   @override
@@ -88,130 +202,100 @@ class _HistoryCategoryFilterSheetState
               builder: (context, constraints) {
                 // Keep the original pixel height, including on safe-area devices.
                 final initialSize =
-                    (context.screenSize.height * .72 / constraints.maxHeight)
+                    (context.screenSize.height *
+                            AppCategoryFilterSheetTokens.initialFraction /
+                            constraints.maxHeight)
                         .clamp(0.0, 1.0);
+                final minimumHeight =
+                    AppCategoryFilterSheetTokens.minimumHeight *
+                    context.textScaler.scale(14) /
+                    14;
+                final minimumSize = math.min(
+                  initialSize,
+                  math.max(
+                    AppCategoryFilterSheetTokens.minimumFraction,
+                    minimumHeight / constraints.maxHeight,
+                  ),
+                );
                 return DraggableScrollableSheet(
+                  controller: _sheetController,
                   initialChildSize: initialSize,
-                  minChildSize: initialSize,
+                  minChildSize: minimumSize,
                   maxChildSize: 1,
                   expand: false,
                   snap: true,
+                  snapSizes: initialSize > minimumSize && initialSize < 1
+                      ? <double>[initialSize]
+                      : null,
                   shouldCloseOnMinExtent: false,
                   builder: (context, scrollController) => Column(
                     children: [
-                      Padding(
-                        padding: const .fromLTRB(
-                          AppSpacing.xl,
-                          AppSpacing.md,
-                          AppSpacing.xl,
-                          AppSpacing.lg,
-                        ),
-                        child: Align(
-                          alignment: .centerLeft,
-                          child: Text(
-                            context.l10n.categories,
-                            style: context.textTheme.titleLarge,
-                          ),
-                        ),
+                      _dragHeader(
+                        context,
+                        height: constraints.maxHeight,
+                        initialSize: initialSize,
+                        minimumSize: minimumSize,
                       ),
-                      Padding(
-                        padding: const .symmetric(horizontal: AppSpacing.lg),
-                        child: AppTextField(
-                          controller: search,
-                          onChanged: (value) =>
-                              bloc.add(HistoryCategorySearchChanged(value)),
-                          decoration: AppInputDecorations.panel(
-                            context,
-                            InputDecoration(
-                              hintText: context.l10n.searchCategories,
-                              prefixIcon: const Icon(Icons.search_rounded),
-                              suffixIcon: state.query.isEmpty
-                                  ? null
-                                  : IconButton(
-                                      tooltip: context.l10n.clearSearch,
-                                      onPressed: () {
-                                        search.clear();
-                                        bloc.add(
-                                          const HistoryCategorySearchChanged(
-                                            '',
-                                          ),
-                                        );
-                                      },
-                                      icon: const Icon(Icons.close_rounded),
-                                    ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const .symmetric(
-                          horizontal: AppSpacing.lg,
-                          vertical: AppSpacing.md,
-                        ),
-                        child: _CategorySelectionTile(
-                          leading: AppTintedIcon(
-                            icon: Icons.category_outlined,
-                            color: context.colorScheme.primary,
-                            size: 40,
-                          ),
-                          title: context.l10n.allCategories,
-                          selected: state.selectedCategoryIds.isEmpty,
-                          onTap: () =>
-                              bloc.add(const HistoryAllCategoriesSelected()),
-                        ),
-                      ),
-                      const Divider(),
                       Expanded(
                         child: CustomScrollView(
                           controller: scrollController,
                           physics: const AlwaysScrollableScrollPhysics(),
                           keyboardDismissBehavior: .onDrag,
                           slivers: [
+                            SliverToBoxAdapter(
+                              child: _filters(context, state, bloc),
+                            ),
                             if (options.isEmpty)
-                              SliverFillRemaining(
-                                hasScrollBody: false,
-                                child: Center(
-                                  child: Padding(
-                                    padding: const .all(AppSpacing.lg),
-                                    child: AppEmptyState(
-                                      icon: Icons.search_off_rounded,
-                                      title: context.l10n.noMatchingCategories,
-                                      message:
-                                          context.l10n.tryAnotherCategoryQuery,
-                                    ),
+                              SliverToBoxAdapter(
+                                child: Padding(
+                                  padding: const .all(AppSpacing.lg),
+                                  child: AppEmptyState(
+                                    icon: Icons.search_off_rounded,
+                                    title: context.l10n.noMatchingCategories,
+                                    message:
+                                        context.l10n.tryAnotherCategoryQuery,
                                   ),
                                 ),
                               )
                             else
                               SliverPadding(
                                 padding: const .all(AppSpacing.lg),
-                                sliver: SliverList.builder(
+                                sliver: SliverList.separated(
                                   itemCount: options.length,
+                                  separatorBuilder: (context, index) =>
+                                      const Divider(
+                                        indent:
+                                            AppSpacing.lg + 40 + AppSpacing.md,
+                                        endIndent: AppSpacing.lg,
+                                      ),
                                   itemBuilder: (context, index) {
                                     final option = options[index];
                                     final category = option.category;
-                                    final selected = state.selectedCategoryIds
-                                        .contains(category.id);
                                     final typeLabel = category.type == .expense
                                         ? context.l10n.expense
                                         : context.l10n.income;
-                                    return Padding(
-                                      padding: const .only(
-                                        bottom: AppSpacing.xs,
+                                    return AppSelectionTile(
+                                      mode: .multiple,
+                                      borderRadius: .vertical(
+                                        top: index == 0
+                                            ? const .circular(AppRadii.control)
+                                            : .zero,
+                                        bottom: index == options.length - 1
+                                            ? const .circular(AppRadii.control)
+                                            : .zero,
                                       ),
-                                      child: _CategorySelectionTile(
-                                        leading: CategoryAvatar(
-                                          category,
-                                          size: 40,
-                                        ),
-                                        title: option.label,
-                                        subtitle: category.archived
-                                            ? '$typeLabel · ${context.l10n.archived}'
-                                            : typeLabel,
-                                        selected: selected,
-                                        onTap: () => bloc.add(
-                                          HistoryCategoryToggled(category.id),
-                                        ),
+                                      leading: CategoryAvatar(
+                                        category,
+                                        size: 40,
+                                      ),
+                                      title: option.label,
+                                      subtitle: category.archived
+                                          ? '$typeLabel · ${context.l10n.archived}'
+                                          : typeLabel,
+                                      selected: state.selectedCategoryIds
+                                          .contains(category.id),
+                                      onTap: () => bloc.add(
+                                        HistoryCategoryToggled(category.id),
                                       ),
                                     );
                                   },
@@ -220,28 +304,35 @@ class _HistoryCategoryFilterSheetState
                           ],
                         ),
                       ),
+                      const Divider(),
                       Padding(
                         padding: const .all(AppSpacing.lg),
-                        child: Column(
-                          crossAxisAlignment: .stretch,
+                        child: OverflowBar(
+                          alignment: .spaceBetween,
+                          spacing: AppSpacing.lg,
+                          overflowSpacing: AppSpacing.sm,
+                          overflowAlignment: .end,
                           children: [
-                            Text(
-                              state.selectedCategoryIds.isEmpty
-                                  ? context.l10n.allCategories
-                                  : context.l10n.selectedCategoriesCount(
-                                      state.selectedCategoryIds.length,
-                                    ),
-                              style: context.textTheme.bodySmall,
+                            Semantics(
+                              liveRegion: true,
+                              child: Text(
+                                state.selectedCategoryIds.isEmpty
+                                    ? context.l10n.allCategories
+                                    : context.l10n.selectedCategoriesCount(
+                                        state.selectedCategoryIds.length,
+                                      ),
+                                style: context.textTheme.bodySmall,
+                              ),
                             ),
-                            const SizedBox(height: AppSpacing.sm),
-                            AppPrimaryButton(
+                            AppPrimaryButton.icon(
                               onPressed: () => Navigator.pop(
                                 context,
                                 HistoryCategorySelection(
                                   state.selectedCategoryIds,
                                 ),
                               ),
-                              child: Text(context.l10n.applyFilters),
+                              icon: const Icon(Icons.check_rounded, size: 18),
+                              label: Text(context.l10n.applyFilters),
                             ),
                           ],
                         ),
@@ -256,38 +347,105 @@ class _HistoryCategoryFilterSheetState
       },
     ),
   );
-}
 
-class _CategorySelectionTile extends StatelessWidget {
-  const _CategorySelectionTile({
-    required this.leading,
-    required this.title,
-    required this.selected,
-    required this.onTap,
-    this.subtitle,
-  });
-
-  final Widget leading;
-  final String title;
-  final String? subtitle;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Material(
-    color: selected
-        ? context.colorScheme.primary.withValues(alpha: .08)
-        : AppColors.transparent,
-    borderRadius: .circular(AppRadii.control),
-    clipBehavior: .antiAlias,
-    child: ListTile(
-      minTileHeight: 56,
-      leading: leading,
-      title: Text(title),
-      subtitle: subtitle == null ? null : Text(subtitle!),
-      selected: selected,
-      onTap: onTap,
-      trailing: Checkbox(value: selected, onChanged: (_) => onTap()),
+  Widget _dragHeader(
+    BuildContext context, {
+    required double height,
+    required double initialSize,
+    required double minimumSize,
+  }) => Semantics(
+    header: true,
+    onIncrease: () => _snapTo(1),
+    onDecrease: () {
+      if (_sheetController.isAttached &&
+          _sheetController.size >
+              initialSize + AppCategoryFilterSheetTokens.extentTolerance) {
+        _snapTo(initialSize);
+      } else {
+        _close();
+      }
+    },
+    onDismiss: _close,
+    child: GestureDetector(
+      behavior: .opaque,
+      onVerticalDragStart: _startHeaderDrag,
+      onVerticalDragUpdate: (details) =>
+          _updateHeaderDrag(details, height, minimumSize),
+      onVerticalDragEnd: (details) =>
+          _endHeaderDrag(details, initialSize, minimumSize),
+      onVerticalDragCancel: () => _cancelHeaderDrag(minimumSize),
+      child: Padding(
+        padding: const .fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.xs,
+          AppSpacing.lg,
+          AppSpacing.lg,
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: AppCategoryFilterSheetTokens.headerHeight,
+          ),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              context.l10n.categories,
+              style: context.textTheme.headlineSmall,
+            ),
+          ),
+        ),
+      ),
     ),
   );
+
+  Widget _filters(
+    BuildContext context,
+    HistoryCategoryFilterState state,
+    HistoryCategoryFilterBloc bloc,
+  ) {
+    final allSelected = state.selectedCategoryIds.isEmpty;
+    return Padding(
+      padding: const .fromLTRB(AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.xs),
+      child: Column(
+        crossAxisAlignment: .stretch,
+        children: [
+          AppTextField(
+            controller: search,
+            textInputAction: .search,
+            onChanged: (value) => bloc.add(HistoryCategorySearchChanged(value)),
+            decoration: InputDecoration(
+              hintText: context.l10n.searchCategories,
+              prefixIcon: const Icon(Icons.search_rounded),
+              suffixIcon: state.query.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: context.l10n.clearSearch,
+                      onPressed: () {
+                        search.clear();
+                        bloc.add(const HistoryCategorySearchChanged(''));
+                      },
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          AppCard(
+            padding: .zero,
+            child: AppSelectionTile(
+              mode: .multiple,
+              leading: AppTintedIcon(
+                icon: Icons.category_outlined,
+                color: allSelected
+                    ? context.colorScheme.primary
+                    : context.colorScheme.onSurfaceVariant,
+                size: 40,
+              ),
+              title: context.l10n.allCategories,
+              selected: allSelected,
+              onTap: () => bloc.add(const HistoryAllCategoriesSelected()),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

@@ -134,6 +134,13 @@ class _PaywallScreenState extends State<PaywallScreen> {
                         child: Text(context.l10n.subscriptionTestMode),
                       ),
                     ),
+                  const Padding(
+                    padding: .symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.md,
+                    ),
+                    child: _PremiumBenefits(),
+                  ),
                   Expanded(child: _content(context, state)),
                 ],
               ),
@@ -205,6 +212,46 @@ class _PaywallScreenState extends State<PaywallScreen> {
           dismiss();
         }
       },
+    );
+  }
+}
+
+class _PremiumBenefits extends StatelessWidget {
+  const _PremiumBenefits();
+
+  @override
+  Widget build(BuildContext context) {
+    final benefits = <({IconData icon, String text})>[
+      (icon: Icons.block_rounded, text: context.l10n.premiumAdFreeDescription),
+      (
+        icon: Icons.category_outlined,
+        text: context.l10n.premiumUnlimitedCategoriesTitle,
+      ),
+    ];
+    return Column(
+      crossAxisAlignment: .stretch,
+      children: List<Widget>.generate(benefits.length, (index) {
+        final benefit = benefits[index];
+        return Padding(
+          padding: .only(
+            bottom: index == benefits.length - 1 ? 0 : AppSpacing.sm,
+          ),
+          child: Row(
+            crossAxisAlignment: .start,
+            children: [
+              Icon(
+                benefit.icon,
+                color: context.colors.premium,
+                size: AppSizes.icon,
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Text(benefit.text, style: context.textTheme.bodySmall),
+              ),
+            ],
+          ),
+        );
+      }, growable: false),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/presentation_effect.dart';
+import '../../../../core/amount_input.dart';
 import '../../../../shared/formatting/formatters.dart';
 import '../../../subscription/domain/subscription.dart';
 import '../../domain/ledger.dart';
@@ -29,6 +30,8 @@ final class EntryBloc extends Bloc<EntryEvent, EntryState> {
          ),
        ) {
     on<EntryAmountChanged>(_onEntryAmountChanged);
+    on<EntryAmountKeyPressed>(_onEntryAmountKeyPressed);
+    on<EntryAmountCleared>(_onEntryAmountCleared);
     on<EntryNoteChanged>(_onEntryNoteChanged);
     on<EntryTypeSelected>(_onEntryTypeSelected);
     on<EntryCategorySelected>(_onEntryCategorySelected);
@@ -49,35 +52,47 @@ final class EntryBloc extends Bloc<EntryEvent, EntryState> {
     if (state.busy) {
       return;
     }
-    emit(
-      state.copyWith(
-        amount: event.amount,
-        status: .idle,
-        clearError: true,
-      ),
-    );
+    emit(state.copyWith(amount: event.amount, status: .idle, clearError: true));
   }
 
-  void _onEntryNoteChanged(
-    EntryNoteChanged event,
+  void _onEntryAmountKeyPressed(
+    EntryAmountKeyPressed event,
     Emitter<EntryState> emit,
   ) {
-    if (state.busy) {
+    if (state.busy ||
+        (event.key == .decimal && state.ledger.currency.digits == 0)) {
       return;
     }
     emit(
       state.copyWith(
-        note: event.note,
+        amount: applyAmountInputKey(
+          state.amount,
+          event.key,
+          fractionDigits: state.ledger.currency.digits,
+        ),
         status: .idle,
         clearError: true,
       ),
     );
   }
 
-  void _onEntryTypeSelected(
-    EntryTypeSelected event,
+  void _onEntryAmountCleared(
+    EntryAmountCleared event,
     Emitter<EntryState> emit,
   ) {
+    if (!state.busy) {
+      emit(state.copyWith(amount: '', status: .idle, clearError: true));
+    }
+  }
+
+  void _onEntryNoteChanged(EntryNoteChanged event, Emitter<EntryState> emit) {
+    if (state.busy) {
+      return;
+    }
+    emit(state.copyWith(note: event.note, status: .idle, clearError: true));
+  }
+
+  void _onEntryTypeSelected(EntryTypeSelected event, Emitter<EntryState> emit) {
     if (state.busy || event.type == state.type) {
       return;
     }
@@ -98,27 +113,14 @@ final class EntryBloc extends Bloc<EntryEvent, EntryState> {
     if (state.busy) {
       return;
     }
-    emit(
-      state.copyWith(
-        categoryId: event.categoryId,
-        clearError: true,
-      ),
-    );
+    emit(state.copyWith(categoryId: event.categoryId, clearError: true));
   }
 
-  void _onEntryDateSelected(
-    EntryDateSelected event,
-    Emitter<EntryState> emit,
-  ) {
+  void _onEntryDateSelected(EntryDateSelected event, Emitter<EntryState> emit) {
     if (state.busy) {
       return;
     }
-    emit(
-      state.copyWith(
-        date: event.date,
-        clearError: true,
-      ),
-    );
+    emit(state.copyWith(date: event.date, clearError: true));
   }
 
   void _onEntryLedgerUpdated(
@@ -131,12 +133,7 @@ final class EntryBloc extends Bloc<EntryEvent, EntryState> {
           category.type == state.type &&
           (!category.archived || category.id == state.original?.categoryId),
     );
-    emit(
-      state.copyWith(
-        ledger: event.ledger,
-        clearCategoryId: !valid,
-      ),
-    );
+    emit(state.copyWith(ledger: event.ledger, clearCategoryId: !valid));
   }
 
   Future<void> _onEntrySaveRequested(
@@ -156,7 +153,7 @@ final class EntryBloc extends Bloc<EntryEvent, EntryState> {
     final draft = state;
     try {
       final amount = parseMoney(
-        draft.amount,
+        amountInputForValidation(draft.amount),
         draft.ledger.currency,
       );
       if (draft.categoryId == null) {
@@ -181,10 +178,7 @@ final class EntryBloc extends Bloc<EntryEvent, EntryState> {
         );
       }
     } catch (error) {
-      _emitFailure(
-        error,
-        emit,
-      );
+      _emitFailure(error, emit);
     }
   }
 
@@ -197,38 +191,23 @@ final class EntryBloc extends Bloc<EntryEvent, EntryState> {
     }
     final original = state.original!;
     final currency = state.ledger.settings.currency;
-    emit(
-      state.copyWith(
-        status: .submitting,
-        clearError: true,
-      ),
-    );
+    emit(state.copyWith(status: .submitting, clearError: true));
     try {
       await _repository.deleteEntry(original.id);
       if (!emit.isDone) {
         emit(
           state.copyWith(
             status: .success,
-            effect: EntryDeletedEffect(
-              ++_nextEffectId,
-              original,
-              currency,
-            ),
+            effect: EntryDeletedEffect(++_nextEffectId, original, currency),
           ),
         );
       }
     } catch (error) {
-      _emitFailure(
-        error,
-        emit,
-      );
+      _emitFailure(error, emit);
     }
   }
 
-  void _onEffectHandled(
-    EntryEffectHandled event,
-    Emitter<EntryState> emit,
-  ) {
+  void _onEffectHandled(EntryEffectHandled event, Emitter<EntryState> emit) {
     if (state.effect?.id != event.id) {
       return;
     }
@@ -248,10 +227,7 @@ final class EntryBloc extends Bloc<EntryEvent, EntryState> {
         state.copyWith(
           status: .idle,
           clearError: true,
-          effect: PaywallRequestedEffect(
-            ++_nextEffectId,
-            error.feature,
-          ),
+          effect: PaywallRequestedEffect(++_nextEffectId, error.feature),
         ),
       );
       return;
@@ -261,12 +237,7 @@ final class EntryBloc extends Bloc<EntryEvent, EntryState> {
       state.copyWith(
         status: .failure,
         error: failure,
-        effect: notify
-            ? FailureEffect(
-                ++_nextEffectId,
-                failure,
-              )
-            : null,
+        effect: notify ? FailureEffect(++_nextEffectId, failure) : null,
       ),
     );
   }

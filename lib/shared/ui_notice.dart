@@ -1,4 +1,6 @@
 enum UiNotice {
+  categoryArchived,
+  categoryRestored,
   backupSaved,
   cancelled,
   backupRestored,

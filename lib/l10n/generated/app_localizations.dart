@@ -5,8 +5,22 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_bg.dart';
+import 'app_localizations_de.dart';
+import 'app_localizations_el.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hr.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ms.dart';
+import 'app_localizations_nb.dart';
+import 'app_localizations_pl.dart';
+import 'app_localizations_pt.dart';
 import 'app_localizations_ru.dart';
+import 'app_localizations_tr.dart';
+import 'app_localizations_uk.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -94,8 +108,22 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('bg'),
+    Locale('de'),
+    Locale('el'),
     Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('hr'),
+    Locale('it'),
+    Locale('ms'),
+    Locale('nb'),
+    Locale('pl'),
+    Locale('pt'),
     Locale('ru'),
+    Locale('tr'),
+    Locale('uk'),
+    Locale('zh'),
   ];
 
   /// Premium card status when debug-only Premium access is enabled.
@@ -104,10 +132,10 @@ abstract class AppLocalizations {
   /// **'Development access is active'**
   String get developmentAccessIsActive;
 
-  /// Supporting text on the Premium card in settings.
+  /// Premium settings card summary highlighting detailed analytics and an ad-free application.
   ///
   /// In en, this message translates to:
-  /// **'More insight into your everyday'**
+  /// **'Detailed insights and an ad-free app'**
   String get moreInsightIntoYourEveryday;
 
   /// Settings section heading for language, appearance, currency and categories.
@@ -1016,10 +1044,10 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get deleteAction;
 
-  /// Confirmation shown before deleting an existing transaction; cancelling keeps the transaction and editor draft.
+  /// Explains that deleting a transaction removes it from history and recalculates the totals for the period.
   ///
   /// In en, this message translates to:
-  /// **'Delete this transaction from your history?'**
+  /// **'The transaction will be removed from your history and the period totals will be recalculated'**
   String get deleteTransactionConfirmation;
 
   /// Validation hint requiring a category selection.
@@ -1136,29 +1164,11 @@ abstract class AppLocalizations {
   /// **'No trial period. Real subscription management will be available when store payments are connected'**
   String get noTrialPeriodRealSubscriptionManagementWill;
 
-  /// Main onboarding headline. Preserve its intentional line break.
-  ///
-  /// In en, this message translates to:
-  /// **'A little clarity\nA lot more peace of mind'**
-  String get aLittleClarityALotMorePeace;
-
-  /// Onboarding description of quick transaction entry, reports and local data storage.
-  ///
-  /// In en, this message translates to:
-  /// **'Track a purchase in seconds. See where your money goes. Your data stays on your device'**
-  String get trackAPurchaseInSecondsSeeWhere;
-
   /// Onboarding label: Your currency.
   ///
   /// In en, this message translates to:
   /// **'Your currency'**
   String get yourCurrency;
-
-  /// Onboarding instruction explaining the add button, amount and category.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap +, enter an amount and choose a category. That’s your first step'**
-  String get tapEnterAnAmountAndChooseA;
 
   /// Onboarding label: Let’s get started.
   ///
@@ -1166,11 +1176,11 @@ abstract class AppLocalizations {
   /// **'Let’s get started'**
   String get letSGetStarted;
 
-  /// Onboarding footer highlighting no registration, no ads and private local data.
+  /// Onboarding footer stating that registration is not required, without promising an ad-free app.
   ///
   /// In en, this message translates to:
-  /// **'No account. No ads. Yours to keep'**
-  String get noAccountNoAdsYoursToKeep;
+  /// **'No registration required'**
+  String get noRegistrationRequired;
 
   /// Application brand name. Keep Cashify unchanged in every locale.
   ///
@@ -1633,6 +1643,480 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weekly'**
   String get weekly;
+
+  /// Native name of English in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// Native name of Bulgarian in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Български'**
+  String get languageBulgarian;
+
+  /// Native name of Croatian in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Hrvatski'**
+  String get languageCroatian;
+
+  /// Native name of French in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Français'**
+  String get languageFrench;
+
+  /// Native name of German in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Deutsch'**
+  String get languageGerman;
+
+  /// Native name of Greek in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Ελληνικά'**
+  String get languageGreek;
+
+  /// Native name of Italian in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Italiano'**
+  String get languageItalian;
+
+  /// Native name of Malay in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Bahasa Melayu'**
+  String get languageMalay;
+
+  /// Native name of NorwegianBokmal in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Norsk bokmål'**
+  String get languageNorwegianBokmal;
+
+  /// Native name of Polish in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Polski'**
+  String get languagePolish;
+
+  /// Native name of Portuguese in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Português'**
+  String get languagePortuguese;
+
+  /// Native name of Russian in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Русский'**
+  String get languageRussian;
+
+  /// Native name of SimplifiedChinese in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'简体中文'**
+  String get languageSimplifiedChinese;
+
+  /// Native name of Spanish in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Español'**
+  String get languageSpanish;
+
+  /// Native name of Turkish in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Türkçe'**
+  String get languageTurkish;
+
+  /// Native name of Ukrainian in the language selector; keep this autonym in every locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Українська'**
+  String get languageUkrainian;
+
+  /// Heading of the history search and filters card, next to the reset action.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get historyFiltersTitle;
+
+  /// Caption identifying the currently selected application language, including the onboarding draft before it is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Current language'**
+  String get currentLanguage;
+
+  /// Search field hint for filtering languages by native name, English name or language code.
+  ///
+  /// In en, this message translates to:
+  /// **'Search languages'**
+  String get searchLanguages;
+
+  /// Empty search result title on the language selection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'No languages found'**
+  String get noMatchingLanguages;
+
+  /// Suggestion to search using a different language name or language code.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another name or language code'**
+  String get tryAnotherLanguageQuery;
+
+  /// Title of the month-and-year picker, with no day selection.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a month'**
+  String get chooseAMonth;
+
+  /// Action confirming the draft date or period chosen in a picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get pickerDone;
+
+  /// Accessibility label for the remaining undo time in the transaction-deletion snackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo available for {seconds} s'**
+  String undoSecondsRemaining(int seconds);
+
+  /// Noninteractive status indicating that the displayed monthly period is the current calendar month.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get currentMonth;
+
+  /// Noninteractive status indicating that the displayed yearly period is the current calendar year.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get currentYear;
+
+  /// Enabled action returning the selected period to the current calendar month.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to this month'**
+  String get returnToCurrentMonth;
+
+  /// Enabled action returning the selected period to the current calendar year.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to this year'**
+  String get returnToCurrentYear;
+
+  /// Search field hint for filtering currencies by ISO code or currency symbol.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency code or symbol'**
+  String get searchCurrencies;
+
+  /// Empty search result title on the currency selection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'No currencies found'**
+  String get noMatchingCurrencies;
+
+  /// Suggestion to search using a different currency ISO code or currency symbol.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another currency code or symbol'**
+  String get tryAnotherCurrencyQuery;
+
+  /// Title of the Premium benefit that removes advertising.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad-free'**
+  String get premiumAdFreeTitle;
+
+  /// Premium benefit explaining that ads are removed throughout the application while Premium is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium removes ads throughout the app'**
+  String get premiumAdFreeDescription;
+
+  /// Informational explanation of the central plus button in the navigation tour; advancing the tour never opens the transaction editor.
+  ///
+  /// In en, this message translates to:
+  /// **'An expense or income? Log it in a couple of taps'**
+  String get addTransactionDiscoveryMessage;
+
+  /// Heading of the three numbered onboarding instructions for adding the first financial transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first transaction in 3 steps'**
+  String get onboardingQuickStartTitle;
+
+  /// First onboarding instruction pointing to the real start button below the instructions card.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap “{buttonLabel}” below'**
+  String onboardingStartStep(String buttonLabel);
+
+  /// Second onboarding instruction locating the central plus button on the overview screen that appears after starting the app.
+  ///
+  /// In en, this message translates to:
+  /// **'On the “{overviewLabel}” screen, tap + at the bottom center'**
+  String onboardingAddStep(String overviewLabel);
+
+  /// Third onboarding instruction explaining the amount, category and save action in the transaction form.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount, choose a category and save the transaction'**
+  String get onboardingSaveStep;
+
+  /// Short explanation of the Overview tab during the one-time navigation tour.
+  ///
+  /// In en, this message translates to:
+  /// **'See what’s left and where your money goes'**
+  String get discoveryOverviewMessage;
+
+  /// Short explanation of transaction search and filters in the History tab during the tour.
+  ///
+  /// In en, this message translates to:
+  /// **'Every transaction at your fingertips, with search and filters'**
+  String get discoveryHistoryMessage;
+
+  /// Short explanation of the Premium reports and budgets in the Analytics tab during the tour.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your spending and plan budgets with Premium'**
+  String get discoveryAnalyticsMessage;
+
+  /// Short explanation of preferences, categories and backups in the Settings tab during the tour.
+  ///
+  /// In en, this message translates to:
+  /// **'Make Cashify yours and back up your data'**
+  String get discoverySettingsMessage;
+
+  /// Button advancing to the next informational step without activating the highlighted navigation control.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get discoveryNext;
+
+  /// Button returning to the previous informational step of the navigation tour.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get discoveryBack;
+
+  /// Button dismissing the entire navigation tour and recording its acknowledgement.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get discoverySkip;
+
+  /// Button completing and closing the last step of the navigation tour.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get discoveryDone;
+
+  /// Current position in the one-time navigation tour.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String discoveryStepProgress(int current, int total);
+
+  /// Compact category count in the history filter; omits the word selected to leave room for the clear button.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} category} other{{count} categories}}'**
+  String categoryFilterCount(int count);
+
+  /// Title of the separate screen for archived categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Category archive'**
+  String get categoryArchiveTitle;
+
+  /// Always-visible action in the category screen app bar opening the archive, with the total count of archived categories of all types.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive ({count})'**
+  String categoryArchiveCount(int count);
+
+  /// Explains that archived categories are hidden from new transaction forms while historical entries and reports remain available.
+  ///
+  /// In en, this message translates to:
+  /// **'These categories are hidden when adding transactions but remain in history and reports'**
+  String get categoryArchiveDescription;
+
+  /// Empty state title for the currently selected transaction type in the category archive.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived categories yet'**
+  String get categoryArchiveEmpty;
+
+  /// Explains where archived categories of the selected transaction type will appear.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories of this type will appear here after you archive them'**
+  String get categoryArchiveEmptyDescription;
+
+  /// Suggests adding a category with the plus button or restoring a category from the archive when the active list is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Use + to add a category or restore one from the archive'**
+  String get categoryListEmptyDescription;
+
+  /// Confirmation after a category has successfully been moved to the archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Category moved to archive'**
+  String get categoryArchivedResult;
+
+  /// Confirmation after an archived category has successfully been restored to the active list.
+  ///
+  /// In en, this message translates to:
+  /// **'Category restored to the list'**
+  String get categoryRestoredResult;
+
+  /// Premium benefit title stating that custom categories are unlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited custom categories'**
+  String get premiumUnlimitedCategoriesTitle;
+
+  /// Premium benefit explaining that users can create as many expense and income categories as needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Create as many expense and income categories as you need'**
+  String get premiumUnlimitedCategoriesDescription;
+
+  /// Prominent title showing how many personalized categories are available in the basic version; used in category management and creation.
+  ///
+  /// In en, this message translates to:
+  /// **'{limit, plural, one{Up to {limit} custom category} other{Up to {limit} custom categories}}'**
+  String freeCustomCategoryLimitTitle(int limit);
+
+  /// Number of currently active custom categories used across both expense and income types, compared with the free limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Used: {used} of {limit}'**
+  String customCategoryUsage(int used, int limit);
+
+  /// Explains that the basic version shares the active custom category allowance across expenses and income and excludes archived categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic version: one limit for expenses and income; archived categories do not count'**
+  String get customCategoryLimitDescription;
+
+  /// Confirmation that a new expense was saved successfully; displayed after the transaction form has fully closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense added'**
+  String get expenseAdded;
+
+  /// Confirmation that a new income was saved successfully; displayed after the transaction form has fully closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Income added'**
+  String get incomeAdded;
+
+  /// Non-destructive action that cancels transaction deletion and keeps the transaction and current editor draft unchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get keepTransaction;
+
+  /// Confirmation shown after a new category has been saved successfully and the category editor has fully closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Category added'**
+  String get categoryAdded;
+
+  /// Confirmation shown after successfully saving changes to an existing transaction and fully closing the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction updated'**
+  String get transactionUpdated;
+
+  /// Label for the transaction note row and the separate note editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get transactionNoteLabel;
+
+  /// Placeholder for an optional transaction note that has not been entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get optionalFieldHint;
+
+  /// Accessibility label for the custom amount keypad backspace key, which deletes the final character.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete last character'**
+  String get deleteAmountDigit;
+
+  /// Tooltip explaining that holding the custom keypad backspace key clears the entire amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to clear amount'**
+  String get clearAmount;
+
+  /// Transaction date display when the selected date is today, followed by a localized month and day.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {date}'**
+  String transactionDateToday(String date);
+
+  /// Empty state title when there are no categories available for the selected transaction type.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories available'**
+  String get noAvailableCategories;
+
+  /// Explains how to add or restore a category in Settings when no categories are available for transaction entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a category or restore one from the archive in Settings'**
+  String get manageCategoriesHint;
+
+  /// Tooltip for saving the edited note back to the transaction draft without saving the transaction itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Save note'**
+  String get saveNote;
+
+  /// Main welcome headline expressing that Cashify helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Know where\nyour money goes'**
+  String get welcomeHeadline;
+
+  /// Short welcome description listing income, expenses and remaining balance in one place.
+  ///
+  /// In en, this message translates to:
+  /// **'Income, spending and balance, all in one place'**
+  String get welcomeDescription;
+
+  /// Concise reassurance that financial transaction records are stored on the device; this does not claim that analytics or diagnostics stay on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are stored on your device'**
+  String get welcomePrivacy;
+
+  /// Action label in the compact transaction date and note bar when no note has been entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get addTransactionNote;
+
+  /// Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction actions'**
+  String get transactionActions;
 }
 
 class _AppLocalizationsDelegate
@@ -1645,8 +2129,24 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'ru'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'bg',
+    'de',
+    'el',
+    'en',
+    'es',
+    'fr',
+    'hr',
+    'it',
+    'ms',
+    'nb',
+    'pl',
+    'pt',
+    'ru',
+    'tr',
+    'uk',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -1655,10 +2155,38 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'bg':
+      return AppLocalizationsBg();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'el':
+      return AppLocalizationsEl();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hr':
+      return AppLocalizationsHr();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ms':
+      return AppLocalizationsMs();
+    case 'nb':
+      return AppLocalizationsNb();
+    case 'pl':
+      return AppLocalizationsPl();
+    case 'pt':
+      return AppLocalizationsPt();
     case 'ru':
       return AppLocalizationsRu();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'uk':
+      return AppLocalizationsUk();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

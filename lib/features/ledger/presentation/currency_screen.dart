@@ -7,9 +7,13 @@ import 'package:cashify/features/subscription/presentation/paywall_screen.dart';
 import 'package:cashify/shared/feedback/notice_text.dart';
 import 'package:cashify/shared/formatting/formatters.dart';
 import 'package:cashify/shared/localization.dart';
+import 'package:cashify/shared/presentation/currency_selection_screen.dart';
 import 'package:cashify/shared/theme/app_tokens.dart';
 import 'package:cashify/shared/ui_kit/app_widgets.dart';
 import 'package:cashify/shared/ui_kit/embedded_list.dart';
+import 'package:cashify/shared/ui_kit/exchange_rate_field.dart';
+import 'package:cashify/shared/ui_kit/preference_badge.dart';
+import 'package:cashify/shared/ui_kit/preference_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -17,10 +21,7 @@ import 'category_visuals.dart';
 import 'currency_bloc/currency_bloc.dart';
 
 class CurrencyScreen extends StatelessWidget {
-  const CurrencyScreen({
-    super.key,
-    required this.ledger,
-  });
+  const CurrencyScreen({super.key, required this.ledger});
 
   final Ledger ledger;
 
@@ -44,6 +45,7 @@ class _CurrencyScreenView extends StatefulWidget {
 
 class _CurrencyScreenState extends State<_CurrencyScreenView> {
   final TextEditingController rate = .new();
+  bool _pickerOpen = false;
 
   CurrencyBloc get bloc => context.read<CurrencyBloc>();
 
@@ -55,15 +57,32 @@ class _CurrencyScreenState extends State<_CurrencyScreenView> {
 
   String? get error => bloc.state.error == null
       ? null
-      : friendlyError(
-          context,
-          bloc.state.error!,
-        );
+      : friendlyError(context, bloc.state.error!);
 
   @override
   void dispose() {
     rate.dispose();
     super.dispose();
+  }
+
+  Future<void> _selectTarget() async {
+    if (busy || _pickerOpen) {
+      return;
+    }
+    _pickerOpen = true;
+    try {
+      final selected = target;
+      final value = await Navigator.of(context).push<Currency>(
+        MaterialPageRoute<Currency>(
+          builder: (_) => CurrencySelectionScreen(selected: selected),
+        ),
+      );
+      if (mounted && value != null && value != selected && !busy) {
+        bloc.add(CurrencyTargetSelected(value));
+      }
+    } finally {
+      _pickerOpen = false;
+    }
   }
 
   @override
@@ -86,28 +105,13 @@ class _CurrencyScreenState extends State<_CurrencyScreenView> {
             convert();
           }
           if (effect is PaywallRequestedEffect) {
-            showPremium(
-              context,
-              feature: effect.feature,
-            );
+            showPremium(context, feature: effect.feature);
           }
           if (effect is NoticeEffect) {
-            showAppMessage(
-              context,
-              noticeText(
-                context,
-                effect.notice,
-              ),
-            );
+            showAppMessage(context, noticeText(context, effect.notice));
           }
           if (effect is FailureEffect) {
-            showAppMessage(
-              context,
-              friendlyError(
-                context,
-                effect.failure,
-              ),
-            );
+            showAppMessage(context, friendlyError(context, effect.failure));
           }
         },
         builder: (context, state) {
@@ -150,44 +154,19 @@ class _CurrencyScreenState extends State<_CurrencyScreenView> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    DropdownButtonFormField<Currency>(
-                      initialValue: target,
-                      decoration: InputDecoration(
-                        labelText: context.l10n.newCurrency,
-                      ),
-                      items: List<DropdownMenuItem<Currency>>.generate(
-                        Currency.values.length,
-                        (index) {
-                          final currency = Currency.values[index];
-                          return DropdownMenuItem(
-                            value: currency,
-                            child: Text('${currency.code}  ${currency.symbol}'),
-                          );
-                        },
-                      ),
-                      onChanged: busy
-                          ? null
-                          : (value) => bloc.add(CurrencyTargetSelected(value!)),
+                    AppPreferenceField(
+                      label: context.l10n.newCurrency,
+                      value: '${target.code}  ${target.symbol}',
+                      leading: AppCurrencyBadge(currency: target),
+                      onTap: busy ? null : _selectTarget,
                     ),
                     if (hasData) ...[
                       const SizedBox(height: 20),
-                      Text(
-                        context.l10n.exchangeRateEquation(
-                          state.ledger.settings.currency.code,
-                          target.code,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      AppTextField(
+                      AppExchangeRateField(
+                        source: state.ledger.settings.currency,
+                        target: target,
                         controller: rate,
                         enabled: !busy,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        decoration: InputDecoration(
-                          labelText: context.l10n.exchangeRate,
-                          hintText: '0.00',
-                        ),
                         onChanged: (value) =>
                             bloc.add(CurrencyRateChanged(value)),
                       ),
@@ -263,9 +242,8 @@ class _CurrencyScreenState extends State<_CurrencyScreenView> {
                       AppPrimaryButton.icon(
                         onPressed: busy
                             ? null
-                            : () => bloc.add(
-                                const CurrencyConversionRequested(),
-                              ),
+                            : () =>
+                                  bloc.add(const CurrencyConversionRequested()),
                         icon: const Icon(Icons.save_alt),
                         label: Text(context.l10n.saveBackupConvert),
                       ),
@@ -315,24 +293,15 @@ class _ConversionRow extends StatelessWidget {
     child: Column(
       crossAxisAlignment: .start,
       children: [
-        Text(
-          title,
-          style: context.textTheme.bodySmall,
-        ),
+        Text(title, style: context.textTheme.bodySmall),
         const SizedBox(height: 4),
         Wrap(
           spacing: 8,
           runSpacing: 4,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            AppMoneyText(
-              before,
-              style: context.textTheme.bodyMedium,
-            ),
-            const Icon(
-              Icons.arrow_forward_rounded,
-              size: 16,
-            ),
+            AppMoneyText(before, style: context.textTheme.bodyMedium),
+            const Icon(Icons.arrow_forward_rounded, size: 16),
             AppMoneyText(after),
           ],
         ),

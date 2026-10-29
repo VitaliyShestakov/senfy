@@ -81,6 +81,8 @@ abstract interface class SubscriptionRepository {
 class PremiumAccessPolicy {
   PremiumAccessPolicy(this.currentStatus);
 
+  static const freeCustomCategoryLimit = 3;
+
   final PremiumStatus Function() currentStatus;
 
   bool get isPremium => currentStatus() == .active;
@@ -99,7 +101,7 @@ class PremiumAccessPolicy {
       (c) => c.id == category.id && !c.archived,
     );
     if (!alreadyActive &&
-        ledger.categories.where((c) => !c.builtIn && !c.archived).length >= 3) {
+        ledger.activeCustomCategoryCount >= freeCustomCategoryLimit) {
       throw const PremiumRequired(.categories);
     }
   }

@@ -76,6 +76,8 @@ abstract final class AppSizes {
   static const contentWidth = 840.0;
   static const sheetWidth = 640.0;
   static const icon = 24.0;
+  static const listItemHeight = 64.0;
+  static const listLeadingSize = 44.0;
 }
 
 @immutable

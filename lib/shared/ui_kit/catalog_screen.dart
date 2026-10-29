@@ -34,14 +34,8 @@ class UiKitCatalogScreen extends StatelessWidget {
                 spacing: AppSpacing.lg,
                 runSpacing: AppSpacing.lg,
                 children: [
-                  AppPremiumBadge(
-                    isActive: false,
-                    onPressed: () {},
-                  ),
-                  AppPremiumBadge(
-                    isActive: true,
-                    onPressed: () {},
-                  ),
+                  AppPremiumBadge(isActive: false, onPressed: () {}),
+                  AppPremiumBadge(isActive: true, onPressed: () {}),
                 ],
               ),
               const SizedBox(height: AppSpacing.xxl),
@@ -72,7 +66,7 @@ class UiKitCatalogScreen extends StatelessWidget {
                   AppSettingsItem(
                     icon: Icons.translate,
                     title: context.l10n.language,
-                    subtitle: context.appLanguage.nativeName,
+                    subtitle: context.appLanguage.label(context.l10n),
                     onTap: () {},
                   ),
                   AppSettingsItem(
@@ -152,10 +146,7 @@ class UiKitCatalogScreen extends StatelessWidget {
                 message: context.l10n.tryAnotherPeriodOrFilterOrAdd,
               ),
               const SizedBox(height: AppSpacing.xxl),
-              const SizedBox(
-                height: 60,
-                child: AppLoading(),
-              ),
+              const SizedBox(height: 60, child: AppLoading()),
             ],
           ),
         ),

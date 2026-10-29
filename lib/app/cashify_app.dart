@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../core/app_language.dart';
+import '../core/diagnostics/app_logger.dart';
+import '../core/platform/feature_discovery_preferences.dart';
 import '../features/ledger/domain/backup_repository.dart';
 import '../features/ledger/domain/ledger_repository.dart';
 import '../features/ledger/domain/use_cases.dart';
@@ -14,6 +16,7 @@ import '../l10n/generated/app_localizations.dart';
 import '../shared/localization.dart';
 import '../shared/theme/app_theme.dart';
 import '../shared/theme/app_tokens.dart';
+import '../shared/ui_kit/app_glass_host.dart';
 import '../shared/ui_kit/app_widgets.dart';
 import 'app_bloc.dart';
 import 'app_dependencies.dart';
@@ -34,6 +37,9 @@ class CashifyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MultiRepositoryProvider(
     providers: [
+      RepositoryProvider<FeatureDiscoveryPreferences>.value(
+        value: dependencies.discoveryPreferences,
+      ),
       RepositoryProvider<LedgerRepository>.value(value: dependencies.ledger),
       RepositoryProvider<BackupRepository>.value(value: dependencies.backups),
       RepositoryProvider<PremiumAccessPolicy>.value(value: dependencies.access),
@@ -61,15 +67,24 @@ class CashifyApp extends StatelessWidget {
           )..add(const AppStarted()),
         ),
       ],
-      child: _AppView(initialLanguage: initialLanguage, onReady: onReady),
+      child: _AppView(
+        initialLanguage: initialLanguage,
+        onReady: onReady,
+        logger: dependencies.logger,
+      ),
     ),
   );
 }
 
 class _AppView extends StatefulWidget {
-  const _AppView({required this.initialLanguage, this.onReady});
+  const _AppView({
+    required this.initialLanguage,
+    required this.logger,
+    this.onReady,
+  });
 
   final AppLanguage initialLanguage;
+  final AppLogger logger;
   final VoidCallback? onReady;
 
   @override
@@ -146,7 +161,7 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
         _ => null,
       };
       if (text != null) {
-        messenger.currentState?.showSnackBar(SnackBar(content: Text(text)));
+        showAppMessage(target, text);
       }
     },
     child: BlocConsumer<AppBloc, AppState>(
@@ -155,6 +170,8 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
       builder: (context, state) {
         final settings = state.ledger?.settings;
         return MaterialApp(
+          builder: (context, child) =>
+              AppGlassHost(child: child ?? const SizedBox.shrink()),
           navigatorKey: navigator,
           scaffoldMessengerKey: messenger,
           onGenerateTitle: (context) => context.l10n.appName,
@@ -193,7 +210,7 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
             ),
             .onboarding => WelcomeScreen(ledger: state.ledger!),
             .startupPaywall => const PaywallScreen(startup: true),
-            .home => HomeScreen(ledger: state.ledger!),
+            .home => HomeScreen(ledger: state.ledger!, logger: widget.logger),
           },
         );
       },

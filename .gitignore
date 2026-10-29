@@ -46,3 +46,12 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Local build settings and SDK keys; only templates belong in Git.
+/config/*.env
+/config/*.env.*
+!/config/*.env.example
+
+# Local Firebase client configuration, supplied separately for each platform.
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist

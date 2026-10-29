@@ -1,8 +1,9 @@
 import '../../../../app/presentation_effect.dart';
+import '../../../../shared/presentation/failure_state.dart';
 import '../../../../shared/presentation/operation_status.dart';
 import '../../domain/ledger.dart';
 
-final class BudgetState {
+final class BudgetState implements AppFailureState {
   const BudgetState({
     required this.ledger,
     this.original,
@@ -20,6 +21,7 @@ final class BudgetState {
   final String? categoryId;
   final String amount;
   final OperationStatus status;
+  @override
   final DomainFailure? error;
   final PresentationEffect? effect;
 

@@ -1,0 +1,97 @@
+import 'package:flutter/foundation.dart';
+
+import '../../core/app_environment.dart';
+import '../../core/diagnostics/app_logger.dart';
+import '../../features/subscription/data/revenue_cat_configuration.dart';
+import '../../features/subscription/domain/subscription.dart';
+import 'firebase_configuration.dart';
+
+/// Compile-time settings are read once at the application boundary.
+class AppBuildConfiguration {
+  const AppBuildConfiguration({
+    required this.environment,
+    required this.logLevel,
+    required this.consoleOutput,
+    required this.revenueCat,
+    required this.firebase,
+  });
+
+  static const _testStoreCode = 'testStore';
+  static const _storeCode = 'store';
+
+  factory AppBuildConfiguration.fromEnvironment() {
+    const environmentCode = String.fromEnvironment('APP_ENVIRONMENT');
+    final environment = environmentCode.isEmpty
+        ? (kDebugMode ? AppEnvironment.dev : AppEnvironment.prod)
+        : AppEnvironment.fromCode(environmentCode);
+
+    const logCode = String.fromEnvironment('LOG_LEVEL');
+    final logLevel = logCode.isEmpty
+        ? (environment == .dev ? AppLogLevel.debug : AppLogLevel.warning)
+        : AppLogLevel.values.firstWhere(
+            (level) => level.name == logCode,
+            orElse: () => throw StateError('Invalid LOG_LEVEL'),
+          );
+    const consoleCode = String.fromEnvironment('LOG_TO_CONSOLE');
+    final consoleOutput = switch (consoleCode) {
+      '' => !kDebugMode,
+      'true' => true,
+      'false' => false,
+      _ => throw StateError('Invalid LOG_TO_CONSOLE'),
+    };
+
+    const billingCode = String.fromEnvironment('REVENUECAT_ENVIRONMENT');
+    final billingEnvironment = switch (billingCode) {
+      _testStoreCode => BillingEnvironment.testStore,
+      _storeCode => BillingEnvironment.store,
+      _ =>
+        environment == .dev && kDebugMode
+            ? BillingEnvironment.testStore
+            : BillingEnvironment.store,
+    };
+    return .new(
+      environment: environment,
+      logLevel: logLevel,
+      consoleOutput: consoleOutput,
+      firebase: FirebaseConfiguration(
+        analyticsEnabled: _readFlag(
+          const String.fromEnvironment('FIREBASE_ANALYTICS_ENABLED'),
+          environment == .prod,
+          'FIREBASE_ANALYTICS_ENABLED',
+        ),
+        crashlyticsEnabled: _readFlag(
+          const String.fromEnvironment('FIREBASE_CRASHLYTICS_ENABLED'),
+          environment == .prod,
+          'FIREBASE_CRASHLYTICS_ENABLED',
+        ),
+      ),
+      revenueCat: RevenueCatConfiguration.fromBuildSettings(
+        appEnvironment: environment,
+        environment: billingEnvironment,
+        testApiKey: const String.fromEnvironment('REVENUECAT_TEST_API_KEY'),
+        iosApiKey: const String.fromEnvironment('REVENUECAT_IOS_API_KEY'),
+        androidApiKey: const String.fromEnvironment(
+          'REVENUECAT_ANDROID_API_KEY',
+        ),
+        validEnvironment:
+            billingCode.isEmpty ||
+            billingCode == _testStoreCode ||
+            billingCode == _storeCode,
+      ),
+    );
+  }
+
+  final AppEnvironment environment;
+  final AppLogLevel logLevel;
+  final bool consoleOutput;
+  final RevenueCatConfiguration revenueCat;
+  final FirebaseConfiguration firebase;
+
+  static bool _readFlag(String value, bool fallback, String key) =>
+      switch (value) {
+        '' => fallback,
+        'true' => true,
+        'false' => false,
+        _ => throw StateError('Invalid $key'),
+      };
+}

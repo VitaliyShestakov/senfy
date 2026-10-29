@@ -4,41 +4,57 @@ import 'package:cashify/features/ledger/domain/ledger.dart';
 import 'package:cashify/features/ledger/domain/ledger_repository.dart';
 import 'package:cashify/features/ledger/presentation/ledger_widgets.dart';
 import 'package:cashify/features/subscription/presentation/paywall_screen.dart';
+import 'package:cashify/features/subscription/presentation/subscription_bloc.dart';
 import 'package:cashify/shared/feedback/notice_text.dart';
 import 'package:cashify/shared/localization.dart';
 import 'package:cashify/shared/theme/app_tokens.dart';
+import 'package:cashify/shared/theme/category_management_tokens.dart';
+import 'package:cashify/shared/theme/neutral_surface_theme.dart';
 import 'package:cashify/shared/ui_kit/app_widgets.dart';
-import 'package:cashify/shared/ui_kit/embedded_list.dart';
+import 'package:cashify/shared/ui_kit/floating_glass_action_button.dart';
+import 'package:cashify/shared/ui_kit/notice_snack_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'categories_bloc/categories_bloc.dart';
+import 'category_allowance_notice.dart';
+import 'category_collection.dart';
 import 'category_editor.dart';
 import 'category_visuals.dart';
 
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({
     super.key,
+    this.collection = .active,
+    this.initialType = .expense,
   });
+
+  final CategoryCollection collection;
+  final EntryType initialType;
 
   @override
   Widget build(BuildContext context) => BlocProvider<CategoriesBloc>(
     create: (context) => CategoriesBloc(
       repository: context.read<LedgerRepository>(),
       ledger: context.read<AppBloc>().state.ledger!,
+      initialType: initialType,
     ),
-    child: const _CategoriesScreenView(),
+    child: _CategoriesScreenView(collection: collection),
   );
 }
 
 class _CategoriesScreenView extends StatefulWidget {
-  const _CategoriesScreenView();
+  const _CategoriesScreenView({required this.collection});
+
+  final CategoryCollection collection;
 
   @override
   State<_CategoriesScreenView> createState() => _CategoriesScreenState();
 }
 
 class _CategoriesScreenState extends State<_CategoriesScreenView> {
+  bool _archiveOpen = false;
+
   CategoriesBloc get bloc => context.read<CategoriesBloc>();
 
   EntryType get type => bloc.state.type;
@@ -57,109 +73,163 @@ class _CategoriesScreenState extends State<_CategoriesScreenView> {
           final effect = state.effect!;
           bloc.add(CategoriesEffectHandled(effect.id));
           if (effect is PaywallRequestedEffect) {
-            showPremium(
-              context,
-              feature: effect.feature,
-            );
+            showPremium(context, feature: effect.feature);
           }
           if (effect is NoticeEffect) {
-            showAppMessage(
+            showAppNoticeSnackBar(
               context,
-              noticeText(
-                context,
-                effect.notice,
-              ),
+              noticeText(context, effect.notice),
+              icon: switch (effect.notice) {
+                .categoryArchived => Icons.archive_outlined,
+                .categoryRestored => Icons.unarchive_outlined,
+                _ => Icons.check_rounded,
+              },
             );
           }
           if (effect is FailureEffect) {
-            showAppMessage(
-              context,
-              friendlyError(
-                context,
-                effect.failure,
-              ),
-            );
+            showAppMessage(context, friendlyError(context, effect.failure));
           }
         },
         builder: (context, state) {
-          final ledger = state.ledger;
+          final items = switch (widget.collection) {
+            .active => state.active,
+            .archived => state.archived,
+          };
+          final archiveCount = state.ledger.categories
+              .where((category) => category.archived)
+              .length;
           return Scaffold(
-            appBar: AppBar(title: Text(context.l10n.categories)),
-            floatingActionButton: FloatingActionButton(
-              onPressed: bloc.state.busy ? null : () => _edit(context, ledger),
-              tooltip: context.l10n.newCategory,
-              shape: const CircleBorder(),
-              child: const Icon(Icons.add_rounded),
-            ),
-            body: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 700),
-                child: ListView(
-                  padding: const .fromLTRB(
-                    20,
-                    12,
-                    20,
-                    100,
-                  ),
-                  children: [
-                    AppSegmentedControl<EntryType>(
-                      segments: [
-                        ButtonSegment(
-                          value: .expense,
-                          label: Text(context.l10n.expenses),
+            appBar: AppBar(
+              title: Text(switch (widget.collection) {
+                .active => context.l10n.categories,
+                .archived => context.l10n.categoryArchiveTitle,
+              }),
+              actions: widget.collection == .active
+                  ? <Widget>[
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          end: AppSpacing.sm,
                         ),
-                        ButtonSegment(
-                          value: .income,
-                          label: Text(context.l10n.income),
-                        ),
-                      ],
-                      selected: {type},
-                      onSelectionChanged: bloc.state.busy
-                          ? null
-                          : (value) => bloc.add(
-                              CategoriesTypeSelected(value.first),
-                            ),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      context.l10n.freeIncludes3ActiveCustomCategoriesArchived,
-                      style: context.textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: 16),
-                    AppCard(
-                      padding: const .symmetric(horizontal: 12),
-                      child: Column(
-                        children: [
-                          AppEmbeddedList(
-                            items: state.active,
-                            itemBuilder: (context, category) => _category(
-                              context,
-                              ledger,
-                              category,
-                            ),
+                        child: AppTextButton.icon(
+                          onPressed: state.busy ? null : _openArchive,
+                          icon: const Icon(Icons.inventory_2_outlined),
+                          label: Text(
+                            context.l10n.categoryArchiveCount(archiveCount),
                           ),
-                        ],
-                      ),
-                    ),
-                    if (state.archived.isNotEmpty) ...[
-                      AppSectionTitle(context.l10n.archived),
-                      AppCard(
-                        padding: const .symmetric(horizontal: 12),
-                        child: Column(
-                          children: [
-                            AppEmbeddedList(
-                              items: state.archived,
-                              itemBuilder: (context, category) => _category(
-                                context,
-                                ledger,
-                                category,
-                              ),
-                            ),
-                          ],
                         ),
+                      ),
+                    ]
+                  : null,
+            ),
+            floatingActionButton: widget.collection == .active
+                ? AppFloatingGlassActionButton(
+                    onPressed: state.busy
+                        ? null
+                        : () => _edit(context, state.ledger),
+                    label: context.l10n.newCategory,
+                  )
+                : null,
+            body: SafeArea(
+              top: false,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: AppSizes.sheetWidth,
+                  ),
+                  child: CustomScrollView(
+                    key: PageStorageKey<(CategoryCollection, EntryType)>((
+                      widget.collection,
+                      state.type,
+                    )),
+                    slivers: [
+                      SliverPadding(
+                        padding: const .fromLTRB(
+                          AppSpacing.xl,
+                          AppSpacing.md,
+                          AppSpacing.xl,
+                          AppSpacing.lg,
+                        ),
+                        sliver: SliverToBoxAdapter(
+                          child: Column(
+                            crossAxisAlignment: .stretch,
+                            children: [
+                              AppSegmentedControl<EntryType>(
+                                segments: [
+                                  ButtonSegment(
+                                    value: .expense,
+                                    label: Text(context.l10n.expenses),
+                                  ),
+                                  ButtonSegment(
+                                    value: .income,
+                                    label: Text(context.l10n.income),
+                                  ),
+                                ],
+                                selected: <EntryType>{state.type},
+                                onSelectionChanged: state.busy
+                                    ? null
+                                    : (value) => bloc.add(
+                                        CategoriesTypeSelected(value.first),
+                                      ),
+                              ),
+                              const SizedBox(height: AppSpacing.md),
+                              switch (widget.collection) {
+                                .active => CategoryAllowanceNotice(
+                                  used: state.ledger.activeCustomCategoryCount,
+                                  isPremium: context
+                                      .select<SubscriptionBloc, bool>(
+                                        (bloc) => bloc.state.isPremium,
+                                      ),
+                                ),
+                                .archived => Text(
+                                  context.l10n.categoryArchiveDescription,
+                                  style: context.textTheme.bodySmall,
+                                ),
+                              },
+                            ],
+                          ),
+                        ),
+                      ),
+                      SliverPadding(
+                        padding: .fromLTRB(
+                          AppSpacing.xl,
+                          0,
+                          AppSpacing.xl,
+                          widget.collection == .active ? 100 : AppSpacing.xxl,
+                        ),
+                        sliver: items.isEmpty
+                            ? SliverToBoxAdapter(
+                                child: AppEmptyState(
+                                  icon: widget.collection == .archived
+                                      ? Icons.inventory_2_outlined
+                                      : Icons.category_outlined,
+                                  title: switch (widget.collection) {
+                                    .active => context.l10n.nothingHereYet,
+                                    .archived =>
+                                      context.l10n.categoryArchiveEmpty,
+                                  },
+                                  message: switch (widget.collection) {
+                                    .active =>
+                                      context.l10n.categoryListEmptyDescription,
+                                    .archived =>
+                                      context
+                                          .l10n
+                                          .categoryArchiveEmptyDescription,
+                                  },
+                                ),
+                              )
+                            : SliverList.separated(
+                                itemCount: items.length,
+                                separatorBuilder: (context, index) =>
+                                    const SizedBox(height: AppSpacing.sm),
+                                itemBuilder: (context, index) => _category(
+                                  context,
+                                  state.ledger,
+                                  items[index],
+                                ),
+                              ),
                       ),
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -169,49 +239,176 @@ class _CategoriesScreenState extends State<_CategoriesScreenView> {
     );
   }
 
-  Widget _category(
-    BuildContext context,
-    Ledger ledger,
-    Category category,
-  ) => ListTile(
-    contentPadding: const .symmetric(vertical: 4),
-    leading: CategoryAvatar(category),
-    title: Text(category.label(context.l10n)),
-    subtitle: Text(
-      category.builtIn ? context.l10n.builtIn : context.l10n.custom,
-    ),
-    onTap: category.builtIn || bloc.state.busy
-        ? null
-        : () => _edit(
-            context,
-            ledger,
-            category,
-          ),
-    trailing: IconButton(
-      tooltip: category.archived
-          ? context.l10n.restoreCategory
-          : context.l10n.archiveCategory,
-      icon: Icon(
-        category.archived ? Icons.unarchive_outlined : Icons.archive_outlined,
-      ),
-      onPressed: bloc.state.busy
-          ? null
-          : () => bloc.add(CategoryArchiveToggled(category)),
-    ),
-  );
+  Widget _category(BuildContext context, Ledger ledger, Category category) =>
+      _CategoryManagementTile(
+        key: ValueKey<String>(category.id),
+        category: category,
+        busy: bloc.state.busy,
+        onEdit: category.builtIn
+            ? null
+            : () => _edit(context, ledger, category),
+        onArchive: () => bloc.add(CategoryArchiveToggled(category)),
+      );
+
+  Future<void> _openArchive() async {
+    if (_archiveOpen || bloc.state.busy) {
+      return;
+    }
+    _archiveOpen = true;
+    final state = bloc.state;
+    final initialType = state.archived.isNotEmpty
+        ? state.type
+        : state.ledger.categories
+                  .where((category) => category.archived)
+                  .firstOrNull
+                  ?.type ??
+              state.type;
+    try {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              CategoriesScreen(collection: .archived, initialType: initialType),
+        ),
+      );
+    } finally {
+      _archiveOpen = false;
+    }
+  }
 
   Future<void> _edit(
     BuildContext context,
     Ledger ledger, [
     Category? category,
-  ]) => showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    constraints: const BoxConstraints(maxWidth: AppSizes.sheetWidth),
-    builder: (_) => CategoryEditor(
-      type: category?.type ?? type,
-      category: category,
-    ),
-  );
+  ]) async {
+    ModalRoute<CategoryEditorResult>? sheetRoute;
+    final result = await showModalBottomSheet<CategoryEditorResult>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: AppNeutralSurfaceTheme.backgroundFor(
+        context.theme.brightness,
+      ),
+      elevation: 0,
+      constraints: const BoxConstraints(maxWidth: AppSizes.sheetWidth),
+      builder: (sheetContext) {
+        sheetRoute = ModalRoute.of<CategoryEditorResult>(sheetContext);
+        return CategoryEditor(type: category?.type ?? type, category: category);
+      },
+    );
+    await sheetRoute?.completed;
+    if (context.mounted && result == .created) {
+      showAppNoticeSnackBar(
+        context,
+        context.l10n.categoryAdded,
+        icon: Icons.check_rounded,
+      );
+    }
+  }
+}
+
+class _CategoryManagementTile extends StatelessWidget {
+  const _CategoryManagementTile({
+    super.key,
+    required this.category,
+    required this.busy,
+    required this.onEdit,
+    required this.onArchive,
+  });
+
+  final Category category;
+  final bool busy;
+  final VoidCallback? onEdit;
+  final VoidCallback onArchive;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = category.archived
+        ? context.l10n.restoreCategory
+        : context.l10n.archiveCategory;
+    final measure = TextPainter(
+      text: TextSpan(
+        text: label,
+        style: AppCategoryManagementTokens.actionLabelFor(context),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: context.textScaler,
+      maxLines: 1,
+    )..layout();
+    final actionWidth =
+        measure.width +
+        AppCategoryManagementTokens.actionIconSize +
+        AppSpacing.sm +
+        AppSpacing.md * 2 +
+        2;
+    measure.dispose();
+    final action = AppSecondaryButton.icon(
+      onPressed: busy ? null : onArchive,
+      style: AppCategoryManagementTokens.actionStyleFor(context),
+      icon: Icon(
+        category.archived ? Icons.unarchive_outlined : Icons.archive_outlined,
+        size: AppCategoryManagementTokens.actionIconSize,
+      ),
+      label: Text(label, textAlign: .center),
+    );
+    final info = Row(
+      children: [
+        CategoryAvatar(category),
+        const SizedBox(width: AppSpacing.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Text(
+                category.label(context.l10n),
+                style: context.textTheme.titleSmall,
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                category.builtIn ? context.l10n.builtIn : context.l10n.custom,
+                style: context.textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+    return AppCard(
+      padding: .zero,
+      child: InkWell(
+        onTap: busy ? null : onEdit,
+        child: Padding(
+          padding: const .all(AppSpacing.lg),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final minWidth =
+                  AppSizes.listLeadingSize +
+                  AppSpacing.md +
+                  AppCategoryManagementTokens.minTitleWidth *
+                      context.textScaler.scale(14) /
+                      14 +
+                  AppSpacing.md +
+                  actionWidth;
+              if (!category.archived && constraints.maxWidth >= minWidth) {
+                return Row(
+                  children: [
+                    Expanded(child: info),
+                    const SizedBox(width: AppSpacing.md),
+                    action,
+                  ],
+                );
+              }
+              return Column(
+                crossAxisAlignment: .stretch,
+                children: [
+                  info,
+                  const SizedBox(height: AppSpacing.md),
+                  action,
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
 }

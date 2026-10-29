@@ -5,6 +5,22 @@ sealed class HomeEvent {
   const HomeEvent();
 }
 
+final class HomeDiscoveryRequested extends HomeEvent {
+  const HomeDiscoveryRequested();
+}
+
+final class HomeDiscoveryPresented extends HomeEvent {
+  const HomeDiscoveryPresented();
+}
+
+final class HomeDiscoveryDismissed extends HomeEvent {
+  const HomeDiscoveryDismissed();
+}
+
+final class HomeDiscoveryCompleted extends HomeEvent {
+  const HomeDiscoveryCompleted();
+}
+
 final class HomeLedgerUpdated extends HomeEvent {
   const HomeLedgerUpdated(this.ledger);
 

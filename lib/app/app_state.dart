@@ -1,16 +1,14 @@
 import '../features/ledger/domain/ledger.dart';
+import '../shared/presentation/failure_state.dart';
 
 enum AppPhase { loading, onboarding, startupPaywall, home, failure }
 
-final class AppState {
-  const AppState({
-    this.phase = .loading,
-    this.ledger,
-    this.error,
-  });
+final class AppState implements AppFailureState {
+  const AppState({this.phase = .loading, this.ledger, this.error});
 
   final AppPhase phase;
   final Ledger? ledger;
+  @override
   final DomainFailure? error;
 
   AppState copyWith({

@@ -1,4 +1,4 @@
-package com.example.cashify
+package com.company.cashify
 
 import android.app.Activity
 import android.content.Intent

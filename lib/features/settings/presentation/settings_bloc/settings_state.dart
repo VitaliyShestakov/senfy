@@ -1,8 +1,9 @@
 import '../../../../app/presentation_effect.dart';
+import '../../../../shared/presentation/failure_state.dart';
 import '../../../../shared/presentation/operation_status.dart';
 import '../../../ledger/domain/ledger.dart';
 
-final class SettingsState {
+final class SettingsState implements AppFailureState {
   const SettingsState({
     required this.ledger,
     this.pendingRestore,
@@ -14,6 +15,7 @@ final class SettingsState {
   final Ledger ledger;
   final Ledger? pendingRestore;
   final OperationStatus status;
+  @override
   final DomainFailure? error;
   final PresentationEffect? effect;
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_tokens.dart';
+import 'app_typography.dart';
 
 abstract final class AppTheme {
   static ThemeData build(Brightness brightness) {
@@ -13,13 +14,14 @@ abstract final class AppTheme {
     );
     final ink = dark ? AppColors.inkDark : AppColors.inkLight;
     final muted = dark ? AppColors.mutedDark : AppColors.mutedLight;
-    final text = ThemeData(brightness: brightness).textTheme.apply(
-      bodyColor: ink,
-      displayColor: ink,
-    );
-    const figures = [FontFeature.tabularFigures()];
+    final text = ThemeData(
+      brightness: brightness,
+      fontFamily: AppTypography.family,
+    ).textTheme.apply(bodyColor: ink, displayColor: ink);
+    const figures = AppTypography.figures;
     return ThemeData(
       useMaterial3: true,
+      fontFamily: AppTypography.family,
       extensions: [
         AppSemanticColors(
           income: dark ? AppColors.primaryDark : AppColors.income,
@@ -34,10 +36,7 @@ abstract final class AppTheme {
               : AppColors.premiumShadowLight,
         ),
       ],
-      colorScheme: scheme.copyWith(
-        onSurface: ink,
-        onSurfaceVariant: muted,
-      ),
+      colorScheme: scheme.copyWith(onSurface: ink, onSurfaceVariant: muted),
       textTheme: text.copyWith(
         headlineLarge: text.headlineLarge?.copyWith(
           fontSize: 30,
@@ -57,13 +56,16 @@ abstract final class AppTheme {
           letterSpacing: -.4,
           fontFeatures: figures,
         ),
-        titleLarge: text.titleLarge?.copyWith(
-          fontSize: 20,
-          fontWeight: .w600,
-        ),
+        titleLarge: text.titleLarge?.copyWith(fontSize: 20, fontWeight: .w600),
         titleMedium: text.titleMedium?.copyWith(
           fontSize: 16,
           fontWeight: .w600,
+          fontFeatures: figures,
+        ),
+        titleSmall: text.titleSmall?.copyWith(
+          fontSize: 14,
+          fontWeight: .w600,
+          letterSpacing: 0,
           fontFeatures: figures,
         ),
         bodyLarge: text.bodyLarge?.copyWith(
@@ -102,9 +104,7 @@ abstract final class AppTheme {
         style: ButtonStyle(
           visualDensity: VisualDensity.compact,
           shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(
-              borderRadius: .circular(AppRadii.control),
-            ),
+            RoundedRectangleBorder(borderRadius: .circular(AppRadii.control)),
           ),
           side: WidgetStatePropertyAll(
             BorderSide(color: scheme.outlineVariant.withValues(alpha: .6)),
@@ -123,9 +123,7 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
       ),
       dialogTheme: DialogThemeData(
-        shape: RoundedRectangleBorder(
-          borderRadius: .circular(AppRadii.card),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: .circular(AppRadii.card)),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -135,17 +133,11 @@ abstract final class AppTheme {
           borderRadius: .circular(AppRadii.control),
           borderSide: BorderSide.none,
         ),
-        contentPadding: const .symmetric(
-          horizontal: 16,
-          vertical: 16,
-        ),
+        contentPadding: const .symmetric(horizontal: 16, vertical: 16),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          padding: const .symmetric(
-            horizontal: 20,
-            vertical: 14,
-          ),
+          padding: const .symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
             borderRadius: .circular(AppRadii.control),
           ),
@@ -154,10 +146,7 @@ abstract final class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          padding: const .symmetric(
-            horizontal: 24,
-            vertical: 16,
-          ),
+          padding: const .symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(
             borderRadius: .circular(AppRadii.control),
           ),
@@ -169,10 +158,7 @@ abstract final class AppTheme {
         elevation: 0,
         height: 72,
         labelTextStyle: WidgetStatePropertyAll(
-          text.labelSmall?.copyWith(
-            fontWeight: .w600,
-            color: ink,
-          ),
+          text.labelSmall?.copyWith(fontWeight: .w600, color: ink),
         ),
       ),
       bottomSheetTheme: const BottomSheetThemeData(showDragHandle: true),

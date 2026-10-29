@@ -1,0 +1,1170 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for French (`fr`).
+class AppLocalizationsFr extends AppLocalizations {
+  AppLocalizationsFr([String locale = 'fr']) : super(locale);
+
+  @override
+  String get developmentAccessIsActive => 'L\'accès au développement est actif';
+
+  @override
+  String get moreInsightIntoYourEveryday =>
+      'Des analyses détaillées et une application sans publicité';
+
+  @override
+  String get preferences => 'Préférences';
+
+  @override
+  String get language => 'Langue';
+
+  @override
+  String get appearance => 'Apparence';
+
+  @override
+  String get light => 'Clair';
+
+  @override
+  String get dark => 'Sombre';
+
+  @override
+  String get system => 'Système';
+
+  @override
+  String get currency => 'Devise';
+
+  @override
+  String get categories => 'Catégories';
+
+  @override
+  String get personalizeYourTracker => 'Personnalisez votre tracker';
+
+  @override
+  String get yourData => 'Vos données';
+
+  @override
+  String get saveBackup => 'Enregistrer la sauvegarde';
+
+  @override
+  String get keepACopyOutsideTheDatabase =>
+      'Conserver une copie en dehors de la base de données';
+
+  @override
+  String get restoreBackup => 'Restaurer la sauvegarde';
+
+  @override
+  String get replaceDataFromACashifyFile =>
+      'Remplacer les données d\'un fichier Cashify';
+
+  @override
+  String get onIphoneSavedBackupsAreInFiles =>
+      'Sur iPhone, les sauvegardes enregistrées se trouvent dans Fichiers → Sur mon iPhone → Cashify. Copiez-les ailleurs avant de supprimer l\'application. Sur Android, choisissez une destination lors de l\'enregistrement de';
+
+  @override
+  String get subscription => 'Abonnement';
+
+  @override
+  String get demoModeNoCharges => 'Mode démo · Sans frais';
+
+  @override
+  String get restorePurchases => 'Restaurer les achats';
+
+  @override
+  String get availableAfterStoreSetup =>
+      'Disponible après la configuration du magasin';
+
+  @override
+  String get demoModeRealPurchasesAreNotConnected =>
+      'Mode démo : les achats réels ne sont pas connectés';
+
+  @override
+  String get manageSubscription => 'Gérer l\'abonnement';
+
+  @override
+  String get noActiveStoreSubscription => 'Aucun abonnement actif au magasin';
+
+  @override
+  String get thereIsNoStoreSubscriptionToManage =>
+      'Il n\'y a pas d\'abonnement boutique à gérer en mode démo';
+
+  @override
+  String get developmentTools => 'Outils de développement';
+
+  @override
+  String get testPremiumAccess => 'Test Premium accès';
+
+  @override
+  String get onlyVisibleInDebugBuildsDoesNot =>
+      'Visible uniquement dans les versions de débogage. Ne simule pas un achat réel et n\'est pas inclus dans les sauvegardes';
+
+  @override
+  String get free => 'Gratuit';
+
+  @override
+  String get premiumActive => 'Premium actif';
+
+  @override
+  String get premiumExpired => 'Premium expiré';
+
+  @override
+  String get madeForAMoreMindfulEverydayV1 =>
+      'Conçu pour un quotidien plus attentif · v1.0.0';
+
+  @override
+  String get backupSaved => 'Sauvegarde enregistrée';
+
+  @override
+  String get savingCancelled => 'Sauvegarde annulée';
+
+  @override
+  String get replaceYourData => 'Remplacer vos données ?';
+
+  @override
+  String get theBackupWillReplaceAllTransactionsCategories =>
+      'La sauvegarde remplacera toutes les transactions, catégories, budgets et paramètres. Enregistrer d\'abord vos données actuelles ?';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get replaceWithoutSaving => 'Remplacer sans enregistrer';
+
+  @override
+  String get saveAndRestore => 'Enregistrer et restaurer';
+
+  @override
+  String get backupRestored => 'Sauvegarde restaurée';
+
+  @override
+  String get newCategory => 'Nouvelle catégorie';
+
+  @override
+  String get expenses => 'Dépenses';
+
+  @override
+  String get income => 'Revenus';
+
+  @override
+  String get freeIncludes3ActiveCustomCategoriesArchived =>
+      'Free comprend 3 catégories personnalisées actives. Les catégories archivées restent dans vos rapports';
+
+  @override
+  String get archived => 'Archivé';
+
+  @override
+  String get builtIn => 'intégré';
+
+  @override
+  String get custom => 'Personnalisée';
+
+  @override
+  String get restoreCategory => 'Restaurer la catégorie';
+
+  @override
+  String get archiveCategory => 'Archiver la catégorie';
+
+  @override
+  String get editCategory => 'Modifier la catégorie';
+
+  @override
+  String get name => 'Nom';
+
+  @override
+  String get expense => 'Dépense';
+
+  @override
+  String get icon => 'ICÔNE';
+
+  @override
+  String get color => 'COULEUR';
+
+  @override
+  String get color2 => 'Couleur';
+
+  @override
+  String get enterACategoryName => 'Entrez un nom de catégorie';
+
+  @override
+  String get saveCategory => 'Enregistrer la catégorie';
+
+  @override
+  String get changeCurrency => 'Changer la devise';
+
+  @override
+  String get oneCurrencyAClearPicture => 'Une devise. Une image claire';
+
+  @override
+  String get allTransactionsAndBudgetsWillBeConverted =>
+      'Toutes les transactions et tous les budgets seront convertis en utilisant le taux que vous fournissez. Il ne s\'agit pas d\'une conversion à taux historique';
+
+  @override
+  String get chooseTheCurrencyForYourTransactionsAnd =>
+      'Choisissez la devise de vos transactions et rapports';
+
+  @override
+  String get newCurrency => 'Nouvelle devise';
+
+  @override
+  String get exchangeRate => 'Taux de change';
+
+  @override
+  String get previewConversion => 'Aperçu de la conversion';
+
+  @override
+  String get saveCurrency => 'Enregistrer la devise';
+
+  @override
+  String get beforeAfter => 'Avant → Après';
+
+  @override
+  String transactionsBudgets(String value1, String value2) {
+    return 'Opérations : $value1 · Budgets : $value2';
+  }
+
+  @override
+  String get budget => 'Budget';
+
+  @override
+  String get eachAmountIsRoundedToTheNew =>
+      'Chaque montant est arrondi à la plus petite unité de la nouvelle devise. Une sauvegarde doit être enregistrée avant la conversion';
+
+  @override
+  String get saveBackupConvert => 'Enregistrer la sauvegarde et convertir';
+
+  @override
+  String get convertAllYourData => 'Convertir toutes vos données ?';
+
+  @override
+  String get transactionsAndBudgetsWillChangeToUndo =>
+      'Les transactions et les budgets vont changer. Pour annuler cela plus tard, restaurez la sauvegarde. L\'enregistrement d\'une sauvegarde est requis';
+
+  @override
+  String get currencyConvertedBackupSaved =>
+      'Devise convertie. Sauvegarde enregistrée';
+
+  @override
+  String get backupCancelledNothingWasChanged =>
+      'Sauvegarde annulée. Rien n\'a été changé';
+
+  @override
+  String get analyticsPremiumTitle => 'Voyez plus dans votre argent';
+
+  @override
+  String get analyticsPremiumDescription =>
+      'Premium déverrouille des rapports détaillés et des plans de dépenses mensuels. Voici ce que vous obtiendrez :';
+
+  @override
+  String get analyticsComparisonTitle => 'Comparer les périodes';
+
+  @override
+  String get analyticsComparisonDescription =>
+      'Découvrez l\'évolution des revenus et des dépenses par mois, année et catégorie';
+
+  @override
+  String get analyticsTrendsTitle => 'Tendances annuelles';
+
+  @override
+  String get analyticsTrendsDescription =>
+      'Repérez vos mois les plus dépensés dans un seul graphique';
+
+  @override
+  String get savedBudgets => 'Budgets économisés';
+
+  @override
+  String get savedBudgetsReadOnly =>
+      'Vos budgets sont toujours là. La création et la modification de budgets nécessitent Premium';
+
+  @override
+  String get thisPeriodIsStillInProgress =>
+      'Cette période est toujours en cours';
+
+  @override
+  String get aBiggerPicture => 'Une vue plus grande';
+
+  @override
+  String get compareMonthsAndYearsSpotChangesBy =>
+      'Comparez les mois et les années, repérez les changements par catégorie et explorez vos tendances annuelles';
+
+  @override
+  String get yearAtAGlance => 'Aperçu de l\'année';
+
+  @override
+  String get categoryBudgets => 'Budgets des catégories';
+
+  @override
+  String get addBudget => 'Ajouter un budget';
+
+  @override
+  String get previousMonth => 'Mois précédent';
+
+  @override
+  String get nextMonth => 'Le mois prochain';
+
+  @override
+  String get spendWithAPlan => 'Dépenser avec un plan';
+
+  @override
+  String get setMonthlyCategoryLimitsSeeWhatS =>
+      'Définir les limites mensuelles des catégories. Voyez ce qui reste avant votre prochain achat';
+
+  @override
+  String get aPlanStartsHere => 'Un plan commence ici';
+
+  @override
+  String get chooseACategoryAndAMonthlySpending =>
+      'Choisissez une catégorie et une limite de dépenses mensuelle';
+
+  @override
+  String get createBudget => 'Créer un budget';
+
+  @override
+  String get previousMonthCopiedExistingLimitsWereKept =>
+      'Mois précédent copié. Les limites existantes ont été conservées';
+
+  @override
+  String get copyPreviousMonth => 'Copier le mois précédent';
+
+  @override
+  String get illustrationYourReportsUnlockWithPremium =>
+      'Illustration · Vos rapports se déverrouillent avec Premium';
+
+  @override
+  String get explorePremium => 'Explorer Premium';
+
+  @override
+  String get comparedWithThePreviousPeriod =>
+      'Par rapport à la période précédente';
+
+  @override
+  String get byCategory => 'PAR CATÉGORIE';
+
+  @override
+  String get noPreviousAmount => 'Aucun montant précédent';
+
+  @override
+  String overBudgetBy(String value1) {
+    return 'Dépassement de $value1';
+  }
+
+  @override
+  String left(String value1) {
+    return 'Reste : $value1';
+  }
+
+  @override
+  String get monthlyBudget => 'Budget mensuel';
+
+  @override
+  String get category => 'Catégorie';
+
+  @override
+  String get spendingLimit => 'Limite de dépenses';
+
+  @override
+  String get saveBudget => 'Économisez le budget';
+
+  @override
+  String get deleteBudget => 'Supprimer le budget';
+
+  @override
+  String get overview => 'Accueil';
+
+  @override
+  String get transactions => 'Transactions';
+
+  @override
+  String get insights => 'Analyses';
+
+  @override
+  String get settings => 'Réglages';
+
+  @override
+  String get storedOnYourDevice => 'Stocké sur votre appareil';
+
+  @override
+  String get makeRoomForWhatMatters => 'Faites de la place pour ce qui compte';
+
+  @override
+  String get everyLittleDetailInOnePlace =>
+      'Chaque petit détail, au même endroit';
+
+  @override
+  String get understandYourMoneyALittleBetter =>
+      'Comprendre un peu mieux votre argent';
+
+  @override
+  String get yourMoneyYourPreferences => 'Votre argent. Vos préférences';
+
+  @override
+  String get recentTransactions => 'Transactions récentes';
+
+  @override
+  String get seeAll => 'Tout voir';
+
+  @override
+  String get aFreshStart => 'Un nouveau départ';
+
+  @override
+  String get addYourFirstExpenseOrIncomeTo =>
+      'Ajoutez votre première dépense ou revenu pour voir votre argent en un coup d\'œil';
+
+  @override
+  String get addTransaction => 'Ajouter une transaction';
+
+  @override
+  String get addExpense => 'Ajouter une dépense';
+
+  @override
+  String get history => 'Historique';
+
+  @override
+  String get searchNotes => 'Notes de recherche';
+
+  @override
+  String get all => 'Tous les';
+
+  @override
+  String get allCategories => 'Toutes les catégories';
+
+  @override
+  String get applyFilters => 'Appliquer';
+
+  @override
+  String selectedCategoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count catégories sélectionnées',
+      one: '$count catégorie sélectionnée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clearCategory => 'Effacer les catégories';
+
+  @override
+  String get nothingHereYet => 'Rien ici pour l\'instant';
+
+  @override
+  String get tryAnotherPeriodOrFilterOrAdd =>
+      'Essayez une autre période ou un autre filtre, ou ajoutez une transaction';
+
+  @override
+  String get month => 'Mois';
+
+  @override
+  String get year => 'Année';
+
+  @override
+  String get previousPeriod => 'Période précédente';
+
+  @override
+  String get chooseAYear => 'Choisissez une année';
+
+  @override
+  String get nextPeriod => 'Période suivante';
+
+  @override
+  String get currentPeriod => 'Période actuelle';
+
+  @override
+  String get remainingThisPeriod => 'Solde de la période';
+
+  @override
+  String get whereItAllGoes => 'Répartition des dépenses';
+
+  @override
+  String get totalSpent => 'TOTAL DÉPENSÉ';
+
+  @override
+  String categories2(String value1) {
+    return 'Catégories $value1';
+  }
+
+  @override
+  String get yourFirstExpenseWillBringThisChart =>
+      'Votre première dépense donnera vie à ce tableau';
+
+  @override
+  String get newTransaction => 'Nouvelle transaction';
+
+  @override
+  String get editTransaction => 'Modifier la transaction';
+
+  @override
+  String get amount => 'Montant';
+
+  @override
+  String get category2 => 'CATÉGORIE';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get noteOptional => 'Remarque (facultatif)';
+
+  @override
+  String get saveTransaction => 'Enregistrer la transaction';
+
+  @override
+  String get deleteTransaction => 'Supprimer la transaction';
+
+  @override
+  String get deleteAction => 'Supprimer';
+
+  @override
+  String get deleteTransactionConfirmation =>
+      'L’opération sera supprimée de l’historique et les totaux de la période seront recalculés';
+
+  @override
+  String get chooseACategory => 'Choisissez une catégorie';
+
+  @override
+  String get transactionDeleted => 'Transaction supprimée';
+
+  @override
+  String get undo => 'Annuler';
+
+  @override
+  String get close => 'Fermer';
+
+  @override
+  String get makeSpaceForEveryPartOfYour =>
+      'Faites de la place pour chaque partie de votre vie';
+
+  @override
+  String get seeHowYourHabitsChangeOverTime =>
+      'Découvrez comment vos habitudes évoluent au fil du temps';
+
+  @override
+  String get giveEveryCategoryALittleDirection =>
+      'Donnez une petite direction à chaque catégorie';
+
+  @override
+  String get moreClarityMorePossibilities =>
+      'Plus de clarté. Plus de possibilités';
+
+  @override
+  String get unlimitedCustomCategories =>
+      'Catégories personnalisées illimitées';
+
+  @override
+  String get periodComparisonsYearlyTrends =>
+      'Comparaisons de périodes et tendances annuelles';
+
+  @override
+  String get monthlyCategoryBudgets => 'Budgets mensuels des catégories';
+
+  @override
+  String get yearly => 'Annuel';
+
+  @override
+  String get monthly => 'Mensuel';
+
+  @override
+  String get demo => 'Démo';
+
+  @override
+  String get demoModeNoChargesStorePurchasesAre =>
+      'MODE DÉMO · Sans frais Les achats en magasin\nne sont pas connectés. Les prix apparaîtront après la configuration du magasin';
+
+  @override
+  String get demoOnlyNoPaymentWasMadeAnd =>
+      'Démo uniquement. Aucun paiement n\'a été effectué et aucun abonnement n\'a été activé';
+
+  @override
+  String get previewSubscription => 'Abonnement Aperçu';
+
+  @override
+  String get demoModeStoreRestorationIsNotConnected =>
+      'Mode démo : la restauration du magasin n\'est pas connectée';
+
+  @override
+  String get noTrialPeriodRealSubscriptionManagementWill =>
+      'Aucune période d’essai. La véritable gestion des abonnements sera disponible lorsque les paiements en magasin seront connectés';
+
+  @override
+  String get yourCurrency => 'Votre devise';
+
+  @override
+  String get letSGetStarted => 'Commençons';
+
+  @override
+  String get noRegistrationRequired => 'Sans inscription';
+
+  @override
+  String get appName => 'Cashify';
+
+  @override
+  String get continueFree => 'Continuer gratuitement';
+
+  @override
+  String get categoryRequired => 'Choisissez une catégorie';
+
+  @override
+  String get errorAmount => 'Entrez un montant';
+
+  @override
+  String get errorPrecision =>
+      'Utiliser le nombre de décimales pris en charge par cette devise';
+
+  @override
+  String get errorRate =>
+      'Saisissez un taux de change positif (jusqu\'à 12 décimales)';
+
+  @override
+  String get errorBackup =>
+      'Cette sauvegarde est endommagée ou utilise un format non pris en charge';
+
+  @override
+  String get errorStaleConversion =>
+      'Vos données ont changé. Veuillez prévisualiser à nouveau la conversion';
+
+  @override
+  String get errorConversion =>
+      'Vérifiez vos données. Les montants convertis doivent rester au-dessus de zéro et dans la plage';
+
+  @override
+  String get errorGeneric =>
+      'Impossible de terminer cette action. Vos données enregistrées sont en sécurité. Veuillez réessayer';
+
+  @override
+  String get errorUndo =>
+      'Annulation impossible après un changement de devise. Restaurer une sauvegarde si nécessaire';
+
+  @override
+  String get uiKit => 'Kit d\'interface utilisateur';
+
+  @override
+  String get uiKitDescription => 'Composants partagés et jetons de conception';
+
+  @override
+  String get primaryAction => 'Action primaire';
+
+  @override
+  String get secondaryAction => 'Action secondaire';
+
+  @override
+  String get inputExample => 'Exemple d\'entrée';
+
+  @override
+  String get loadingData => 'Ouverture de votre tracker…';
+
+  @override
+  String get noActiveCategories =>
+      'Restaurer une catégorie dans Paramètres pour ajouter une transaction';
+
+  @override
+  String iconColor(int number) {
+    return 'Couleur $number';
+  }
+
+  @override
+  String get demoPurchaseResult =>
+      'Démo uniquement. Aucun paiement n\'a été effectué et aucun abonnement n\'a été activé';
+
+  @override
+  String get demoRestoreResult =>
+      'Mode démo : la restauration du magasin n\'est pas connectée';
+
+  @override
+  String get backupSavedResult => 'Sauvegarde enregistrée';
+
+  @override
+  String get backupCancelledResult => 'Sauvegarde annulée';
+
+  @override
+  String get backupRestoredResult => 'Sauvegarde restaurée';
+
+  @override
+  String get conversionSavedResult =>
+      'Devise convertie. Sauvegarde enregistrée';
+
+  @override
+  String get conversionCancelledResult =>
+      'Sauvegarde annulée. Rien n\'a été changé';
+
+  @override
+  String get copiedBudgetsResult =>
+      'Mois précédent copié. Les limites existantes ont été conservées';
+
+  @override
+  String get categoryExpenseGroceries => 'Épicerie';
+
+  @override
+  String get categoryExpenseCafe => 'Cafés et restaurants';
+
+  @override
+  String get categoryExpenseTransport => 'Transport';
+
+  @override
+  String get categoryExpenseHome => 'Logement et factures';
+
+  @override
+  String get categoryExpenseShopping => 'Shopping';
+
+  @override
+  String get categoryExpenseHealth => 'Santé';
+
+  @override
+  String get categoryExpenseFun => 'Divertissement';
+
+  @override
+  String get categoryExpenseEducation => 'Éducation';
+
+  @override
+  String get categoryExpenseTravel => 'Voyage';
+
+  @override
+  String get categoryExpenseOther => 'Autre';
+
+  @override
+  String get categoryIncomeSalary => 'Salaire';
+
+  @override
+  String get categoryIncomeFreelance => 'Travail indépendant';
+
+  @override
+  String get categoryIncomeGift => 'Cadeaux';
+
+  @override
+  String get categoryIncomeInvestments => 'Investissements';
+
+  @override
+  String get categoryIncomeOther => 'Autres revenus';
+
+  @override
+  String categoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count catégories',
+      one: '$count catégorie',
+      zero: 'Aucune catégorie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get continueAction => 'Continuer';
+
+  @override
+  String get cashifyPremium => 'Cashify Premium';
+
+  @override
+  String get couldNotOpenYourData => 'Impossible d\'ouvrir vos données';
+
+  @override
+  String get yourDatabaseHasNotBeenResetRetry =>
+      'Votre base de données n\'a pas été réinitialisée. Réessayez de l\'ouvrir';
+
+  @override
+  String get retry => 'Réessayer';
+
+  @override
+  String exchangeRateEquation(String from, String to) {
+    return '1 $from = X $to';
+  }
+
+  @override
+  String budgetCategory(String category) {
+    return 'Budget · $category';
+  }
+
+  @override
+  String get searchCategories => 'Catégories de recherche';
+
+  @override
+  String get premiumBadgeLabel => 'Premium';
+
+  @override
+  String get proBadgeLabel => 'PRO';
+
+  @override
+  String get clearSearch => 'Effacer la recherche';
+
+  @override
+  String get noMatchingCategories => 'Aucune catégorie correspondante';
+
+  @override
+  String get tryAnotherCategoryQuery =>
+      'Essayez un autre nom ou effacez la recherche';
+
+  @override
+  String get resetFilters => 'Réinitialiser';
+
+  @override
+  String transactionsFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opérations',
+      one: '$count opération',
+      zero: 'Aucune opération',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subscriptionTestMode => 'Mode test · Pas de frais réels';
+
+  @override
+  String get subscriptionUnknown => 'Statut d\'abonnement indisponible';
+
+  @override
+  String get subscriptionNetwork =>
+      'Impossible de se connecter au service d\'abonnement — vérifiez votre connexion et réessayez';
+
+  @override
+  String get subscriptionConfiguration =>
+      'Les achats ne sont pas configurés pour cette version de l\'application';
+
+  @override
+  String get subscriptionUnavailable =>
+      'Les plans d\'abonnement ne sont pas disponibles. Veuillez réessayer plus tard';
+
+  @override
+  String get subscriptionNotAllowed =>
+      'Le magasin n\'a pas pu finaliser l\'achat — vérifiez votre compte et vos paramètres de paiement';
+
+  @override
+  String get subscriptionUnsupported =>
+      'Les abonnements sont disponibles dans les applications iOS et Android';
+
+  @override
+  String get subscriptionBusy =>
+      'Une opération de souscription est déjà en cours';
+
+  @override
+  String get subscriptionError =>
+      'Impossible de finaliser l\'action d\'abonnement. Veuillez réessayer';
+
+  @override
+  String get subscriptionPurchased => 'Premium accès activé';
+
+  @override
+  String get subscriptionRestored => 'Premium accès restauré';
+
+  @override
+  String get subscriptionNothingToRestore =>
+      'Aucun achat Premium actif n\'a été trouvé';
+
+  @override
+  String get subscriptionPending =>
+      'Le paiement est en attente d\'approbation — Premium s\'activera après confirmation';
+
+  @override
+  String get subscriptionEntitlementMissing =>
+      'L\'achat est terminé, mais l\'accès à Premium n\'est pas disponible — essayez de restaurer les achats';
+
+  @override
+  String get subscriptionRestoreDescription =>
+      'Restaurer l\'accès des achats précédents';
+
+  @override
+  String get subscriptionManageDescription =>
+      'Gérez votre abonnement dans l\'Espace Client';
+
+  @override
+  String subscriptionRenewsOn(String date) {
+    return 'renouvelle le $date';
+  }
+
+  @override
+  String subscriptionEndsOn(String date) {
+    return 'Accès jusqu\'à $date';
+  }
+
+  @override
+  String get weekly => 'Hebdomadaire';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageBulgarian => 'Български';
+
+  @override
+  String get languageCroatian => 'Hrvatski';
+
+  @override
+  String get languageFrench => 'Français';
+
+  @override
+  String get languageGerman => 'Deutsch';
+
+  @override
+  String get languageGreek => 'Ελληνικά';
+
+  @override
+  String get languageItalian => 'Italiano';
+
+  @override
+  String get languageMalay => 'Bahasa Melayu';
+
+  @override
+  String get languageNorwegianBokmal => 'Norsk bokmål';
+
+  @override
+  String get languagePolish => 'Polski';
+
+  @override
+  String get languagePortuguese => 'Português';
+
+  @override
+  String get languageRussian => 'Русский';
+
+  @override
+  String get languageSimplifiedChinese => '简体中文';
+
+  @override
+  String get languageSpanish => 'Español';
+
+  @override
+  String get languageTurkish => 'Türkçe';
+
+  @override
+  String get languageUkrainian => 'Українська';
+
+  @override
+  String get historyFiltersTitle => 'Filtres';
+
+  @override
+  String get currentLanguage => 'Langue actuelle';
+
+  @override
+  String get searchLanguages => 'Rechercher une langue';
+
+  @override
+  String get noMatchingLanguages => 'Aucune langue trouvée';
+
+  @override
+  String get tryAnotherLanguageQuery =>
+      'Essayez un autre nom ou code de langue';
+
+  @override
+  String get chooseAMonth => 'Choisir un mois';
+
+  @override
+  String get pickerDone => 'Valider';
+
+  @override
+  String undoSecondsRemaining(int seconds) {
+    return 'Annulation possible pendant $seconds s';
+  }
+
+  @override
+  String get currentMonth => 'Mois en cours';
+
+  @override
+  String get currentYear => 'Année en cours';
+
+  @override
+  String get returnToCurrentMonth => 'Revenir au mois en cours';
+
+  @override
+  String get returnToCurrentYear => 'Revenir à l’année en cours';
+
+  @override
+  String get searchCurrencies => 'Code ou symbole de devise';
+
+  @override
+  String get noMatchingCurrencies => 'Aucune devise trouvée';
+
+  @override
+  String get tryAnotherCurrencyQuery =>
+      'Essayez un autre code ou symbole de devise';
+
+  @override
+  String get premiumAdFreeTitle => 'Sans publicité';
+
+  @override
+  String get premiumAdFreeDescription =>
+      'Premium supprime les publicités dans toute l’application';
+
+  @override
+  String get addTransactionDiscoveryMessage =>
+      'Une dépense ou un revenu ? Notez-le en quelques gestes';
+
+  @override
+  String get onboardingQuickStartTitle =>
+      'Votre première opération en 3 étapes';
+
+  @override
+  String onboardingStartStep(String buttonLabel) {
+    return 'Appuyez sur « $buttonLabel » ci-dessous';
+  }
+
+  @override
+  String onboardingAddStep(String overviewLabel) {
+    return 'Sur l’écran « $overviewLabel », appuyez sur + en bas au centre';
+  }
+
+  @override
+  String get onboardingSaveStep =>
+      'Saisissez un montant, choisissez une catégorie et enregistrez l’opération';
+
+  @override
+  String get discoveryOverviewMessage =>
+      'Voyez ce qu’il reste et où va votre argent';
+
+  @override
+  String get discoveryHistoryMessage =>
+      'Toutes vos opérations à portée de main, avec recherche et filtres';
+
+  @override
+  String get discoveryAnalyticsMessage =>
+      'Suivez vos dépenses et préparez vos budgets avec Premium';
+
+  @override
+  String get discoverySettingsMessage =>
+      'Personnalisez Cashify et sauvegardez vos données';
+
+  @override
+  String get discoveryNext => 'Suivant';
+
+  @override
+  String get discoveryBack => 'Retour';
+
+  @override
+  String get discoverySkip => 'Passer';
+
+  @override
+  String get discoveryDone => 'Terminer';
+
+  @override
+  String discoveryStepProgress(int current, int total) {
+    return '$current sur $total';
+  }
+
+  @override
+  String categoryFilterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count catégories',
+      one: '$count catégorie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryArchiveTitle => 'Archives des catégories';
+
+  @override
+  String categoryArchiveCount(int count) {
+    return 'Archives ($count)';
+  }
+
+  @override
+  String get categoryArchiveDescription =>
+      'Ces catégories sont masquées lors de l’ajout d’opérations, mais restent dans l’historique et les rapports';
+
+  @override
+  String get categoryArchiveEmpty => 'Aucune catégorie archivée';
+
+  @override
+  String get categoryArchiveEmptyDescription =>
+      'Les catégories de ce type apparaîtront ici une fois archivées';
+
+  @override
+  String get categoryListEmptyDescription =>
+      'Ajoutez une catégorie avec + ou restaurez-en une depuis les archives';
+
+  @override
+  String get categoryArchivedResult => 'Catégorie déplacée vers les archives';
+
+  @override
+  String get categoryRestoredResult => 'Catégorie rétablie dans la liste';
+
+  @override
+  String get premiumUnlimitedCategoriesTitle =>
+      'Catégories personnalisées illimitées';
+
+  @override
+  String get premiumUnlimitedCategoriesDescription =>
+      'Créez autant de catégories de dépenses et de revenus que nécessaire';
+
+  @override
+  String freeCustomCategoryLimitTitle(int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: 'Jusqu’à $limit catégories personnalisées',
+      one: 'Jusqu’à $limit catégorie personnalisée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String customCategoryUsage(int used, int limit) {
+    return 'Utilisées : $used sur $limit';
+  }
+
+  @override
+  String get customCategoryLimitDescription =>
+      'Version de base : limite commune aux dépenses et revenus, hors catégories archivées';
+
+  @override
+  String get expenseAdded => 'Dépense ajoutée';
+
+  @override
+  String get incomeAdded => 'Revenu ajouté';
+
+  @override
+  String get keepTransaction => 'Conserver';
+
+  @override
+  String get categoryAdded => 'Catégorie ajoutée';
+
+  @override
+  String get transactionUpdated => 'Opération modifiée';
+
+  @override
+  String get transactionNoteLabel => 'Commentaire';
+
+  @override
+  String get optionalFieldHint => 'Facultatif';
+
+  @override
+  String get deleteAmountDigit => 'Supprimer le dernier caractère';
+
+  @override
+  String get clearAmount => 'Maintenez pour effacer le montant';
+
+  @override
+  String transactionDateToday(String date) {
+    return 'Aujourd’hui, $date';
+  }
+
+  @override
+  String get noAvailableCategories => 'Aucune catégorie disponible';
+
+  @override
+  String get manageCategoriesHint =>
+      'Ajoutez une catégorie ou restaurez une catégorie archivée dans les réglages';
+
+  @override
+  String get saveNote => 'Enregistrer le commentaire';
+
+  @override
+  String get welcomeHeadline => 'Sachez où\nva votre argent';
+
+  @override
+  String get welcomeDescription => 'Revenus, dépenses et solde au même endroit';
+
+  @override
+  String get welcomePrivacy =>
+      'Vos opérations sont stockées sur votre appareil';
+
+  @override
+  String get addTransactionNote => 'Ajouter une note';
+
+  @override
+  String get transactionActions => 'Actions sur l’opération';
+}
