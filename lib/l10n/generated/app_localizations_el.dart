@@ -14,7 +14,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get moreInsightIntoYourEveryday =>
-      'Αναλυτικά στοιχεία και εφαρμογή χωρίς διαφημίσεις';
+      'Περισσότερος έλεγχος · Χωρίς διαφημίσεις';
 
   @override
   String get preferences => 'Προτιμήσεις';
@@ -47,14 +47,49 @@ class AppLocalizationsEl extends AppLocalizations {
   String get yourData => 'Τα δεδομένα σας';
 
   @override
-  String get saveBackup => 'Αποθήκευση αντιγράφου ασφαλείας';
+  String get backupCopyLabel => 'Αντίγραφο ασφαλείας';
+
+  @override
+  String get backupRestoreLabel => 'Επαναφορά';
+
+  @override
+  String get backupStorageWarning =>
+      'Πριν διαγράψετε την εφαρμογή, μεταφέρετε το αντίγραφο ασφαλείας σε άλλη τοποθεσία';
+
+  @override
+  String get backupStorageHelpTitle => 'Πού αποθηκεύεται το αντίγραφο;';
+
+  @override
+  String get backupStorageIphoneTitle => 'Σε iPhone';
+
+  @override
+  String get backupStorageIphoneLocation => 'Αρχεία → Στο iPhone μου → Cashify';
+
+  @override
+  String get backupStorageAndroidTitle => 'Σε Android';
+
+  @override
+  String get backupStorageAndroidLocation =>
+      'Επιλέξτε φάκελο κατά την αποθήκευση του αντιγράφου';
+
+  @override
+  String get backupStorageRemovalHint =>
+      'Στο iPhone, ο φάκελος Cashify διαγράφεται μαζί με την εφαρμογή. Μεταφέρετε πρώτα το αντίγραφο στο iCloud Drive ή σε άλλη τοποθεσία εκτός αυτού του φακέλου';
+
+  @override
+  String settingsAppVersion(String version) {
+    return 'Έκδοση $version';
+  }
+
+  @override
+  String get saveBackup => 'Αποθήκευση αντιγράφου';
 
   @override
   String get keepACopyOutsideTheDatabase =>
       'Κρατήστε ένα αντίγραφο εκτός της βάσης δεδομένων';
 
   @override
-  String get restoreBackup => 'Επαναφορά αντιγράφου ασφαλείας';
+  String get restoreBackup => 'Επαναφορά δεδομένων';
 
   @override
   String get replaceDataFromACashifyFile =>
@@ -113,7 +148,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get madeForAMoreMindfulEverydayV1 =>
-      'Φτιαγμένο για μια πιο προσεκτική καθημερινότητα · v1.0.0';
+      'Φτιαγμένο για μια πιο προσεκτική καθημερινότητα';
 
   @override
   String get backupSaved => 'Το αντίγραφο ασφαλείας αποθηκεύτηκε';
@@ -126,7 +161,11 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get theBackupWillReplaceAllTransactionsCategories =>
-      'Το αντίγραφο ασφαλείας θα αντικαταστήσει όλες τις συναλλαγές, τις κατηγορίες, τους προϋπολογισμούς και τις ρυθμίσεις. Να αποθηκεύσετε πρώτα τα τρέχοντα δεδομένα σας;';
+      'Όλες οι συναλλαγές, οι κατηγορίες, οι προϋπολογισμοί και οι ρυθμίσεις θα αντικατασταθούν';
+
+  @override
+  String get backupRestoreSaveHint =>
+      'Αποθηκεύστε ένα αντίγραφο των τωρινών δεδομένων για να μπορείτε να τα επαναφέρετε αργότερα';
 
   @override
   String get cancel => 'Ακύρωση';
@@ -253,7 +292,10 @@ class AppLocalizationsEl extends AppLocalizations {
       'Η δημιουργία αντιγράφων ασφαλείας ακυρώθηκε. Δεν άλλαξε τίποτα';
 
   @override
-  String get analyticsPremiumTitle => 'Δείτε περισσότερα στα χρήματά σας';
+  String get premiumCategoriesShortTitle => 'Απεριόριστες κατηγορίες';
+
+  @override
+  String get analyticsPremiumTitle => 'Τα οικονομικά σας, πιο ξεκάθαρα';
 
   @override
   String get analyticsPremiumDescription =>
@@ -335,7 +377,7 @@ class AppLocalizationsEl extends AppLocalizations {
       'Εικονογράφηση · Οι αναφορές σας ξεκλειδώνουν με Premium';
 
   @override
-  String get explorePremium => 'Εξερευνήστε το Premium';
+  String get explorePremium => 'Ανακαλύψτε το Premium';
 
   @override
   String get comparedWithThePreviousPeriod =>

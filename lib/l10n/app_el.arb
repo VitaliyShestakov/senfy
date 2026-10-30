@@ -4,7 +4,7 @@
   "@developmentAccessIsActive": {
     "description": "Premium card status when debug-only Premium access is enabled."
   },
-  "moreInsightIntoYourEveryday": "Αναλυτικά στοιχεία και εφαρμογή χωρίς διαφημίσεις",
+  "moreInsightIntoYourEveryday": "Περισσότερος έλεγχος · Χωρίς διαφημίσεις",
   "@moreInsightIntoYourEveryday": {
     "description": "Premium settings card summary highlighting detailed analytics and an ad-free application."
   },
@@ -48,7 +48,53 @@
   "@yourData": {
     "description": "Settings section heading for backup and restore actions."
   },
-  "saveBackup": "Αποθήκευση αντιγράφου ασφαλείας",
+  "backupCopyLabel": "Αντίγραφο ασφαλείας",
+  "@backupCopyLabel": {
+    "description": "Small label above the save-copy action in a settings preference card."
+  },
+  "backupRestoreLabel": "Επαναφορά",
+  "@backupRestoreLabel": {
+    "description": "Small label above the restore-data action in a settings preference card."
+  },
+  "backupStorageWarning": "Πριν διαγράψετε την εφαρμογή, μεταφέρετε το αντίγραφο ασφαλείας σε άλλη τοποθεσία",
+  "@backupStorageWarning": {
+    "description": "Reminder to move exported backups elsewhere before uninstalling the app."
+  },
+  "backupStorageHelpTitle": "Πού αποθηκεύεται το αντίγραφο;",
+  "@backupStorageHelpTitle": {
+    "description": "Link and sheet title for information about where local backups are saved."
+  },
+  "backupStorageIphoneTitle": "Σε iPhone",
+  "@backupStorageIphoneTitle": {
+    "description": "Heading for where financial backup files are saved on iPhone."
+  },
+  "backupStorageIphoneLocation": "Αρχεία → Στο iPhone μου → Cashify",
+  "@backupStorageIphoneLocation": {
+    "description": "Path in the iPhone Files app to the Cashify documents folder."
+  },
+  "backupStorageAndroidTitle": "Σε Android",
+  "@backupStorageAndroidTitle": {
+    "description": "Heading for where financial backup files are saved on Android."
+  },
+  "backupStorageAndroidLocation": "Επιλέξτε φάκελο κατά την αποθήκευση του αντιγράφου",
+  "@backupStorageAndroidLocation": {
+    "description": "Explains that the user selects a destination folder when exporting on Android."
+  },
+  "backupStorageRemovalHint": "Στο iPhone, ο φάκελος Cashify διαγράφεται μαζί με την εφαρμογή. Μεταφέρετε πρώτα το αντίγραφο στο iCloud Drive ή σε άλλη τοποθεσία εκτός αυτού του φακέλου",
+  "@backupStorageRemovalHint": {
+    "description": "Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first."
+  },
+  "settingsAppVersion": "Έκδοση {version}",
+  "@settingsAppVersion": {
+    "description": "App version badge displayed separately from the brand and tagline in the settings footer.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "Application version number without a localized prefix."
+      }
+    }
+  },
+  "saveBackup": "Αποθήκευση αντιγράφου",
   "@saveBackup": {
     "description": "Settings label: Save backup."
   },
@@ -56,7 +102,7 @@
   "@keepACopyOutsideTheDatabase": {
     "description": "Supporting text for the save-backup settings action."
   },
-  "restoreBackup": "Επαναφορά αντιγράφου ασφαλείας",
+  "restoreBackup": "Επαναφορά δεδομένων",
   "@restoreBackup": {
     "description": "Settings label: Restore backup."
   },
@@ -124,9 +170,9 @@
   "@premiumExpired": {
     "description": "Settings label: Premium expired."
   },
-  "madeForAMoreMindfulEverydayV1": "Φτιαγμένο για μια πιο προσεκτική καθημερινότητα · v1.0.0",
+  "madeForAMoreMindfulEverydayV1": "Φτιαγμένο για μια πιο προσεκτική καθημερινότητα",
   "@madeForAMoreMindfulEverydayV1": {
-    "description": "Brand footer and app version text at the end of settings."
+    "description": "Brand tagline displayed below the app name and separate version badge in settings."
   },
   "backupSaved": "Το αντίγραφο ασφαλείας αποθηκεύτηκε",
   "@backupSaved": {
@@ -140,9 +186,13 @@
   "@replaceYourData": {
     "description": "Settings label: Replace your data."
   },
-  "theBackupWillReplaceAllTransactionsCategories": "Το αντίγραφο ασφαλείας θα αντικαταστήσει όλες τις συναλλαγές, τις κατηγορίες, τους προϋπολογισμούς και τις ρυθμίσεις. Να αποθηκεύσετε πρώτα τα τρέχοντα δεδομένα σας;",
+  "theBackupWillReplaceAllTransactionsCategories": "Όλες οι συναλλαγές, οι κατηγορίες, οι προϋπολογισμοί και οι ρυθμίσεις θα αντικατασταθούν",
   "@theBackupWillReplaceAllTransactionsCategories": {
-    "description": "Restore confirmation explaining data replacement and offering to save current data first."
+    "description": "Emphasized warning listing the data replaced when restoring a financial backup."
+  },
+  "backupRestoreSaveHint": "Αποθηκεύστε ένα αντίγραφο των τωρινών δεδομένων για να μπορείτε να τα επαναφέρετε αργότερα",
+  "@backupRestoreSaveHint": {
+    "description": "Explains that saving the current financial data first allows it to be restored later."
   },
   "cancel": "Ακύρωση",
   "@cancel": {
@@ -306,7 +356,11 @@
   "@backupCancelledNothingWasChanged": {
     "description": "Feedback when cancelling the mandatory backup prevents currency conversion."
   },
-  "analyticsPremiumTitle": "Δείτε περισσότερα στα χρήματά σας",
+  "premiumCategoriesShortTitle": "Απεριόριστες κατηγορίες",
+  "@premiumCategoriesShortTitle": {
+    "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
+  },
+  "analyticsPremiumTitle": "Τα οικονομικά σας, πιο ξεκάθαρα",
   "@analyticsPremiumTitle": {
     "description": "Heading of the static Premium analytics introduction shown without paid access."
   },
@@ -402,7 +456,7 @@
   "@illustrationYourReportsUnlockWithPremium": {
     "description": "Caption distinguishing an illustrative Premium preview from actual user reports."
   },
-  "explorePremium": "Εξερευνήστε το Premium",
+  "explorePremium": "Ανακαλύψτε το Premium",
   "@explorePremium": {
     "description": "Analytics label: Explore Premium."
   },

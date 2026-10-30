@@ -4,7 +4,7 @@
   "@developmentAccessIsActive": {
     "description": "Premium card status when debug-only Premium access is enabled."
   },
-  "moreInsightIntoYourEveryday": "Analisi dettagliate e un’app senza pubblicità",
+  "moreInsightIntoYourEveryday": "Più controllo · Senza pubblicità",
   "@moreInsightIntoYourEveryday": {
     "description": "Premium settings card summary highlighting detailed analytics and an ad-free application."
   },
@@ -48,7 +48,53 @@
   "@yourData": {
     "description": "Settings section heading for backup and restore actions."
   },
-  "saveBackup": "Salva backup",
+  "backupCopyLabel": "Backup",
+  "@backupCopyLabel": {
+    "description": "Small label above the save-copy action in a settings preference card."
+  },
+  "backupRestoreLabel": "Ripristino",
+  "@backupRestoreLabel": {
+    "description": "Small label above the restore-data action in a settings preference card."
+  },
+  "backupStorageWarning": "Prima di eliminare l’app, sposta la copia in un’altra posizione",
+  "@backupStorageWarning": {
+    "description": "Reminder to move exported backups elsewhere before uninstalling the app."
+  },
+  "backupStorageHelpTitle": "Dove viene salvata la copia?",
+  "@backupStorageHelpTitle": {
+    "description": "Link and sheet title for information about where local backups are saved."
+  },
+  "backupStorageIphoneTitle": "Su iPhone",
+  "@backupStorageIphoneTitle": {
+    "description": "Heading for where financial backup files are saved on iPhone."
+  },
+  "backupStorageIphoneLocation": "File → Su iPhone → Cashify",
+  "@backupStorageIphoneLocation": {
+    "description": "Path in the iPhone Files app to the Cashify documents folder."
+  },
+  "backupStorageAndroidTitle": "Su Android",
+  "@backupStorageAndroidTitle": {
+    "description": "Heading for where financial backup files are saved on Android."
+  },
+  "backupStorageAndroidLocation": "Scegli la cartella quando salvi il backup",
+  "@backupStorageAndroidLocation": {
+    "description": "Explains that the user selects a destination folder when exporting on Android."
+  },
+  "backupStorageRemovalHint": "Su iPhone, la cartella Cashify viene eliminata insieme all’app. Prima sposta la copia su iCloud Drive o in un’altra posizione fuori da questa cartella",
+  "@backupStorageRemovalHint": {
+    "description": "Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first."
+  },
+  "settingsAppVersion": "Versione {version}",
+  "@settingsAppVersion": {
+    "description": "App version badge displayed separately from the brand and tagline in the settings footer.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "Application version number without a localized prefix."
+      }
+    }
+  },
+  "saveBackup": "Salva una copia",
   "@saveBackup": {
     "description": "Settings label: Save backup."
   },
@@ -56,7 +102,7 @@
   "@keepACopyOutsideTheDatabase": {
     "description": "Supporting text for the save-backup settings action."
   },
-  "restoreBackup": "Ripristina backup",
+  "restoreBackup": "Ripristina i dati",
   "@restoreBackup": {
     "description": "Settings label: Restore backup."
   },
@@ -124,9 +170,9 @@
   "@premiumExpired": {
     "description": "Settings label: Premium expired."
   },
-  "madeForAMoreMindfulEverydayV1": "Realizzato per una quotidianità più consapevole · v1.0.0",
+  "madeForAMoreMindfulEverydayV1": "Realizzato per una quotidianità più consapevole",
   "@madeForAMoreMindfulEverydayV1": {
-    "description": "Brand footer and app version text at the end of settings."
+    "description": "Brand tagline displayed below the app name and separate version badge in settings."
   },
   "backupSaved": "Backup salvato",
   "@backupSaved": {
@@ -140,9 +186,13 @@
   "@replaceYourData": {
     "description": "Settings label: Replace your data."
   },
-  "theBackupWillReplaceAllTransactionsCategories": "Il backup sostituirà tutte le transazioni, le categorie, i budget e le impostazioni. Salvare prima i dati attuali?",
+  "theBackupWillReplaceAllTransactionsCategories": "Tutte le operazioni, le categorie, i budget e le impostazioni verranno sostituiti",
   "@theBackupWillReplaceAllTransactionsCategories": {
-    "description": "Restore confirmation explaining data replacement and offering to save current data first."
+    "description": "Emphasized warning listing the data replaced when restoring a financial backup."
+  },
+  "backupRestoreSaveHint": "Salva una copia dei dati attuali per poterli ripristinare in seguito",
+  "@backupRestoreSaveHint": {
+    "description": "Explains that saving the current financial data first allows it to be restored later."
   },
   "cancel": "Annulla",
   "@cancel": {
@@ -306,7 +356,11 @@
   "@backupCancelledNothingWasChanged": {
     "description": "Feedback when cancelling the mandatory backup prevents currency conversion."
   },
-  "analyticsPremiumTitle": "Vedi di più con i tuoi soldi",
+  "premiumCategoriesShortTitle": "Categorie illimitate",
+  "@premiumCategoriesShortTitle": {
+    "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
+  },
+  "analyticsPremiumTitle": "Le tue finanze, più chiare",
   "@analyticsPremiumTitle": {
     "description": "Heading of the static Premium analytics introduction shown without paid access."
   },
@@ -402,7 +456,7 @@
   "@illustrationYourReportsUnlockWithPremium": {
     "description": "Caption distinguishing an illustrative Premium preview from actual user reports."
   },
-  "explorePremium": "Esplora Premium",
+  "explorePremium": "Scopri Premium",
   "@explorePremium": {
     "description": "Analytics label: Explore Premium."
   },

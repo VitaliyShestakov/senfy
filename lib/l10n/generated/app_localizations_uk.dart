@@ -13,8 +13,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get developmentAccessIsActive => 'Доступ для розробки активний';
 
   @override
-  String get moreInsightIntoYourEveryday =>
-      'Докладна аналітика й застосунок без реклами';
+  String get moreInsightIntoYourEveryday => 'Більше контролю · Без реклами';
 
   @override
   String get preferences => 'Налаштування';
@@ -47,13 +46,48 @@ class AppLocalizationsUk extends AppLocalizations {
   String get yourData => 'Ваші дані';
 
   @override
-  String get saveBackup => 'Зберегти резервну копію';
+  String get backupCopyLabel => 'Резервна копія';
+
+  @override
+  String get backupRestoreLabel => 'Відновлення';
+
+  @override
+  String get backupStorageWarning =>
+      'Перед видаленням застосунку перенесіть копію в інше місце';
+
+  @override
+  String get backupStorageHelpTitle => 'Де зберігається копія?';
+
+  @override
+  String get backupStorageIphoneTitle => 'На iPhone';
+
+  @override
+  String get backupStorageIphoneLocation => 'Файли → На iPhone → Cashify';
+
+  @override
+  String get backupStorageAndroidTitle => 'На Android';
+
+  @override
+  String get backupStorageAndroidLocation =>
+      'Папку вибираєте під час збереження копії';
+
+  @override
+  String get backupStorageRemovalHint =>
+      'На iPhone папка Cashify видалиться разом із застосунком. Заздалегідь перенесіть копію в iCloud Drive або інше місце поза цією папкою';
+
+  @override
+  String settingsAppVersion(String version) {
+    return 'Версія $version';
+  }
+
+  @override
+  String get saveBackup => 'Зберегти копію';
 
   @override
   String get keepACopyOutsideTheDatabase => 'Зберігати копію поза базою даних';
 
   @override
-  String get restoreBackup => 'Відновити резервну копію';
+  String get restoreBackup => 'Відновити дані';
 
   @override
   String get replaceDataFromACashifyFile => 'Замінити дані з файлу Cashify';
@@ -110,7 +144,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get madeForAMoreMindfulEverydayV1 =>
-      'Створено для більш уважного щоденного життя · v1.0.0';
+      'Створено для більш уважного щоденного життя';
 
   @override
   String get backupSaved => 'Резервну копію збережено';
@@ -123,7 +157,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get theBackupWillReplaceAllTransactionsCategories =>
-      'Резервна копія замінить усі транзакції, категорії, бюджети та налаштування. Спершу зберегти поточні дані?';
+      'Усі операції, категорії, бюджети й налаштування буде замінено';
+
+  @override
+  String get backupRestoreSaveHint =>
+      'Збережіть копію поточних даних, щоб відновити їх пізніше';
 
   @override
   String get cancel => 'Скасувати';
@@ -249,7 +287,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Резервне копіювання скасовано. Нічого не змінилося';
 
   @override
-  String get analyticsPremiumTitle => 'Побачте більше за свої гроші';
+  String get premiumCategoriesShortTitle => 'Категорії без обмежень';
+
+  @override
+  String get analyticsPremiumTitle => 'Ваші фінанси — зрозуміліше';
 
   @override
   String get analyticsPremiumDescription =>
@@ -330,7 +371,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Ілюстрація · Ваші звіти розблоковуються за допомогою Premium';
 
   @override
-  String get explorePremium => 'Дослідіть Premium';
+  String get explorePremium => 'Відкрити Premium';
 
   @override
   String get comparedWithThePreviousPeriod => 'Порівняно з попереднім періодом';

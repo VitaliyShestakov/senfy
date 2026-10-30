@@ -135,7 +135,7 @@ abstract class AppLocalizations {
   /// Premium settings card summary highlighting detailed analytics and an ad-free application.
   ///
   /// In en, this message translates to:
-  /// **'Detailed insights and an ad-free app'**
+  /// **'More control · No ads'**
   String get moreInsightIntoYourEveryday;
 
   /// Settings section heading for language, appearance, currency and categories.
@@ -198,10 +198,70 @@ abstract class AppLocalizations {
   /// **'Your data'**
   String get yourData;
 
+  /// Small label above the save-copy action in a settings preference card.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backupCopyLabel;
+
+  /// Small label above the restore-data action in a settings preference card.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestoreLabel;
+
+  /// Reminder to move exported backups elsewhere before uninstalling the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Before deleting the app, move your backup to another location'**
+  String get backupStorageWarning;
+
+  /// Link and sheet title for information about where local backups are saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the backup stored?'**
+  String get backupStorageHelpTitle;
+
+  /// Heading for where financial backup files are saved on iPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'On iPhone'**
+  String get backupStorageIphoneTitle;
+
+  /// Path in the iPhone Files app to the Cashify documents folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Files → On My iPhone → Cashify'**
+  String get backupStorageIphoneLocation;
+
+  /// Heading for where financial backup files are saved on Android.
+  ///
+  /// In en, this message translates to:
+  /// **'On Android'**
+  String get backupStorageAndroidTitle;
+
+  /// Explains that the user selects a destination folder when exporting on Android.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a folder when saving your backup'**
+  String get backupStorageAndroidLocation;
+
+  /// Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first.
+  ///
+  /// In en, this message translates to:
+  /// **'On iPhone, the Cashify folder is deleted with the app. Move your backup to iCloud Drive or another location outside that folder first'**
+  String get backupStorageRemovalHint;
+
+  /// App version badge displayed separately from the brand and tagline in the settings footer.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsAppVersion(String version);
+
   /// Settings label: Save backup.
   ///
   /// In en, this message translates to:
-  /// **'Save backup'**
+  /// **'Save a copy'**
   String get saveBackup;
 
   /// Supporting text for the save-backup settings action.
@@ -213,7 +273,7 @@ abstract class AppLocalizations {
   /// Settings label: Restore backup.
   ///
   /// In en, this message translates to:
-  /// **'Restore backup'**
+  /// **'Restore data'**
   String get restoreBackup;
 
   /// Supporting text for the restore-backup settings action.
@@ -312,10 +372,10 @@ abstract class AppLocalizations {
   /// **'Premium expired'**
   String get premiumExpired;
 
-  /// Brand footer and app version text at the end of settings.
+  /// Brand tagline displayed below the app name and separate version badge in settings.
   ///
   /// In en, this message translates to:
-  /// **'Made for a more mindful everyday · v1.0.0'**
+  /// **'Made for a more mindful everyday'**
   String get madeForAMoreMindfulEverydayV1;
 
   /// Settings label: Backup saved.
@@ -336,11 +396,17 @@ abstract class AppLocalizations {
   /// **'Replace your data?'**
   String get replaceYourData;
 
-  /// Restore confirmation explaining data replacement and offering to save current data first.
+  /// Emphasized warning listing the data replaced when restoring a financial backup.
   ///
   /// In en, this message translates to:
-  /// **'The backup will replace all transactions, categories, budgets and settings. Save your current data first?'**
+  /// **'All transactions, categories, budgets and settings will be replaced'**
   String get theBackupWillReplaceAllTransactionsCategories;
+
+  /// Explains that saving the current financial data first allows it to be restored later.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy of your current data so you can restore it later'**
+  String get backupRestoreSaveHint;
 
   /// Action to close a dialog without applying changes.
   ///
@@ -570,10 +636,16 @@ abstract class AppLocalizations {
   /// **'Backup cancelled. Nothing was changed'**
   String get backupCancelledNothingWasChanged;
 
+  /// Concise Premium benefit label for unlimited user-created categories in the analytics preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited categories'**
+  String get premiumCategoriesShortTitle;
+
   /// Heading of the static Premium analytics introduction shown without paid access.
   ///
   /// In en, this message translates to:
-  /// **'See more in your money'**
+  /// **'Your finances, made clear'**
   String get analyticsPremiumTitle;
 
   /// Explains that the following analytics features require Premium, without interactive locked controls.
@@ -717,7 +789,7 @@ abstract class AppLocalizations {
   /// Analytics label: Explore Premium.
   ///
   /// In en, this message translates to:
-  /// **'Explore Premium'**
+  /// **'Open Premium'**
   String get explorePremium;
 
   /// Analytics label: Compared with the previous period.

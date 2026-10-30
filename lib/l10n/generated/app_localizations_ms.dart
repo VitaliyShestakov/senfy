@@ -13,8 +13,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get developmentAccessIsActive => 'Akses pembangunan aktif';
 
   @override
-  String get moreInsightIntoYourEveryday =>
-      'Analisis terperinci dan aplikasi tanpa iklan';
+  String get moreInsightIntoYourEveryday => 'Lebih kawalan · Tanpa iklan';
 
   @override
   String get preferences => 'Keutamaan';
@@ -47,14 +46,49 @@ class AppLocalizationsMs extends AppLocalizations {
   String get yourData => 'Data anda';
 
   @override
-  String get saveBackup => 'Simpan sandaran';
+  String get backupCopyLabel => 'Sandaran';
+
+  @override
+  String get backupRestoreLabel => 'Pemulihan';
+
+  @override
+  String get backupStorageWarning =>
+      'Sebelum memadamkan aplikasi, pindahkan salinan sandaran ke lokasi lain';
+
+  @override
+  String get backupStorageHelpTitle => 'Di manakah sandaran disimpan?';
+
+  @override
+  String get backupStorageIphoneTitle => 'Pada iPhone';
+
+  @override
+  String get backupStorageIphoneLocation => 'Fail → Pada iPhone Saya → Cashify';
+
+  @override
+  String get backupStorageAndroidTitle => 'Pada Android';
+
+  @override
+  String get backupStorageAndroidLocation =>
+      'Pilih folder semasa menyimpan sandaran';
+
+  @override
+  String get backupStorageRemovalHint =>
+      'Pada iPhone, folder Cashify dipadamkan bersama aplikasi. Pindahkan sandaran ke iCloud Drive atau lokasi lain di luar folder itu terlebih dahulu';
+
+  @override
+  String settingsAppVersion(String version) {
+    return 'Versi $version';
+  }
+
+  @override
+  String get saveBackup => 'Simpan salinan';
 
   @override
   String get keepACopyOutsideTheDatabase =>
       'Simpan salinan di luar pangkalan data';
 
   @override
-  String get restoreBackup => 'Pulihkan sandaran';
+  String get restoreBackup => 'Pulihkan data';
 
   @override
   String get replaceDataFromACashifyFile =>
@@ -111,7 +145,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get madeForAMoreMindfulEverydayV1 =>
-      'Dibuat untuk lebih berhati-hati setiap hari · v1.0.0';
+      'Dibuat untuk lebih berhati-hati setiap hari';
 
   @override
   String get backupSaved => 'Sandaran disimpan';
@@ -124,7 +158,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get theBackupWillReplaceAllTransactionsCategories =>
-      'Sandaran akan menggantikan semua transaksi, kategori, belanjawan dan tetapan. Simpan data semasa anda dahulu?';
+      'Semua transaksi, kategori, bajet dan tetapan akan diganti';
+
+  @override
+  String get backupRestoreSaveHint =>
+      'Simpan salinan data semasa supaya anda boleh memulihkannya kemudian';
 
   @override
   String get cancel => 'Batalkan';
@@ -250,7 +288,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Sandaran dibatalkan. Tiada apa-apa yang diubah';
 
   @override
-  String get analyticsPremiumTitle => 'Lihat lebih banyak wang anda';
+  String get premiumCategoriesShortTitle => 'Kategori tanpa had';
+
+  @override
+  String get analyticsPremiumTitle => 'Kewangan anda, lebih jelas';
 
   @override
   String get analyticsPremiumDescription =>
@@ -331,7 +372,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Ilustrasi · Laporan anda dibuka dengan Premium';
 
   @override
-  String get explorePremium => 'Teroka Premium';
+  String get explorePremium => 'Lihat Premium';
 
   @override
   String get comparedWithThePreviousPeriod =>

@@ -20,7 +20,7 @@ class SettingsPremiumCard extends StatelessWidget {
     subtitle: isActive
         ? context.l10n.premiumActive
         : context.l10n.moreInsightIntoYourEveryday,
-    icon: isActive ? Icons.verified_rounded : Icons.diamond_outlined,
+    icon: isActive ? Icons.verified_rounded : null,
     onPressed: onTap,
   );
 }

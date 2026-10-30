@@ -13,8 +13,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get developmentAccessIsActive => 'Geliştirme erişimi etkin';
 
   @override
-  String get moreInsightIntoYourEveryday =>
-      'Ayrıntılı analizler ve reklamsız bir uygulama';
+  String get moreInsightIntoYourEveryday => 'Daha fazla kontrol · Reklamsız';
 
   @override
   String get preferences => 'Tercihler';
@@ -47,14 +46,49 @@ class AppLocalizationsTr extends AppLocalizations {
   String get yourData => 'Verileriniz';
 
   @override
-  String get saveBackup => 'Yedeği kaydet';
+  String get backupCopyLabel => 'Yedekleme';
+
+  @override
+  String get backupRestoreLabel => 'Geri yükleme';
+
+  @override
+  String get backupStorageWarning =>
+      'Uygulamayı silmeden önce yedeği başka bir konuma taşıyın';
+
+  @override
+  String get backupStorageHelpTitle => 'Yedek nerede saklanıyor?';
+
+  @override
+  String get backupStorageIphoneTitle => 'iPhone’da';
+
+  @override
+  String get backupStorageIphoneLocation => 'Dosyalar → iPhone’umda → Cashify';
+
+  @override
+  String get backupStorageAndroidTitle => 'Android’de';
+
+  @override
+  String get backupStorageAndroidLocation =>
+      'Yedeği kaydederken bir klasör seçin';
+
+  @override
+  String get backupStorageRemovalHint =>
+      'iPhone’da Cashify klasörü uygulamayla birlikte silinir. Önce yedeği iCloud Drive’a veya bu klasörün dışındaki başka bir konuma taşıyın';
+
+  @override
+  String settingsAppVersion(String version) {
+    return 'Sürüm $version';
+  }
+
+  @override
+  String get saveBackup => 'Kopya kaydet';
 
   @override
   String get keepACopyOutsideTheDatabase =>
       'Bir kopyasını veritabanının dışında tut';
 
   @override
-  String get restoreBackup => 'Yedeklemeyi geri yükle';
+  String get restoreBackup => 'Verileri geri yükle';
 
   @override
   String get replaceDataFromACashifyFile =>
@@ -112,7 +146,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get madeForAMoreMindfulEverydayV1 =>
-      'Her gün daha bilinçli yaşamak için tasarlandı · v1.0.0';
+      'Her gün daha bilinçli yaşamak için tasarlandı';
 
   @override
   String get backupSaved => 'Yedekleme kaydedildi';
@@ -125,7 +159,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get theBackupWillReplaceAllTransactionsCategories =>
-      'Yedekleme tüm işlemlerin, kategorilerin, bütçelerin ve ayarların yerini alacaktır. Önce mevcut verileriniz kaydedilsin mi?';
+      'Tüm işlemler, kategoriler, bütçeler ve ayarlar değiştirilecek';
+
+  @override
+  String get backupRestoreSaveHint =>
+      'Daha sonra geri yükleyebilmek için mevcut verilerinizin bir kopyasını kaydedin';
 
   @override
   String get cancel => 'İptal';
@@ -251,7 +289,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yedekleme iptal edildi. Hiçbir şey değişmedi';
 
   @override
-  String get analyticsPremiumTitle => 'Paranızla daha fazlasını görün';
+  String get premiumCategoriesShortTitle => 'Sınırsız kategori';
+
+  @override
+  String get analyticsPremiumTitle => 'Finanslarınız daha net';
 
   @override
   String get analyticsPremiumDescription =>
@@ -332,7 +373,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Çizim · Raporlarınızın kilidini Premium ile açın';
 
   @override
-  String get explorePremium => 'Premium\'yi keşfedin';
+  String get explorePremium => 'Premium’u keşfet';
 
   @override
   String get comparedWithThePreviousPeriod =>

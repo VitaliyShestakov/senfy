@@ -13,8 +13,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get developmentAccessIsActive => 'Тестовый доступ активен';
 
   @override
-  String get moreInsightIntoYourEveryday =>
-      'Подробная аналитика и приложение без рекламы';
+  String get moreInsightIntoYourEveryday => 'Больше контроля · Без рекламы';
 
   @override
   String get preferences => 'Предпочтения';
@@ -47,13 +46,48 @@ class AppLocalizationsRu extends AppLocalizations {
   String get yourData => 'Ваши данные';
 
   @override
-  String get saveBackup => 'Сохранить резервную копию';
+  String get backupCopyLabel => 'Резервная копия';
+
+  @override
+  String get backupRestoreLabel => 'Восстановление';
+
+  @override
+  String get backupStorageWarning =>
+      'Перед удалением приложения перенесите копию в другое место';
+
+  @override
+  String get backupStorageHelpTitle => 'Где хранится копия?';
+
+  @override
+  String get backupStorageIphoneTitle => 'На iPhone';
+
+  @override
+  String get backupStorageIphoneLocation => 'Файлы → На iPhone → Cashify';
+
+  @override
+  String get backupStorageAndroidTitle => 'На Android';
+
+  @override
+  String get backupStorageAndroidLocation =>
+      'Папку выбираете при сохранении копии';
+
+  @override
+  String get backupStorageRemovalHint =>
+      'На iPhone папка Cashify удалится вместе с приложением. Заранее перенесите копию в iCloud Drive или другое место вне этой папки';
+
+  @override
+  String settingsAppVersion(String version) {
+    return 'Версия $version';
+  }
+
+  @override
+  String get saveBackup => 'Сохранить копию';
 
   @override
   String get keepACopyOutsideTheDatabase => 'Сохраните копию отдельно от базы';
 
   @override
-  String get restoreBackup => 'Восстановить из копии';
+  String get restoreBackup => 'Восстановить данные';
 
   @override
   String get replaceDataFromACashifyFile => 'Заменить данные из файла Cashify';
@@ -109,7 +143,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get madeForAMoreMindfulEverydayV1 =>
-      'Для осознанного отношения к финансам · v1.0.0';
+      'Для осознанного отношения к финансам';
 
   @override
   String get backupSaved => 'Резервная копия сохранена';
@@ -122,7 +156,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get theBackupWillReplaceAllTransactionsCategories =>
-      'Копия заменит все операции, категории, бюджеты и настройки. Сохранить текущие данные перед заменой?';
+      'Все операции, категории, бюджеты и настройки будут заменены';
+
+  @override
+  String get backupRestoreSaveHint =>
+      'Сохраните текущую копию, чтобы вернуться к ней позже';
 
   @override
   String get cancel => 'Отмена';
@@ -248,7 +286,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сохранение копии отменено. Данные не изменены';
 
   @override
-  String get analyticsPremiumTitle => 'Больше ясности в финансах';
+  String get premiumCategoriesShortTitle => 'Категории без ограничений';
+
+  @override
+  String get analyticsPremiumTitle => 'Ваши финансы — яснее';
 
   @override
   String get analyticsPremiumDescription =>
@@ -329,7 +370,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Пример · Ваши отчёты доступны в Premium';
 
   @override
-  String get explorePremium => 'Подробнее о Premium';
+  String get explorePremium => 'Открыть Premium';
 
   @override
   String get comparedWithThePreviousPeriod => 'Сравнение с предыдущим периодом';

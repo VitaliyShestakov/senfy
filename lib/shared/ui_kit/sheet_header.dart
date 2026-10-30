@@ -12,16 +12,18 @@ class AppSheetHeader extends StatelessWidget {
     required this.onClose,
     this.trailing,
     this.secondaryAction,
+    this.padding = AppSheetHeaderTokens.padding,
   });
 
   final String title;
   final VoidCallback? onClose;
   final Widget? trailing;
   final Widget? secondaryAction;
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: AppSheetHeaderTokens.padding,
+    padding: padding,
     child: Row(
       children: [
         SizedBox.square(

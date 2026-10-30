@@ -13,8 +13,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get developmentAccessIsActive => 'Razvojni pristup je aktivan';
 
   @override
-  String get moreInsightIntoYourEveryday =>
-      'Detaljna analiza i aplikacija bez oglasa';
+  String get moreInsightIntoYourEveryday => 'Više kontrole · Bez oglasa';
 
   @override
   String get preferences => 'Postavke';
@@ -47,14 +46,50 @@ class AppLocalizationsHr extends AppLocalizations {
   String get yourData => 'Vaši podaci';
 
   @override
-  String get saveBackup => 'Spremi sigurnosnu kopiju';
+  String get backupCopyLabel => 'Sigurnosna kopija';
+
+  @override
+  String get backupRestoreLabel => 'Vraćanje podataka';
+
+  @override
+  String get backupStorageWarning =>
+      'Prije brisanja aplikacije premjestite kopiju na drugo mjesto';
+
+  @override
+  String get backupStorageHelpTitle => 'Gdje se nalazi sigurnosna kopija?';
+
+  @override
+  String get backupStorageIphoneTitle => 'Na iPhoneu';
+
+  @override
+  String get backupStorageIphoneLocation =>
+      'Datoteke → Na mom iPhoneu → Cashify';
+
+  @override
+  String get backupStorageAndroidTitle => 'Na Androidu';
+
+  @override
+  String get backupStorageAndroidLocation =>
+      'Odaberite mapu pri spremanju sigurnosne kopije';
+
+  @override
+  String get backupStorageRemovalHint =>
+      'Na iPhoneu se mapa Cashify briše zajedno s aplikacijom. Prije toga premjestite kopiju na iCloud Drive ili na drugo mjesto izvan te mape';
+
+  @override
+  String settingsAppVersion(String version) {
+    return 'Verzija $version';
+  }
+
+  @override
+  String get saveBackup => 'Spremi kopiju';
 
   @override
   String get keepACopyOutsideTheDatabase =>
       'Čuvajte kopiju izvan baze podataka';
 
   @override
-  String get restoreBackup => 'Vraćanje sigurnosne kopije';
+  String get restoreBackup => 'Vrati podatke';
 
   @override
   String get replaceDataFromACashifyFile =>
@@ -111,7 +146,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get madeForAMoreMindfulEverydayV1 =>
-      'Stvoren za pažljiviju svakodnevicu · v1.0.0';
+      'Stvoren za pažljiviju svakodnevicu';
 
   @override
   String get backupSaved => 'Sigurnosna kopija spremljena';
@@ -124,7 +159,11 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get theBackupWillReplaceAllTransactionsCategories =>
-      'Sigurnosna kopija će zamijeniti sve transakcije, kategorije, proračune i postavke. Prvo spremiti trenutne podatke?';
+      'Sve transakcije, kategorije, proračuni i postavke bit će zamijenjeni';
+
+  @override
+  String get backupRestoreSaveHint =>
+      'Spremite kopiju trenutačnih podataka kako biste ih kasnije mogli vratiti';
 
   @override
   String get cancel => 'Poništi';
@@ -250,7 +289,10 @@ class AppLocalizationsHr extends AppLocalizations {
       'Sigurnosno kopiranje otkazano. Ništa se nije promijenilo';
 
   @override
-  String get analyticsPremiumTitle => 'Vidite više za svoj novac';
+  String get premiumCategoriesShortTitle => 'Neograničene kategorije';
+
+  @override
+  String get analyticsPremiumTitle => 'Jasniji pogled na vaše financije';
 
   @override
   String get analyticsPremiumDescription =>
@@ -331,7 +373,7 @@ class AppLocalizationsHr extends AppLocalizations {
       'Ilustracija · Vaša se izvješća otključavaju pomoću Premium';
 
   @override
-  String get explorePremium => 'Istražite Premium';
+  String get explorePremium => 'Otvori Premium';
 
   @override
   String get comparedWithThePreviousPeriod =>

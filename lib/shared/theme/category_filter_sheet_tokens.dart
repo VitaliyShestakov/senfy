@@ -1,10 +1,9 @@
 import 'package:flutter/widgets.dart';
 
 abstract final class AppCategoryFilterSheetTokens {
-  static const initialFraction = .72;
+  static const initialFraction = .86;
   static const minimumFraction = .35;
-  static const minimumHeight = 200.0;
-  static const headerHeight = 48.0;
+  static const minimumHeight = 280.0;
   static const closeDistance = 64.0;
   static const flingVelocity = 700.0;
   static const extentTolerance = .001;

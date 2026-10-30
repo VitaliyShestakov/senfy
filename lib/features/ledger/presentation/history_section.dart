@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -295,58 +293,51 @@ class _HistoryFilterActions extends StatelessWidget {
         AppSpacing.md * 2 +
         4;
     measure.dispose();
+    final resetStyle = OutlinedButton.styleFrom(
+      foregroundColor: context.colorScheme.primary,
+      backgroundColor: context.colorScheme.surface,
+      side: BorderSide(color: context.colorScheme.primary, width: 1.2),
+      minimumSize: const Size(0, AppFilterTokens.minHeight),
+      padding: const .symmetric(horizontal: AppSpacing.md),
+      textStyle: labelStyle,
+    );
     final button = OutlinedButton.icon(
       onPressed: reset,
-      style: OutlinedButton.styleFrom(
-        foregroundColor: context.colorScheme.primary,
-        backgroundColor: context.colorScheme.surface,
-        side: BorderSide(color: context.colorScheme.primary, width: 1.2),
-        minimumSize: const Size(0, AppFilterTokens.minHeight),
-        padding: const .symmetric(horizontal: AppSpacing.md),
-        textStyle: labelStyle,
-      ),
+      style: resetStyle,
       icon: const Icon(
         Icons.restart_alt_rounded,
         size: AppFilterTokens.iconSize,
       ),
-      label: Text(context.l10n.resetFilters),
+      label: Text(context.l10n.resetFilters, maxLines: 1, overflow: .ellipsis),
     );
-    final categoryMeasure = TextPainter(
-      text: TextSpan(text: label, style: AppFilterTokens.labelFor(context)),
-      textDirection: Directionality.of(context),
-      textScaler: context.textScaler,
-      maxLines: 1,
-    )..layout();
-    final minimumCategoryWidth = math.max(
-      AppFilterTokens.minimumCategoryWidth,
-      categoryMeasure.width +
-          AppSpacing.md +
-          AppFilterTokens.iconSize +
-          AppFilterTokens.gap +
-          (selected
-              ? AppFilterTokens.minHeight
-              : AppFilterTokens.iconSize + AppSpacing.md) +
-          2,
-    );
-    categoryMeasure.dispose();
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth <
-            minimumCategoryWidth + resetWidth + AppFilterTokens.gap) {
-          return Column(
-            crossAxisAlignment: .stretch,
-            children: [
-              category,
-              const SizedBox(height: AppFilterTokens.gap),
-              Align(alignment: .centerRight, child: button),
-            ],
-          );
-        }
+        // Reserve the reset action's width; category names may wrap inside
+        // their remaining space but must never move the action to a new row.
+        final compactReset =
+            constraints.maxWidth <
+            AppFilterTokens.minimumCategoryWidth +
+                resetWidth +
+                AppFilterTokens.gap;
         return Row(
           children: [
             Expanded(child: category),
             const SizedBox(width: AppFilterTokens.gap),
-            button,
+            if (compactReset)
+              SizedBox.square(
+                dimension: AppFilterTokens.minHeight,
+                child: IconButton.outlined(
+                  onPressed: reset,
+                  tooltip: context.l10n.resetFilters,
+                  style: resetStyle,
+                  icon: const Icon(
+                    Icons.restart_alt_rounded,
+                    size: AppFilterTokens.iconSize,
+                  ),
+                ),
+              )
+            else
+              SizedBox(width: resetWidth, child: button),
           ],
         );
       },
@@ -422,71 +413,75 @@ class _CategoryFilterButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
-    return Material(
-      color: selected ? scheme.surfaceContainerLow : scheme.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: .circular(AppRadii.control),
-        side: BorderSide(
-          color: selected ? scheme.primary : scheme.outlineVariant,
-        ),
-      ),
-      clipBehavior: .antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: AppFilterTokens.minHeight,
+    return Tooltip(
+      message: label,
+      excludeFromSemantics: true,
+      child: Material(
+        color: selected ? scheme.surfaceContainerLow : scheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: .circular(AppRadii.control),
+          side: BorderSide(
+            color: selected ? scheme.primary : scheme.outlineVariant,
           ),
-          child: Padding(
-            padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.category_outlined,
-                  color: selected ? scheme.primary : scheme.onSurfaceVariant,
-                  size: AppFilterTokens.iconSize,
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Padding(
-                    padding: const .symmetric(vertical: AppSpacing.sm),
-                    child: Text(
-                      label,
-                      maxLines: 2,
-                      overflow: .ellipsis,
-                      style: AppFilterTokens.labelFor(context),
+        ),
+        clipBehavior: .antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: AppFilterTokens.minHeight,
+            ),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.category_outlined,
+                    color: selected ? scheme.primary : scheme.onSurfaceVariant,
+                    size: AppFilterTokens.iconSize,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Padding(
+                      padding: const .symmetric(vertical: AppSpacing.sm),
+                      child: Text(
+                        label,
+                        maxLines: 2,
+                        overflow: .ellipsis,
+                        style: AppFilterTokens.labelFor(context),
+                      ),
                     ),
                   ),
-                ),
-                if (selected)
-                  IconButton(
-                    tooltip: context.l10n.clearCategory,
-                    onPressed: onClear,
-                    alignment: AlignmentDirectional.centerEnd,
-                    padding: const EdgeInsetsDirectional.only(
-                      end: AppSpacing.md,
+                  if (selected)
+                    IconButton(
+                      tooltip: context.l10n.clearCategory,
+                      onPressed: onClear,
+                      alignment: AlignmentDirectional.centerEnd,
+                      padding: const EdgeInsetsDirectional.only(
+                        end: AppSpacing.md,
+                      ),
+                      constraints: const BoxConstraints.tightFor(
+                        width: AppFilterTokens.minHeight,
+                        height: AppFilterTokens.minHeight,
+                      ),
+                      icon: const Icon(
+                        Icons.close_rounded,
+                        size: AppFilterTokens.iconSize,
+                      ),
+                    )
+                  else
+                    const Padding(
+                      padding: EdgeInsetsDirectional.only(
+                        start: AppSpacing.sm,
+                        end: AppSpacing.md,
+                      ),
+                      child: Icon(
+                        Icons.expand_more_rounded,
+                        size: AppFilterTokens.iconSize,
+                      ),
                     ),
-                    constraints: const BoxConstraints.tightFor(
-                      width: AppFilterTokens.minHeight,
-                      height: AppFilterTokens.minHeight,
-                    ),
-                    icon: const Icon(
-                      Icons.close_rounded,
-                      size: AppFilterTokens.iconSize,
-                    ),
-                  )
-                else
-                  const Padding(
-                    padding: EdgeInsetsDirectional.only(
-                      start: AppSpacing.sm,
-                      end: AppSpacing.md,
-                    ),
-                    child: Icon(
-                      Icons.expand_more_rounded,
-                      size: AppFilterTokens.iconSize,
-                    ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

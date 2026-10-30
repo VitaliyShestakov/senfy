@@ -14,16 +14,19 @@ class CategoryAvatar extends StatelessWidget {
     this.category, {
     super.key,
     this.size = AppSizes.listLeadingSize,
+    this.iconSize,
   });
 
   final Category category;
   final double size;
+  final double? iconSize;
 
   @override
   Widget build(BuildContext context) => AppTintedIcon(
     icon: categoryIcons[category.icon] ?? Icons.category_outlined,
     color: Color(category.color),
     size: size,
+    iconSize: iconSize,
   );
 }
 

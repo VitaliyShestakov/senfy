@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart';
 
-import '../localization.dart';
 import '../theme/app_tokens.dart';
 import '../theme/glass_navigation_tokens.dart';
 import '../theme/premium_glass_tokens.dart';
+import 'premium_spark.dart';
 
 export '../theme/premium_glass_tokens.dart' show PremiumGlassVariant;
 
-/// A shared Premium action: real refracting glass with a restrained gold rim.
+/// A dense light or graphite Premium surface with a restrained gold outline.
 class AppPremiumGlassButton extends StatefulWidget {
   const AppPremiumGlassButton({
     super.key,
@@ -17,7 +17,7 @@ class AppPremiumGlassButton extends StatefulWidget {
     this.variant = .action,
     this.subtitle,
     this.semanticLabel,
-    this.icon = Icons.diamond_outlined,
+    this.icon,
     this.trailingIcon = Icons.chevron_right_rounded,
   });
 
@@ -26,8 +26,8 @@ class AppPremiumGlassButton extends StatefulWidget {
   final PremiumGlassVariant variant;
   final String? subtitle;
   final String? semanticLabel;
-  final IconData icon;
-  final IconData trailingIcon;
+  final IconData? icon;
+  final IconData? trailingIcon;
 
   @override
   State<AppPremiumGlassButton> createState() => _AppPremiumGlassButtonState();
@@ -44,36 +44,64 @@ class _AppPremiumGlassButtonState extends State<AppPremiumGlassButton> {
 
   @override
   Widget build(BuildContext context) {
-    final wide = widget.variant != .badge;
-    final radius = AppPremiumGlassTokens.radiusFor(widget.variant);
+    final variant = widget.variant;
+    final radius = AppPremiumGlassTokens.radiusFor(variant);
+    final highContrast = MediaQuery.highContrastOf(context);
     final reduceMotion = AppGlassNavigationTokens.reduceMotionFor(context);
-    final foreground = AppPremiumGlassTokens.foregroundFor(context);
-    final subtitle = widget.subtitle;
-    final label = Column(
-      mainAxisSize: .min,
-      crossAxisAlignment: widget.variant == .action ? .center : .start,
-      children: [
-        Text(
-          widget.label,
-          textAlign: widget.variant == .action ? .center : .start,
-          maxLines: widget.variant == .badge ? 1 : 2,
-          overflow: .ellipsis,
-          style: AppPremiumGlassTokens.labelFor(context, widget.variant),
-        ),
-        if (subtitle != null) ...[
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            subtitle,
-            maxLines: 2,
-            overflow: .ellipsis,
-            style: context.textTheme.bodySmall?.copyWith(
-              height: 1.35,
-              color: context.colorScheme.onSurfaceVariant,
-            ),
+    final content = ConstrainedBox(
+      constraints: BoxConstraints(
+        minHeight: AppPremiumGlassTokens.heightFor(variant),
+      ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          color: AppPremiumGlassTokens.backgroundFor(context, variant),
+          border: Border.all(
+            color: AppPremiumGlassTokens.outlineFor(context),
+            width: AppPremiumGlassTokens.outlineWidthFor(context),
           ),
-        ],
-      ],
+          gradient: highContrast
+              ? null
+              : AppPremiumGlassTokens.sheenFor(context, variant),
+        ),
+        child: Padding(
+          padding: AppPremiumGlassTokens.paddingFor(variant),
+          child: _content(context),
+        ),
+      ),
     );
+    final subtitle = widget.subtitle;
+    final semanticLabel =
+        widget.semanticLabel ??
+        (subtitle == null ? widget.label : '${widget.label} · $subtitle');
+    final button = highContrast
+        ? Semantics(
+            button: true,
+            label: semanticLabel,
+            onTap: widget.onPressed,
+            child: ExcludeSemantics(
+              child: Material(
+                color: AppColors.transparent,
+                borderRadius: radius,
+                clipBehavior: .antiAlias,
+                child: InkWell(
+                  onTap: widget.onPressed,
+                  excludeFromSemantics: true,
+                  child: content,
+                ),
+              ),
+            ),
+          )
+        : GlassButton(
+            onPressed: widget.onPressed,
+            semanticLabel: semanticLabel,
+            borderRadius: radius,
+            finish: AppPremiumGlassTokens.finishFor(context, variant),
+            pressedOverlay: AppPremiumGlassTokens.pressedOverlayFor(context),
+            padding: .zero,
+            minSize: Size(0, AppPremiumGlassTokens.heightFor(variant)),
+            child: content,
+          );
     return Listener(
       onPointerDown: (_) => _setPressed(true),
       onPointerUp: (_) => _setPressed(false),
@@ -91,82 +119,86 @@ class _AppPremiumGlassButtonState extends State<AppPremiumGlassButton> {
             borderRadius: radius,
             boxShadow: AppPremiumGlassTokens.shadowsFor(context),
           ),
-          child: GlassButton(
-            onPressed: widget.onPressed,
-            semanticLabel: widget.semanticLabel,
-            borderRadius: radius,
-            finish: AppPremiumGlassTokens.finishFor(context),
-            pressedOverlay: AppPremiumGlassTokens.pressedOverlayFor(context),
-            padding: .zero,
-            minSize: const Size(0, AppPremiumGlassTokens.minHeight),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                minHeight: AppPremiumGlassTokens.minHeight,
-              ),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: radius,
-                  border: Border.all(
-                    color: AppPremiumGlassTokens.outlineFor(context),
-                    width: .8,
-                  ),
-                  gradient: AppPremiumGlassTokens.sheenFor(context),
-                ),
-                child: Padding(
-                  padding: AppPremiumGlassTokens.paddingFor(widget.variant),
-                  child: Row(
-                    mainAxisSize: wide ? .max : .min,
-                    children: [
-                      DecoratedBox(
-                        decoration: AppPremiumGlassTokens.iconDecorationFor(
-                          context,
-                          widget.variant,
-                        ),
-                        child: Padding(
-                          padding: .all(
-                            AppPremiumGlassTokens.iconPaddingFor(
-                              widget.variant,
-                            ),
-                          ),
-                          child: Icon(
-                            widget.icon,
-                            color: AppPremiumGlassTokens.iconForegroundFor(
-                              context,
-                            ),
-                            size: AppPremiumGlassTokens.iconSizeFor(
-                              widget.variant,
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        width: AppPremiumGlassTokens.gapFor(widget.variant),
-                      ),
-                      if (wide) Expanded(child: label) else label,
-                      SizedBox(
-                        width: AppPremiumGlassTokens.gapFor(widget.variant),
-                      ),
-                      DecoratedBox(
-                        decoration: AppPremiumGlassTokens.arrowDecorationFor(
-                          context,
-                        ),
-                        child: Padding(
-                          padding: .all(widget.variant == .badge ? 2 : 6),
-                          child: Icon(
-                            widget.trailingIcon,
-                            color: foreground,
-                            size: widget.variant == .badge ? 12 : 18,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
+          child: button,
         ),
       ),
+    );
+  }
+
+  Widget _content(BuildContext context) {
+    final variant = widget.variant;
+    final trailing = widget.trailingIcon;
+    final showLeading = variant != .action || widget.icon != null;
+    final label = _label(context);
+    return Row(
+      mainAxisSize: variant == .badge ? .min : .max,
+      mainAxisAlignment: variant == .action ? .center : .start,
+      children: [
+        if (showLeading) ...[
+          _leading(context),
+          if (variant == .card) ...[
+            const SizedBox(width: AppSpacing.lg),
+            SizedBox(
+              height: AppPremiumGlassTokens.bannerSeparatorHeight,
+              child: VerticalDivider(
+                width: 1,
+                color: AppPremiumGlassTokens.dividerFor(context),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.lg),
+          ] else
+            SizedBox(width: AppPremiumGlassTokens.gapFor(variant)),
+        ],
+        if (variant == .card)
+          Expanded(child: label)
+        else
+          Flexible(child: label),
+        if (trailing != null) ...[
+          SizedBox(width: AppPremiumGlassTokens.gapFor(variant)),
+          ExcludeSemantics(
+            child: Icon(
+              trailing,
+              color: variant == .action
+                  ? AppPremiumGlassTokens.foregroundFor(context, variant)
+                  : AppPremiumGlassTokens.goldFor(context),
+              size: AppPremiumGlassTokens.arrowSize,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _leading(BuildContext context) {
+    final icon = widget.icon;
+    final color = widget.variant == .action
+        ? AppPremiumGlassTokens.foregroundFor(context, widget.variant)
+        : AppPremiumGlassTokens.goldFor(context);
+    final size = AppPremiumGlassTokens.iconSizeFor(widget.variant);
+    return ExcludeSemantics(
+      child: icon == null
+          ? AppPremiumSpark(color: color, size: size)
+          : Icon(icon, color: color, size: size),
+    );
+  }
+
+  Widget _label(BuildContext context) {
+    final subtitle = widget.subtitle;
+    return Column(
+      mainAxisSize: .min,
+      crossAxisAlignment: widget.variant == .action ? .center : .start,
+      children: [
+        Text(
+          widget.label,
+          textAlign: widget.variant == .action ? .center : .start,
+          maxLines: widget.variant == .badge ? 1 : null,
+          style: AppPremiumGlassTokens.labelFor(context, widget.variant),
+        ),
+        if (subtitle != null) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(subtitle, style: AppPremiumGlassTokens.subtitleFor(context)),
+        ],
+      ],
     );
   }
 }

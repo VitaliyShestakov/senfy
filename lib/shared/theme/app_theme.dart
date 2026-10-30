@@ -164,6 +164,9 @@ abstract final class AppTheme {
       bottomSheetTheme: const BottomSheetThemeData(showDragHandle: true),
       snackBarTheme: SnackBarThemeData(
         behavior: .floating,
+        backgroundColor: scheme.surface,
+        contentTextStyle: text.bodyMedium?.copyWith(color: ink),
+        actionTextColor: scheme.primary,
         shape: RoundedRectangleBorder(
           borderRadius: .circular(AppRadii.control),
         ),

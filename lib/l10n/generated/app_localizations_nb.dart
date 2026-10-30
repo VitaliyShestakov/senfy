@@ -13,8 +13,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get developmentAccessIsActive => 'Utviklingstilgang er aktiv';
 
   @override
-  String get moreInsightIntoYourEveryday =>
-      'Detaljert innsikt og en app uten annonser';
+  String get moreInsightIntoYourEveryday => 'Mer kontroll · Uten reklame';
 
   @override
   String get preferences => 'Preferanser';
@@ -47,13 +46,48 @@ class AppLocalizationsNb extends AppLocalizations {
   String get yourData => 'Dine data';
 
   @override
-  String get saveBackup => 'Lagre sikkerhetskopi';
+  String get backupCopyLabel => 'Sikkerhetskopi';
+
+  @override
+  String get backupRestoreLabel => 'Gjenoppretting';
+
+  @override
+  String get backupStorageWarning =>
+      'Flytt sikkerhetskopien til et annet sted før du sletter appen';
+
+  @override
+  String get backupStorageHelpTitle => 'Hvor lagres sikkerhetskopien?';
+
+  @override
+  String get backupStorageIphoneTitle => 'På iPhone';
+
+  @override
+  String get backupStorageIphoneLocation => 'Filer → På iPhone → Cashify';
+
+  @override
+  String get backupStorageAndroidTitle => 'På Android';
+
+  @override
+  String get backupStorageAndroidLocation =>
+      'Velg en mappe når du lagrer sikkerhetskopien';
+
+  @override
+  String get backupStorageRemovalHint =>
+      'På iPhone slettes Cashify-mappen sammen med appen. Flytt sikkerhetskopien til iCloud Drive eller et annet sted utenfor denne mappen først';
+
+  @override
+  String settingsAppVersion(String version) {
+    return 'Versjon $version';
+  }
+
+  @override
+  String get saveBackup => 'Lagre en kopi';
 
   @override
   String get keepACopyOutsideTheDatabase => 'Hold en kopi utenfor databasen';
 
   @override
-  String get restoreBackup => 'Gjenopprett sikkerhetskopi';
+  String get restoreBackup => 'Gjenopprett data';
 
   @override
   String get replaceDataFromACashifyFile => 'Erstatt data fra en Cashify-fil';
@@ -109,7 +143,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get madeForAMoreMindfulEverydayV1 =>
-      'Laget for en mer oppmerksom hverdag · v1.0.0';
+      'Laget for en mer oppmerksom hverdag';
 
   @override
   String get backupSaved => 'Sikkerhetskopiering lagret';
@@ -122,7 +156,11 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get theBackupWillReplaceAllTransactionsCategories =>
-      'Sikkerhetskopien vil erstatte alle transaksjoner, kategorier, budsjetter og innstillinger. Lagre gjeldende data først?';
+      'Alle transaksjoner, kategorier, budsjetter og innstillinger blir erstattet';
+
+  @override
+  String get backupRestoreSaveHint =>
+      'Lagre en kopi av gjeldende data, slik at du kan gjenopprette dem senere';
 
   @override
   String get cancel => 'Avbryt';
@@ -248,7 +286,10 @@ class AppLocalizationsNb extends AppLocalizations {
       'Sikkerhetskopiering kansellert. Ingenting ble endret';
 
   @override
-  String get analyticsPremiumTitle => 'Se mer i pengene dine';
+  String get premiumCategoriesShortTitle => 'Ubegrensede kategorier';
+
+  @override
+  String get analyticsPremiumTitle => 'Bedre oversikt over økonomien';
 
   @override
   String get analyticsPremiumDescription =>
@@ -329,7 +370,7 @@ class AppLocalizationsNb extends AppLocalizations {
       'Illustrasjon · Rapportene dine låses opp med Premium';
 
   @override
-  String get explorePremium => 'Utforsk Premium';
+  String get explorePremium => 'Se Premium';
 
   @override
   String get comparedWithThePreviousPeriod =>

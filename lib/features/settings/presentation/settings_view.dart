@@ -5,23 +5,24 @@ import 'package:cashify/features/ledger/domain/ledger_repository.dart';
 import 'package:cashify/features/ledger/domain/use_cases.dart';
 import 'package:cashify/features/subscription/presentation/paywall_screen.dart';
 import 'package:cashify/features/subscription/presentation/subscription_bloc.dart';
-import 'package:cashify/features/subscription/presentation/subscription_text.dart';
 import 'package:cashify/shared/feedback/notice_text.dart';
 import 'package:cashify/shared/localization.dart';
 import 'package:cashify/shared/theme/app_tokens.dart';
+import 'package:cashify/shared/theme/settings_tokens.dart';
 import 'package:cashify/shared/ui_kit/app_widgets.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../shared/presentation/language_selection_screen.dart';
-import '../../../shared/ui_kit/catalog_screen.dart';
+import '../../../shared/ui_kit/notice_snack_bar.dart';
 import '../../../shared/ui_kit/preference_badge.dart';
 import '../../../shared/ui_kit/preference_field.dart';
-import '../../../shared/ui_kit/settings_tile.dart';
 import '../../ledger/domain/backup_repository.dart';
 import '../../ledger/presentation/categories_screen.dart';
 import '../../ledger/presentation/currency_screen.dart';
+import 'backup_restore_dialog.dart';
+import 'settings_app_footer.dart';
+import 'settings_backup_section.dart';
 import 'settings_bloc/settings_bloc.dart';
 import 'settings_premium_card.dart';
 import 'theme_preference_dialog.dart';
@@ -79,7 +80,15 @@ class _SettingsViewState extends State<_SettingsContent> {
             showPremium(context, feature: effect.feature);
           }
           if (effect is NoticeEffect) {
-            showAppMessage(context, noticeText(context, effect.notice));
+            showAppNoticeSnackBar(
+              context,
+              noticeText(context, effect.notice),
+              icon: switch (effect.notice) {
+                .backupSaved => Icons.file_download_done_rounded,
+                .backupRestored => Icons.restore_rounded,
+                _ => null,
+              },
+            );
           }
           if (effect is FailureEffect) {
             showAppMessage(context, friendlyError(context, effect.failure));
@@ -136,119 +145,22 @@ class _SettingsViewState extends State<_SettingsContent> {
                       ),
               ),
               _SettingsSectionTitle(context.l10n.yourData),
-              AppSettingsGroup(
-                items: [
-                  _settingsItem(
-                    Icons.save_alt_outlined,
-                    context.l10n.saveBackup,
-                    context.l10n.keepACopyOutsideTheDatabase,
-                    busy ? null : export,
-                  ),
-                  _settingsItem(
-                    Icons.restore_page_outlined,
-                    context.l10n.restoreBackup,
-                    context.l10n.replaceDataFromACashifyFile,
-                    busy ? null : restore,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Padding(
-                padding: const .symmetric(horizontal: 8),
-                child: Text(
-                  context.l10n.onIphoneSavedBackupsAreInFiles,
-                  style: context.textTheme.bodySmall,
-                ),
+              SettingsBackupSection(
+                onSave: busy ? null : export,
+                onRestore: busy ? null : restore,
               ),
               if (busy)
                 const Padding(
                   padding: .all(AppSpacing.lg),
                   child: LinearProgressIndicator(),
                 ),
-              _SettingsSectionTitle(context.l10n.subscription),
-              AppSettingsGroup(
-                items: [
-                  _settingsItem(
-                    Icons.workspace_premium_outlined,
-                    context.l10n.cashifyPremium,
-                    subscriptionStatusText(context, subscription.details),
-                    () => showPremium(context),
-                  ),
-                  _settingsItem(
-                    Icons.restore,
-                    context.l10n.restorePurchases,
-                    context.l10n.subscriptionRestoreDescription,
-                    subscription.busy
-                        ? null
-                        : () => context.read<SubscriptionBloc>().add(
-                            const SubscriptionRestoreRequested(),
-                          ),
-                  ),
-                  _settingsItem(
-                    Icons.manage_accounts_outlined,
-                    context.l10n.manageSubscription,
-                    context.l10n.subscriptionManageDescription,
-                    subscription.busy
-                        ? null
-                        : () => context.read<SubscriptionBloc>().add(
-                            SubscriptionCustomerCenterRequested(
-                              context.appLanguage,
-                            ),
-                          ),
-                  ),
-                ],
-              ),
-              if (kDebugMode) ...[
-                ListTile(
-                  leading: const Icon(Icons.palette_outlined),
-                  title: Text(context.l10n.uiKit),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (_) => const UiKitCatalogScreen(),
-                    ),
-                  ),
-                ),
-              ],
-              const SizedBox(height: 30),
-              Center(
-                child: Column(
-                  children: [
-                    Text(
-                      context.l10n.appName.toLowerCase(),
-                      style: const TextStyle(
-                        fontWeight: .w800,
-                        fontSize: 20,
-                        letterSpacing: -.6,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      context.l10n.madeForAMoreMindfulEverydayV1,
-                      textAlign: .center,
-                      style: context.textTheme.bodySmall,
-                    ),
-                  ],
-                ),
-              ),
+              const SettingsAppFooter(version: '1.0.0'),
             ],
           );
         },
       ),
     );
   }
-
-  AppSettingsItem _settingsItem(
-    IconData icon,
-    String title,
-    String subtitle,
-    VoidCallback? onTap,
-  ) => AppSettingsItem(
-    icon: icon,
-    title: title,
-    subtitle: subtitle,
-    onTap: busy ? null : onTap,
-  );
 
   Future<void> _language(BuildContext context) async {
     if (busy || _preferenceRouteOpen) {
@@ -304,29 +216,9 @@ class _SettingsViewState extends State<_SettingsContent> {
     if (candidate == null) {
       return;
     }
-    final decision = await showDialog<_RestoreChoice>(
+    final decision = await showDialog<BackupRestoreChoice>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.replaceYourData),
-        content: Text(
-          context.l10n.theBackupWillReplaceAllTransactionsCategories,
-        ),
-        actions: [
-          AppTextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.cancel),
-          ),
-          AppTextButton(
-            onPressed: () => Navigator.pop<_RestoreChoice>(context, .replace),
-            child: Text(context.l10n.replaceWithoutSaving),
-          ),
-          AppPrimaryButton(
-            onPressed: () =>
-                Navigator.pop<_RestoreChoice>(context, .saveAndRestore),
-            child: Text(context.l10n.saveAndRestore),
-          ),
-        ],
-      ),
+      builder: (_) => const BackupRestoreDialog(),
     );
     if (!mounted) {
       return;
@@ -346,9 +238,10 @@ class _SettingsSectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const .fromLTRB(4, 16, 4, 8),
-    child: Text(title, style: context.textTheme.titleSmall),
+    padding: AppSettingsTokens.sectionPadding,
+    child: Semantics(
+      header: true,
+      child: Text(title, style: AppSettingsTokens.sectionTitleFor(context)),
+    ),
   );
 }
-
-enum _RestoreChoice { replace, saveAndRestore }

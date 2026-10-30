@@ -3,8 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../shared/localization.dart';
 import '../../../shared/theme/app_tokens.dart';
+import '../../../shared/theme/selection_grid_tokens.dart';
 import '../../../shared/ui_kit/app_widgets.dart';
-import '../../../shared/ui_kit/selection_tile.dart';
+import '../../../shared/ui_kit/selection_grid_tile.dart';
 import '../../../shared/ui_kit/sheet_header.dart';
 import 'category_visuals.dart';
 import 'entry_bloc/entry_bloc.dart';
@@ -104,33 +105,41 @@ class _EntryCategorySelectionSheetState
                           ),
                         );
                       }
-                      return ListView.separated(
-                        padding: const .fromLTRB(
-                          AppSpacing.xxl,
-                          0,
-                          AppSpacing.xxl,
-                          AppSpacing.xxl,
-                        ),
-                        keyboardDismissBehavior: .onDrag,
-                        itemCount: options.length,
-                        separatorBuilder: (context, index) =>
-                            const SizedBox(height: AppSpacing.sm),
-                        itemBuilder: (context, index) {
-                          final category = options[index];
-                          return AppCard(
-                            key: ValueKey<String>(category.id),
-                            padding: .zero,
-                            child: AppSelectionTile(
-                              leading: CategoryAvatar(category),
+                      return LayoutBuilder(
+                        builder: (context, constraints) => GridView.builder(
+                          padding: AppSelectionGridTokens.contentPadding,
+                          keyboardDismissBehavior: .onDrag,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount:
+                                    AppSelectionGridTokens.columnsFor(
+                                      context,
+                                      constraints.maxWidth -
+                                          AppSelectionGridTokens
+                                              .contentPadding
+                                              .horizontal,
+                                    ),
+                                mainAxisExtent:
+                                    AppSelectionGridTokens.extentFor(context),
+                                mainAxisSpacing: AppSelectionGridTokens.gap,
+                                crossAxisSpacing: AppSelectionGridTokens.gap,
+                              ),
+                          itemCount: options.length,
+                          itemBuilder: (context, index) {
+                            final category = options[index];
+                            return AppSelectionGridTile(
+                              key: ValueKey<String>(category.id),
+                              leading: CategoryAvatar(
+                                category,
+                                size: AppSelectionGridTokens.avatarSize,
+                                iconSize: AppSelectionGridTokens.iconSize,
+                              ),
                               title: category.label(context.l10n),
                               selected: category.id == state.categoryId,
-                              borderRadius: const .all(
-                                .circular(AppRadii.card),
-                              ),
                               onTap: () => _select(category.id),
-                            ),
-                          );
-                        },
+                            );
+                          },
+                        ),
                       );
                     },
                   ),

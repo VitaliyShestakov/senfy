@@ -5,20 +5,18 @@ import 'package:cashify/features/ledger/domain/ledger_repository.dart';
 import 'package:cashify/features/ledger/domain/use_cases.dart';
 import 'package:cashify/features/subscription/presentation/paywall_screen.dart';
 import 'package:cashify/shared/feedback/notice_text.dart';
-import 'package:cashify/shared/formatting/formatters.dart';
 import 'package:cashify/shared/localization.dart';
 import 'package:cashify/shared/presentation/currency_selection_screen.dart';
 import 'package:cashify/shared/theme/app_tokens.dart';
 import 'package:cashify/shared/ui_kit/app_widgets.dart';
-import 'package:cashify/shared/ui_kit/embedded_list.dart';
 import 'package:cashify/shared/ui_kit/exchange_rate_field.dart';
 import 'package:cashify/shared/ui_kit/preference_badge.dart';
 import 'package:cashify/shared/ui_kit/preference_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'category_visuals.dart';
 import 'currency_bloc/currency_bloc.dart';
+import 'currency_conversion_preview_card.dart';
 
 class CurrencyScreen extends StatelessWidget {
   const CurrencyScreen({super.key, required this.ledger});
@@ -50,8 +48,6 @@ class _CurrencyScreenState extends State<_CurrencyScreenView> {
   CurrencyBloc get bloc => context.read<CurrencyBloc>();
 
   Currency get target => bloc.state.target;
-
-  ConversionPreview? get preview => bloc.state.preview;
 
   bool get busy => bloc.state.busy;
 
@@ -191,52 +187,11 @@ class _CurrencyScreenState extends State<_CurrencyScreenView> {
                             : context.l10n.saveCurrency,
                       ),
                     ),
-                    if (preview != null) ...[
-                      AppSectionTitle(context.l10n.beforeAfter),
-                      AppCard(
-                        child: Column(
-                          crossAxisAlignment: .start,
-                          children: [
-                            Text(
-                              context.l10n.transactionsBudgets(
-                                (preview!.original.entries.length).toString(),
-                                (preview!.original.budgets.length).toString(),
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            AppEmbeddedList(
-                              items: state.conversionLines,
-                              itemBuilder: (context, line) => _ConversionRow(
-                                title: switch (line.kind) {
-                                  .expenses => context.l10n.expenses,
-                                  .income => context.l10n.income,
-                                  .transaction =>
-                                    preview!.original
-                                        .category(line.categoryId!)
-                                        .label(context.l10n),
-                                  .budget => context.l10n.budgetCategory(
-                                    preview!.original
-                                        .category(line.categoryId!)
-                                        .label(context.l10n),
-                                  ),
-                                },
-                                before: preview!.original.currency.format(
-                                  line.before,
-                                  context.localeName,
-                                ),
-                                after: preview!.converted.currency.format(
-                                  line.after,
-                                  context.localeName,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              context.l10n.eachAmountIsRoundedToTheNew,
-                              style: context.textTheme.bodySmall,
-                            ),
-                          ],
-                        ),
+                    if (state.preview case final currentPreview?) ...[
+                      const SizedBox(height: AppSpacing.xxl),
+                      CurrencyConversionPreviewCard(
+                        preview: currentPreview,
+                        lines: state.conversionLines,
                       ),
                       const SizedBox(height: 20),
                       AppPrimaryButton.icon(
@@ -274,38 +229,4 @@ class _CurrencyScreenState extends State<_CurrencyScreenView> {
       }
     }
   }
-}
-
-class _ConversionRow extends StatelessWidget {
-  const _ConversionRow({
-    required this.title,
-    required this.before,
-    required this.after,
-  });
-
-  final String title;
-  final String before;
-  final String after;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const .only(bottom: 16),
-    child: Column(
-      crossAxisAlignment: .start,
-      children: [
-        Text(title, style: context.textTheme.bodySmall),
-        const SizedBox(height: 4),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            AppMoneyText(before, style: context.textTheme.bodyMedium),
-            const Icon(Icons.arrow_forward_rounded, size: 16),
-            AppMoneyText(after),
-          ],
-        ),
-      ],
-    ),
-  );
 }

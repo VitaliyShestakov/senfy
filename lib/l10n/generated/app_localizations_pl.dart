@@ -13,8 +13,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get developmentAccessIsActive => 'Dostęp programistyczny jest aktywny';
 
   @override
-  String get moreInsightIntoYourEveryday =>
-      'Szczegółowe analizy i aplikacja bez reklam';
+  String get moreInsightIntoYourEveryday => 'Więcej kontroli · Bez reklam';
 
   @override
   String get preferences => 'Preferencje';
@@ -47,13 +46,48 @@ class AppLocalizationsPl extends AppLocalizations {
   String get yourData => 'Twoje dane';
 
   @override
-  String get saveBackup => 'Zapisz kopię zapasową';
+  String get backupCopyLabel => 'Kopia zapasowa';
+
+  @override
+  String get backupRestoreLabel => 'Przywracanie';
+
+  @override
+  String get backupStorageWarning =>
+      'Przed usunięciem aplikacji przenieś kopię zapasową w inne miejsce';
+
+  @override
+  String get backupStorageHelpTitle => 'Gdzie jest zapisana kopia?';
+
+  @override
+  String get backupStorageIphoneTitle => 'Na iPhonie';
+
+  @override
+  String get backupStorageIphoneLocation => 'Pliki → Na moim iPhonie → Cashify';
+
+  @override
+  String get backupStorageAndroidTitle => 'Na Androidzie';
+
+  @override
+  String get backupStorageAndroidLocation =>
+      'Wybierz folder podczas zapisywania kopii';
+
+  @override
+  String get backupStorageRemovalHint =>
+      'Na iPhonie folder Cashify jest usuwany razem z aplikacją. Wcześniej przenieś kopię do iCloud Drive lub w inne miejsce poza tym folderem';
+
+  @override
+  String settingsAppVersion(String version) {
+    return 'Wersja $version';
+  }
+
+  @override
+  String get saveBackup => 'Zapisz kopię';
 
   @override
   String get keepACopyOutsideTheDatabase => 'Zachowaj kopię poza bazą danych';
 
   @override
-  String get restoreBackup => 'Przywróć kopię zapasową';
+  String get restoreBackup => 'Przywróć dane';
 
   @override
   String get replaceDataFromACashifyFile => 'Zastąp dane z pliku Cashify';
@@ -109,7 +143,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get madeForAMoreMindfulEverydayV1 =>
-      'Stworzony z myślą o bardziej uważnym codziennym życiu · v1.0.0';
+      'Stworzony z myślą o bardziej uważnym codziennym życiu';
 
   @override
   String get backupSaved => 'Zapisano kopię zapasową';
@@ -122,7 +156,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get theBackupWillReplaceAllTransactionsCategories =>
-      'Kopia zapasowa zastąpi wszystkie transakcje, kategorie, budżety i ustawienia. Najpierw zapisać bieżące dane?';
+      'Wszystkie transakcje, kategorie, budżety i ustawienia zostaną zastąpione';
+
+  @override
+  String get backupRestoreSaveHint =>
+      'Zapisz kopię obecnych danych, aby móc je później przywrócić';
 
   @override
   String get cancel => 'Anuluj';
@@ -248,7 +286,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Tworzenie kopii zapasowej anulowane. Nic nie zostało zmienione';
 
   @override
-  String get analyticsPremiumTitle => 'Zobacz więcej w swoich pieniądzach';
+  String get premiumCategoriesShortTitle => 'Kategorie bez limitu';
+
+  @override
+  String get analyticsPremiumTitle => 'Twoje finanse, jaśniej';
 
   @override
   String get analyticsPremiumDescription =>

@@ -13,7 +13,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get developmentAccessIsActive => '开发访问权限已激活';
 
   @override
-  String get moreInsightIntoYourEveryday => '详细分析与无广告体验';
+  String get moreInsightIntoYourEveryday => '更好掌控 · 无广告';
 
   @override
   String get preferences => '首选项';
@@ -46,13 +46,46 @@ class AppLocalizationsZh extends AppLocalizations {
   String get yourData => '您的数据';
 
   @override
+  String get backupCopyLabel => '备份';
+
+  @override
+  String get backupRestoreLabel => '恢复';
+
+  @override
+  String get backupStorageWarning => '删除应用前，请将备份转移到其他位置';
+
+  @override
+  String get backupStorageHelpTitle => '备份保存在哪里？';
+
+  @override
+  String get backupStorageIphoneTitle => '在 iPhone 上';
+
+  @override
+  String get backupStorageIphoneLocation => '文件 → 我的 iPhone → Cashify';
+
+  @override
+  String get backupStorageAndroidTitle => '在 Android 上';
+
+  @override
+  String get backupStorageAndroidLocation => '保存备份时选择存储文件夹';
+
+  @override
+  String get backupStorageRemovalHint =>
+      '在 iPhone 上，删除应用也会删除 Cashify 文件夹。请提前将备份转移到 iCloud Drive 或该文件夹之外的位置';
+
+  @override
+  String settingsAppVersion(String version) {
+    return '版本 $version';
+  }
+
+  @override
   String get saveBackup => '保存备份';
 
   @override
   String get keepACopyOutsideTheDatabase => '在数据库外保留一份副本';
 
   @override
-  String get restoreBackup => '恢复备份';
+  String get restoreBackup => '恢复数据';
 
   @override
   String get replaceDataFromACashifyFile => '用 Cashify 文件中的数据替换当前数据';
@@ -104,7 +137,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get premiumExpired => 'Premium 已过期';
 
   @override
-  String get madeForAMoreMindfulEverydayV1 => '为更用心的每一天而生 · v1.0.0';
+  String get madeForAMoreMindfulEverydayV1 => '为更用心的每一天而生';
 
   @override
   String get backupSaved => '备份已保存';
@@ -117,7 +150,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get theBackupWillReplaceAllTransactionsCategories =>
-      '备份将替换所有交易、类别、预算和设置。先保存当前数据？';
+      '所有收支记录、分类、预算和设置都将被替换';
+
+  @override
+  String get backupRestoreSaveHint => '先保存当前数据的备份，方便以后恢复';
 
   @override
   String get cancel => '取消';
@@ -239,7 +275,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupCancelledNothingWasChanged => '备份已取消。没有任何改变';
 
   @override
-  String get analyticsPremiumTitle => '查看更多您的钱';
+  String get premiumCategoriesShortTitle => '不限数量的分类';
+
+  @override
+  String get analyticsPremiumTitle => '让财务更清晰';
 
   @override
   String get analyticsPremiumDescription => 'Premium 解锁详细报告和每月支出计划。您将得到以下结果：';
@@ -311,7 +350,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get illustrationYourReportsUnlockWithPremium => '图·您的报告用Premium 解锁';
 
   @override
-  String get explorePremium => '探索 Premium';
+  String get explorePremium => '了解 Premium';
 
   @override
   String get comparedWithThePreviousPeriod => '与上期相比';

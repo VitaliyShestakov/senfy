@@ -7,7 +7,7 @@ import '../theme/notice_snack_bar_tokens.dart';
 import '../theme/snack_bar_motion_tokens.dart';
 import '../theme/undo_snack_bar_tokens.dart';
 import 'animated_snack_bar.dart';
-import 'app_widgets.dart' show AppTintedIcon;
+import 'tinted_icon.dart';
 
 /// Informational feedback on denser glass that complements the navigation bar.
 void showAppNoticeSnackBar(

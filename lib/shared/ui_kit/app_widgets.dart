@@ -7,9 +7,10 @@ import '../theme/app_typography.dart';
 import '../theme/glass_control_tokens.dart';
 import '../theme/glass_navigation_tokens.dart';
 import '../theme/neutral_surface_theme.dart';
-import '../theme/snack_bar_motion_tokens.dart';
-import 'animated_snack_bar.dart';
 import 'delete_confirmation_dialog.dart';
+import 'notice_snack_bar.dart';
+
+export 'tinted_icon.dart';
 
 class AppCard extends StatelessWidget {
   const AppCard({
@@ -154,10 +155,7 @@ Future<bool> showAppConfirmation(
     ) ??
     false;
 void showAppMessage(BuildContext context, String text) =>
-    ScaffoldMessenger.of(context).showSnackBar(
-      AppAnimatedSnackBar(content: Text(text)),
-      snackBarAnimationStyle: AppSnackBarMotion.style,
-    );
+    showAppNoticeSnackBar(context, text);
 
 class AppSheetBody extends StatelessWidget {
   const AppSheetBody({
@@ -388,30 +386,6 @@ class AppSegmentedControl<T> extends StatelessWidget {
       ),
     );
   }
-}
-
-class AppTintedIcon extends StatelessWidget {
-  const AppTintedIcon({
-    super.key,
-    required this.icon,
-    required this.color,
-    this.size = 44,
-  });
-
-  final IconData icon;
-  final Color color;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(
-      color: color.withValues(alpha: .14),
-      borderRadius: .circular(AppRadii.badge),
-    ),
-    child: Icon(icon, color: color, size: size * .5),
-  );
 }
 
 class AppLoading extends StatelessWidget {
