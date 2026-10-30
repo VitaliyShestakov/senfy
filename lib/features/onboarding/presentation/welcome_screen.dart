@@ -168,7 +168,12 @@ class _WelcomeScreenState extends State<_WelcomeContent> {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.sm),
-                      Center(child: AppLegalDocumentLinks(enabled: !busy)),
+                      Center(
+                        child: AppLegalDocumentLinks(
+                          enabled: !busy,
+                          buttonStyle: AppWelcomeTokens.legalLinkStyle,
+                        ),
+                      ),
                     ],
                   ),
                 ),

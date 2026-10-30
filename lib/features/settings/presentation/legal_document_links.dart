@@ -36,10 +36,16 @@ Future<void> openLegalDocument(
 }
 
 class AppLegalDocumentLinks extends StatefulWidget {
-  const AppLegalDocumentLinks({super.key, this.enabled = true, this.onRestore});
+  const AppLegalDocumentLinks({
+    super.key,
+    this.enabled = true,
+    this.onRestore,
+    this.buttonStyle,
+  });
 
   final bool enabled;
   final VoidCallback? onRestore;
+  final ButtonStyle? buttonStyle;
 
   @override
   State<AppLegalDocumentLinks> createState() => _AppLegalDocumentLinksState();
@@ -68,16 +74,19 @@ class _AppLegalDocumentLinksState extends State<AppLegalDocumentLinks> {
     children: [
       if (widget.onRestore case final restore?)
         AppTextButton(
+          style: widget.buttonStyle,
           onPressed: widget.enabled && !_opening ? restore : null,
           child: Text(context.l10n.restorePurchases),
         ),
       AppTextButton(
+        style: widget.buttonStyle,
         onPressed: widget.enabled && !_opening
             ? () => _open(.privacyPolicy)
             : null,
         child: Text(context.l10n.privacyPolicy),
       ),
       AppTextButton(
+        style: widget.buttonStyle,
         onPressed: widget.enabled && !_opening
             ? () => _open(.termsOfUse)
             : null,

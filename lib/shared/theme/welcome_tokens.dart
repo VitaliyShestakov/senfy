@@ -8,6 +8,16 @@ abstract final class AppWelcomeTokens {
   static const brandSize = 48.0;
   static const actionHeight = 56.0;
   static const privacyIconSize = 18.0;
+  static const legalLinkHeight = 32.0;
+
+  static final legalLinkStyle = TextButton.styleFrom(
+    minimumSize: const Size(0, legalLinkHeight),
+    padding: const .symmetric(
+      horizontal: AppSpacing.sm,
+      vertical: AppSpacing.xs,
+    ),
+    tapTargetSize: .shrinkWrap,
+  );
 
   static TextStyle brandFor(BuildContext context) =>
       (context.textTheme.headlineMedium ?? const TextStyle()).copyWith(
