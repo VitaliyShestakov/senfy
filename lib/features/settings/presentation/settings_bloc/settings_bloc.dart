@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/presentation_effect.dart';
+import '../../../advertising/domain/interstitial_advertising.dart';
 import '../../../ledger/domain/backup_repository.dart';
 import '../../../ledger/domain/ledger.dart';
 import '../../../ledger/domain/ledger_repository.dart';
 import '../../../ledger/domain/use_cases.dart';
+import '../../domain/settings_information.dart';
 import 'settings_event.dart';
 import 'settings_state.dart';
 
@@ -17,7 +21,16 @@ final class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     required this._backups,
     required this._restore,
     required Ledger ledger,
-  }) : super(SettingsState(ledger: ledger)) {
+    InterstitialAdvertising advertising =
+        const DisabledInterstitialAdvertising(),
+    this.information = const UnavailableSettingsInformation(),
+  }) : _advertising = advertising,
+       super(
+         SettingsState(
+           ledger: ledger,
+           advertisingPrivacy: advertising.privacyOptions,
+         ),
+       ) {
     on<SettingsLedgerUpdated>(_onSettingsLedgerUpdated);
     on<SettingsLanguageSelected>(_onSettingsLanguageSelected);
     on<SettingsThemeSelected>(_onSettingsThemeSelected);
@@ -26,12 +39,69 @@ final class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     on<BackupRestoreConfirmed>(_onBackupRestoreConfirmed);
     on<BackupRestoreCancelled>(_onBackupRestoreCancelled);
     on<SettingsEffectHandled>(_onEffectHandled);
+    on<SettingsAdvertisingPrivacyUpdated>(_onAdvertisingPrivacyUpdated);
+    on<SettingsPrivacyOptionsRequested>(_onPrivacyOptionsRequested);
+    on<SettingsInformationRequested>(_onInformationRequested);
+    _privacyChanges = _advertising.watchPrivacyOptions().listen((options) {
+      if (!isClosed) {
+        add(SettingsAdvertisingPrivacyUpdated(options));
+      }
+    });
+    add(const SettingsInformationRequested());
   }
 
   final LedgerRepository _repository;
   final BackupRepository _backups;
   final RestoreBackup _restore;
+  final InterstitialAdvertising _advertising;
+  final SettingsInformation information;
+  StreamSubscription<AdvertisingPrivacyOptions>? _privacyChanges;
   int _nextEffectId = 0;
+
+  Future<void> _onInformationRequested(
+    SettingsInformationRequested event,
+    Emitter<SettingsState> emit,
+  ) async {
+    final version = await information.readVersion();
+    if (!emit.isDone) {
+      emit(state.copyWith(appVersion: version));
+    }
+  }
+
+  void _onAdvertisingPrivacyUpdated(
+    SettingsAdvertisingPrivacyUpdated event,
+    Emitter<SettingsState> emit,
+  ) {
+    emit(state.copyWith(advertisingPrivacy: event.options));
+  }
+
+  Future<void> _onPrivacyOptionsRequested(
+    SettingsPrivacyOptionsRequested event,
+    Emitter<SettingsState> emit,
+  ) async {
+    if (state.busy || state.advertisingPrivacy != .required) {
+      return;
+    }
+    emit(state.copyWith(status: .submitting, clearError: true));
+    final result = await _advertising.showPrivacyOptions(
+      canPresent: event.canPresent,
+    );
+    if (!emit.isDone) {
+      emit(
+        state.copyWith(
+          status: .idle,
+          effect: result == .completed || !event.canPresent()
+              ? null
+              : NoticeEffect(
+                  ++_nextEffectId,
+                  result == .notRequired
+                      ? .advertisingPrivacyNotRequired
+                      : .advertisingPrivacyUnavailable,
+                ),
+        ),
+      );
+    }
+  }
 
   void _onSettingsLedgerUpdated(
     SettingsLedgerUpdated event,
@@ -206,5 +276,11 @@ final class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
         effect: notify ? FailureEffect(++_nextEffectId, failure) : null,
       ),
     );
+  }
+
+  @override
+  Future<void> close() async {
+    await _privacyChanges?.cancel();
+    await super.close();
   }
 }

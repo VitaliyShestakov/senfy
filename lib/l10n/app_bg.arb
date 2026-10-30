@@ -64,9 +64,9 @@
   "@backupStorageHelpTitle": {
     "description": "Link and sheet title for information about where local backups are saved."
   },
-  "backupStorageIphoneTitle": "На iPhone",
-  "@backupStorageIphoneTitle": {
-    "description": "Heading for where financial backup files are saved on iPhone."
+  "backupStorageIosTitle": "На iOS",
+  "@backupStorageIosTitle": {
+    "description": "Heading for where financial backup files are saved on iOS."
   },
   "backupStorageIphoneLocation": "Файлове → На моя iPhone → Cashify",
   "@backupStorageIphoneLocation": {
@@ -1118,10 +1118,6 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionManageDescription": "Управлявайте абонамента си в Центъра за клиенти",
-  "@subscriptionManageDescription": {
-    "description": "Settings subtitle opening RevenueCat Customer Center."
-  },
   "subscriptionRenewsOn": "Подновява на {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
@@ -1523,5 +1519,144 @@
   "transactionActions": "Действия с операцията",
   "@transactionActions": {
     "description": "Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action."
+  },
+  "adsPrivacySubtitle": "Поверителност",
+  "@adsPrivacySubtitle": {
+    "description": "Settings row label for advertising privacy options required by UMP."
+  },
+  "adsPrivacyTitle": "Настройки за реклами",
+  "@adsPrivacyTitle": {
+    "description": "Action that opens the advertising privacy options form."
+  },
+  "adsPrivacyUnavailable": "Настройките за реклами не могат да се отворят. Опитайте отново по-късно",
+  "@adsPrivacyUnavailable": {
+    "description": "Notice when the advertising privacy options form cannot be presented."
+  },
+  "privacyPolicy": "Политика за поверителност",
+  "@privacyPolicy": {
+    "description": "Title of the privacy policy document and its link."
+  },
+  "termsOfUse": "Условия за ползване",
+  "@termsOfUse": {
+    "description": "Title of the terms of use document and its link."
+  },
+  "legalSectionTitle": "Правна информация",
+  "@legalSectionTitle": {
+    "description": "Settings section heading for legal documents."
+  },
+  "legalDocumentPendingTitle": "Документът се подготвя",
+  "@legalDocumentPendingTitle": {
+    "description": "Title on the explicit placeholder screen used until a public legal document is configured."
+  },
+  "legalDocumentPendingBody": "Публичният документ ще бъде достъпен тук преди пускането. Това е временен екран за тестване на интерфейса",
+  "@legalDocumentPendingBody": {
+    "description": "Explains that the legal document is a testing placeholder and will be published before release."
+  },
+  "subscriptionBillingDisclosure": "Абонаментът се подновява автоматично, докато не го прекратите в настройките на магазина. Изтриването на приложението не прекратява абонамента",
+  "@subscriptionBillingDisclosure": {
+    "description": "Paywall disclosure explaining automatic renewal, cancellation in the store and that uninstalling does not cancel a subscription."
+  },
+  "adsSectionTitle": "Реклами",
+  "@adsSectionTitle": {
+    "description": "Settings section heading for advertising privacy and developer diagnostics."
+  },
+  "adsPrivacyNotRequired": "В момента Google не изисква формуляр за настройки за поверителност за това устройство",
+  "@adsPrivacyNotRequired": {
+    "description": "Feedback when UMP reports that a privacy options form is not required for the current device."
+  },
+  "externalLinkUnavailable": "Връзката не може да се отвори. Опитайте отново по-късно",
+  "@externalLinkUnavailable": {
+    "description": "Feedback when the operating system cannot open an external legal or subscription management URL."
+  },
+  "currentSubscriptionPlan": "Текущ план",
+  "@currentSubscriptionPlan": {
+    "description": "Title of the settings row showing the SDK-confirmed access tier and subscription period when known."
+  },
+  "upgradeToPremium": "Преминаване към Premium",
+  "@upgradeToPremium": {
+    "description": "Action opening the Premium offer for a user without active Premium access."
+  },
+  "contactSupport": "Свържете се с поддръжката",
+  "@contactSupport": {
+    "description": "Action opening the in-app support message form without exposing the recipient address"
+  },
+  "cancelSubscription": "Прекратяване на абонамента",
+  "@cancelSubscription": {
+    "description": "Inline action in active Premium details that opens store cancellation without Customer Center."
+  },
+  "aboutApp": "За приложението",
+  "@aboutApp": {
+    "description": "Settings navigation item and page title for Cashify app information, its version and legal documents."
+  },
+  "additionalSettings": "Допълнително",
+  "@additionalSettings": {
+    "description": "Settings section heading above subscription, support, app information and required advertising privacy options."
+  },
+  "supportMessageIntro": "Разкажете ни какво се е случило или какво можем да подобрим",
+  "@supportMessageIntro": {
+    "description": "Introduction to the in-app support message form"
+  },
+  "supportMessageHint": "Вашето съобщение",
+  "@supportMessageHint": {
+    "description": "Placeholder for the multiline support message field"
+  },
+  "supportReplyHint": "Ще използваме този имейл, за да ви отговорим",
+  "@supportReplyHint": {
+    "description": "Explains why the required reply email is collected with a support request"
+  },
+  "supportMessageSend": "Изпращане",
+  "@supportMessageSend": {
+    "description": "Button saving the email and support message directly to Firestore"
+  },
+  "supportMessageSending": "Изпращане…",
+  "@supportMessageSending": {
+    "description": "Progress label while Firestore commits a support request"
+  },
+  "supportMessageAccepted": "Съобщението е изпратено",
+  "@supportMessageAccepted": {
+    "description": "Confirmation after Firestore acknowledges the committed support request"
+  },
+  "supportMessageInvalid": "Въведете съобщение до 2000 знака",
+  "@supportMessageInvalid": {
+    "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportMessageNetwork": "Изпращането не е потвърдено. Текстът е запазен — опитайте отново",
+  "@supportMessageNetwork": {
+    "description": "Network or timeout failure; the current message remains in the editor"
+  },
+  "supportMessageRateLimited": "Твърде много заявки. Опитайте малко по-късно",
+  "@supportMessageRateLimited": {
+    "description": "Error when the ten-minute support request cooldown applies"
+  },
+  "supportMessageUnavailable": "Поддръжката временно е недостъпна. Текстът е запазен — опитайте по-късно",
+  "@supportMessageUnavailable": {
+    "description": "Error when Firebase initialization, anonymous authentication or Firestore access is unavailable"
+  },
+  "supportEmailLabel": "Имейл за отговор",
+  "@supportEmailLabel": {
+    "description": "Label for the required contact email on the support form"
+  },
+  "supportEmailHint": "you@example.com",
+  "@supportEmailHint": {
+    "description": "Example email address in the support email field"
+  },
+  "supportEmailInvalid": "Въведете валиден имейл адрес",
+  "@supportEmailInvalid": {
+    "description": "Validation error for an invalid contact email address"
+  },
+  "supportCooldownHint": "Можете да изпращате съобщение веднъж на 10 минути",
+  "@supportCooldownHint": {
+    "description": "Explains that one support request is allowed per ten minutes"
+  },
+  "supportCooldownUntil": "Следващо съобщение можете да изпратите в {time}",
+  "@supportCooldownUntil": {
+    "description": "Shows when another support request can be sent after the ten-minute limit",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:30",
+        "description": "Localized local time at which the ten-minute cooldown ends"
+      }
+    }
   }
 }

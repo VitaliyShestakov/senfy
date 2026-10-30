@@ -59,7 +59,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get backupStorageHelpTitle => 'Wo wird die Sicherung gespeichert?';
 
   @override
-  String get backupStorageIphoneTitle => 'Auf dem iPhone';
+  String get backupStorageIosTitle => 'Unter iOS';
 
   @override
   String get backupStorageIphoneLocation =>
@@ -905,10 +905,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wiederherstellen des Zugriffs von früheren Einkäufen';
 
   @override
-  String get subscriptionManageDescription =>
-      'Verwalten Sie Ihr Abonnement im Kundencenter';
-
-  @override
   String subscriptionRenewsOn(String date) {
     return 'Erneuert auf $date';
   }
@@ -1203,4 +1199,117 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get transactionActions => 'Buchungsaktionen';
+
+  @override
+  String get adsPrivacySubtitle => 'Datenschutz';
+
+  @override
+  String get adsPrivacyTitle => 'Werbeeinstellungen';
+
+  @override
+  String get adsPrivacyUnavailable =>
+      'Die Werbeeinstellungen konnten nicht geöffnet werden. Versuche es später erneut';
+
+  @override
+  String get privacyPolicy => 'Datenschutzerklärung';
+
+  @override
+  String get termsOfUse => 'Nutzungsbedingungen';
+
+  @override
+  String get legalSectionTitle => 'Rechtliches';
+
+  @override
+  String get legalDocumentPendingTitle => 'Dokument in Vorbereitung';
+
+  @override
+  String get legalDocumentPendingBody =>
+      'Das öffentliche Dokument wird hier vor der Veröffentlichung verfügbar sein. Dies ist ein Platzhalter zum Testen der Oberfläche';
+
+  @override
+  String get subscriptionBillingDisclosure =>
+      'Das Abonnement verlängert sich automatisch, bis du es in den Store-Einstellungen kündigst. Das Löschen der App kündigt das Abonnement nicht';
+
+  @override
+  String get adsSectionTitle => 'Werbung';
+
+  @override
+  String get adsPrivacyNotRequired =>
+      'Google verlangt derzeit kein Formular für Datenschutzoptionen auf diesem Gerät';
+
+  @override
+  String get externalLinkUnavailable =>
+      'Der Link konnte nicht geöffnet werden. Versuche es später erneut';
+
+  @override
+  String get currentSubscriptionPlan => 'Aktueller Tarif';
+
+  @override
+  String get upgradeToPremium => 'Auf Premium upgraden';
+
+  @override
+  String get contactSupport => 'Support kontaktieren';
+
+  @override
+  String get cancelSubscription => 'Abonnement kündigen';
+
+  @override
+  String get aboutApp => 'Über die App';
+
+  @override
+  String get additionalSettings => 'Weitere Einstellungen';
+
+  @override
+  String get supportMessageIntro =>
+      'Beschreibe, was passiert ist oder was wir verbessern können';
+
+  @override
+  String get supportMessageHint => 'Deine Nachricht';
+
+  @override
+  String get supportReplyHint =>
+      'Wir verwenden diese Adresse, um dir zu antworten';
+
+  @override
+  String get supportMessageSend => 'Nachricht senden';
+
+  @override
+  String get supportMessageSending => 'Wird gesendet…';
+
+  @override
+  String get supportMessageAccepted => 'Nachricht gesendet';
+
+  @override
+  String get supportMessageInvalid =>
+      'Gib eine Nachricht mit höchstens 2000 Zeichen ein';
+
+  @override
+  String get supportMessageNetwork =>
+      'Der Versand konnte nicht bestätigt werden. Dein Text bleibt erhalten — versuche es erneut';
+
+  @override
+  String get supportMessageRateLimited =>
+      'Zu viele Anfragen. Versuche es etwas später erneut';
+
+  @override
+  String get supportMessageUnavailable =>
+      'Der Support ist derzeit nicht verfügbar. Dein Text bleibt erhalten — versuche es später erneut';
+
+  @override
+  String get supportEmailLabel => 'E-Mail für die Antwort';
+
+  @override
+  String get supportEmailHint => 'you@example.com';
+
+  @override
+  String get supportEmailInvalid => 'Gib eine gültige E-Mail-Adresse ein';
+
+  @override
+  String get supportCooldownHint =>
+      'Du kannst alle 10 Minuten eine Nachricht senden';
+
+  @override
+  String supportCooldownUntil(String time) {
+    return 'Du kannst ab $time eine weitere Nachricht senden';
+  }
 }

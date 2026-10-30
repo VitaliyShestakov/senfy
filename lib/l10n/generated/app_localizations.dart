@@ -222,11 +222,11 @@ abstract class AppLocalizations {
   /// **'Where is the backup stored?'**
   String get backupStorageHelpTitle;
 
-  /// Heading for where financial backup files are saved on iPhone.
+  /// Heading for where financial backup files are saved on iOS.
   ///
   /// In en, this message translates to:
-  /// **'On iPhone'**
-  String get backupStorageIphoneTitle;
+  /// **'On iOS'**
+  String get backupStorageIosTitle;
 
   /// Path in the iPhone Files app to the Cashify documents folder.
   ///
@@ -1692,12 +1692,6 @@ abstract class AppLocalizations {
   /// **'Restore access from previous purchases'**
   String get subscriptionRestoreDescription;
 
-  /// Settings subtitle opening RevenueCat Customer Center.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage your subscription in Customer Center'**
-  String get subscriptionManageDescription;
-
   /// Subscription renewal date, formatted for the current app locale.
   ///
   /// In en, this message translates to:
@@ -2189,6 +2183,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transaction actions'**
   String get transactionActions;
+
+  /// Settings row label for advertising privacy options required by UMP.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get adsPrivacySubtitle;
+
+  /// Action that opens the advertising privacy options form.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad preferences'**
+  String get adsPrivacyTitle;
+
+  /// Notice when the advertising privacy options form cannot be presented.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open ad preferences. Please try again later'**
+  String get adsPrivacyUnavailable;
+
+  /// Title of the privacy policy document and its link.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// Title of the terms of use document and its link.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get termsOfUse;
+
+  /// Settings section heading for legal documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get legalSectionTitle;
+
+  /// Title on the explicit placeholder screen used until a public legal document is configured.
+  ///
+  /// In en, this message translates to:
+  /// **'Document in preparation'**
+  String get legalDocumentPendingTitle;
+
+  /// Explains that the legal document is a testing placeholder and will be published before release.
+  ///
+  /// In en, this message translates to:
+  /// **'The public document will be available here before release. This is a placeholder for testing the interface'**
+  String get legalDocumentPendingBody;
+
+  /// Paywall disclosure explaining automatic renewal, cancellation in the store and that uninstalling does not cancel a subscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions renew automatically until cancelled in the store settings. Deleting the app does not cancel your subscription'**
+  String get subscriptionBillingDisclosure;
+
+  /// Settings section heading for advertising privacy and developer diagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Advertising'**
+  String get adsSectionTitle;
+
+  /// Feedback when UMP reports that a privacy options form is not required for the current device.
+  ///
+  /// In en, this message translates to:
+  /// **'Google does not currently require a privacy options form for this device'**
+  String get adsPrivacyNotRequired;
+
+  /// Feedback when the operating system cannot open an external legal or subscription management URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the link. Please try again later'**
+  String get externalLinkUnavailable;
+
+  /// Title of the settings row showing the SDK-confirmed access tier and subscription period when known.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get currentSubscriptionPlan;
+
+  /// Action opening the Premium offer for a user without active Premium access.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Premium'**
+  String get upgradeToPremium;
+
+  /// Action opening the in-app support message form without exposing the recipient address
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get contactSupport;
+
+  /// Inline action in active Premium details that opens store cancellation without Customer Center.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel subscription'**
+  String get cancelSubscription;
+
+  /// Settings navigation item and page title for Cashify app information, its version and legal documents.
+  ///
+  /// In en, this message translates to:
+  /// **'About the app'**
+  String get aboutApp;
+
+  /// Settings section heading above subscription, support, app information and required advertising privacy options.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional'**
+  String get additionalSettings;
+
+  /// Introduction to the in-app support message form
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what happened or what we could improve'**
+  String get supportMessageIntro;
+
+  /// Placeholder for the multiline support message field
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get supportMessageHint;
+
+  /// Explains why the required reply email is collected with a support request
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll use this email to reply to your message'**
+  String get supportReplyHint;
+
+  /// Button saving the email and support message directly to Firestore
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get supportMessageSend;
+
+  /// Progress label while Firestore commits a support request
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get supportMessageSending;
+
+  /// Confirmation after Firestore acknowledges the committed support request
+  ///
+  /// In en, this message translates to:
+  /// **'Message sent'**
+  String get supportMessageAccepted;
+
+  /// Validation error for an empty support message or one exceeding 2000 characters
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a message of up to 2000 characters'**
+  String get supportMessageInvalid;
+
+  /// Network or timeout failure; the current message remains in the editor
+  ///
+  /// In en, this message translates to:
+  /// **'Could not confirm sending. Your text is still here — please try again'**
+  String get supportMessageNetwork;
+
+  /// Error when the ten-minute support request cooldown applies
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Please try again a little later'**
+  String get supportMessageRateLimited;
+
+  /// Error when Firebase initialization, anonymous authentication or Firestore access is unavailable
+  ///
+  /// In en, this message translates to:
+  /// **'Support is currently unavailable. Your text is still here — please try later'**
+  String get supportMessageUnavailable;
+
+  /// Label for the required contact email on the support form
+  ///
+  /// In en, this message translates to:
+  /// **'Email for replies'**
+  String get supportEmailLabel;
+
+  /// Example email address in the support email field
+  ///
+  /// In en, this message translates to:
+  /// **'you@example.com'**
+  String get supportEmailHint;
+
+  /// Validation error for an invalid contact email address
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get supportEmailInvalid;
+
+  /// Explains that one support request is allowed per ten minutes
+  ///
+  /// In en, this message translates to:
+  /// **'You can send one message every 10 minutes'**
+  String get supportCooldownHint;
+
+  /// Shows when another support request can be sent after the ten-minute limit
+  ///
+  /// In en, this message translates to:
+  /// **'You can send another message at {time}'**
+  String supportCooldownUntil(String time);
 }
 
 class _AppLocalizationsDelegate

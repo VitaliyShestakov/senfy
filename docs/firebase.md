@@ -1,7 +1,8 @@
 # Firebase в Cashify
 
 Подключены официальные Flutter-пакеты `firebase_core` 5.1.0,
-`firebase_analytics` 13.0.1 и `firebase_crashlytics` 6.0.1. Версии закреплены
+`firebase_analytics` 13.0.1, `firebase_crashlytics` 6.0.1 и
+`firebase_app_check` 0.5.1. Версии закреплены
 в `pubspec.lock`. Интеграция включена для iOS и Android; другие платформы
 продолжают работать без инициализации Firebase.
 
@@ -24,11 +25,12 @@
 
 | Параметр | dev | prod |
 | --- | --- | --- |
-| `FIREBASE_ANALYTICS_ENABLED` | `false` | `true` |
-| `FIREBASE_CRASHLYTICS_ENABLED` | `false` | `true` |
+| `FIREBASE_ANALYTICS_ENABLED` | `true` | `true` |
+| `FIREBASE_CRASHLYTICS_ENABLED` | `true` | `true` |
+| `FIREBASE_APP_CHECK_ENABLED` | `false` | `false` |
 
-Оба параметра допускают только `true`/`false`. Без явного значения используется
-выбор по `APP_ENVIRONMENT`: dev — false, prod — true. Это управление сбором
+Все три параметра допускают только `true`/`false`. Для Analytics/Crashlytics
+без явного значения используется `true`, для App Check — `false`. Это управление сбором
 телеметрии, а не переключение Firebase project ID. Сейчас обе среды используют
 предоставленный проект. Для отдельного dev-проекта нужны отдельные файлы Firebase.
 Настройки сбора SDK сохраняются между запусками одной установки.
@@ -46,7 +48,9 @@
 инициализация находятся внутри одной `runZonedGuarded` зоны.
 
 Инициализация запускается однократно без ожидания перед `runApp` или снятием
-splash. Если Firebase недоступен, локальные данные открываются, а диагностика
+splash. App Check управляется отдельным флагом `FIREBASE_APP_CHECK_ENABLED`
+и сейчас отключён. При включении провайдер устанавливается после Firebase Core
+и перед Auth/Firestore; получение токена идёт отдельно в фоне. Если Firebase недоступен, локальные данные открываются, а диагностика
 остаётся в локальном logger. События, поступившие во время инициализации,
 дожидаются её в фоне. Сбой отправки события/отчёта перехватывается адаптером
 и не создаёт рекурсивную ошибку в Crashlytics.
@@ -130,7 +134,7 @@ CLI согласно документации; R8 mapping не заменяет 
 4. Нативный crash на iOS проверяйте без подключённого debugger, затем откройте
    приложение повторно для отправки отчёта. Убедитесь, что release-build phase
    загрузила dSYM и в консоли нет предупреждения Missing dSYM.
-5. Верните dev-флаги в false после проверки. Проверьте обычную prod-конфигурацию,
+5. При необходимости отключите отправку dev-флагами `false`. Проверьте обычную prod-конфигурацию,
    работу без сети, открытие базы и немедленный выход со стартового paywall.
    Firebase не должен задерживать доступ к финансовым данным.
 
@@ -142,3 +146,21 @@ CLI согласно документации; R8 mapping не заменяет 
 - [Crashlytics Android](https://firebase.google.com/docs/crashlytics/android/get-started)
 - [Crashlytics iOS и dSYM](https://firebase.google.com/docs/crashlytics/ios/get-started)
 - [Firebase со Swift Package Manager](https://github.com/firebase/firebase-ios-sdk/blob/main/SwiftPackageManager.md)
+
+## Обращения в поддержку
+
+Форма сохраняет email и текст напрямую в Firestore. Анонимный UID без экрана
+входа и правила базы ограничивают создание одним обращением раз в 10 минут.
+Cloud Functions и SMTP не используются. Финансовая база остаётся локальной.
+Настройка Anonymous Auth, публикация правил и ручная проверка:
+[поддержка](support.md).
+
+## App Check
+
+Подключение временно выключено через `FIREBASE_APP_CHECK_ENABLED=false` в обеих
+средах и по умолчанию. На iOS перед созданием Firebase app подавляется автоматический
+DeviceCheck-провайдер плагина; подпись сейчас не использует App Attest entitlement.
+Auth, Firestore и телеметрия не отключаются. При будущем включении в debug
+используются debug-провайдеры, в profile/release — Play Integrity и App Attest /
+DeviceCheck. Enforce в Firebase Console не включался.
+[Инструкция App Check](app-check.md).

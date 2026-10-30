@@ -60,7 +60,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get backupStorageHelpTitle => 'Onde fica o backup?';
 
   @override
-  String get backupStorageIphoneTitle => 'No iPhone';
+  String get backupStorageIosTitle => 'No iOS';
 
   @override
   String get backupStorageIphoneLocation =>
@@ -906,10 +906,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Restaurar acesso de compras anteriores';
 
   @override
-  String get subscriptionManageDescription =>
-      'Gerencie sua assinatura na Central do Cliente';
-
-  @override
   String subscriptionRenewsOn(String date) {
     return 'renova em $date';
   }
@@ -1204,4 +1200,117 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get transactionActions => 'Ações da transação';
+
+  @override
+  String get adsPrivacySubtitle => 'Privacidade';
+
+  @override
+  String get adsPrivacyTitle => 'Preferências de anúncios';
+
+  @override
+  String get adsPrivacyUnavailable =>
+      'Não foi possível abrir as preferências de anúncios. Tente novamente mais tarde';
+
+  @override
+  String get privacyPolicy => 'Política de Privacidade';
+
+  @override
+  String get termsOfUse => 'Termos de Uso';
+
+  @override
+  String get legalSectionTitle => 'Informações legais';
+
+  @override
+  String get legalDocumentPendingTitle => 'Documento em preparação';
+
+  @override
+  String get legalDocumentPendingBody =>
+      'O documento público estará disponível aqui antes do lançamento. Esta é uma tela provisória para testar a interface';
+
+  @override
+  String get subscriptionBillingDisclosure =>
+      'A assinatura é renovada automaticamente até ser cancelada nas configurações da loja. Excluir o aplicativo não cancela a assinatura';
+
+  @override
+  String get adsSectionTitle => 'Publicidade';
+
+  @override
+  String get adsPrivacyNotRequired =>
+      'O Google não exige um formulário de opções de privacidade para este dispositivo no momento';
+
+  @override
+  String get externalLinkUnavailable =>
+      'Não foi possível abrir o link. Tente novamente mais tarde';
+
+  @override
+  String get currentSubscriptionPlan => 'Plano atual';
+
+  @override
+  String get upgradeToPremium => 'Mudar para Premium';
+
+  @override
+  String get contactSupport => 'Falar com o suporte';
+
+  @override
+  String get cancelSubscription => 'Cancelar assinatura';
+
+  @override
+  String get aboutApp => 'Sobre o aplicativo';
+
+  @override
+  String get additionalSettings => 'Outras opções';
+
+  @override
+  String get supportMessageIntro =>
+      'Conte o que aconteceu ou o que podemos melhorar';
+
+  @override
+  String get supportMessageHint => 'Sua mensagem';
+
+  @override
+  String get supportReplyHint =>
+      'Usaremos este e-mail para responder à sua mensagem';
+
+  @override
+  String get supportMessageSend => 'Enviar mensagem';
+
+  @override
+  String get supportMessageSending => 'Enviando…';
+
+  @override
+  String get supportMessageAccepted => 'Mensagem enviada';
+
+  @override
+  String get supportMessageInvalid =>
+      'Digite uma mensagem de até 2000 caracteres';
+
+  @override
+  String get supportMessageNetwork =>
+      'Não foi possível confirmar o envio. Seu texto foi mantido — tente novamente';
+
+  @override
+  String get supportMessageRateLimited =>
+      'Muitas solicitações. Tente novamente daqui a pouco';
+
+  @override
+  String get supportMessageUnavailable =>
+      'O suporte está indisponível. Seu texto foi mantido — tente mais tarde';
+
+  @override
+  String get supportEmailLabel => 'E-mail para resposta';
+
+  @override
+  String get supportEmailHint => 'you@example.com';
+
+  @override
+  String get supportEmailInvalid => 'Digite um endereço de e-mail válido';
+
+  @override
+  String get supportCooldownHint =>
+      'Você pode enviar uma mensagem a cada 10 minutos';
+
+  @override
+  String supportCooldownUntil(String time) {
+    return 'Você poderá enviar outra mensagem às $time';
+  }
 }

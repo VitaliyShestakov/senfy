@@ -1,5 +1,6 @@
 import 'package:cashify/app/app_bloc.dart';
 import 'package:cashify/app/presentation_effect.dart';
+import 'package:cashify/features/advertising/domain/interstitial_advertising.dart';
 import 'package:cashify/features/ledger/domain/ledger.dart';
 import 'package:cashify/features/ledger/domain/ledger_repository.dart';
 import 'package:cashify/features/ledger/domain/use_cases.dart';
@@ -17,14 +18,19 @@ import '../../../shared/presentation/language_selection_screen.dart';
 import '../../../shared/ui_kit/notice_snack_bar.dart';
 import '../../../shared/ui_kit/preference_badge.dart';
 import '../../../shared/ui_kit/preference_field.dart';
+import '../../../shared/ui_kit/settings_action_row.dart';
 import '../../ledger/domain/backup_repository.dart';
 import '../../ledger/presentation/categories_screen.dart';
 import '../../ledger/presentation/currency_screen.dart';
+import '../../ledger/presentation/home_bloc/home_bloc.dart';
+import '../../subscription/presentation/subscription_screen.dart';
+import '../domain/settings_information.dart';
+import 'about_app_screen.dart';
 import 'backup_restore_dialog.dart';
-import 'settings_app_footer.dart';
 import 'settings_backup_section.dart';
 import 'settings_bloc/settings_bloc.dart';
 import 'settings_premium_card.dart';
+import 'support_contact.dart';
 import 'theme_preference_dialog.dart';
 
 class SettingsView extends StatelessWidget {
@@ -39,6 +45,8 @@ class SettingsView extends StatelessWidget {
       backups: context.read<BackupRepository>(),
       restore: context.read<RestoreBackup>(),
       ledger: ledger,
+      advertising: context.read<InterstitialAdvertising>(),
+      information: context.read<SettingsInformation>(),
     ),
     child: const _SettingsContent(),
   );
@@ -61,7 +69,6 @@ class _SettingsViewState extends State<_SettingsContent> {
   @override
   Widget build(BuildContext context) {
     final subscription = context.watch<SubscriptionBloc>().state;
-    final status = subscription.status;
     return BlocListener<AppBloc, AppState>(
       listenWhen: (previous, current) =>
           current.ledger != null && previous.ledger != current.ledger,
@@ -86,6 +93,9 @@ class _SettingsViewState extends State<_SettingsContent> {
               icon: switch (effect.notice) {
                 .backupSaved => Icons.file_download_done_rounded,
                 .backupRestored => Icons.restore_rounded,
+                .advertisingPrivacyNotRequired => Icons.info_outline_rounded,
+                .advertisingPrivacyUnavailable ||
+                .externalLinkUnavailable => Icons.error_outline_rounded,
                 _ => null,
               },
             );
@@ -99,11 +109,11 @@ class _SettingsViewState extends State<_SettingsContent> {
           return Column(
             crossAxisAlignment: .start,
             children: [
-              const SizedBox(height: AppSpacing.lg),
-              SettingsPremiumCard(
-                isActive: status == .active,
-                onTap: () => showPremium(context),
-              ),
+              if (subscription.status == .free ||
+                  subscription.status == .expired) ...[
+                const SizedBox(height: AppSpacing.lg),
+                SettingsPremiumCard(isActive: false, onTap: _premium),
+              ],
               _SettingsSectionTitle(context.l10n.preferences),
               AppPreferenceField(
                 label: context.l10n.language,
@@ -149,17 +159,129 @@ class _SettingsViewState extends State<_SettingsContent> {
                 onSave: busy ? null : export,
                 onRestore: busy ? null : restore,
               ),
+              _SettingsSectionTitle(context.l10n.additionalSettings),
+              AppCard(
+                padding: .zero,
+                child: AppSettingsActionRow(
+                  icon: Icons.credit_card_rounded,
+                  iconColor: context.colorScheme.primary,
+                  title: context.l10n.subscription,
+                  onTap: busy || subscription.busy ? null : _subscription,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              AppCard(
+                padding: .zero,
+                child: AppSettingsActionRow(
+                  icon: Icons.mail_outline_rounded,
+                  iconColor: context.colorScheme.primary,
+                  title: context.l10n.contactSupport,
+                  onTap: busy || subscription.busy ? null : _support,
+                ),
+              ),
+              if (state.advertisingPrivacy == .required) ...[
+                const SizedBox(height: AppSpacing.md),
+                AppPreferenceField(
+                  label: context.l10n.adsPrivacySubtitle,
+                  value: context.l10n.adsPrivacyTitle,
+                  leading: const AppPreferenceIconBadge(
+                    icon: Icons.privacy_tip_outlined,
+                  ),
+                  onTap: busy || subscription.busy ? null : _privacyOptions,
+                ),
+              ],
+              const SizedBox(height: AppSpacing.md),
+              AppPreferenceField(
+                value: context.l10n.aboutApp,
+                leading: const AppBrandMark(size: AppSizes.listLeadingSize),
+                onTap: busy || subscription.busy ? null : _about,
+              ),
               if (busy)
                 const Padding(
                   padding: .all(AppSpacing.lg),
                   child: LinearProgressIndicator(),
                 ),
-              const SettingsAppFooter(version: '1.0.0'),
             ],
           );
         },
       ),
     );
+  }
+
+  void _privacyOptions() {
+    bloc.add(
+      SettingsPrivacyOptionsRequested(canPresent: _canPresentAdvertising),
+    );
+  }
+
+  bool _canPresentAdvertising() =>
+      mounted &&
+      !_preferenceRouteOpen &&
+      !context.read<SubscriptionBloc>().state.busy &&
+      context.read<HomeBloc>().state.tab == .settings &&
+      WidgetsBinding.instance.lifecycleState == .resumed &&
+      ModalRoute.of(context)?.isCurrent == true;
+
+  Future<void> _support() async {
+    if (busy || _preferenceRouteOpen) {
+      return;
+    }
+    _preferenceRouteOpen = true;
+    try {
+      await contactSupport(context);
+    } finally {
+      _preferenceRouteOpen = false;
+    }
+  }
+
+  Future<void> _subscription() async {
+    if (busy ||
+        _preferenceRouteOpen ||
+        context.read<SubscriptionBloc>().state.busy) {
+      return;
+    }
+    _preferenceRouteOpen = true;
+    try {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(builder: (_) => const SubscriptionScreen()),
+      );
+    } finally {
+      _preferenceRouteOpen = false;
+    }
+  }
+
+  Future<void> _about() async {
+    if (busy || _preferenceRouteOpen) {
+      return;
+    }
+    final settings = bloc;
+    _preferenceRouteOpen = true;
+    try {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => BlocProvider.value(
+            value: settings,
+            child: const AboutAppScreen(),
+          ),
+        ),
+      );
+    } finally {
+      _preferenceRouteOpen = false;
+    }
+  }
+
+  Future<void> _premium() async {
+    if (busy ||
+        _preferenceRouteOpen ||
+        context.read<SubscriptionBloc>().state.busy) {
+      return;
+    }
+    _preferenceRouteOpen = true;
+    try {
+      await showPremium(context);
+    } finally {
+      _preferenceRouteOpen = false;
+    }
   }
 
   Future<void> _language(BuildContext context) async {

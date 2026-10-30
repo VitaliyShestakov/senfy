@@ -19,11 +19,15 @@ class FirebaseTelemetry implements AppAnalytics, AppCrashReporter {
     required this.configuration,
     required this.environment,
     required this.logger,
+    required this.prepareAppCheck,
+    required this.initializeAppCheck,
   });
 
   final FirebaseConfiguration configuration;
   final AppEnvironment environment;
   final AppLogger logger;
+  final Future<void> Function() prepareAppCheck;
+  final Future<void> Function() initializeAppCheck;
   Future<void>? _initializing;
   FirebaseAnalytics? _analytics;
   FirebaseCrashlytics? _crashlytics;
@@ -36,12 +40,14 @@ class FirebaseTelemetry implements AppAnalytics, AppCrashReporter {
         (defaultTargetPlatform != .android && defaultTargetPlatform != .iOS)) {
       return;
     }
+    await prepareAppCheck();
     try {
       await Firebase.initializeApp();
     } catch (error, stackTrace) {
       _logFailure('Firebase initialization failed', error, stackTrace);
       return;
     }
+    await initializeAppCheck();
     await _configureAnalytics();
     await _configureCrashlytics();
     logger.log(.info, 'Firebase initialization completed');

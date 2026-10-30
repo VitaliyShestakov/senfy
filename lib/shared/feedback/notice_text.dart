@@ -12,4 +12,7 @@ String noticeText(BuildContext context, UiNotice notice) => switch (notice) {
   .conversionSaved => context.l10n.conversionSavedResult,
   .conversionCancelled => context.l10n.conversionCancelledResult,
   .budgetsCopied => context.l10n.copiedBudgetsResult,
+  .advertisingPrivacyUnavailable => context.l10n.adsPrivacyUnavailable,
+  .advertisingPrivacyNotRequired => context.l10n.adsPrivacyNotRequired,
+  .externalLinkUnavailable => context.l10n.externalLinkUnavailable,
 };

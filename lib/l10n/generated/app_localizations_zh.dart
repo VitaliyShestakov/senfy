@@ -58,7 +58,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupStorageHelpTitle => '备份保存在哪里？';
 
   @override
-  String get backupStorageIphoneTitle => '在 iPhone 上';
+  String get backupStorageIosTitle => '在 iOS 上';
 
   @override
   String get backupStorageIphoneLocation => '文件 → 我的 iPhone → Cashify';
@@ -840,9 +840,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get subscriptionRestoreDescription => '恢复之前购买的访问权限';
 
   @override
-  String get subscriptionManageDescription => '在客户中心管理您的订阅';
-
-  @override
   String subscriptionRenewsOn(String date) {
     return '在 $date 上更新';
   }
@@ -1109,4 +1106,105 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get transactionActions => '交易操作';
+
+  @override
+  String get adsPrivacySubtitle => '隐私';
+
+  @override
+  String get adsPrivacyTitle => '广告偏好设置';
+
+  @override
+  String get adsPrivacyUnavailable => '无法打开广告偏好设置，请稍后重试';
+
+  @override
+  String get privacyPolicy => '隐私政策';
+
+  @override
+  String get termsOfUse => '使用条款';
+
+  @override
+  String get legalSectionTitle => '法律信息';
+
+  @override
+  String get legalDocumentPendingTitle => '文件准备中';
+
+  @override
+  String get legalDocumentPendingBody => '公开文件将在发布前显示在此处，目前这是用于测试界面的临时页面';
+
+  @override
+  String get subscriptionBillingDisclosure => '订阅会自动续订，直到您在商店设置中取消，删除应用不会取消订阅';
+
+  @override
+  String get adsSectionTitle => '广告';
+
+  @override
+  String get adsPrivacyNotRequired => 'Google 目前不要求此设备显示隐私选项表单';
+
+  @override
+  String get externalLinkUnavailable => '无法打开链接，请稍后重试';
+
+  @override
+  String get currentSubscriptionPlan => '当前方案';
+
+  @override
+  String get upgradeToPremium => '升级到 Premium';
+
+  @override
+  String get contactSupport => '联系支持';
+
+  @override
+  String get cancelSubscription => '取消订阅';
+
+  @override
+  String get aboutApp => '关于应用';
+
+  @override
+  String get additionalSettings => '更多设置';
+
+  @override
+  String get supportMessageIntro => '告诉我们遇到的问题或希望改进的地方';
+
+  @override
+  String get supportMessageHint => '您的消息';
+
+  @override
+  String get supportReplyHint => '我们会通过此邮箱回复您的消息';
+
+  @override
+  String get supportMessageSend => '发送消息';
+
+  @override
+  String get supportMessageSending => '正在发送…';
+
+  @override
+  String get supportMessageAccepted => '消息已发送';
+
+  @override
+  String get supportMessageInvalid => '请输入不超过 2000 个字符的消息';
+
+  @override
+  String get supportMessageNetwork => '无法确认是否发送成功，文本已保留，请重试';
+
+  @override
+  String get supportMessageRateLimited => '请求过于频繁，请稍后重试';
+
+  @override
+  String get supportMessageUnavailable => '支持服务暂时不可用，文本已保留，请稍后重试';
+
+  @override
+  String get supportEmailLabel => '回复邮箱';
+
+  @override
+  String get supportEmailHint => 'you@example.com';
+
+  @override
+  String get supportEmailInvalid => '请输入有效的电子邮箱地址';
+
+  @override
+  String get supportCooldownHint => '每 10 分钟可发送一条消息';
+
+  @override
+  String supportCooldownUntil(String time) {
+    return '您可以在 $time 发送下一条消息';
+  }
 }

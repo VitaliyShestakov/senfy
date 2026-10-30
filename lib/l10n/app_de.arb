@@ -64,9 +64,9 @@
   "@backupStorageHelpTitle": {
     "description": "Link and sheet title for information about where local backups are saved."
   },
-  "backupStorageIphoneTitle": "Auf dem iPhone",
-  "@backupStorageIphoneTitle": {
-    "description": "Heading for where financial backup files are saved on iPhone."
+  "backupStorageIosTitle": "Unter iOS",
+  "@backupStorageIosTitle": {
+    "description": "Heading for where financial backup files are saved on iOS."
   },
   "backupStorageIphoneLocation": "Dateien → Auf meinem iPhone → Cashify",
   "@backupStorageIphoneLocation": {
@@ -1118,10 +1118,6 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionManageDescription": "Verwalten Sie Ihr Abonnement im Kundencenter",
-  "@subscriptionManageDescription": {
-    "description": "Settings subtitle opening RevenueCat Customer Center."
-  },
   "subscriptionRenewsOn": "Erneuert auf {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
@@ -1523,5 +1519,144 @@
   "transactionActions": "Buchungsaktionen",
   "@transactionActions": {
     "description": "Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action."
+  },
+  "adsPrivacySubtitle": "Datenschutz",
+  "@adsPrivacySubtitle": {
+    "description": "Settings row label for advertising privacy options required by UMP."
+  },
+  "adsPrivacyTitle": "Werbeeinstellungen",
+  "@adsPrivacyTitle": {
+    "description": "Action that opens the advertising privacy options form."
+  },
+  "adsPrivacyUnavailable": "Die Werbeeinstellungen konnten nicht geöffnet werden. Versuche es später erneut",
+  "@adsPrivacyUnavailable": {
+    "description": "Notice when the advertising privacy options form cannot be presented."
+  },
+  "privacyPolicy": "Datenschutzerklärung",
+  "@privacyPolicy": {
+    "description": "Title of the privacy policy document and its link."
+  },
+  "termsOfUse": "Nutzungsbedingungen",
+  "@termsOfUse": {
+    "description": "Title of the terms of use document and its link."
+  },
+  "legalSectionTitle": "Rechtliches",
+  "@legalSectionTitle": {
+    "description": "Settings section heading for legal documents."
+  },
+  "legalDocumentPendingTitle": "Dokument in Vorbereitung",
+  "@legalDocumentPendingTitle": {
+    "description": "Title on the explicit placeholder screen used until a public legal document is configured."
+  },
+  "legalDocumentPendingBody": "Das öffentliche Dokument wird hier vor der Veröffentlichung verfügbar sein. Dies ist ein Platzhalter zum Testen der Oberfläche",
+  "@legalDocumentPendingBody": {
+    "description": "Explains that the legal document is a testing placeholder and will be published before release."
+  },
+  "subscriptionBillingDisclosure": "Das Abonnement verlängert sich automatisch, bis du es in den Store-Einstellungen kündigst. Das Löschen der App kündigt das Abonnement nicht",
+  "@subscriptionBillingDisclosure": {
+    "description": "Paywall disclosure explaining automatic renewal, cancellation in the store and that uninstalling does not cancel a subscription."
+  },
+  "adsSectionTitle": "Werbung",
+  "@adsSectionTitle": {
+    "description": "Settings section heading for advertising privacy and developer diagnostics."
+  },
+  "adsPrivacyNotRequired": "Google verlangt derzeit kein Formular für Datenschutzoptionen auf diesem Gerät",
+  "@adsPrivacyNotRequired": {
+    "description": "Feedback when UMP reports that a privacy options form is not required for the current device."
+  },
+  "externalLinkUnavailable": "Der Link konnte nicht geöffnet werden. Versuche es später erneut",
+  "@externalLinkUnavailable": {
+    "description": "Feedback when the operating system cannot open an external legal or subscription management URL."
+  },
+  "currentSubscriptionPlan": "Aktueller Tarif",
+  "@currentSubscriptionPlan": {
+    "description": "Title of the settings row showing the SDK-confirmed access tier and subscription period when known."
+  },
+  "upgradeToPremium": "Auf Premium upgraden",
+  "@upgradeToPremium": {
+    "description": "Action opening the Premium offer for a user without active Premium access."
+  },
+  "contactSupport": "Support kontaktieren",
+  "@contactSupport": {
+    "description": "Action opening the in-app support message form without exposing the recipient address"
+  },
+  "cancelSubscription": "Abonnement kündigen",
+  "@cancelSubscription": {
+    "description": "Inline action in active Premium details that opens store cancellation without Customer Center."
+  },
+  "aboutApp": "Über die App",
+  "@aboutApp": {
+    "description": "Settings navigation item and page title for Cashify app information, its version and legal documents."
+  },
+  "additionalSettings": "Weitere Einstellungen",
+  "@additionalSettings": {
+    "description": "Settings section heading above subscription, support, app information and required advertising privacy options."
+  },
+  "supportMessageIntro": "Beschreibe, was passiert ist oder was wir verbessern können",
+  "@supportMessageIntro": {
+    "description": "Introduction to the in-app support message form"
+  },
+  "supportMessageHint": "Deine Nachricht",
+  "@supportMessageHint": {
+    "description": "Placeholder for the multiline support message field"
+  },
+  "supportReplyHint": "Wir verwenden diese Adresse, um dir zu antworten",
+  "@supportReplyHint": {
+    "description": "Explains why the required reply email is collected with a support request"
+  },
+  "supportMessageSend": "Nachricht senden",
+  "@supportMessageSend": {
+    "description": "Button saving the email and support message directly to Firestore"
+  },
+  "supportMessageSending": "Wird gesendet…",
+  "@supportMessageSending": {
+    "description": "Progress label while Firestore commits a support request"
+  },
+  "supportMessageAccepted": "Nachricht gesendet",
+  "@supportMessageAccepted": {
+    "description": "Confirmation after Firestore acknowledges the committed support request"
+  },
+  "supportMessageInvalid": "Gib eine Nachricht mit höchstens 2000 Zeichen ein",
+  "@supportMessageInvalid": {
+    "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportMessageNetwork": "Der Versand konnte nicht bestätigt werden. Dein Text bleibt erhalten — versuche es erneut",
+  "@supportMessageNetwork": {
+    "description": "Network or timeout failure; the current message remains in the editor"
+  },
+  "supportMessageRateLimited": "Zu viele Anfragen. Versuche es etwas später erneut",
+  "@supportMessageRateLimited": {
+    "description": "Error when the ten-minute support request cooldown applies"
+  },
+  "supportMessageUnavailable": "Der Support ist derzeit nicht verfügbar. Dein Text bleibt erhalten — versuche es später erneut",
+  "@supportMessageUnavailable": {
+    "description": "Error when Firebase initialization, anonymous authentication or Firestore access is unavailable"
+  },
+  "supportEmailLabel": "E-Mail für die Antwort",
+  "@supportEmailLabel": {
+    "description": "Label for the required contact email on the support form"
+  },
+  "supportEmailHint": "you@example.com",
+  "@supportEmailHint": {
+    "description": "Example email address in the support email field"
+  },
+  "supportEmailInvalid": "Gib eine gültige E-Mail-Adresse ein",
+  "@supportEmailInvalid": {
+    "description": "Validation error for an invalid contact email address"
+  },
+  "supportCooldownHint": "Du kannst alle 10 Minuten eine Nachricht senden",
+  "@supportCooldownHint": {
+    "description": "Explains that one support request is allowed per ten minutes"
+  },
+  "supportCooldownUntil": "Du kannst ab {time} eine weitere Nachricht senden",
+  "@supportCooldownUntil": {
+    "description": "Shows when another support request can be sent after the ten-minute limit",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:30",
+        "description": "Localized local time at which the ten-minute cooldown ends"
+      }
+    }
   }
 }

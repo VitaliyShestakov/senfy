@@ -11,6 +11,48 @@ abstract final class AppSettingsTokens {
     AppSpacing.md,
   );
   static const noteIconSize = 20.0;
+  static const backupHintLeadingSize = AppSizes.listLeadingSize;
+  static const preferenceDividerIndent =
+      AppSpacing.lg + AppSizes.listLeadingSize + AppSpacing.md;
+  static const aboutBrandSize = 64.0;
+  static const aboutBrandPadding = EdgeInsets.symmetric(
+    vertical: AppSpacing.section,
+  );
+  static const actionLeadingSize = 40.0;
+  static const actionRowHeight = 68.0;
+  static const actionPadding = EdgeInsets.symmetric(
+    horizontal: AppSpacing.lg,
+    vertical: AppSpacing.md,
+  );
+  static const actionDividerIndent =
+      AppSpacing.lg + actionLeadingSize + AppSpacing.md;
+
+  static TextStyle actionLabelFor(
+    BuildContext context, {
+    bool accented = false,
+  }) => (context.textTheme.bodyLarge ?? const TextStyle()).copyWith(
+    fontSize: 16,
+    fontWeight: .w600,
+    letterSpacing: -.1,
+    color: accented
+        ? context.colorScheme.primary
+        : context.colorScheme.onSurface,
+  );
+
+  static BoxDecoration planBadgeFor(
+    BuildContext context, {
+    required bool active,
+  }) => BoxDecoration(
+    color:
+        (active ? context.colors.premium : context.colorScheme.onSurfaceVariant)
+            .withValues(alpha: .09),
+    borderRadius: .circular(AppRadii.control),
+    border: Border.all(
+      color:
+          (active ? context.colors.premium : context.colorScheme.outlineVariant)
+              .withValues(alpha: .35),
+    ),
+  );
 
   static TextStyle sectionTitleFor(BuildContext context) =>
       (context.textTheme.titleMedium ?? const TextStyle()).copyWith(
@@ -41,7 +83,7 @@ abstract final class AppSettingsTokens {
         color: context.colorScheme.onSurface,
       );
 
-  static TextStyle footerBrandFor(BuildContext context) =>
+  static TextStyle aboutBrandFor(BuildContext context) =>
       (context.textTheme.titleLarge ?? const TextStyle()).copyWith(
         fontSize: 22,
         fontWeight: .w800,
@@ -55,26 +97,12 @@ abstract final class AppSettingsTokens {
         color: context.colorScheme.onSurfaceVariant,
       );
 
-  static Color footerDividerFor(BuildContext context) =>
-      context.colorScheme.outlineVariant.withValues(alpha: .6);
-
-  static BoxDecoration versionDecorationFor(BuildContext context) =>
-      BoxDecoration(
-        color: context.isDark ? AppColors.inputDark : AppColors.inputLight,
-        borderRadius: .circular(AppSpacing.sm),
-        border: Border.all(color: footerDividerFor(context)),
-      );
-
   static BoxDecoration noteDecorationFor(BuildContext context) => BoxDecoration(
     borderRadius: .circular(AppRadii.control),
     border: Border.all(color: context.colorScheme.outlineVariant),
   );
 
-  static ButtonStyle helpStyleFor(BuildContext context) => TextButton.styleFrom(
-    minimumSize: const Size(0, AppSizes.listLeadingSize),
-    padding: const .symmetric(horizontal: AppSpacing.xs),
-    foregroundColor: context.colorScheme.onSurfaceVariant,
-    shape: RoundedRectangleBorder(borderRadius: .circular(AppRadii.control)),
-    textStyle: noteFor(context).copyWith(decoration: .underline),
-  );
+  static TextStyle backupHintLinkFor(BuildContext context) =>
+      noteFor(context)
+          .copyWith(fontWeight: .w600, color: context.colorScheme.primary);
 }

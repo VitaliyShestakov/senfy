@@ -6,6 +6,7 @@ import '../../features/subscription/data/revenue_cat_configuration.dart';
 import '../../features/subscription/domain/subscription.dart';
 import 'admob_configuration.dart';
 import 'firebase_configuration.dart';
+import 'legal_configuration.dart';
 
 /// Compile-time settings are read once at the application boundary.
 class AppBuildConfiguration {
@@ -16,6 +17,7 @@ class AppBuildConfiguration {
     required this.revenueCat,
     required this.firebase,
     this.admob = const AdMobConfiguration(enabled: true),
+    this.legal = const LegalConfiguration(),
   });
 
   static const _testStoreCode = 'testStore';
@@ -55,22 +57,38 @@ class AppBuildConfiguration {
       environment: environment,
       logLevel: logLevel,
       consoleOutput: consoleOutput,
+      legal: const LegalConfiguration(
+        privacyPolicyUrl: String.fromEnvironment('PRIVACY_POLICY_URL'),
+        termsOfUseUrl: String.fromEnvironment('TERMS_OF_USE_URL'),
+      ),
       admob: AdMobConfiguration(
         enabled: _readFlag(
           const String.fromEnvironment('ADMOB_ENABLED'),
           true,
           'ADMOB_ENABLED',
         ),
+        deliveryMode: kDebugMode || environment == .dev ? .test : .production,
+        iosInterstitialId: const String.fromEnvironment(
+          'ADMOB_IOS_INTERSTITIAL_ID',
+        ),
+        androidInterstitialId: const String.fromEnvironment(
+          'ADMOB_ANDROID_INTERSTITIAL_ID',
+        ),
       ),
       firebase: FirebaseConfiguration(
+        appCheckEnabled: _readFlag(
+          const String.fromEnvironment('FIREBASE_APP_CHECK_ENABLED'),
+          false,
+          'FIREBASE_APP_CHECK_ENABLED',
+        ),
         analyticsEnabled: _readFlag(
           const String.fromEnvironment('FIREBASE_ANALYTICS_ENABLED'),
-          environment == .prod,
+          true,
           'FIREBASE_ANALYTICS_ENABLED',
         ),
         crashlyticsEnabled: _readFlag(
           const String.fromEnvironment('FIREBASE_CRASHLYTICS_ENABLED'),
-          environment == .prod,
+          true,
           'FIREBASE_CRASHLYTICS_ENABLED',
         ),
       ),
@@ -96,6 +114,7 @@ class AppBuildConfiguration {
   final RevenueCatConfiguration revenueCat;
   final FirebaseConfiguration firebase;
   final AdMobConfiguration admob;
+  final LegalConfiguration legal;
 
   static bool _readFlag(String value, bool fallback, String key) =>
       switch (value) {

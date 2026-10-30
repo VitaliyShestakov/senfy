@@ -59,7 +59,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get backupStorageHelpTitle => 'Di manakah sandaran disimpan?';
 
   @override
-  String get backupStorageIphoneTitle => 'Pada iPhone';
+  String get backupStorageIosTitle => 'Pada iOS';
 
   @override
   String get backupStorageIphoneLocation => 'Fail → Pada iPhone Saya → Cashify';
@@ -900,10 +900,6 @@ class AppLocalizationsMs extends AppLocalizations {
       'Pulihkan akses daripada pembelian sebelumnya';
 
   @override
-  String get subscriptionManageDescription =>
-      'Urus langganan anda di Pusat Pelanggan';
-
-  @override
   String subscriptionRenewsOn(String date) {
     return 'Diperbaharui pada $date';
   }
@@ -1185,4 +1181,116 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get transactionActions => 'Tindakan transaksi';
+
+  @override
+  String get adsPrivacySubtitle => 'Privasi';
+
+  @override
+  String get adsPrivacyTitle => 'Keutamaan iklan';
+
+  @override
+  String get adsPrivacyUnavailable =>
+      'Tidak dapat membuka keutamaan iklan. Cuba lagi kemudian';
+
+  @override
+  String get privacyPolicy => 'Dasar Privasi';
+
+  @override
+  String get termsOfUse => 'Terma Penggunaan';
+
+  @override
+  String get legalSectionTitle => 'Maklumat undang-undang';
+
+  @override
+  String get legalDocumentPendingTitle => 'Dokumen sedang disediakan';
+
+  @override
+  String get legalDocumentPendingBody =>
+      'Dokumen awam akan tersedia di sini sebelum pelancaran. Ini ialah skrin sementara untuk menguji antara muka';
+
+  @override
+  String get subscriptionBillingDisclosure =>
+      'Langganan diperbaharui secara automatik sehingga dibatalkan dalam tetapan gedung. Memadam aplikasi tidak membatalkan langganan';
+
+  @override
+  String get adsSectionTitle => 'Iklan';
+
+  @override
+  String get adsPrivacyNotRequired =>
+      'Google tidak memerlukan borang pilihan privasi untuk peranti ini buat masa ini';
+
+  @override
+  String get externalLinkUnavailable =>
+      'Tidak dapat membuka pautan. Cuba lagi kemudian';
+
+  @override
+  String get currentSubscriptionPlan => 'Pelan semasa';
+
+  @override
+  String get upgradeToPremium => 'Naik taraf ke Premium';
+
+  @override
+  String get contactSupport => 'Hubungi sokongan';
+
+  @override
+  String get cancelSubscription => 'Batalkan langganan';
+
+  @override
+  String get aboutApp => 'Tentang aplikasi';
+
+  @override
+  String get additionalSettings => 'Tetapan tambahan';
+
+  @override
+  String get supportMessageIntro =>
+      'Beritahu kami apa yang berlaku atau apa yang boleh kami perbaik';
+
+  @override
+  String get supportMessageHint => 'Mesej anda';
+
+  @override
+  String get supportReplyHint =>
+      'Kami akan menggunakan e-mel ini untuk membalas mesej anda';
+
+  @override
+  String get supportMessageSend => 'Hantar mesej';
+
+  @override
+  String get supportMessageSending => 'Menghantar…';
+
+  @override
+  String get supportMessageAccepted => 'Mesej dihantar';
+
+  @override
+  String get supportMessageInvalid => 'Masukkan mesej sehingga 2000 aksara';
+
+  @override
+  String get supportMessageNetwork =>
+      'Penghantaran tidak dapat disahkan. Teks anda masih ada — cuba lagi';
+
+  @override
+  String get supportMessageRateLimited =>
+      'Terlalu banyak permintaan. Cuba lagi sebentar nanti';
+
+  @override
+  String get supportMessageUnavailable =>
+      'Sokongan tidak tersedia buat masa ini. Teks anda masih ada — cuba lagi nanti';
+
+  @override
+  String get supportEmailLabel => 'E-mel untuk balasan';
+
+  @override
+  String get supportEmailHint => 'you@example.com';
+
+  @override
+  String get supportEmailInvalid => 'Masukkan alamat e-mel yang sah';
+
+  @override
+  String get supportCooldownHint =>
+      'Anda boleh menghantar satu mesej setiap 10 minit';
+
+  @override
+  String supportCooldownUntil(String time) {
+    return 'Anda boleh menghantar mesej seterusnya pada $time';
+  }
 }

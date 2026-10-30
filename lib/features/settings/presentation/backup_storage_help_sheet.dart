@@ -32,8 +32,8 @@ class BackupStorageHelpSheet extends StatelessWidget {
               crossAxisAlignment: .stretch,
               children: [
                 _StorageLocation(
-                  title: context.l10n.backupStorageIphoneTitle,
-                  icon: Icons.phone_iphone_rounded,
+                  title: context.l10n.backupStorageIosTitle,
+                  icon: Icons.apple,
                   message: context.l10n.backupStorageIphoneLocation,
                 ),
                 const SizedBox(height: AppSpacing.md),

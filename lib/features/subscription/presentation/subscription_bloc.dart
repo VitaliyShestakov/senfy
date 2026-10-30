@@ -32,7 +32,6 @@ final class SubscriptionBloc
     on<SubscriptionUiStarted>(_onUiStarted);
     on<SubscriptionUiFinished>(_onUiFinished);
     on<SubscriptionUiFailed>(_onUiFailed);
-    on<SubscriptionCustomerCenterRequested>(_onCustomerCenterRequested);
     on<SubscriptionEffectHandled>(_onEffectHandled);
 
     _subscription = repository.watchDetails().listen(_detailsChanged);
@@ -175,26 +174,6 @@ final class SubscriptionBloc
     Emitter<SubscriptionState> emit,
   ) {
     _emitFailure(event.failure, emit);
-  }
-
-  Future<void> _onCustomerCenterRequested(
-    SubscriptionCustomerCenterRequested event,
-    Emitter<SubscriptionState> emit,
-  ) async {
-    if (state.busy) {
-      return;
-    }
-    emit(state.copyWith(busy: true, clearError: true));
-    try {
-      await ui.configureLanguage(event.language);
-      await ui.presentCustomerCenter();
-      await repository.refresh();
-      if (!emit.isDone) {
-        emit(state.copyWith(busy: false, details: repository.details));
-      }
-    } catch (error) {
-      _emitFailure(error, emit);
-    }
   }
 
   void _finish(

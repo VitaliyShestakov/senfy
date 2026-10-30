@@ -1,6 +1,7 @@
 import 'package:cashify/app/presentation_effect.dart';
 import 'package:cashify/features/ledger/domain/ledger.dart';
 import 'package:cashify/features/ledger/domain/ledger_repository.dart';
+import 'package:cashify/features/settings/presentation/legal_document_links.dart';
 import 'package:cashify/shared/localization.dart';
 import 'package:cashify/shared/presentation/preference_dropdown_fields.dart';
 import 'package:cashify/shared/theme/app_tokens.dart';
@@ -166,6 +167,8 @@ class _WelcomeScreenState extends State<_WelcomeContent> {
                           child: Text(context.l10n.letSGetStarted),
                         ),
                       ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Center(child: AppLegalDocumentLinks(enabled: !busy)),
                     ],
                   ),
                 ),

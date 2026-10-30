@@ -7,4 +7,7 @@ enum UiNotice {
   conversionSaved,
   conversionCancelled,
   budgetsCopied,
+  advertisingPrivacyUnavailable,
+  advertisingPrivacyNotRequired,
+  externalLinkUnavailable,
 }

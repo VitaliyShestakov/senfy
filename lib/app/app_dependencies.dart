@@ -1,6 +1,9 @@
 import '../core/diagnostics/app_logger.dart';
 import '../core/platform/feature_discovery_preferences.dart';
 import '../core/platform/launch_preferences.dart';
+import '../features/advertising/data/google_interstitial_advertising.dart';
+import '../features/advertising/data/shared_preferences_advertising_frequency.dart';
+import '../features/advertising/domain/interstitial_advertising.dart';
 import '../features/ledger/data/backup_files.dart';
 import '../features/ledger/data/database.dart';
 import '../features/ledger/data/drift_ledger_repository.dart';
@@ -8,10 +11,15 @@ import '../features/ledger/data/file_backup_repository.dart';
 import '../features/ledger/domain/backup_repository.dart';
 import '../features/ledger/domain/ledger_repository.dart';
 import '../features/ledger/domain/use_cases.dart';
+import '../features/settings/data/device_settings_information.dart';
+import '../features/settings/domain/settings_information.dart';
 import '../features/subscription/data/revenue_cat_subscription_repository.dart';
 import '../features/subscription/domain/subscription.dart';
 import '../features/subscription/presentation/revenue_cat_subscription_ui.dart';
 import '../features/subscription/presentation/subscription_ui.dart';
+import '../features/support/data/firebase_support_repository.dart';
+import '../features/support/domain/support_repository.dart';
+import 'advertising/google_mobile_ads_bootstrap.dart';
 import 'config/app_build_configuration.dart';
 import 'data/device_launch_preferences.dart';
 
@@ -26,16 +34,24 @@ class AppDependencies {
     this.discoveryPreferences = const DisabledFeatureDiscoveryPreferences(),
     this.database,
     this.subscriptionUi = const UnavailableSubscriptionUi(),
+    this.advertising = const DisabledInterstitialAdvertising(),
+    this.settingsInformation = const UnavailableSettingsInformation(),
+    this.support = const UnavailableSupportRepository(),
   });
 
   factory AppDependencies.fromConfiguration(
     AppBuildConfiguration configuration, {
     AppLogger logger = const NoopAppLogger(),
+    Future<void> Function()? initializeFirebase,
   }) {
     final database = CashifyDatabase();
     final preferences = DeviceLaunchPreferences();
     final subscriptions = RevenueCatSubscriptionRepository(
       configuration.revenueCat,
+    );
+    final adsBootstrap = GoogleMobileAdsBootstrap(
+      configuration: configuration.admob,
+      logger: logger,
     );
     return AppDependencies(
       database: database,
@@ -49,6 +65,24 @@ class AppDependencies {
       launchPreferences: preferences,
       discoveryPreferences: preferences,
       logger: logger,
+      settingsInformation: DeviceSettingsInformation(
+        legal: configuration.legal,
+        logger: logger,
+      ),
+      support: FirebaseSupportRepository(
+        initializeFirebase: initializeFirebase ?? () async {},
+        logger: logger,
+      ),
+      advertising: GoogleInterstitialAdvertising(
+        enabled: configuration.admob.enabled,
+        deliveryMode: configuration.admob.deliveryMode,
+        iosUnitId: configuration.admob.iosInterstitialId,
+        androidUnitId: configuration.admob.androidInterstitialId,
+        frequency: SharedPreferencesAdvertisingFrequency(),
+        subscriptions: subscriptions,
+        initializeSdk: adsBootstrap.initialize,
+        logger: logger,
+      ),
     );
   }
 
@@ -60,6 +94,9 @@ class AppDependencies {
   final LaunchPreferences launchPreferences;
   final FeatureDiscoveryPreferences discoveryPreferences;
   final AppLogger logger;
+  final InterstitialAdvertising advertising;
+  final SettingsInformation settingsInformation;
+  final SupportRepository support;
 
   PremiumAccessPolicy get access =>
       PremiumAccessPolicy(() => subscriptions.status);
@@ -69,6 +106,7 @@ class AppDependencies {
   RestoreBackup get restoreBackup => RestoreBackup(ledger, backups);
 
   Future<void> close() async {
+    await advertising.close();
     await subscriptions.close();
     await database?.close();
   }

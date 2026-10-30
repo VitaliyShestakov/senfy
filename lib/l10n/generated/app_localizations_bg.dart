@@ -59,7 +59,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get backupStorageHelpTitle => 'Къде се съхранява копието?';
 
   @override
-  String get backupStorageIphoneTitle => 'На iPhone';
+  String get backupStorageIosTitle => 'На iOS';
 
   @override
   String get backupStorageIphoneLocation => 'Файлове → На моя iPhone → Cashify';
@@ -903,10 +903,6 @@ class AppLocalizationsBg extends AppLocalizations {
       'Възстановяване на достъпа от предишни покупки';
 
   @override
-  String get subscriptionManageDescription =>
-      'Управлявайте абонамента си в Центъра за клиенти';
-
-  @override
   String subscriptionRenewsOn(String date) {
     return 'Подновява на $date';
   }
@@ -1200,4 +1196,115 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get transactionActions => 'Действия с операцията';
+
+  @override
+  String get adsPrivacySubtitle => 'Поверителност';
+
+  @override
+  String get adsPrivacyTitle => 'Настройки за реклами';
+
+  @override
+  String get adsPrivacyUnavailable =>
+      'Настройките за реклами не могат да се отворят. Опитайте отново по-късно';
+
+  @override
+  String get privacyPolicy => 'Политика за поверителност';
+
+  @override
+  String get termsOfUse => 'Условия за ползване';
+
+  @override
+  String get legalSectionTitle => 'Правна информация';
+
+  @override
+  String get legalDocumentPendingTitle => 'Документът се подготвя';
+
+  @override
+  String get legalDocumentPendingBody =>
+      'Публичният документ ще бъде достъпен тук преди пускането. Това е временен екран за тестване на интерфейса';
+
+  @override
+  String get subscriptionBillingDisclosure =>
+      'Абонаментът се подновява автоматично, докато не го прекратите в настройките на магазина. Изтриването на приложението не прекратява абонамента';
+
+  @override
+  String get adsSectionTitle => 'Реклами';
+
+  @override
+  String get adsPrivacyNotRequired =>
+      'В момента Google не изисква формуляр за настройки за поверителност за това устройство';
+
+  @override
+  String get externalLinkUnavailable =>
+      'Връзката не може да се отвори. Опитайте отново по-късно';
+
+  @override
+  String get currentSubscriptionPlan => 'Текущ план';
+
+  @override
+  String get upgradeToPremium => 'Преминаване към Premium';
+
+  @override
+  String get contactSupport => 'Свържете се с поддръжката';
+
+  @override
+  String get cancelSubscription => 'Прекратяване на абонамента';
+
+  @override
+  String get aboutApp => 'За приложението';
+
+  @override
+  String get additionalSettings => 'Допълнително';
+
+  @override
+  String get supportMessageIntro =>
+      'Разкажете ни какво се е случило или какво можем да подобрим';
+
+  @override
+  String get supportMessageHint => 'Вашето съобщение';
+
+  @override
+  String get supportReplyHint => 'Ще използваме този имейл, за да ви отговорим';
+
+  @override
+  String get supportMessageSend => 'Изпращане';
+
+  @override
+  String get supportMessageSending => 'Изпращане…';
+
+  @override
+  String get supportMessageAccepted => 'Съобщението е изпратено';
+
+  @override
+  String get supportMessageInvalid => 'Въведете съобщение до 2000 знака';
+
+  @override
+  String get supportMessageNetwork =>
+      'Изпращането не е потвърдено. Текстът е запазен — опитайте отново';
+
+  @override
+  String get supportMessageRateLimited =>
+      'Твърде много заявки. Опитайте малко по-късно';
+
+  @override
+  String get supportMessageUnavailable =>
+      'Поддръжката временно е недостъпна. Текстът е запазен — опитайте по-късно';
+
+  @override
+  String get supportEmailLabel => 'Имейл за отговор';
+
+  @override
+  String get supportEmailHint => 'you@example.com';
+
+  @override
+  String get supportEmailInvalid => 'Въведете валиден имейл адрес';
+
+  @override
+  String get supportCooldownHint =>
+      'Можете да изпращате съобщение веднъж на 10 минути';
+
+  @override
+  String supportCooldownUntil(String time) {
+    return 'Следващо съобщение можете да изпратите в $time';
+  }
 }

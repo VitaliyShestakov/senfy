@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownRequestId(requestId) {
+      return signedIn() &&
+        requestId.matches('^' + request.auth.uid + '_[a-f0-9]{32}$');
+    }
+
+    function limitPath() {
+      return /databases/$(database)/documents/supportSendLimits/$(request.auth.uid);
+    }
+
+    function requestPath(requestId) {
+      return /databases/$(database)/documents/supportRequests/$(requestId);
+    }
+
+    match /supportRequests/{requestId} {
+      // Used only for transaction retries, including a missing own document.
+      // Listing requests or reading another installation's request is forbidden.
+      allow get: if ownRequestId(requestId);
+      allow list, update, delete: if false;
+      allow create: if ownRequestId(requestId) &&
+        request.resource.data.keys().hasAll([
+          'senderId', 'email', 'message', 'status', 'createdAt'
+        ]) &&
+        request.resource.data.keys().hasOnly([
+          'senderId', 'email', 'message', 'status', 'createdAt'
+        ]) &&
+        request.resource.data.senderId == request.auth.uid &&
+        request.resource.data.email is string &&
+        request.resource.data.email.size() <= 254 &&
+        request.resource.data.email.matches('^[^@\\s<>]+@[^@\\s<>]+\\.[^@\\s<>]+$') &&
+        request.resource.data.message is string &&
+        request.resource.data.message.size() > 0 &&
+        request.resource.data.message.size() <= 2000 &&
+        request.resource.data.message.matches('[\\s\\S]*[^\\s][\\s\\S]*') &&
+        request.resource.data.status == 'new' &&
+        request.resource.data.createdAt == request.time &&
+        getAfter(limitPath()).data.lastSentAt == request.time &&
+        getAfter(limitPath()).data.requestId == requestId;
+    }
+
+    match /supportSendLimits/{senderId} {
+      allow get: if signedIn() && senderId == request.auth.uid;
+      allow list, delete: if false;
+      allow create, update: if signedIn() && senderId == request.auth.uid &&
+        request.resource.data.keys().hasAll(['lastSentAt', 'requestId']) &&
+        request.resource.data.keys().hasOnly(['lastSentAt', 'requestId']) &&
+        request.resource.data.requestId is string &&
+        ownRequestId(request.resource.data.requestId) &&
+        request.resource.data.lastSentAt == request.time &&
+        (!exists(limitPath()) ||
+          request.time >= resource.data.lastSentAt + duration.value(10, 'm')) &&
+        getAfter(requestPath(request.resource.data.requestId)).data.senderId == senderId &&
+        getAfter(requestPath(request.resource.data.requestId)).data.createdAt == request.time;
+    }
+
+    // Financial data remains in local SQLite. All other client access is denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

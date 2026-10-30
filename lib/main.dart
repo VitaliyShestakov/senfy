@@ -5,17 +5,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
-import 'app/advertising/google_mobile_ads_bootstrap.dart';
 import 'app/app_dependencies.dart';
 import 'app/cashify_app.dart';
 import 'app/config/app_build_configuration.dart';
 import 'app/diagnostics/app_bloc_observer.dart';
 import 'app/diagnostics/app_error_handlers.dart';
 import 'app/diagnostics/developer_app_logger.dart';
+import 'app/security/firebase_app_check_bootstrap.dart';
 import 'app/telemetry/firebase_telemetry.dart';
 import 'core/app_language.dart';
 import 'core/diagnostics/app_logger.dart';
 import 'core/telemetry/app_crash_reporter.dart';
+import 'features/advertising/domain/interstitial_advertising.dart';
 import 'shared/theme/font_licenses.dart';
 
 void main() {
@@ -32,19 +33,26 @@ void main() {
         minimumLevel: configuration.logLevel,
         consoleOutput: configuration.consoleOutput,
       );
+      final appCheck = FirebaseAppCheckBootstrap(
+        enabled: configuration.firebase.appCheckEnabled,
+        logger: logger,
+      );
       final telemetry = FirebaseTelemetry(
         configuration: configuration.firebase,
         environment: configuration.environment,
         logger: logger,
-      );
-      final advertising = GoogleMobileAdsBootstrap(
-        configuration: configuration.admob,
-        logger: logger,
+        prepareAppCheck: appCheck.prepare,
+        initializeAppCheck: appCheck.initialize,
       );
       crashReporter = telemetry;
       AppErrorHandlers(logger, crashReporter: crashReporter).install();
       Bloc.observer = AppBlocObserver(logger, analytics: telemetry);
       final binding = WidgetsFlutterBinding.ensureInitialized();
+      final dependencies = AppDependencies.fromConfiguration(
+        configuration,
+        logger: logger,
+        initializeFirebase: telemetry.initialize,
+      );
       unawaited(telemetry.initialize());
       logger.log(
         .info,
@@ -57,16 +65,19 @@ void main() {
       );
       runApp(
         CashifyApp(
-          dependencies: AppDependencies.fromConfiguration(
-            configuration,
-            logger: logger,
-          ),
+          dependencies: dependencies,
           initialLanguage: language,
           onReady: () {
             logger.log(.info, 'Application startup completed');
             telemetry.appReady();
             FlutterNativeSplash.remove();
-            unawaited(_initializeAdvertising(telemetry, advertising, logger));
+            unawaited(
+              _initializeAdvertising(
+                telemetry,
+                dependencies.advertising,
+                logger,
+              ),
+            );
           },
         ),
       );
@@ -86,7 +97,7 @@ void main() {
 
 Future<void> _initializeAdvertising(
   FirebaseTelemetry telemetry,
-  GoogleMobileAdsBootstrap advertising,
+  InterstitialAdvertising advertising,
   AppLogger logger,
 ) async {
   try {
@@ -100,5 +111,5 @@ Future<void> _initializeAdvertising(
       stackTrace: stackTrace,
     );
   }
-  await advertising.initialize();
+  await advertising.start();
 }

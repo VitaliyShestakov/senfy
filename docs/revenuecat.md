@@ -60,9 +60,8 @@ flutter pub add 'purchases_flutter:^11.0.0' 'purchases_ui_flutter:^11.0.0'
 8. Скройте внутреннюю кнопку закрытия в редакторе paywall: оболочка Cashify всегда
    показывает «Продолжить бесплатно» и крестик. В V2 `displayCloseButton: false`
    не управляет кнопкой закрытия, настроенной в Dashboard.
-9. Настройте **Customer Center**, включая контакт поддержки. По документации
-   эта возможность доступна на планах Pro/Enterprise. Кнопка в Cashify уже
-   включена; ошибки или недоступность сервиса не меняют Premium.
+9. Customer Center в Cashify отключён. Поддержка открывает форму сообщения с сохранением в Firestore,
+   восстановление работает через SDK, сведения о доступе показываются на локальной странице подписки.
 10. В настройках Sandbox Testing Access разрешите тестовым пользователям получать
     entitlement. Для просмотра покупок в Dashboard включите Sandbox data.
 
@@ -116,7 +115,7 @@ Prod блокирует Test Store даже в debug. Debug-логи SDK Revenue
 соответствующего магазина: эти приложения собираются в release. Test Store ключ
 в profile/release отвергается **до** настройки SDK, поскольку нативный SDK иначе
 намеренно завершает приложение. Без подходящего магазинного ключа приложение
-открывается, но покупки и Customer Center показывают ошибку конфигурации.
+открывается, но покупки показывают ошибку конфигурации.
 
 Инициализация SDK фоновая и однократная для экземпляра репозитория. Она не входит
 в подготовку финансовой базы и не удерживает splash. App User ID создаёт и хранит
@@ -130,7 +129,7 @@ SDK RevenueCat; в Cashify сейчас нет авторизации. Не вы
 - `lib/features/subscription/data/revenue_cat_subscription_repository.dart` —
   конфигурация, customer info listener, offering, purchase и restore
 - `lib/features/subscription/presentation/revenue_cat_subscription_ui.dart` —
-  нативный paywall и Customer Center
+  нативный paywall
 - `lib/features/subscription/presentation/subscription_bloc.dart` —
   события, состояние и обработка пользовательских действий
 
@@ -241,7 +240,7 @@ Future<void> openPremium(BuildContext context) => showPremium(context);
 ```
 
 `PaywallScreen` загружает offering и встраивает `PaywallView`. Перед показом
-paywall и Customer Center язык SDK устанавливается через
+paywall язык SDK устанавливается через
 `Purchases.overridePreferredUILocale()` из выбранного языка Cashify. Его purchase/restore
 callbacks передают customer info адаптеру, а результат и ошибку — событиям Bloc.
 Оболочка закрывает предложение после подтверждения активного entitlement.
@@ -254,27 +253,22 @@ info остаётся активен на уровне приложения.
 приложение открывает данные без ожидания и не показывает paywall позднее в текущем
 запуске. Параметр однократного показа остаётся локальной настройкой устройства.
 
-### Customer Center
+### Подписка и поддержка в настройках
 
-```dart
-import 'package:cashify/features/subscription/presentation/subscription_bloc.dart';
-import 'package:cashify/shared/localization.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+В главных настройках отдельный пункт «Подписка» открывает полноценную страницу
+с тарифом, восстановлением покупок и переходом Free → Premium. Строка текущего
+тарифа информационная. Баннер в главных настройках показывается только для
+подтверждённого Free/expired и исчезает после получения активного entitlement.
+При активном доступе отображается период, если SKU распознан по package offering
+или известным Test Store ID `yearly` / `monthly` / `weekly`; неизвестный период
+не подменяется вымышленным. Customer Center удалён из интерфейса, событий Bloc
+и контракта UI. Все точки входа в сведения об активном Premium ведут на общую страницу подписки
+с минимальной ссылкой отмены реальной подписки; старый bottom sheet удалён.
 
-void openSubscriptionManagement(BuildContext context) {
-  context.read<SubscriptionBloc>().add(
-    SubscriptionCustomerCenterRequested(context.appLanguage),
-  );
-}
-```
-
-Обёртка вызывает `RevenueCatUI.presentCustomerCenter()`, принимает customer info
-после восстановления и промопокупок. После закрытия Bloc обновляет customer info.
-Это не локальная кнопка отмены подписки: доступ определяется entitlement даже
-после отмены продления. Возможности управления, возвратов и поддержки зависят
-от магазина и настройки RevenueCat. Test Store не создаёт подписку в Apple или
-Google: полноценное управление магазинной подпиской проверяется в их sandbox.
+Отдельная кнопка поддержки открывает форму с email для ответа и текстом.
+Обращения сохраняются напрямую в Firestore раз в 10 минут, без почтовой отправки
+и функций. Инструкция: [поддержка](support.md).
+Подробности: [настройки перед релизом](release-subscriptions-privacy.md).
 
 ## 5. Ручная проверка
 
@@ -300,7 +294,7 @@ Google: полноценное управление магазинной под�
    без задержки открытия базы и без позднего появления предложения.
 9. Закрыть paywall во время покупки и вернуться: нет зависшего состояния занятости,
    подтверждённая магазином покупка обновляет Premium через listener.
-10. Customer Center: открытие, закрытие, restore, доступные действия управления;
+10. Карточка подписки: тариф, восстановление, улучшение и сведения об активном доступе;
     отдельно проверить отсутствие конфигурации/доступного тарифа RevenueCat.
 11. Проверить выбранные языки Cashify, крупный текст, светлую/тёмную темы, сохранение черновика формы
     при открытии Premium и экспорт резервной копии на Android.

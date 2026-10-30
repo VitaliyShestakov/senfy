@@ -16,8 +16,6 @@ abstract interface class SubscriptionUi {
     required ValueChanged<DomainFailure> onFailure,
     required VoidCallback onDismiss,
   });
-
-  Future<void> presentCustomerCenter();
 }
 
 class UnavailableSubscriptionUi implements SubscriptionUi {
@@ -37,9 +35,4 @@ class UnavailableSubscriptionUi implements SubscriptionUi {
     builder: (context) =>
         Center(child: Text(context.l10n.subscriptionUnsupported)),
   );
-
-  @override
-  Future<void> presentCustomerCenter() async {
-    throw const DomainFailure(.subscriptionUnsupported);
-  }
 }

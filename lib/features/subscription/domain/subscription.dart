@@ -23,12 +23,14 @@ class SubscriptionDetails {
     required this.environment,
     this.expiresAt,
     this.willRenew = false,
+    this.plan,
   });
 
   final PremiumStatus status;
   final BillingEnvironment environment;
   final DateTime? expiresAt;
   final bool willRenew;
+  final SubscriptionPlan? plan;
 }
 
 class SubscriptionOption {

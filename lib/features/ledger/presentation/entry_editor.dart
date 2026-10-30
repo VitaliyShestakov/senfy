@@ -1,6 +1,7 @@
 import 'package:cashify/app/app_bloc.dart';
 import 'package:cashify/app/presentation_effect.dart';
 import 'package:cashify/core/amount_input.dart';
+import 'package:cashify/features/advertising/domain/interstitial_advertising.dart';
 import 'package:cashify/features/ledger/domain/ledger.dart';
 import 'package:cashify/features/ledger/domain/ledger_repository.dart';
 import 'package:cashify/features/subscription/presentation/paywall_screen.dart';
@@ -36,6 +37,8 @@ Future<void> openEditor(
   Transaction? entry,
 }) async {
   final home = context.read<HomeBloc>();
+  final advertising = context.read<InterstitialAdvertising>();
+  final tab = home.state.tab;
   ModalRoute<_EntryEditorResult>? sheetRoute;
   final result = await showModalBottomSheet<_EntryEditorResult>(
     context: context,
@@ -64,6 +67,19 @@ Future<void> openEditor(
     },
   );
   await sheetRoute?.completed;
+  if (result == .expenseCreated || result == .incomeCreated) {
+    final opportunity = Stopwatch()..start();
+    await advertising.afterOperationCreated(
+      canPresent: () =>
+          context.mounted &&
+          !home.isClosed &&
+          home.state.tab == tab &&
+          home.state.discovery == .completed &&
+          opportunity.elapsed < const Duration(seconds: 2) &&
+          WidgetsBinding.instance.lifecycleState == .resumed &&
+          ModalRoute.of(context)?.isCurrent == true,
+    );
+  }
   if (!context.mounted) {
     return;
   }

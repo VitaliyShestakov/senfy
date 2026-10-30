@@ -6,15 +6,16 @@ import '../../../core/app_language.dart';
 import '../../../shared/localization.dart';
 import '../../../shared/theme/app_tokens.dart';
 import '../../../shared/ui_kit/app_widgets.dart';
+import '../../settings/presentation/legal_document_links.dart';
 import '../domain/subscription.dart';
 import 'subscription_bloc.dart';
+import 'subscription_screen.dart';
 
 Future<void> showPremium(BuildContext context, {PremiumFeature? feature}) {
   if (context.read<SubscriptionBloc>().state.isPremium) {
-    context.read<SubscriptionBloc>().add(
-      SubscriptionCustomerCenterRequested(context.appLanguage),
+    return Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(builder: (_) => const SubscriptionScreen()),
     );
-    return Future<void>.value();
   }
   return Navigator.of(context).push<void>(
     MaterialPageRoute(
@@ -82,7 +83,15 @@ class _PaywallScreenState extends State<PaywallScreen> {
     if (widget.startup) {
       context.read<AppBloc>().add(const AppPaywallDismissed());
     } else {
-      Navigator.pop(context);
+      final navigator = Navigator.of(context);
+      final route = ModalRoute.of(context);
+      if (route?.isCurrent == true) {
+        navigator.pop();
+      } else if (route != null && route.isActive) {
+        // A legal document may be above the paywall when customer info updates.
+        // Remove this paywall without closing the document the user is reading.
+        navigator.removeRoute(route);
+      }
     }
   }
 
@@ -142,6 +151,19 @@ class _PaywallScreenState extends State<PaywallScreen> {
                     child: _PremiumBenefits(),
                   ),
                   Expanded(child: _content(context, state)),
+                  Padding(
+                    padding: const .symmetric(horizontal: AppSpacing.lg),
+                    child: Text(
+                      context.l10n.subscriptionBillingDisclosure,
+                      textAlign: .center,
+                      style: context.textTheme.bodySmall,
+                    ),
+                  ),
+                  AppLegalDocumentLinks(
+                    enabled: !state.busy,
+                    onRestore: () =>
+                        bloc.add(const SubscriptionRestoreRequested()),
+                  ),
                 ],
               ),
             ),

@@ -23,60 +23,86 @@ class SettingsBackupSection extends StatelessWidget {
   final VoidCallback? onRestore;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: .stretch,
-    children: [
-      AppPreferenceField(
-        label: context.l10n.backupCopyLabel,
-        value: context.l10n.saveBackup,
-        leading: const AppPreferenceIconBadge(icon: Icons.save_alt_outlined),
-        onTap: onSave,
-      ),
-      const SizedBox(height: AppSpacing.md),
-      AppPreferenceField(
-        label: context.l10n.backupRestoreLabel,
-        value: context.l10n.restoreBackup,
-        leading: const AppPreferenceIconBadge(
-          icon: Icons.restore_page_outlined,
+  Widget build(BuildContext context) => AppCard(
+    padding: .zero,
+    child: Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        AppPreferenceField(
+          presentation: .grouped,
+          label: context.l10n.backupCopyLabel,
+          value: context.l10n.saveBackup,
+          leading: const AppPreferenceIconBadge(icon: Icons.save_alt_outlined),
+          onTap: onSave,
         ),
-        onTap: onRestore,
-      ),
-      const SizedBox(height: AppSpacing.lg),
-      DecoratedBox(
-        decoration: AppSettingsTokens.noteDecorationFor(context),
-        child: Padding(
-          padding: const .all(AppSpacing.md),
-          child: Row(
-            crossAxisAlignment: .start,
-            children: [
-              ExcludeSemantics(
-                child: Icon(
-                  Icons.verified_user_outlined,
-                  size: AppSettingsTokens.noteIconSize,
-                  color: context.colorScheme.onSurfaceVariant,
-                ),
+        const _DataDivider(),
+        AppPreferenceField(
+          presentation: .grouped,
+          label: context.l10n.backupRestoreLabel,
+          value: context.l10n.restoreBackup,
+          leading: const AppPreferenceIconBadge(
+            icon: Icons.restore_page_outlined,
+          ),
+          onTap: onRestore,
+        ),
+        const _DataDivider(),
+        Semantics(
+          button: true,
+          child: InkWell(
+            onTap: () => _showStorageHelp(context),
+            child: Padding(
+              padding: const .all(AppSpacing.lg),
+              child: Row(
+                crossAxisAlignment: .start,
+                children: [
+                  ExcludeSemantics(
+                    child: AppTintedIcon(
+                      icon: Icons.verified_user_outlined,
+                      color: context.colorScheme.primary,
+                      size: AppSettingsTokens.backupHintLeadingSize,
+                      iconSize: AppSettingsTokens.noteIconSize,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: .start,
+                      children: [
+                        Text(
+                          context.l10n.backupStorageWarning,
+                          style: AppSettingsTokens.noteFor(context),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                context.l10n.backupStorageHelpTitle,
+                                style: AppSettingsTokens.backupHintLinkFor(
+                                  context,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.sm),
+                            ExcludeSemantics(
+                              child: Icon(
+                                Icons.chevron_right_rounded,
+                                size: AppSettingsTokens.noteIconSize,
+                                color: context.colorScheme.primary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Text(
-                  context.l10n.backupStorageWarning,
-                  style: AppSettingsTokens.noteFor(context),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
-      ),
-      const SizedBox(height: AppSpacing.xs),
-      Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: AppTextButton(
-          onPressed: () => _showStorageHelp(context),
-          style: AppSettingsTokens.helpStyleFor(context),
-          child: Text(context.l10n.backupStorageHelpTitle),
-        ),
-      ),
-    ],
+      ],
+    ),
   );
 
   Future<void> _showStorageHelp(BuildContext context) async {
@@ -103,4 +129,16 @@ class SettingsBackupSection extends StatelessWidget {
       ),
     );
   }
+}
+
+class _DataDivider extends StatelessWidget {
+  const _DataDivider();
+
+  @override
+  Widget build(BuildContext context) => Divider(
+    height: 1,
+    indent: AppSettingsTokens.preferenceDividerIndent,
+    endIndent: AppSpacing.lg,
+    color: context.colorScheme.outlineVariant.withValues(alpha: .65),
+  );
 }

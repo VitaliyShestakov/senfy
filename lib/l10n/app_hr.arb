@@ -64,9 +64,9 @@
   "@backupStorageHelpTitle": {
     "description": "Link and sheet title for information about where local backups are saved."
   },
-  "backupStorageIphoneTitle": "Na iPhoneu",
-  "@backupStorageIphoneTitle": {
-    "description": "Heading for where financial backup files are saved on iPhone."
+  "backupStorageIosTitle": "Na iOS-u",
+  "@backupStorageIosTitle": {
+    "description": "Heading for where financial backup files are saved on iOS."
   },
   "backupStorageIphoneLocation": "Datoteke → Na mom iPhoneu → Cashify",
   "@backupStorageIphoneLocation": {
@@ -1118,10 +1118,6 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionManageDescription": "Upravljajte svojom pretplatom u korisničkom centru",
-  "@subscriptionManageDescription": {
-    "description": "Settings subtitle opening RevenueCat Customer Center."
-  },
   "subscriptionRenewsOn": "Obnavlja se na {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
@@ -1523,5 +1519,144 @@
   "transactionActions": "Radnje transakcije",
   "@transactionActions": {
     "description": "Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action."
+  },
+  "adsPrivacySubtitle": "Privatnost",
+  "@adsPrivacySubtitle": {
+    "description": "Settings row label for advertising privacy options required by UMP."
+  },
+  "adsPrivacyTitle": "Postavke oglasa",
+  "@adsPrivacyTitle": {
+    "description": "Action that opens the advertising privacy options form."
+  },
+  "adsPrivacyUnavailable": "Nije moguće otvoriti postavke oglasa. Pokušajte ponovno kasnije",
+  "@adsPrivacyUnavailable": {
+    "description": "Notice when the advertising privacy options form cannot be presented."
+  },
+  "privacyPolicy": "Pravila privatnosti",
+  "@privacyPolicy": {
+    "description": "Title of the privacy policy document and its link."
+  },
+  "termsOfUse": "Uvjeti korištenja",
+  "@termsOfUse": {
+    "description": "Title of the terms of use document and its link."
+  },
+  "legalSectionTitle": "Pravne informacije",
+  "@legalSectionTitle": {
+    "description": "Settings section heading for legal documents."
+  },
+  "legalDocumentPendingTitle": "Dokument je u pripremi",
+  "@legalDocumentPendingTitle": {
+    "description": "Title on the explicit placeholder screen used until a public legal document is configured."
+  },
+  "legalDocumentPendingBody": "Javni dokument bit će dostupan ovdje prije objave. Ovo je privremeni zaslon za testiranje sučelja",
+  "@legalDocumentPendingBody": {
+    "description": "Explains that the legal document is a testing placeholder and will be published before release."
+  },
+  "subscriptionBillingDisclosure": "Pretplata se automatski obnavlja dok je ne otkažete u postavkama trgovine. Brisanje aplikacije ne otkazuje pretplatu",
+  "@subscriptionBillingDisclosure": {
+    "description": "Paywall disclosure explaining automatic renewal, cancellation in the store and that uninstalling does not cancel a subscription."
+  },
+  "adsSectionTitle": "Oglasi",
+  "@adsSectionTitle": {
+    "description": "Settings section heading for advertising privacy and developer diagnostics."
+  },
+  "adsPrivacyNotRequired": "Google trenutačno ne zahtijeva obrazac s postavkama privatnosti za ovaj uređaj",
+  "@adsPrivacyNotRequired": {
+    "description": "Feedback when UMP reports that a privacy options form is not required for the current device."
+  },
+  "externalLinkUnavailable": "Nije moguće otvoriti poveznicu. Pokušajte ponovno kasnije",
+  "@externalLinkUnavailable": {
+    "description": "Feedback when the operating system cannot open an external legal or subscription management URL."
+  },
+  "currentSubscriptionPlan": "Trenutačni plan",
+  "@currentSubscriptionPlan": {
+    "description": "Title of the settings row showing the SDK-confirmed access tier and subscription period when known."
+  },
+  "upgradeToPremium": "Prijeđi na Premium",
+  "@upgradeToPremium": {
+    "description": "Action opening the Premium offer for a user without active Premium access."
+  },
+  "contactSupport": "Kontaktiraj podršku",
+  "@contactSupport": {
+    "description": "Action opening the in-app support message form without exposing the recipient address"
+  },
+  "cancelSubscription": "Otkaži pretplatu",
+  "@cancelSubscription": {
+    "description": "Inline action in active Premium details that opens store cancellation without Customer Center."
+  },
+  "aboutApp": "O aplikaciji",
+  "@aboutApp": {
+    "description": "Settings navigation item and page title for Cashify app information, its version and legal documents."
+  },
+  "additionalSettings": "Dodatno",
+  "@additionalSettings": {
+    "description": "Settings section heading above subscription, support, app information and required advertising privacy options."
+  },
+  "supportMessageIntro": "Opišite što se dogodilo ili što možemo poboljšati",
+  "@supportMessageIntro": {
+    "description": "Introduction to the in-app support message form"
+  },
+  "supportMessageHint": "Vaša poruka",
+  "@supportMessageHint": {
+    "description": "Placeholder for the multiline support message field"
+  },
+  "supportReplyHint": "Na ovu ćemo adresu odgovoriti na vašu poruku",
+  "@supportReplyHint": {
+    "description": "Explains why the required reply email is collected with a support request"
+  },
+  "supportMessageSend": "Pošalji poruku",
+  "@supportMessageSend": {
+    "description": "Button saving the email and support message directly to Firestore"
+  },
+  "supportMessageSending": "Slanje…",
+  "@supportMessageSending": {
+    "description": "Progress label while Firestore commits a support request"
+  },
+  "supportMessageAccepted": "Poruka je poslana",
+  "@supportMessageAccepted": {
+    "description": "Confirmation after Firestore acknowledges the committed support request"
+  },
+  "supportMessageInvalid": "Unesite poruku do 2000 znakova",
+  "@supportMessageInvalid": {
+    "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportMessageNetwork": "Slanje nije potvrđeno. Tekst je sačuvan — pokušajte ponovno",
+  "@supportMessageNetwork": {
+    "description": "Network or timeout failure; the current message remains in the editor"
+  },
+  "supportMessageRateLimited": "Previše zahtjeva. Pokušajte malo kasnije",
+  "@supportMessageRateLimited": {
+    "description": "Error when the ten-minute support request cooldown applies"
+  },
+  "supportMessageUnavailable": "Podrška trenutačno nije dostupna. Tekst je sačuvan — pokušajte kasnije",
+  "@supportMessageUnavailable": {
+    "description": "Error when Firebase initialization, anonymous authentication or Firestore access is unavailable"
+  },
+  "supportEmailLabel": "E-pošta za odgovor",
+  "@supportEmailLabel": {
+    "description": "Label for the required contact email on the support form"
+  },
+  "supportEmailHint": "you@example.com",
+  "@supportEmailHint": {
+    "description": "Example email address in the support email field"
+  },
+  "supportEmailInvalid": "Unesite valjanu adresu e-pošte",
+  "@supportEmailInvalid": {
+    "description": "Validation error for an invalid contact email address"
+  },
+  "supportCooldownHint": "Možete poslati jednu poruku svakih 10 minuta",
+  "@supportCooldownHint": {
+    "description": "Explains that one support request is allowed per ten minutes"
+  },
+  "supportCooldownUntil": "Sljedeću poruku možete poslati u {time}",
+  "@supportCooldownUntil": {
+    "description": "Shows when another support request can be sent after the ten-minute limit",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:30",
+        "description": "Localized local time at which the ten-minute cooldown ends"
+      }
+    }
   }
 }

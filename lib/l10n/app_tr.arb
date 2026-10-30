@@ -64,9 +64,9 @@
   "@backupStorageHelpTitle": {
     "description": "Link and sheet title for information about where local backups are saved."
   },
-  "backupStorageIphoneTitle": "iPhone’da",
-  "@backupStorageIphoneTitle": {
-    "description": "Heading for where financial backup files are saved on iPhone."
+  "backupStorageIosTitle": "iOS’ta",
+  "@backupStorageIosTitle": {
+    "description": "Heading for where financial backup files are saved on iOS."
   },
   "backupStorageIphoneLocation": "Dosyalar → iPhone’umda → Cashify",
   "@backupStorageIphoneLocation": {
@@ -1118,10 +1118,6 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionManageDescription": "Aboneliğinizi Müşteri Merkezi'nde yönetin",
-  "@subscriptionManageDescription": {
-    "description": "Settings subtitle opening RevenueCat Customer Center."
-  },
   "subscriptionRenewsOn": ", {date} Yeniliyor",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
@@ -1523,5 +1519,144 @@
   "transactionActions": "İşlem seçenekleri",
   "@transactionActions": {
     "description": "Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action."
+  },
+  "adsPrivacySubtitle": "Gizlilik",
+  "@adsPrivacySubtitle": {
+    "description": "Settings row label for advertising privacy options required by UMP."
+  },
+  "adsPrivacyTitle": "Reklam tercihleri",
+  "@adsPrivacyTitle": {
+    "description": "Action that opens the advertising privacy options form."
+  },
+  "adsPrivacyUnavailable": "Reklam tercihleri açılamadı. Lütfen daha sonra tekrar deneyin",
+  "@adsPrivacyUnavailable": {
+    "description": "Notice when the advertising privacy options form cannot be presented."
+  },
+  "privacyPolicy": "Gizlilik Politikası",
+  "@privacyPolicy": {
+    "description": "Title of the privacy policy document and its link."
+  },
+  "termsOfUse": "Kullanım Koşulları",
+  "@termsOfUse": {
+    "description": "Title of the terms of use document and its link."
+  },
+  "legalSectionTitle": "Yasal bilgiler",
+  "@legalSectionTitle": {
+    "description": "Settings section heading for legal documents."
+  },
+  "legalDocumentPendingTitle": "Belge hazırlanıyor",
+  "@legalDocumentPendingTitle": {
+    "description": "Title on the explicit placeholder screen used until a public legal document is configured."
+  },
+  "legalDocumentPendingBody": "Herkese açık belge yayınlanmadan önce burada yer alacak. Bu, arayüzü test etmek için geçici bir ekrandır",
+  "@legalDocumentPendingBody": {
+    "description": "Explains that the legal document is a testing placeholder and will be published before release."
+  },
+  "subscriptionBillingDisclosure": "Abonelik, mağaza ayarlarından iptal edilene kadar otomatik olarak yenilenir. Uygulamayı silmek aboneliği iptal etmez",
+  "@subscriptionBillingDisclosure": {
+    "description": "Paywall disclosure explaining automatic renewal, cancellation in the store and that uninstalling does not cancel a subscription."
+  },
+  "adsSectionTitle": "Reklamlar",
+  "@adsSectionTitle": {
+    "description": "Settings section heading for advertising privacy and developer diagnostics."
+  },
+  "adsPrivacyNotRequired": "Google şu anda bu cihaz için gizlilik seçenekleri formu gerektirmiyor",
+  "@adsPrivacyNotRequired": {
+    "description": "Feedback when UMP reports that a privacy options form is not required for the current device."
+  },
+  "externalLinkUnavailable": "Bağlantı açılamadı. Lütfen daha sonra tekrar deneyin",
+  "@externalLinkUnavailable": {
+    "description": "Feedback when the operating system cannot open an external legal or subscription management URL."
+  },
+  "currentSubscriptionPlan": "Mevcut plan",
+  "@currentSubscriptionPlan": {
+    "description": "Title of the settings row showing the SDK-confirmed access tier and subscription period when known."
+  },
+  "upgradeToPremium": "Premium’a yükselt",
+  "@upgradeToPremium": {
+    "description": "Action opening the Premium offer for a user without active Premium access."
+  },
+  "contactSupport": "Destekle iletişime geç",
+  "@contactSupport": {
+    "description": "Action opening the in-app support message form without exposing the recipient address"
+  },
+  "cancelSubscription": "Aboneliği iptal et",
+  "@cancelSubscription": {
+    "description": "Inline action in active Premium details that opens store cancellation without Customer Center."
+  },
+  "aboutApp": "Uygulama hakkında",
+  "@aboutApp": {
+    "description": "Settings navigation item and page title for Cashify app information, its version and legal documents."
+  },
+  "additionalSettings": "Diğer",
+  "@additionalSettings": {
+    "description": "Settings section heading above subscription, support, app information and required advertising privacy options."
+  },
+  "supportMessageIntro": "Ne olduğunu veya neleri iyileştirebileceğimizi anlatın",
+  "@supportMessageIntro": {
+    "description": "Introduction to the in-app support message form"
+  },
+  "supportMessageHint": "Mesajınız",
+  "@supportMessageHint": {
+    "description": "Placeholder for the multiline support message field"
+  },
+  "supportReplyHint": "Mesajınızı yanıtlamak için bu e-postayı kullanacağız",
+  "@supportReplyHint": {
+    "description": "Explains why the required reply email is collected with a support request"
+  },
+  "supportMessageSend": "Mesaj gönder",
+  "@supportMessageSend": {
+    "description": "Button saving the email and support message directly to Firestore"
+  },
+  "supportMessageSending": "Gönderiliyor…",
+  "@supportMessageSending": {
+    "description": "Progress label while Firestore commits a support request"
+  },
+  "supportMessageAccepted": "Mesaj gönderildi",
+  "@supportMessageAccepted": {
+    "description": "Confirmation after Firestore acknowledges the committed support request"
+  },
+  "supportMessageInvalid": "En fazla 2000 karakterlik bir mesaj yazın",
+  "@supportMessageInvalid": {
+    "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportMessageNetwork": "Gönderim doğrulanamadı. Metniniz korundu — tekrar deneyin",
+  "@supportMessageNetwork": {
+    "description": "Network or timeout failure; the current message remains in the editor"
+  },
+  "supportMessageRateLimited": "Çok fazla istek gönderildi. Biraz sonra tekrar deneyin",
+  "@supportMessageRateLimited": {
+    "description": "Error when the ten-minute support request cooldown applies"
+  },
+  "supportMessageUnavailable": "Destek şu anda kullanılamıyor. Metniniz korundu — daha sonra tekrar deneyin",
+  "@supportMessageUnavailable": {
+    "description": "Error when Firebase initialization, anonymous authentication or Firestore access is unavailable"
+  },
+  "supportEmailLabel": "Yanıt için e-posta",
+  "@supportEmailLabel": {
+    "description": "Label for the required contact email on the support form"
+  },
+  "supportEmailHint": "you@example.com",
+  "@supportEmailHint": {
+    "description": "Example email address in the support email field"
+  },
+  "supportEmailInvalid": "Geçerli bir e-posta adresi girin",
+  "@supportEmailInvalid": {
+    "description": "Validation error for an invalid contact email address"
+  },
+  "supportCooldownHint": "Her 10 dakikada bir mesaj gönderebilirsiniz",
+  "@supportCooldownHint": {
+    "description": "Explains that one support request is allowed per ten minutes"
+  },
+  "supportCooldownUntil": "Bir sonraki mesajınızı saat {time} itibarıyla gönderebilirsiniz",
+  "@supportCooldownUntil": {
+    "description": "Shows when another support request can be sent after the ten-minute limit",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:30",
+        "description": "Localized local time at which the ten-minute cooldown ends"
+      }
+    }
   }
 }

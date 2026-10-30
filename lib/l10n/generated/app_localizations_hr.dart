@@ -59,7 +59,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get backupStorageHelpTitle => 'Gdje se nalazi sigurnosna kopija?';
 
   @override
-  String get backupStorageIphoneTitle => 'Na iPhoneu';
+  String get backupStorageIosTitle => 'Na iOS-u';
 
   @override
   String get backupStorageIphoneLocation =>
@@ -905,10 +905,6 @@ class AppLocalizationsHr extends AppLocalizations {
       'Vratite pristup iz prethodnih kupnji';
 
   @override
-  String get subscriptionManageDescription =>
-      'Upravljajte svojom pretplatom u korisničkom centru';
-
-  @override
   String subscriptionRenewsOn(String date) {
     return 'Obnavlja se na $date';
   }
@@ -1206,4 +1202,115 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get transactionActions => 'Radnje transakcije';
+
+  @override
+  String get adsPrivacySubtitle => 'Privatnost';
+
+  @override
+  String get adsPrivacyTitle => 'Postavke oglasa';
+
+  @override
+  String get adsPrivacyUnavailable =>
+      'Nije moguće otvoriti postavke oglasa. Pokušajte ponovno kasnije';
+
+  @override
+  String get privacyPolicy => 'Pravila privatnosti';
+
+  @override
+  String get termsOfUse => 'Uvjeti korištenja';
+
+  @override
+  String get legalSectionTitle => 'Pravne informacije';
+
+  @override
+  String get legalDocumentPendingTitle => 'Dokument je u pripremi';
+
+  @override
+  String get legalDocumentPendingBody =>
+      'Javni dokument bit će dostupan ovdje prije objave. Ovo je privremeni zaslon za testiranje sučelja';
+
+  @override
+  String get subscriptionBillingDisclosure =>
+      'Pretplata se automatski obnavlja dok je ne otkažete u postavkama trgovine. Brisanje aplikacije ne otkazuje pretplatu';
+
+  @override
+  String get adsSectionTitle => 'Oglasi';
+
+  @override
+  String get adsPrivacyNotRequired =>
+      'Google trenutačno ne zahtijeva obrazac s postavkama privatnosti za ovaj uređaj';
+
+  @override
+  String get externalLinkUnavailable =>
+      'Nije moguće otvoriti poveznicu. Pokušajte ponovno kasnije';
+
+  @override
+  String get currentSubscriptionPlan => 'Trenutačni plan';
+
+  @override
+  String get upgradeToPremium => 'Prijeđi na Premium';
+
+  @override
+  String get contactSupport => 'Kontaktiraj podršku';
+
+  @override
+  String get cancelSubscription => 'Otkaži pretplatu';
+
+  @override
+  String get aboutApp => 'O aplikaciji';
+
+  @override
+  String get additionalSettings => 'Dodatno';
+
+  @override
+  String get supportMessageIntro =>
+      'Opišite što se dogodilo ili što možemo poboljšati';
+
+  @override
+  String get supportMessageHint => 'Vaša poruka';
+
+  @override
+  String get supportReplyHint => 'Na ovu ćemo adresu odgovoriti na vašu poruku';
+
+  @override
+  String get supportMessageSend => 'Pošalji poruku';
+
+  @override
+  String get supportMessageSending => 'Slanje…';
+
+  @override
+  String get supportMessageAccepted => 'Poruka je poslana';
+
+  @override
+  String get supportMessageInvalid => 'Unesite poruku do 2000 znakova';
+
+  @override
+  String get supportMessageNetwork =>
+      'Slanje nije potvrđeno. Tekst je sačuvan — pokušajte ponovno';
+
+  @override
+  String get supportMessageRateLimited =>
+      'Previše zahtjeva. Pokušajte malo kasnije';
+
+  @override
+  String get supportMessageUnavailable =>
+      'Podrška trenutačno nije dostupna. Tekst je sačuvan — pokušajte kasnije';
+
+  @override
+  String get supportEmailLabel => 'E-pošta za odgovor';
+
+  @override
+  String get supportEmailHint => 'you@example.com';
+
+  @override
+  String get supportEmailInvalid => 'Unesite valjanu adresu e-pošte';
+
+  @override
+  String get supportCooldownHint =>
+      'Možete poslati jednu poruku svakih 10 minuta';
+
+  @override
+  String supportCooldownUntil(String time) {
+    return 'Sljedeću poruku možete poslati u $time';
+  }
 }

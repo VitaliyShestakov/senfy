@@ -4,20 +4,24 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../core/app_language.dart';
 import '../core/diagnostics/app_logger.dart';
 import '../core/platform/feature_discovery_preferences.dart';
+import '../features/advertising/domain/interstitial_advertising.dart';
 import '../features/ledger/domain/backup_repository.dart';
 import '../features/ledger/domain/ledger_repository.dart';
 import '../features/ledger/domain/use_cases.dart';
 import '../features/ledger/presentation/home_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
+import '../features/settings/domain/settings_information.dart';
 import '../features/subscription/domain/subscription.dart';
 import '../features/subscription/presentation/paywall_screen.dart';
 import '../features/subscription/presentation/subscription_bloc.dart';
+import '../features/support/domain/support_repository.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../shared/localization.dart';
 import '../shared/theme/app_theme.dart';
 import '../shared/theme/app_tokens.dart';
 import '../shared/ui_kit/app_glass_host.dart';
 import '../shared/ui_kit/app_widgets.dart';
+import '../shared/ui_kit/notice_snack_bar.dart';
 import 'app_bloc.dart';
 import 'app_dependencies.dart';
 import 'presentation_effect.dart';
@@ -37,6 +41,13 @@ class CashifyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MultiRepositoryProvider(
     providers: [
+      RepositoryProvider<SupportRepository>.value(value: dependencies.support),
+      RepositoryProvider<SettingsInformation>.value(
+        value: dependencies.settingsInformation,
+      ),
+      RepositoryProvider<InterstitialAdvertising>.value(
+        value: dependencies.advertising,
+      ),
       RepositoryProvider<FeatureDiscoveryPreferences>.value(
         value: dependencies.discoveryPreferences,
       ),
@@ -161,7 +172,17 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
         _ => null,
       };
       if (text != null) {
-        showAppMessage(target, text);
+        final nothingToRestore =
+            effect is SubscriptionFeedbackEffect &&
+            effect.result == .nothingToRestore;
+        showAppNoticeSnackBar(
+          target,
+          text,
+          icon: nothingToRestore ? Icons.search_off_rounded : null,
+          accentColor: nothingToRestore
+              ? target.colorScheme.onSurfaceVariant
+              : null,
+        );
       }
     },
     child: BlocConsumer<AppBloc, AppState>(

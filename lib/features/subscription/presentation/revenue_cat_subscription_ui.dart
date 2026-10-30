@@ -75,27 +75,4 @@ class RevenueCatSubscriptionUi implements SubscriptionUi {
       onDismiss: onDismiss,
     );
   }
-
-  @override
-  Future<void> presentCustomerCenter() async {
-    repository.beginOperation();
-    try {
-      await repository.initialize();
-      DomainFailure? restoreFailure;
-      await RevenueCatUI.presentCustomerCenter(
-        onRestoreCompleted: repository.acceptCustomerInfo,
-        onRestoreFailed: (error) => restoreFailure = revenueCatFailure(error),
-        onPromotionalOfferSucceeded: (info, transaction, offerId) {
-          repository.acceptCustomerInfo(info);
-        },
-      );
-      if (restoreFailure != null) {
-        throw restoreFailure!;
-      }
-    } catch (error) {
-      throw revenueCatFailure(error);
-    } finally {
-      repository.endOperation();
-    }
-  }
 }

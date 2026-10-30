@@ -262,17 +262,19 @@ class _HomeScreenState extends State<_HomeView> {
                                 ),
                               ),
                               const SizedBox(width: 16),
-                              BlocSelector<
-                                SubscriptionBloc,
-                                SubscriptionState,
-                                bool
-                              >(
-                                selector: (state) => state.isPremium,
-                                builder: (context, isActive) => AppPremiumBadge(
-                                  isActive: isActive,
-                                  onPressed: () => showPremium(context),
+                              if (tab != .settings)
+                                BlocSelector<
+                                  SubscriptionBloc,
+                                  SubscriptionState,
+                                  bool
+                                >(
+                                  selector: (state) => state.isPremium,
+                                  builder: (context, isActive) =>
+                                      AppPremiumBadge(
+                                        isActive: isActive,
+                                        onPressed: () => showPremium(context),
+                                      ),
                                 ),
-                              ),
                             ],
                           ),
                           if (tab != .overview) ...[

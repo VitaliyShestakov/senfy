@@ -17,6 +17,11 @@ class RevenueCatSubscriptionRepository implements SubscriptionRepository {
       );
 
   static const entitlementId = 'create_an_app_called_cashify_premium';
+  static const _knownProducts = <String, SubscriptionPlan>{
+    'yearly': .annual,
+    'monthly': .monthly,
+    'weekly': .weekly,
+  };
 
   final RevenueCatConfiguration configuration;
   final _changes = StreamController<SubscriptionDetails>.broadcast(sync: true);
@@ -52,6 +57,18 @@ class RevenueCatSubscriptionRepository implements SubscriptionRepository {
     .weekly => .weekly,
     _ => null,
   };
+
+  SubscriptionPlan? _planForProduct(String productId) {
+    final offering = _offering;
+    if (offering != null) {
+      for (final package in offering.availablePackages) {
+        if (package.storeProduct.identifier == productId) {
+          return _plan(package.packageType);
+        }
+      }
+    }
+    return _knownProducts[productId];
+  }
 
   @override
   Stream<SubscriptionDetails> watchDetails() =>
@@ -138,6 +155,9 @@ class RevenueCatSubscriptionRepository implements SubscriptionRepository {
       environment: configuration.environment,
       expiresAt: DateTime.tryParse(entitlement?.expirationDate ?? ''),
       willRenew: entitlement?.willRenew ?? false,
+      plan: entitlement == null
+          ? null
+          : _planForProduct(entitlement.productIdentifier),
     );
     _changes.add(_details);
   }

@@ -59,7 +59,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get backupStorageHelpTitle => 'Hvor lagres sikkerhetskopien?';
 
   @override
-  String get backupStorageIphoneTitle => 'På iPhone';
+  String get backupStorageIosTitle => 'På iOS';
 
   @override
   String get backupStorageIphoneLocation => 'Filer → På iPhone → Cashify';
@@ -898,10 +898,6 @@ class AppLocalizationsNb extends AppLocalizations {
       'Gjenopprett tilgang fra tidligere kjøp';
 
   @override
-  String get subscriptionManageDescription =>
-      'Administrer abonnementet ditt i kundesenteret';
-
-  @override
   String subscriptionRenewsOn(String date) {
     return 'fornyes på $date';
   }
@@ -1195,4 +1191,115 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get transactionActions => 'Transaksjonshandlinger';
+
+  @override
+  String get adsPrivacySubtitle => 'Personvern';
+
+  @override
+  String get adsPrivacyTitle => 'Annonseinnstillinger';
+
+  @override
+  String get adsPrivacyUnavailable =>
+      'Kunne ikke åpne annonseinnstillingene. Prøv igjen senere';
+
+  @override
+  String get privacyPolicy => 'Personvernerklæring';
+
+  @override
+  String get termsOfUse => 'Bruksvilkår';
+
+  @override
+  String get legalSectionTitle => 'Juridisk informasjon';
+
+  @override
+  String get legalDocumentPendingTitle => 'Dokumentet er under utarbeidelse';
+
+  @override
+  String get legalDocumentPendingBody =>
+      'Det offentlige dokumentet blir tilgjengelig her før lansering. Dette er en midlertidig skjerm for å teste grensesnittet';
+
+  @override
+  String get subscriptionBillingDisclosure =>
+      'Abonnementet fornyes automatisk til du sier det opp i butikkinnstillingene. Sletting av appen avslutter ikke abonnementet';
+
+  @override
+  String get adsSectionTitle => 'Annonser';
+
+  @override
+  String get adsPrivacyNotRequired =>
+      'Google krever for øyeblikket ikke et skjema for personvernvalg på denne enheten';
+
+  @override
+  String get externalLinkUnavailable =>
+      'Kunne ikke åpne lenken. Prøv igjen senere';
+
+  @override
+  String get currentSubscriptionPlan => 'Gjeldende abonnement';
+
+  @override
+  String get upgradeToPremium => 'Oppgrader til Premium';
+
+  @override
+  String get contactSupport => 'Kontakt kundestøtte';
+
+  @override
+  String get cancelSubscription => 'Si opp abonnementet';
+
+  @override
+  String get aboutApp => 'Om appen';
+
+  @override
+  String get additionalSettings => 'Mer';
+
+  @override
+  String get supportMessageIntro =>
+      'Fortell oss hva som skjedde eller hva vi kan forbedre';
+
+  @override
+  String get supportMessageHint => 'Meldingen din';
+
+  @override
+  String get supportReplyHint =>
+      'Vi bruker denne adressen til å svare på meldingen din';
+
+  @override
+  String get supportMessageSend => 'Send melding';
+
+  @override
+  String get supportMessageSending => 'Sender…';
+
+  @override
+  String get supportMessageAccepted => 'Meldingen er sendt';
+
+  @override
+  String get supportMessageInvalid => 'Skriv en melding på opptil 2000 tegn';
+
+  @override
+  String get supportMessageNetwork =>
+      'Kunne ikke bekrefte sendingen. Teksten er beholdt — prøv igjen';
+
+  @override
+  String get supportMessageRateLimited =>
+      'For mange forespørsler. Prøv igjen om litt';
+
+  @override
+  String get supportMessageUnavailable =>
+      'Kundestøtte er ikke tilgjengelig nå. Teksten er beholdt — prøv igjen senere';
+
+  @override
+  String get supportEmailLabel => 'E-post for svar';
+
+  @override
+  String get supportEmailHint => 'you@example.com';
+
+  @override
+  String get supportEmailInvalid => 'Skriv inn en gyldig e-postadresse';
+
+  @override
+  String get supportCooldownHint => 'Du kan sende én melding hvert 10. minutt';
+
+  @override
+  String supportCooldownUntil(String time) {
+    return 'Du kan sende en ny melding kl. $time';
+  }
 }

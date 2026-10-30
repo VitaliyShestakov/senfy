@@ -1,7 +1,24 @@
+import '../../../advertising/domain/interstitial_advertising.dart';
 import '../../../ledger/domain/ledger.dart';
 
 sealed class SettingsEvent {
   const SettingsEvent();
+}
+
+final class SettingsInformationRequested extends SettingsEvent {
+  const SettingsInformationRequested();
+}
+
+final class SettingsAdvertisingPrivacyUpdated extends SettingsEvent {
+  const SettingsAdvertisingPrivacyUpdated(this.options);
+
+  final AdvertisingPrivacyOptions options;
+}
+
+final class SettingsPrivacyOptionsRequested extends SettingsEvent {
+  const SettingsPrivacyOptionsRequested({required this.canPresent});
+
+  final bool Function() canPresent;
 }
 
 final class SettingsLedgerUpdated extends SettingsEvent {

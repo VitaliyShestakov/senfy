@@ -52,12 +52,6 @@ class SubscriptionUiFailed extends SubscriptionEvent {
   final DomainFailure failure;
 }
 
-class SubscriptionCustomerCenterRequested extends SubscriptionEvent {
-  const SubscriptionCustomerCenterRequested(this.language);
-
-  final AppLanguage language;
-}
-
 final class SubscriptionEffectHandled extends SubscriptionEvent {
   const SubscriptionEffectHandled(this.id);
 

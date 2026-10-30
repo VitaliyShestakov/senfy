@@ -59,7 +59,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupStorageHelpTitle => 'Where is the backup stored?';
 
   @override
-  String get backupStorageIphoneTitle => 'On iPhone';
+  String get backupStorageIosTitle => 'On iOS';
 
   @override
   String get backupStorageIphoneLocation => 'Files → On My iPhone → Cashify';
@@ -898,10 +898,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Restore access from previous purchases';
 
   @override
-  String get subscriptionManageDescription =>
-      'Manage your subscription in Customer Center';
-
-  @override
   String subscriptionRenewsOn(String date) {
     return 'Renews on $date';
   }
@@ -1194,4 +1190,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transactionActions => 'Transaction actions';
+
+  @override
+  String get adsPrivacySubtitle => 'Privacy';
+
+  @override
+  String get adsPrivacyTitle => 'Ad preferences';
+
+  @override
+  String get adsPrivacyUnavailable =>
+      'Could not open ad preferences. Please try again later';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get termsOfUse => 'Terms of Use';
+
+  @override
+  String get legalSectionTitle => 'Legal';
+
+  @override
+  String get legalDocumentPendingTitle => 'Document in preparation';
+
+  @override
+  String get legalDocumentPendingBody =>
+      'The public document will be available here before release. This is a placeholder for testing the interface';
+
+  @override
+  String get subscriptionBillingDisclosure =>
+      'Subscriptions renew automatically until cancelled in the store settings. Deleting the app does not cancel your subscription';
+
+  @override
+  String get adsSectionTitle => 'Advertising';
+
+  @override
+  String get adsPrivacyNotRequired =>
+      'Google does not currently require a privacy options form for this device';
+
+  @override
+  String get externalLinkUnavailable =>
+      'Could not open the link. Please try again later';
+
+  @override
+  String get currentSubscriptionPlan => 'Current plan';
+
+  @override
+  String get upgradeToPremium => 'Upgrade to Premium';
+
+  @override
+  String get contactSupport => 'Contact support';
+
+  @override
+  String get cancelSubscription => 'Cancel subscription';
+
+  @override
+  String get aboutApp => 'About the app';
+
+  @override
+  String get additionalSettings => 'Additional';
+
+  @override
+  String get supportMessageIntro =>
+      'Tell us what happened or what we could improve';
+
+  @override
+  String get supportMessageHint => 'Your message';
+
+  @override
+  String get supportReplyHint =>
+      'We’ll use this email to reply to your message';
+
+  @override
+  String get supportMessageSend => 'Send message';
+
+  @override
+  String get supportMessageSending => 'Sending…';
+
+  @override
+  String get supportMessageAccepted => 'Message sent';
+
+  @override
+  String get supportMessageInvalid =>
+      'Enter a message of up to 2000 characters';
+
+  @override
+  String get supportMessageNetwork =>
+      'Could not confirm sending. Your text is still here — please try again';
+
+  @override
+  String get supportMessageRateLimited =>
+      'Too many requests. Please try again a little later';
+
+  @override
+  String get supportMessageUnavailable =>
+      'Support is currently unavailable. Your text is still here — please try later';
+
+  @override
+  String get supportEmailLabel => 'Email for replies';
+
+  @override
+  String get supportEmailHint => 'you@example.com';
+
+  @override
+  String get supportEmailInvalid => 'Enter a valid email address';
+
+  @override
+  String get supportCooldownHint => 'You can send one message every 10 minutes';
+
+  @override
+  String supportCooldownUntil(String time) {
+    return 'You can send another message at $time';
+  }
 }

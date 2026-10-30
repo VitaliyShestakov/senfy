@@ -59,7 +59,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backupStorageHelpTitle => 'Yedek nerede saklanıyor?';
 
   @override
-  String get backupStorageIphoneTitle => 'iPhone’da';
+  String get backupStorageIosTitle => 'iOS’ta';
 
   @override
   String get backupStorageIphoneLocation => 'Dosyalar → iPhone’umda → Cashify';
@@ -900,10 +900,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Önceki satın alımlardan erişimi geri yükleyin';
 
   @override
-  String get subscriptionManageDescription =>
-      'Aboneliğinizi Müşteri Merkezi\'nde yönetin';
-
-  @override
   String subscriptionRenewsOn(String date) {
     return ', $date Yeniliyor';
   }
@@ -1184,4 +1180,117 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get transactionActions => 'İşlem seçenekleri';
+
+  @override
+  String get adsPrivacySubtitle => 'Gizlilik';
+
+  @override
+  String get adsPrivacyTitle => 'Reklam tercihleri';
+
+  @override
+  String get adsPrivacyUnavailable =>
+      'Reklam tercihleri açılamadı. Lütfen daha sonra tekrar deneyin';
+
+  @override
+  String get privacyPolicy => 'Gizlilik Politikası';
+
+  @override
+  String get termsOfUse => 'Kullanım Koşulları';
+
+  @override
+  String get legalSectionTitle => 'Yasal bilgiler';
+
+  @override
+  String get legalDocumentPendingTitle => 'Belge hazırlanıyor';
+
+  @override
+  String get legalDocumentPendingBody =>
+      'Herkese açık belge yayınlanmadan önce burada yer alacak. Bu, arayüzü test etmek için geçici bir ekrandır';
+
+  @override
+  String get subscriptionBillingDisclosure =>
+      'Abonelik, mağaza ayarlarından iptal edilene kadar otomatik olarak yenilenir. Uygulamayı silmek aboneliği iptal etmez';
+
+  @override
+  String get adsSectionTitle => 'Reklamlar';
+
+  @override
+  String get adsPrivacyNotRequired =>
+      'Google şu anda bu cihaz için gizlilik seçenekleri formu gerektirmiyor';
+
+  @override
+  String get externalLinkUnavailable =>
+      'Bağlantı açılamadı. Lütfen daha sonra tekrar deneyin';
+
+  @override
+  String get currentSubscriptionPlan => 'Mevcut plan';
+
+  @override
+  String get upgradeToPremium => 'Premium’a yükselt';
+
+  @override
+  String get contactSupport => 'Destekle iletişime geç';
+
+  @override
+  String get cancelSubscription => 'Aboneliği iptal et';
+
+  @override
+  String get aboutApp => 'Uygulama hakkında';
+
+  @override
+  String get additionalSettings => 'Diğer';
+
+  @override
+  String get supportMessageIntro =>
+      'Ne olduğunu veya neleri iyileştirebileceğimizi anlatın';
+
+  @override
+  String get supportMessageHint => 'Mesajınız';
+
+  @override
+  String get supportReplyHint =>
+      'Mesajınızı yanıtlamak için bu e-postayı kullanacağız';
+
+  @override
+  String get supportMessageSend => 'Mesaj gönder';
+
+  @override
+  String get supportMessageSending => 'Gönderiliyor…';
+
+  @override
+  String get supportMessageAccepted => 'Mesaj gönderildi';
+
+  @override
+  String get supportMessageInvalid =>
+      'En fazla 2000 karakterlik bir mesaj yazın';
+
+  @override
+  String get supportMessageNetwork =>
+      'Gönderim doğrulanamadı. Metniniz korundu — tekrar deneyin';
+
+  @override
+  String get supportMessageRateLimited =>
+      'Çok fazla istek gönderildi. Biraz sonra tekrar deneyin';
+
+  @override
+  String get supportMessageUnavailable =>
+      'Destek şu anda kullanılamıyor. Metniniz korundu — daha sonra tekrar deneyin';
+
+  @override
+  String get supportEmailLabel => 'Yanıt için e-posta';
+
+  @override
+  String get supportEmailHint => 'you@example.com';
+
+  @override
+  String get supportEmailInvalid => 'Geçerli bir e-posta adresi girin';
+
+  @override
+  String get supportCooldownHint =>
+      'Her 10 dakikada bir mesaj gönderebilirsiniz';
+
+  @override
+  String supportCooldownUntil(String time) {
+    return 'Bir sonraki mesajınızı saat $time itibarıyla gönderebilirsiniz';
+  }
 }

@@ -55,3 +55,7 @@ app.*.map.json
 # Local Firebase client configuration, supplied separately for each platform.
 /android/app/google-services.json
 /ios/Runner/GoogleService-Info.plist
+
+# Firebase CLI local logs
+/firebase-debug.log*
+/firestore-debug.log*

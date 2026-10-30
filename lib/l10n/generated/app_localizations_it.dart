@@ -59,7 +59,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get backupStorageHelpTitle => 'Dove viene salvata la copia?';
 
   @override
-  String get backupStorageIphoneTitle => 'Su iPhone';
+  String get backupStorageIosTitle => 'Su iOS';
 
   @override
   String get backupStorageIphoneLocation => 'File → Su iPhone → Cashify';
@@ -905,10 +905,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ripristina l\'accesso dagli acquisti precedenti';
 
   @override
-  String get subscriptionManageDescription =>
-      'Gestisci il tuo abbonamento nel Centro clienti';
-
-  @override
   String subscriptionRenewsOn(String date) {
     return 'Si rinnova su $date';
   }
@@ -1202,4 +1198,115 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get transactionActions => 'Azioni dell’operazione';
+
+  @override
+  String get adsPrivacySubtitle => 'Privacy';
+
+  @override
+  String get adsPrivacyTitle => 'Preferenze pubblicitarie';
+
+  @override
+  String get adsPrivacyUnavailable =>
+      'Impossibile aprire le preferenze pubblicitarie. Riprova più tardi';
+
+  @override
+  String get privacyPolicy => 'Informativa sulla privacy';
+
+  @override
+  String get termsOfUse => 'Termini di utilizzo';
+
+  @override
+  String get legalSectionTitle => 'Informazioni legali';
+
+  @override
+  String get legalDocumentPendingTitle => 'Documento in preparazione';
+
+  @override
+  String get legalDocumentPendingBody =>
+      'Il documento pubblico sarà disponibile qui prima del rilascio. Questa è una schermata provvisoria per testare l’interfaccia';
+
+  @override
+  String get subscriptionBillingDisclosure =>
+      'L’abbonamento si rinnova automaticamente finché non viene annullato nelle impostazioni dello store. Eliminare l’app non annulla l’abbonamento';
+
+  @override
+  String get adsSectionTitle => 'Pubblicità';
+
+  @override
+  String get adsPrivacyNotRequired =>
+      'Al momento Google non richiede un modulo per le opzioni sulla privacy su questo dispositivo';
+
+  @override
+  String get externalLinkUnavailable =>
+      'Impossibile aprire il link. Riprova più tardi';
+
+  @override
+  String get currentSubscriptionPlan => 'Piano attuale';
+
+  @override
+  String get upgradeToPremium => 'Passa a Premium';
+
+  @override
+  String get contactSupport => 'Contatta l’assistenza';
+
+  @override
+  String get cancelSubscription => 'Annulla abbonamento';
+
+  @override
+  String get aboutApp => 'Informazioni sull’app';
+
+  @override
+  String get additionalSettings => 'Altro';
+
+  @override
+  String get supportMessageIntro =>
+      'Raccontaci cosa è successo o cosa possiamo migliorare';
+
+  @override
+  String get supportMessageHint => 'Il tuo messaggio';
+
+  @override
+  String get supportReplyHint =>
+      'Useremo questa email per rispondere al tuo messaggio';
+
+  @override
+  String get supportMessageSend => 'Invia messaggio';
+
+  @override
+  String get supportMessageSending => 'Invio…';
+
+  @override
+  String get supportMessageAccepted => 'Messaggio inviato';
+
+  @override
+  String get supportMessageInvalid =>
+      'Inserisci un messaggio di massimo 2000 caratteri';
+
+  @override
+  String get supportMessageNetwork =>
+      'Impossibile confermare l’invio. Il testo è conservato — riprova';
+
+  @override
+  String get supportMessageRateLimited => 'Troppe richieste. Riprova tra poco';
+
+  @override
+  String get supportMessageUnavailable =>
+      'L’assistenza non è disponibile. Il testo è conservato — riprova più tardi';
+
+  @override
+  String get supportEmailLabel => 'Email per la risposta';
+
+  @override
+  String get supportEmailHint => 'you@example.com';
+
+  @override
+  String get supportEmailInvalid => 'Inserisci un indirizzo email valido';
+
+  @override
+  String get supportCooldownHint => 'Puoi inviare un messaggio ogni 10 minuti';
+
+  @override
+  String supportCooldownUntil(String time) {
+    return 'Potrai inviare un altro messaggio alle $time';
+  }
 }

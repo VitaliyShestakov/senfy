@@ -60,7 +60,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get backupStorageHelpTitle => 'Πού αποθηκεύεται το αντίγραφο;';
 
   @override
-  String get backupStorageIphoneTitle => 'Σε iPhone';
+  String get backupStorageIosTitle => 'Στο iOS';
 
   @override
   String get backupStorageIphoneLocation => 'Αρχεία → Στο iPhone μου → Cashify';
@@ -914,10 +914,6 @@ class AppLocalizationsEl extends AppLocalizations {
       'Επαναφορά πρόσβασης από προηγούμενες αγορές';
 
   @override
-  String get subscriptionManageDescription =>
-      'Διαχειριστείτε τη συνδρομή σας στο Κέντρο Πελατών';
-
-  @override
   String subscriptionRenewsOn(String date) {
     return 'Το Ανανεώνει στο $date';
   }
@@ -1211,4 +1207,116 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get transactionActions => 'Ενέργειες συναλλαγής';
+
+  @override
+  String get adsPrivacySubtitle => 'Απόρρητο';
+
+  @override
+  String get adsPrivacyTitle => 'Ρυθμίσεις διαφημίσεων';
+
+  @override
+  String get adsPrivacyUnavailable =>
+      'Δεν ήταν δυνατό το άνοιγμα των ρυθμίσεων διαφημίσεων. Δοκιμάστε ξανά αργότερα';
+
+  @override
+  String get privacyPolicy => 'Πολιτική απορρήτου';
+
+  @override
+  String get termsOfUse => 'Όροι χρήσης';
+
+  @override
+  String get legalSectionTitle => 'Νομικές πληροφορίες';
+
+  @override
+  String get legalDocumentPendingTitle => 'Το έγγραφο προετοιμάζεται';
+
+  @override
+  String get legalDocumentPendingBody =>
+      'Το δημόσιο έγγραφο θα είναι διαθέσιμο εδώ πριν από την κυκλοφορία. Αυτή είναι μια προσωρινή οθόνη για δοκιμή της διεπαφής';
+
+  @override
+  String get subscriptionBillingDisclosure =>
+      'Η συνδρομή ανανεώνεται αυτόματα μέχρι να την ακυρώσετε στις ρυθμίσεις του καταστήματος. Η διαγραφή της εφαρμογής δεν ακυρώνει τη συνδρομή';
+
+  @override
+  String get adsSectionTitle => 'Διαφημίσεις';
+
+  @override
+  String get adsPrivacyNotRequired =>
+      'Η Google δεν απαιτεί προς το παρόν φόρμα επιλογών απορρήτου για αυτήν τη συσκευή';
+
+  @override
+  String get externalLinkUnavailable =>
+      'Δεν ήταν δυνατό το άνοιγμα του συνδέσμου. Δοκιμάστε ξανά αργότερα';
+
+  @override
+  String get currentSubscriptionPlan => 'Τρέχον πρόγραμμα';
+
+  @override
+  String get upgradeToPremium => 'Αναβάθμιση σε Premium';
+
+  @override
+  String get contactSupport => 'Επικοινωνία με την υποστήριξη';
+
+  @override
+  String get cancelSubscription => 'Ακύρωση συνδρομής';
+
+  @override
+  String get aboutApp => 'Σχετικά με την εφαρμογή';
+
+  @override
+  String get additionalSettings => 'Πρόσθετες ρυθμίσεις';
+
+  @override
+  String get supportMessageIntro =>
+      'Πείτε μας τι συνέβη ή τι μπορούμε να βελτιώσουμε';
+
+  @override
+  String get supportMessageHint => 'Το μήνυμά σας';
+
+  @override
+  String get supportReplyHint =>
+      'Θα χρησιμοποιήσουμε αυτό το email για να σας απαντήσουμε';
+
+  @override
+  String get supportMessageSend => 'Αποστολή';
+
+  @override
+  String get supportMessageSending => 'Αποστολή…';
+
+  @override
+  String get supportMessageAccepted => 'Το μήνυμα στάλθηκε';
+
+  @override
+  String get supportMessageInvalid => 'Γράψτε ένα μήνυμα έως 2000 χαρακτήρες';
+
+  @override
+  String get supportMessageNetwork =>
+      'Δεν επιβεβαιώθηκε η αποστολή. Το κείμενο διατηρήθηκε — δοκιμάστε ξανά';
+
+  @override
+  String get supportMessageRateLimited =>
+      'Πάρα πολλά αιτήματα. Δοκιμάστε ξανά λίγο αργότερα';
+
+  @override
+  String get supportMessageUnavailable =>
+      'Η υποστήριξη δεν είναι διαθέσιμη. Το κείμενο διατηρήθηκε — δοκιμάστε αργότερα';
+
+  @override
+  String get supportEmailLabel => 'Email για απάντηση';
+
+  @override
+  String get supportEmailHint => 'you@example.com';
+
+  @override
+  String get supportEmailInvalid => 'Εισαγάγετε μια έγκυρη διεύθυνση email';
+
+  @override
+  String get supportCooldownHint =>
+      'Μπορείτε να στέλνετε ένα μήνυμα κάθε 10 λεπτά';
+
+  @override
+  String supportCooldownUntil(String time) {
+    return 'Μπορείτε να στείλετε νέο μήνυμα στις $time';
+  }
 }
