@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
+import 'app/advertising/google_mobile_ads_bootstrap.dart';
 import 'app/app_dependencies.dart';
 import 'app/cashify_app.dart';
 import 'app/config/app_build_configuration.dart';
@@ -36,6 +37,10 @@ void main() {
         environment: configuration.environment,
         logger: logger,
       );
+      final advertising = GoogleMobileAdsBootstrap(
+        configuration: configuration.admob,
+        logger: logger,
+      );
       crashReporter = telemetry;
       AppErrorHandlers(logger, crashReporter: crashReporter).install();
       Bloc.observer = AppBlocObserver(logger, analytics: telemetry);
@@ -61,6 +66,7 @@ void main() {
             logger.log(.info, 'Application startup completed');
             telemetry.appReady();
             FlutterNativeSplash.remove();
+            unawaited(_initializeAdvertising(telemetry, advertising, logger));
           },
         ),
       );
@@ -76,4 +82,23 @@ void main() {
       crashReporter.recordError(error, stackTrace, source: .zone);
     },
   );
+}
+
+Future<void> _initializeAdvertising(
+  FirebaseTelemetry telemetry,
+  GoogleMobileAdsBootstrap advertising,
+  AppLogger logger,
+) async {
+  try {
+    // Reuse the Firebase startup future after the first resolved UI frame.
+    await telemetry.initialize();
+  } catch (error, stackTrace) {
+    logger.log(
+      .warning,
+      'Firebase startup failed before AdMob initialization',
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
+  await advertising.initialize();
 }

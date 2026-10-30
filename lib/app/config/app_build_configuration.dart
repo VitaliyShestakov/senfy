@@ -4,6 +4,7 @@ import '../../core/app_environment.dart';
 import '../../core/diagnostics/app_logger.dart';
 import '../../features/subscription/data/revenue_cat_configuration.dart';
 import '../../features/subscription/domain/subscription.dart';
+import 'admob_configuration.dart';
 import 'firebase_configuration.dart';
 
 /// Compile-time settings are read once at the application boundary.
@@ -14,6 +15,7 @@ class AppBuildConfiguration {
     required this.consoleOutput,
     required this.revenueCat,
     required this.firebase,
+    this.admob = const AdMobConfiguration(enabled: true),
   });
 
   static const _testStoreCode = 'testStore';
@@ -53,6 +55,13 @@ class AppBuildConfiguration {
       environment: environment,
       logLevel: logLevel,
       consoleOutput: consoleOutput,
+      admob: AdMobConfiguration(
+        enabled: _readFlag(
+          const String.fromEnvironment('ADMOB_ENABLED'),
+          true,
+          'ADMOB_ENABLED',
+        ),
+      ),
       firebase: FirebaseConfiguration(
         analyticsEnabled: _readFlag(
           const String.fromEnvironment('FIREBASE_ANALYTICS_ENABLED'),
@@ -86,6 +95,7 @@ class AppBuildConfiguration {
   final bool consoleOutput;
   final RevenueCatConfiguration revenueCat;
   final FirebaseConfiguration firebase;
+  final AdMobConfiguration admob;
 
   static bool _readFlag(String value, bool fallback, String key) =>
       switch (value) {

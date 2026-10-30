@@ -29,16 +29,24 @@ Center показывают существующее локализованно�
 | `LOG_TO_CONSOLE` | `true` | `true` |
 | `FIREBASE_ANALYTICS_ENABLED` | `false` | `true` |
 | `FIREBASE_CRASHLYTICS_ENABLED` | `false` | `true` |
+| `ADMOB_ENABLED` | `true` | `true` |
 | `REVENUECAT_ENVIRONMENT` | `testStore` | `store` |
 | `REVENUECAT_TEST_API_KEY` | локальный public Test Store key | пусто |
 | `REVENUECAT_IOS_API_KEY` | пусто | public key с префиксом `appl_` |
 | `REVENUECAT_ANDROID_API_KEY` | пусто | public key с префиксом `goog_` |
 
 Уровни логов: `debug`, `info`, `warning`, `error`. `LOG_TO_CONSOLE` принимает
-`true` или `false`, как и оба флага Firebase. Неизвестные значения этих параметров или `APP_ENVIRONMENT`
+`true` или `false`, как и флаги Firebase и AdMob. Неизвестные значения этих параметров или `APP_ENVIRONMENT`
 считаются ошибкой конфигурации запуска и логируются через обработчик зоны;
 опечатка не переключает приложение в другую среду. Ошибки конфигурации RevenueCat
 обрабатываются фоновым репозиторием и не блокируют открытие финансовых экранов.
+
+`ADMOB_ENABLED` по умолчанию равен `true`. Флаг управляет явной фоновой
+инициализацией Google Mobile Ads после готовности интерфейса, отдельно от Firebase.
+На этом этапе реклама не запрашивается. App ID заданы в AndroidManifest.xml и
+Info.plist и одинаковы для dev/prod; их не нужно дублировать в env.
+Отключение флага не удаляет нативный SDK. Подключение и ручное связывание с Firebase:
+[AdMob](../docs/admob.md).
 
 Prod запрещает Test Store даже при debug-запуске. В profile/release Test Store
 также запрещён до вызова SDK. Для измерений dev в profile задайте магазинные
