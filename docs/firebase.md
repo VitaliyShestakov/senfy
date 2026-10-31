@@ -42,8 +42,9 @@
 
 ## Запуск и ошибки
 
-`FirebaseTelemetry` создаётся в composition-коде `main` и передаётся обработчикам
-и observer через чистые Dart-контракты `AppAnalytics`/`AppCrashReporter`.
+`main` делегирует запуск в `AppBootstrap().run()`. `FirebaseTelemetry` создаётся
+в `lib/app/bootstrap/app_bootstrap.dart` и передаётся обработчикам и observer
+через чистые Dart-контракты `AppAnalytics`/`AppCrashReporter`.
 В SDK-адаптерах остаются все Firebase-типы. Binding, `runApp` и фоновая
 инициализация находятся внутри одной `runZonedGuarded` зоны.
 

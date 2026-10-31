@@ -1,6 +1,8 @@
 # Логирование Cashify
 
-`lib/main.dart` читает `AppBuildConfiguration`, создаёт `DeveloperAppLogger`, устанавливает `AppErrorHandlers` и `AppBlocObserver` внутри `runZonedGuarded`. Инициализация Flutter binding и `runApp` выполняются в одной зоне. Ожиданий сети и задержек перед запуском нет. Для ошибок чтения конфигурации заранее доступен logger уровня warning с консольным выводом.
+`lib/main.dart` делегирует запуск в `AppBootstrap().run()`. Класс находится в `lib/app/bootstrap/app_bootstrap.dart`: читает `AppBuildConfiguration`, создаёт `DeveloperAppLogger`, устанавливает `AppErrorHandlers` и `AppBlocObserver` внутри `runZonedGuarded`. Подготовка приложения, вызов `runApp`, обработка готовности UI, запуск рекламы и обработка ошибок зоны разделены на приватные методы.
+
+Инициализация Flutter binding и `runApp` выполняются в одной зоне. Ожиданий сети и задержек перед запуском нет. Для ошибок чтения конфигурации заранее доступны logger уровня warning с консольным выводом и резервный `NoopAppCrashReporter`.
 
 ## Каналы и уровни
 

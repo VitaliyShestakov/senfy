@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Cashify Dev",
+      "name": "[DEV] Cashify",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
@@ -10,7 +10,7 @@
       "toolArgs": ["--dart-define-from-file=config/dev.env"]
     },
     {
-      "name": "Cashify Prod",
+      "name": "[PROD] Cashify",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
