@@ -1,16 +1,18 @@
-import 'package:cashify/app/presentation_effect.dart';
 import 'package:cashify/features/ledger/domain/ledger.dart';
 import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/settings/presentation/legal_document_links.dart';
-import 'package:cashify/shared/localization.dart';
-import 'package:cashify/shared/presentation/preference_dropdown_fields.dart';
-import 'package:cashify/shared/theme/app_tokens.dart';
-import 'package:cashify/shared/theme/welcome_tokens.dart';
-import 'package:cashify/shared/ui_kit/app_widgets.dart';
+import 'package:cashify/features/onboarding/presentation/bloc/onboarding_bloc.dart';
+import 'package:cashify/features/onboarding/presentation/theme/welcome_tokens.dart';
+import 'package:cashify/features/settings/presentation/legal/legal_document_links.dart';
+import 'package:cashify/shared/extensions/build_context_extensions.dart';
+import 'package:cashify/shared/feedback/friendly_error.dart';
+import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
+import 'package:cashify/shared/presentation/preferences/preference_dropdown_fields.dart';
+import 'package:cashify/shared/theme/foundations/app_tokens.dart';
+import 'package:cashify/shared/ui_kit/buttons/app_primary_button.dart';
+import 'package:cashify/shared/ui_kit/feedback/app_message.dart';
+import 'package:cashify/shared/ui_kit/layout/app_brand_mark.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import 'onboarding_bloc/onboarding_bloc.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key, required this.ledger});
@@ -27,50 +29,66 @@ class WelcomeScreen extends StatelessWidget {
   );
 }
 
-class _WelcomeContent extends StatefulWidget {
+class _WelcomeContent extends StatelessWidget {
   const _WelcomeContent();
 
   @override
-  State<_WelcomeContent> createState() => _WelcomeScreenState();
-}
-
-class _WelcomeScreenState extends State<_WelcomeContent> {
-  OnboardingBloc get bloc => context.read<OnboardingBloc>();
-
-  AppLanguage get language => bloc.state.language;
-
-  Currency get currency => bloc.state.currency;
-
-  bool get busy => bloc.state.busy;
-
-  @override
-  Widget build(BuildContext context) =>
-      BlocBuilder<OnboardingBloc, OnboardingState>(
-        builder: (context, state) => Localizations.override(
-          context: context,
-          locale: Locale(state.language.code),
-          child: Builder(
-            builder: (context) => BlocListener<OnboardingBloc, OnboardingState>(
-              listenWhen: (previous, current) =>
-                  current.effect != null &&
-                  previous.effect?.id != current.effect?.id,
-              listener: (context, state) {
-                final effect = state.effect!;
-                bloc.add(OnboardingEffectHandled(effect.id));
-                if (effect is FailureEffect) {
-                  showAppMessage(
-                    context,
-                    friendlyError(context, effect.failure),
-                  );
-                }
-              },
-              child: content(context),
+  Widget build(BuildContext context) {
+    final bloc = context.read<OnboardingBloc>();
+    return BlocBuilder<OnboardingBloc, OnboardingState>(
+      builder: (context, state) => Localizations.override(
+        context: context,
+        locale: Locale(state.language.code),
+        child: Builder(
+          builder: (context) => BlocListener<OnboardingBloc, OnboardingState>(
+            listenWhen: (previous, current) =>
+                current.effect != null &&
+                previous.effect?.id != current.effect?.id,
+            listener: (context, state) {
+              final effect = state.effect!;
+              bloc.add(OnboardingEffectHandled(effect.id));
+              if (effect is FailureEffect) {
+                showAppMessage(context, friendlyError(context, effect.failure));
+              }
+            },
+            child: _WelcomeScreenContent(
+              language: state.language,
+              currency: state.currency,
+              busy: state.busy,
+              onLanguageSelected: (value) =>
+                  bloc.add(OnboardingLanguageSelected(value)),
+              onCurrencySelected: (value) =>
+                  bloc.add(OnboardingCurrencySelected(value)),
+              onComplete: () => bloc.add(const OnboardingCompleteRequested()),
             ),
           ),
         ),
-      );
+      ),
+    );
+  }
+}
 
-  Widget content(BuildContext context) => Scaffold(
+class _WelcomeScreenContent extends StatelessWidget {
+  const _WelcomeScreenContent({
+    required this.language,
+    required this.currency,
+    required this.busy,
+    required this.onLanguageSelected,
+    required this.onCurrencySelected,
+    required this.onComplete,
+  });
+
+  final AppLanguage language;
+  final Currency currency;
+
+  final bool busy;
+  final ValueChanged<AppLanguage> onLanguageSelected;
+
+  final ValueChanged<Currency> onCurrencySelected;
+  final VoidCallback onComplete;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
       child: Center(
         child: ConstrainedBox(
@@ -140,30 +158,20 @@ class _WelcomeScreenState extends State<_WelcomeContent> {
                       const SizedBox(height: AppSpacing.section),
                       LanguagePreferenceDropdown(
                         value: language,
-                        onChanged: busy
-                            ? null
-                            : (value) =>
-                                  bloc.add(OnboardingLanguageSelected(value)),
+                        onChanged: busy ? null : onLanguageSelected,
                       ),
                       const SizedBox(height: AppSpacing.md),
                       CurrencyPreferenceDropdown(
                         label: context.l10n.yourCurrency,
                         value: currency,
-                        onChanged: busy
-                            ? null
-                            : (value) =>
-                                  bloc.add(OnboardingCurrencySelected(value)),
+                        onChanged: busy ? null : onCurrencySelected,
                       ),
                       const SizedBox(height: AppSpacing.xxl),
                       SizedBox(
                         width: double.infinity,
                         child: AppPrimaryButton(
                           style: AppWelcomeTokens.actionStyleFor(context),
-                          onPressed: busy
-                              ? null
-                              : () => bloc.add(
-                                  const OnboardingCompleteRequested(),
-                                ),
+                          onPressed: busy ? null : onComplete,
                           child: Text(context.l10n.letSGetStarted),
                         ),
                       ),

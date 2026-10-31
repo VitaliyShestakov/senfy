@@ -1,4 +1,4 @@
-import 'ledger.dart';
+import 'package:cashify/features/ledger/domain/ledger.dart';
 
 abstract interface class LedgerRepository {
   Future<void> initialize([AppLanguage language = .english]);
@@ -9,10 +9,7 @@ abstract interface class LedgerRepository {
 
   Future<void> saveEntry(Transaction entry);
 
-  Future<void> undoDelete(
-    Transaction entry,
-    Currency originalCurrency,
-  );
+  Future<void> undoDelete(Transaction entry, Currency originalCurrency);
 
   Future<void> deleteEntry(String id);
 
@@ -26,13 +23,7 @@ abstract interface class LedgerRepository {
 
   Future<void> copyBudgets(DateTime month);
 
-  Future<List<Transaction>> comparisonEntries(
-    DateTime period,
-    bool yearly,
-  );
+  Future<List<Transaction>> comparisonEntries(DateTime period, bool yearly);
 
-  Future<void> replace(
-    Ledger ledger, {
-    Ledger? expected,
-  });
+  Future<void> replace(Ledger ledger, {Ledger? expected});
 }

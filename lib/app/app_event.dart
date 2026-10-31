@@ -1,5 +1,5 @@
-import '../features/ledger/domain/ledger.dart';
-import '../features/subscription/domain/subscription.dart';
+import 'package:cashify/features/ledger/domain/ledger.dart';
+import 'package:cashify/features/subscription/domain/subscription.dart';
 
 sealed class AppEvent {
   const AppEvent();

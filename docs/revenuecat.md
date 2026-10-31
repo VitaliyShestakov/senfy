@@ -128,9 +128,9 @@ SDK RevenueCat; в Cashify сейчас нет авторизации. Не вы
 
 - `lib/features/subscription/data/revenue_cat_subscription_repository.dart` —
   конфигурация, customer info listener, offering, purchase и restore
-- `lib/features/subscription/presentation/revenue_cat_subscription_ui.dart` —
+- `lib/features/subscription/presentation/platform/revenue_cat_subscription_ui.dart` —
   нативный paywall
-- `lib/features/subscription/presentation/subscription_bloc.dart` —
+- `lib/features/subscription/presentation/bloc/subscription_bloc.dart` —
   события, состояние и обработка пользовательских действий
 
 Domain содержит только Dart-модели. В Bloc передаются `SubscriptionDetails`,

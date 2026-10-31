@@ -1,4 +1,4 @@
-import '../../features/advertising/domain/interstitial_advertising.dart';
+import 'package:cashify/features/advertising/domain/interstitial_advertising.dart';
 
 class AdMobConfiguration {
   const AdMobConfiguration({

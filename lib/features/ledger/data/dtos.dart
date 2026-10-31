@@ -1,5 +1,5 @@
-import '../domain/ledger.dart';
-import 'category_seeds.dart';
+import 'package:cashify/features/ledger/data/category_seeds.dart';
+import 'package:cashify/features/ledger/domain/ledger.dart';
 
 class CategoryDto {
   static Map<String, Object?> encode(Category value) => {

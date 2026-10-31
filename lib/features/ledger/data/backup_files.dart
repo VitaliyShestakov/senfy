@@ -1,21 +1,17 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:cashify/core/failures.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
-
-import '../../../core/failures.dart';
 
 class BackupFiles {
   const BackupFiles();
 
   Future<bool> save(String source) async {
     final filename =
-        'cashify-${DateTime.now().toIso8601String().replaceAll(
-          ':',
-          '-',
-        )}.json';
+        'cashify-${DateTime.now().toIso8601String().replaceAll(':', '-')}.json';
     // Android's Storage Access Framework also confirms that the write completed.
     if (Platform.isAndroid) {
       return await const MethodChannel('cashify/backup').invokeMethod<bool>(
@@ -26,10 +22,8 @@ class BackupFiles {
     }
     if (Platform.isIOS) {
       final directory = await getApplicationDocumentsDirectory();
-      await File('${directory.path}/$filename').writeAsString(
-        source,
-        flush: true,
-      );
+      await File('${directory.path}/$filename')
+          .writeAsString(source, flush: true);
       return true; // Visible in Files > On My iPhone > Cashify.
     }
     final location = await getSaveLocation(suggestedName: filename);

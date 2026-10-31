@@ -1,4 +1,4 @@
-import '../../ledger/domain/ledger.dart';
+import 'package:cashify/features/ledger/domain/ledger.dart';
 
 enum PremiumStatus { unknown, free, active, expired }
 

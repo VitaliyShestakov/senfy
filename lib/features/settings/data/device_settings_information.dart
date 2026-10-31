@@ -1,10 +1,9 @@
+import 'package:cashify/app/config/legal_configuration.dart';
+import 'package:cashify/core/diagnostics/app_logger.dart';
+import 'package:cashify/features/settings/domain/settings_information.dart';
 import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-import '../../../app/config/legal_configuration.dart';
-import '../../../core/diagnostics/app_logger.dart';
-import '../domain/settings_information.dart';
 
 class DeviceSettingsInformation implements SettingsInformation {
   DeviceSettingsInformation({required this.legal, required this.logger});

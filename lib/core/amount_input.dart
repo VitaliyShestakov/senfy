@@ -1,4 +1,4 @@
-import 'money.dart';
+import 'package:cashify/core/money.dart';
 
 enum AmountInputKey {
   one('1'),

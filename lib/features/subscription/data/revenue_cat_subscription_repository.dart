@@ -1,13 +1,12 @@
 import 'dart:async';
 
+import 'package:cashify/core/failures.dart';
+import 'package:cashify/features/subscription/data/revenue_cat_configuration.dart';
+import 'package:cashify/features/subscription/data/revenue_cat_errors.dart';
+import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart'
     hide SubscriptionOption;
-
-import '../../../core/failures.dart';
-import '../domain/subscription.dart';
-import 'revenue_cat_configuration.dart';
-import 'revenue_cat_errors.dart';
 
 class RevenueCatSubscriptionRepository implements SubscriptionRepository {
   RevenueCatSubscriptionRepository(this.configuration)

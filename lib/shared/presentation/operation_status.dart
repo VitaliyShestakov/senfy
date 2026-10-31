@@ -1,6 +1,1 @@
-enum OperationStatus {
-  idle,
-  submitting,
-  success,
-  failure,
-}
+enum OperationStatus { idle, submitting, success, failure }

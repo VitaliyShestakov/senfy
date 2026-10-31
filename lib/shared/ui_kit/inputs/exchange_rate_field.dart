@@ -1,0 +1,155 @@
+import 'package:cashify/core/money.dart';
+import 'package:cashify/shared/extensions/build_context_extensions.dart';
+import 'package:cashify/shared/theme/components/exchange_rate_tokens.dart';
+import 'package:cashify/shared/theme/foundations/app_tokens.dart';
+import 'package:cashify/shared/theme/foundations/neutral_surface_theme.dart';
+import 'package:cashify/shared/ui_kit/inputs/app_text_field.dart';
+import 'package:cashify/shared/ui_kit/inputs/input_decorations.dart';
+import 'package:cashify/shared/ui_kit/layout/app_card.dart';
+import 'package:cashify/shared/ui_kit/selection/preference_badge.dart';
+import 'package:flutter/material.dart';
+
+/// Shows the source unit, target currency and manual rate in one neutral card.
+class AppExchangeRateField extends StatelessWidget {
+  const AppExchangeRateField({
+    super.key,
+    required this.source,
+    required this.target,
+    required this.controller,
+    required this.onChanged,
+    this.enabled = true,
+  });
+
+  final Currency source;
+  final Currency target;
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) => Theme(
+    data: AppNeutralSurfaceTheme.build(context.theme),
+    child: _ExchangeRateContent(
+      source: source,
+      target: target,
+      controller: controller,
+      onChanged: onChanged,
+      enabled: enabled,
+    ),
+  );
+}
+
+class _CurrencyUnit extends StatelessWidget {
+  const _CurrencyUnit({required this.currency, this.showUnit = false});
+
+  final Currency currency;
+  final bool showUnit;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      ExcludeSemantics(child: AppCurrencyBadge(currency: currency)),
+      const SizedBox(width: AppSpacing.md),
+      Expanded(
+        child: Text(
+          showUnit ? '1 ${currency.code}' : currency.code,
+          style: context.textTheme.titleMedium,
+        ),
+      ),
+    ],
+  );
+}
+
+class _ExchangeRateContent extends StatelessWidget {
+  const _ExchangeRateContent({
+    required this.source,
+    required this.target,
+    required this.controller,
+    required this.onChanged,
+    required this.enabled,
+  });
+
+  final Currency source;
+  final Currency target;
+
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    child: Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final stacked =
+                constraints.maxWidth <
+                    AppExchangeRateTokens.directionMinWidth ||
+                context.textScaler.scale(16) >
+                    AppExchangeRateTokens.directionMaxFontSize;
+            final from = _CurrencyUnit(currency: source, showUnit: true);
+            final to = _CurrencyUnit(currency: target);
+            final arrow = ExcludeSemantics(
+              child: Icon(
+                stacked
+                    ? Icons.arrow_downward_rounded
+                    : Icons.arrow_forward_rounded,
+                size: AppSizes.icon,
+                color: context.colorScheme.onSurfaceVariant,
+              ),
+            );
+            return stacked
+                ? Column(
+                    crossAxisAlignment: .stretch,
+                    children: [
+                      from,
+                      Padding(
+                        padding: const .symmetric(vertical: AppSpacing.sm),
+                        child: Align(alignment: .centerLeft, child: arrow),
+                      ),
+                      to,
+                    ],
+                  )
+                : Row(
+                    children: [
+                      Expanded(child: from),
+                      Padding(
+                        padding: const .symmetric(horizontal: AppSpacing.md),
+                        child: arrow,
+                      ),
+                      Expanded(child: to),
+                    ],
+                  );
+          },
+        ),
+        const SizedBox(height: AppSpacing.xl),
+        AppTextField(
+          controller: controller,
+          enabled: enabled,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          textInputAction: .done,
+          style: AppExchangeRateTokens.inputStyleFor(context),
+          decoration: AppInputDecorations.panel(
+            context,
+            InputDecoration(
+              labelText: context.l10n.exchangeRate,
+              floatingLabelBehavior: .always,
+              hintText: '0.00',
+              suffixText: target.code,
+              suffixStyle: context.textTheme.titleMedium?.copyWith(
+                color: context.colorScheme.onSurfaceVariant,
+              ),
+              contentPadding: const .symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.xl,
+              ),
+            ),
+          ),
+          onChanged: onChanged,
+        ),
+      ],
+    ),
+  );
+}

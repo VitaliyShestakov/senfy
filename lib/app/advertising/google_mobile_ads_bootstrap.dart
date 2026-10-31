@@ -1,8 +1,7 @@
+import 'package:cashify/app/config/admob_configuration.dart';
+import 'package:cashify/core/diagnostics/app_logger.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-
-import '../../core/diagnostics/app_logger.dart';
-import '../config/admob_configuration.dart';
 
 /// Initializes the SDK only; no ad objects or ad requests are created here.
 class GoogleMobileAdsBootstrap {

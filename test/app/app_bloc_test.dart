@@ -2,9 +2,8 @@ import 'package:cashify/app/app_bloc.dart';
 import 'package:cashify/features/ledger/data/drift_ledger_repository.dart';
 import 'package:cashify/features/ledger/domain/ledger.dart';
 import 'package:cashify/features/subscription/domain/subscription.dart';
+import 'package:cashify_test_support/fixture.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import '../support/fixture.dart';
 
 void main() {
   test(
@@ -27,22 +26,13 @@ void main() {
       bloc.add(const AppPaywallDismissed());
       await bloc.stream.firstWhere((s) => s.phase == AppPhase.home);
       await fixture.repository.saveSettings(
-        const AppSettings(
-          onboarded: true,
-          theme: AppThemePreference.dark,
-        ),
+        const AppSettings(onboarded: true, theme: AppThemePreference.dark),
       );
       final changed = await bloc.stream.firstWhere(
         (s) => s.ledger?.settings.theme == AppThemePreference.dark,
       );
-      expect(
-        changed.phase,
-        AppPhase.home,
-      );
-      expect(
-        fixture.preferences.shown,
-        true,
-      );
+      expect(changed.phase, AppPhase.home);
+      expect(fixture.preferences.shown, true);
       await bloc.close();
       await fixture.close();
     },
@@ -55,10 +45,7 @@ void main() {
     test(
       'startup skips offer for seen=${config.$1}, status=${config.$2.name}',
       () async {
-        final fixture = TestFixture(
-          seen: config.$1,
-          status: config.$2,
-        );
+        final fixture = TestFixture(seen: config.$1, status: config.$2);
         await fixture.setup();
         final bloc = AppBloc(
           ledgerRepository: fixture.repository,
@@ -70,10 +57,7 @@ void main() {
         final result = await bloc.stream.firstWhere(
           (s) => s.phase != AppPhase.loading,
         );
-        expect(
-          result.phase,
-          AppPhase.home,
-        );
+        expect(result.phase, AppPhase.home);
         await bloc.close();
         await fixture.close();
       },
@@ -104,14 +88,8 @@ void main() {
       final result = await bloc.stream.firstWhere(
         (s) => s.phase == AppPhase.failure,
       );
-      expect(
-        result.error,
-        isA<DomainFailure>(),
-      );
-      expect(
-        (await fixture.repository.read()).entries.single.id,
-        'kept',
-      );
+      expect(result.error, isA<DomainFailure>());
+      expect((await fixture.repository.read()).entries.single.id, 'kept');
       await bloc.close();
       await fixture.close();
     },
@@ -120,10 +98,7 @@ void main() {
 
 class _FailingInitialization extends DriftLedgerRepository {
   _FailingInitialization(TestFixture fixture)
-    : super(
-        fixture.database,
-        PremiumAccessPolicy(() => PremiumStatus.free),
-      );
+    : super(fixture.database, PremiumAccessPolicy(() => PremiumStatus.free));
 
   @override
   Future<void> initialize([AppLanguage language = .english]) async =>

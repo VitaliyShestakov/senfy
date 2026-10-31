@@ -1,11 +1,8 @@
-import 'ledger.dart';
+import 'package:cashify/features/ledger/domain/ledger.dart';
 
 /// Aggregate invariants evaluated inside the storage transaction to avoid races.
 abstract final class LedgerRules {
-  static void entryChange(
-    Ledger ledger,
-    Transaction entry,
-  ) {
+  static void entryChange(Ledger ledger, Transaction entry) {
     Ledger(
       categories: ledger.categories,
       entries: [entry],
@@ -34,24 +31,15 @@ abstract final class LedgerRules {
     ).validate();
   }
 
-  static void settingsChange(
-    Ledger ledger,
-    AppSettings settings,
-  ) {
+  static void settingsChange(Ledger ledger, AppSettings settings) {
     if (settings.currency != ledger.settings.currency &&
         (ledger.entries.isNotEmpty || ledger.budgets.isNotEmpty)) {
       throw const DomainFailure(.conversionRequired);
     }
-    Ledger(
-      categories: ledger.categories,
-      settings: settings,
-    ).validate();
+    Ledger(categories: ledger.categories, settings: settings).validate();
   }
 
-  static void categoryChange(
-    Ledger ledger,
-    Category category,
-  ) {
+  static void categoryChange(Ledger ledger, Category category) {
     Ledger(
       categories: [
         ...ledger.categories.where((c) => c.id != category.id),
@@ -63,10 +51,7 @@ abstract final class LedgerRules {
     ).validate();
   }
 
-  static void budgetChange(
-    Ledger ledger,
-    CategoryBudget budget,
-  ) {
+  static void budgetChange(Ledger ledger, CategoryBudget budget) {
     if (ledger.category(budget.categoryId).archived) {
       throw const DomainFailure(.category);
     }
@@ -81,12 +66,7 @@ abstract final class LedgerRules {
     Ledger ledger,
     DateTime month,
   ) {
-    final previous = monthKey(
-      DateTime(
-        month.year,
-        month.month - 1,
-      ),
-    );
+    final previous = monthKey(DateTime(month.year, month.month - 1));
     final target = monthKey(month);
     return [
       for (final budget in ledger.budgets.where(

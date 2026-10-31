@@ -1,7 +1,6 @@
+import 'package:cashify/core/platform/feature_discovery_preferences.dart';
+import 'package:cashify/core/platform/launch_preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../core/platform/feature_discovery_preferences.dart';
-import '../../core/platform/launch_preferences.dart';
 
 class DeviceLaunchPreferences
     implements LaunchPreferences, FeatureDiscoveryPreferences {

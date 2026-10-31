@@ -1,16 +1,15 @@
 import 'dart:async';
 
+import 'package:cashify/app/config/firebase_configuration.dart';
+import 'package:cashify/app/diagnostics/safe_error_description.dart';
+import 'package:cashify/core/app_environment.dart';
+import 'package:cashify/core/diagnostics/app_logger.dart';
+import 'package:cashify/core/telemetry/app_analytics.dart';
+import 'package:cashify/core/telemetry/app_crash_reporter.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
-
-import '../../core/app_environment.dart';
-import '../../core/diagnostics/app_logger.dart';
-import '../../core/telemetry/app_analytics.dart';
-import '../../core/telemetry/app_crash_reporter.dart';
-import '../config/firebase_configuration.dart';
-import '../diagnostics/safe_error_description.dart';
 
 /// Optional telemetry must never block the financial database or throw into
 /// global error handlers when Firebase itself is unavailable.

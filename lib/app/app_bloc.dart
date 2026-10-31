@@ -1,17 +1,16 @@
 import 'dart:async';
 
+import 'package:cashify/app/app_event.dart';
+import 'package:cashify/app/app_state.dart';
+import 'package:cashify/core/platform/launch_preferences.dart';
+import 'package:cashify/features/ledger/domain/ledger.dart';
+import 'package:cashify/features/ledger/domain/ledger_repository.dart';
+import 'package:cashify/features/subscription/domain/subscription.dart';
+import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../core/platform/launch_preferences.dart';
-import '../features/ledger/domain/ledger.dart';
-import '../features/ledger/domain/ledger_repository.dart';
-import '../features/subscription/domain/subscription.dart';
-import 'app_event.dart';
-import 'app_state.dart';
-import 'presentation_effect.dart';
-
-export 'app_event.dart';
-export 'app_state.dart';
+export 'package:cashify/app/app_event.dart';
+export 'package:cashify/app/app_state.dart';
 
 final class AppBloc extends Bloc<AppEvent, AppState> {
   AppBloc({
@@ -40,10 +39,7 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
   StreamSubscription<Ledger>? _ledgerStream;
   late final StreamSubscription<PremiumStatus> _statusStream;
 
-  Future<void> _onStarted(
-    AppStarted event,
-    Emitter<AppState> emit,
-  ) async {
+  Future<void> _onStarted(AppStarted event, Emitter<AppState> emit) async {
     if (_starting) {
       return;
     }
@@ -63,17 +59,11 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
 
       _ledgerStream = ledgerRepository
           .watch(initialLanguage)
-          .listen(
-            _ledgerChanged,
-            onError: _loadFailed,
-          );
+          .listen(_ledgerChanged, onError: _loadFailed);
     } catch (error) {
       if (!emit.isDone) {
         emit(
-          state.copyWith(
-            phase: .failure,
-            error: presentationFailure(error),
-          ),
+          state.copyWith(phase: .failure, error: presentationFailure(error)),
         );
       }
     } finally {
@@ -99,10 +89,7 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
     }
   }
 
-  void _onLedgerChanged(
-    AppLedgerChanged event,
-    Emitter<AppState> emit,
-  ) {
+  void _onLedgerChanged(AppLedgerChanged event, Emitter<AppState> emit) {
     var phase = state.phase;
     if (!event.ledger.settings.onboarded) {
       phase = .onboarding;
@@ -115,23 +102,12 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
       _startupResolved = true;
     }
 
-    emit(
-      AppState(
-        phase: phase,
-        ledger: event.ledger,
-      ),
-    );
+    emit(AppState(phase: phase, ledger: event.ledger));
   }
 
-  void _onLoadFailed(
-    AppLoadFailed event,
-    Emitter<AppState> emit,
-  ) {
+  void _onLoadFailed(AppLoadFailed event, Emitter<AppState> emit) {
     emit(
-      state.copyWith(
-        phase: .failure,
-        error: presentationFailure(event.error),
-      ),
+      state.copyWith(phase: .failure, error: presentationFailure(event.error)),
     );
   }
 
@@ -147,10 +123,7 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
     }
   }
 
-  void _onPaywallDismissed(
-    AppPaywallDismissed event,
-    Emitter<AppState> emit,
-  ) {
+  void _onPaywallDismissed(AppPaywallDismissed event, Emitter<AppState> emit) {
     if (state.phase == .startupPaywall) {
       emit(state.copyWith(phase: .home));
     }

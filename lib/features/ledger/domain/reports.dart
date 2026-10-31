@@ -1,11 +1,7 @@
-import 'ledger.dart';
+import 'package:cashify/features/ledger/domain/ledger.dart';
 
 class SpendingShare {
-  const SpendingShare(
-    this.categoryId,
-    this.amount,
-    this.percentage,
-  );
+  const SpendingShare(this.categoryId, this.amount, this.percentage);
 
   final String categoryId;
   final int amount;
@@ -32,9 +28,7 @@ class PeriodSummary {
     income = incomeValue;
     expense = expenseValue;
     final sorted = byCategory.entries.toList()
-      ..sort(
-        (a, b) => b.value.compareTo(a.value),
-      );
+      ..sort((a, b) => b.value.compareTo(a.value));
     categories = List<SpendingShare>.unmodifiable(
       sorted.map(
         (e) => SpendingShare(
@@ -54,10 +48,7 @@ class PeriodSummary {
 }
 
 class MetricChange {
-  const MetricChange(
-    this.current,
-    this.previous,
-  );
+  const MetricChange(this.current, this.previous);
 
   final int current;
   final int previous;
@@ -68,37 +59,14 @@ class MetricChange {
 }
 
 class PeriodComparison {
-  PeriodComparison(
-    Ledger ledger,
-    DateTime period,
-    bool yearly,
-  ) {
+  PeriodComparison(Ledger ledger, DateTime period, bool yearly) {
     previousPeriod = yearly
         ? DateTime(period.year - 1)
-        : DateTime(
-            period.year,
-            period.month - 1,
-          );
-    final current = PeriodSummary(
-      ledger.inPeriod(
-        period,
-        yearly,
-      ),
-    );
-    final previous = PeriodSummary(
-      ledger.inPeriod(
-        previousPeriod,
-        yearly,
-      ),
-    );
-    income = MetricChange(
-      current.income,
-      previous.income,
-    );
-    expense = MetricChange(
-      current.expense,
-      previous.expense,
-    );
+        : DateTime(period.year, period.month - 1);
+    final current = PeriodSummary(ledger.inPeriod(period, yearly));
+    final previous = PeriodSummary(ledger.inPeriod(previousPeriod, yearly));
+    income = MetricChange(current.income, previous.income);
+    expense = MetricChange(current.expense, previous.expense);
     final currentTotals = {
       for (final c in current.categories) c.categoryId: c.amount,
     };
@@ -107,10 +75,7 @@ class PeriodComparison {
     };
     categories = {
       for (final id in {...currentTotals.keys, ...previousTotals.keys})
-        id: MetricChange(
-          currentTotals[id] ?? 0,
-          previousTotals[id] ?? 0,
-        ),
+        id: MetricChange(currentTotals[id] ?? 0, previousTotals[id] ?? 0),
     };
   }
 
@@ -123,13 +88,8 @@ class PeriodComparison {
 enum BudgetLevel { normal, warning, exhausted }
 
 class BudgetProgress {
-  BudgetProgress(
-    Ledger ledger,
-    this.budget,
-  ) : spent = ledger.spent(
-        budget.categoryId,
-        budget.month,
-      );
+  BudgetProgress(Ledger ledger, this.budget)
+    : spent = ledger.spent(budget.categoryId, budget.month);
 
   final CategoryBudget budget;
   final int spent;

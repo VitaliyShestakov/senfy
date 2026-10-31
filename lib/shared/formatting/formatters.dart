@@ -1,6 +1,5 @@
+import 'package:cashify/core/money.dart';
 import 'package:intl/intl.dart';
-
-import '../../core/money.dart';
 
 int _pow10(int digits) => BigInt.from(10).pow(digits).toInt();
 

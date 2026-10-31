@@ -1,23 +1,22 @@
 import 'dart:async';
 
+import 'package:cashify/app/app_dependencies.dart';
+import 'package:cashify/app/cashify_app.dart';
+import 'package:cashify/app/config/app_build_configuration.dart';
+import 'package:cashify/app/diagnostics/app_bloc_observer.dart';
+import 'package:cashify/app/diagnostics/app_error_handlers.dart';
+import 'package:cashify/app/diagnostics/developer_app_logger.dart';
+import 'package:cashify/app/security/firebase_app_check_bootstrap.dart';
+import 'package:cashify/app/telemetry/firebase_telemetry.dart';
+import 'package:cashify/core/app_language.dart';
+import 'package:cashify/core/diagnostics/app_logger.dart';
+import 'package:cashify/core/telemetry/app_crash_reporter.dart';
+import 'package:cashify/features/advertising/domain/interstitial_advertising.dart';
+import 'package:cashify/shared/theme/foundations/font_licenses.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-
-import 'app/app_dependencies.dart';
-import 'app/cashify_app.dart';
-import 'app/config/app_build_configuration.dart';
-import 'app/diagnostics/app_bloc_observer.dart';
-import 'app/diagnostics/app_error_handlers.dart';
-import 'app/diagnostics/developer_app_logger.dart';
-import 'app/security/firebase_app_check_bootstrap.dart';
-import 'app/telemetry/firebase_telemetry.dart';
-import 'core/app_language.dart';
-import 'core/diagnostics/app_logger.dart';
-import 'core/telemetry/app_crash_reporter.dart';
-import 'features/advertising/domain/interstitial_advertising.dart';
-import 'shared/theme/font_licenses.dart';
 
 void main() {
   AppLogger logger = const DeveloperAppLogger(

@@ -1,10 +1,9 @@
 import 'dart:async';
 
+import 'package:cashify/core/diagnostics/app_logger.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-
-import '../../core/diagnostics/app_logger.dart';
 
 /// Installs the provider after Firebase Core and before Auth/Firestore use.
 /// Enforcement remains a separate Firebase Console setting.

@@ -23,6 +23,8 @@
 - Use braces for control-flow blocks and keep import directives ordered.
 - Let dart format handle alignment; never use tabs or manual column padding.
 - Do not hand-edit generated Dart files. Short calls with any number of arguments and simple getters stay on one line when they fit within the line limit.
+- Use absolute package imports and exports throughout handwritten Dart code, including tests and references to neighboring files. Import application code through `package:cashify/...` and test helpers through the local dev-only `package:cashify_test_support/...` package. Relative imports and exports are not allowed. Keep generated files and relative `part` directives unchanged.
+- Group presentation code by feature flow, keeping each flow's Bloc, events and states together in a `bloc` directory. Keep feature-specific components and tokens within their feature; put genuinely reusable UI in the shared UI kit.
 
 ## Static types
 
@@ -43,6 +45,9 @@
 
 ## Dart shorthand and widgets
 
+- Do not build UI through helper methods, top-level functions or getters returning widgets. Extract named private `StatelessWidget` or `StatefulWidget` classes in the same file instead. Do not evade this rule by renaming a helper or changing its return type.
+- Keep implementation parts used by only one screen private in that screen's file, including existing extracted sections. Standalone screens, dialogs and reusable components may have their own files. Pass data and callbacks through constructors and preserve controller ownership and inherited context boundaries.
+- Exceptions to the widget-helper rule are required Flutter framework overrides (`build` and the `SnackBar.withAnimation` configuration copy), Flutter/Bloc builder callbacks, and the existing `SubscriptionUi.paywall` SDK factory contract and its implementations. Keep these exceptions narrow and documented.
 - Prefer Dart dot shorthand by default when the expected static type is unambiguous: `.english`, `.usd`, `.center`, `.all(...)` and `.new(...)` where the language permits it. Instance methods keep their receiver, for example `state.copyWith(...)`. Keep a qualified type name when inference has no context or when it improves clarity; never weaken a type or introduce `dynamic` to use shorthand.
 - Do not create widget lists with collection `for` or loops that append widgets. Use `ListView.builder`/`ListView.separated`, `GridView.builder` or sliver builders for repeated content. Use typed `List.generate` for small finite layouts, dropdown items and APIs that require an eagerly created list. Ordinary loops over domain/report data remain allowed.
 - Use the shared BuildContext extensions: `context.textTheme`, `context.colorScheme`, `context.theme`, `context.colors`, `context.l10n`, `context.locale`, `context.localeName`, `context.appLanguage`, `context.isDark`, `context.screenSize`, `context.textScaler` and `context.viewInsets`. Keep these presentation-only; domain code must not depend on BuildContext.

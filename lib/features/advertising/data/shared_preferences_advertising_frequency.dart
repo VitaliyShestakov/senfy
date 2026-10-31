@@ -1,6 +1,5 @@
+import 'package:cashify/features/advertising/domain/interstitial_advertising.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../domain/interstitial_advertising.dart';
 
 /// Device-only presentation state; never part of financial backup data.
 class SharedPreferencesAdvertisingFrequency

@@ -9,6 +9,8 @@ analyzer:
     strict-inference: true
     strict-raw-types: true
   exclude:
+    - lib/**/*.g.dart
+    - lib/l10n/generated/**
     - build/**
     - android/**
     - ios/**
@@ -19,6 +21,9 @@ analyzer:
 
 linter:
   rules:
+    always_use_package_imports: true
+    avoid_relative_lib_imports: true
+    prefer_relative_imports: false
     avoid_dynamic_calls: true
     avoid_annotating_with_dynamic: true
     require_trailing_commas: true

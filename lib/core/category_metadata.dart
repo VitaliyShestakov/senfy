@@ -1,5 +1,5 @@
-import 'entry_type.dart';
-import 'failures.dart';
+import 'package:cashify/core/entry_type.dart';
+import 'package:cashify/core/failures.dart';
 
 // Persisted category metadata; these are data values, not Flutter colors.
 const categoryColors = [
@@ -42,87 +42,23 @@ enum CategoryIcon {
 }
 
 enum BuiltInCategory {
-  expenseGroceries(
-    'expense_groceries',
-    .expense,
-    .groceries,
-  ),
-  expenseCafe(
-    'expense_cafe',
-    .expense,
-    .cafe,
-  ),
-  expenseTransport(
-    'expense_transport',
-    .expense,
-    .transport,
-  ),
-  expenseHome(
-    'expense_home',
-    .expense,
-    .home,
-  ),
-  expenseShopping(
-    'expense_shopping',
-    .expense,
-    .shopping,
-  ),
-  expenseHealth(
-    'expense_health',
-    .expense,
-    .health,
-  ),
-  expenseFun(
-    'expense_fun',
-    .expense,
-    .fun,
-  ),
-  expenseEducation(
-    'expense_education',
-    .expense,
-    .education,
-  ),
-  expenseTravel(
-    'expense_travel',
-    .expense,
-    .travel,
-  ),
-  expenseOther(
-    'expense_other',
-    .expense,
-    .other,
-  ),
-  incomeSalary(
-    'income_salary',
-    .income,
-    .salary,
-  ),
-  incomeFreelance(
-    'income_freelance',
-    .income,
-    .freelance,
-  ),
-  incomeGift(
-    'income_gift',
-    .income,
-    .gift,
-  ),
-  incomeInvestments(
-    'income_investments',
-    .income,
-    .investments,
-  ),
-  incomeOther(
-    'income_other',
-    .income,
-    .other,
-  );
+  expenseGroceries('expense_groceries', .expense, .groceries),
+  expenseCafe('expense_cafe', .expense, .cafe),
+  expenseTransport('expense_transport', .expense, .transport),
+  expenseHome('expense_home', .expense, .home),
+  expenseShopping('expense_shopping', .expense, .shopping),
+  expenseHealth('expense_health', .expense, .health),
+  expenseFun('expense_fun', .expense, .fun),
+  expenseEducation('expense_education', .expense, .education),
+  expenseTravel('expense_travel', .expense, .travel),
+  expenseOther('expense_other', .expense, .other),
+  incomeSalary('income_salary', .income, .salary),
+  incomeFreelance('income_freelance', .income, .freelance),
+  incomeGift('income_gift', .income, .gift),
+  incomeInvestments('income_investments', .income, .investments),
+  incomeOther('income_other', .income, .other);
 
-  const BuiltInCategory(
-    this.storageId,
-    this.type,
-    this.icon,
-  );
+  const BuiltInCategory(this.storageId, this.type, this.icon);
 
   final String storageId;
   final EntryType type;
