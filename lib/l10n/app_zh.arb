@@ -420,6 +420,10 @@
   "@categoryBudgets": {
     "description": "Analytics label: Category budgets."
   },
+  "addBudgetShort": "添加",
+  "@addBudgetShort": {
+    "description": "Compact add action beside the category budgets section heading; opens the budget editor."
+  },
   "addBudget": "添加预算",
   "@addBudget": {
     "description": "Analytics label: Add budget."
@@ -468,13 +472,45 @@
   "@explorePremium": {
     "description": "Analytics label: Explore Premium."
   },
-  "comparedWithThePreviousPeriod": "与上期相比",
+  "comparedWithThePreviousPeriod": "期间对比",
   "@comparedWithThePreviousPeriod": {
-    "description": "Analytics label: Compared with the previous period."
+    "description": "Heading for the summary comparing the selected period with the preceding period."
   },
   "byCategory": "按类别",
   "@byCategory": {
     "description": "Section heading for the previous-period comparison by expense category."
+  },
+  "analyticsNoPreviousExpenses": "上一期间没有支出",
+  "@analyticsNoPreviousExpenses": {
+    "description": "Explains that expense amounts were zero in the previous comparison period; no percentage change is shown"
+  },
+  "analyticsNoPreviousIncome": "上一期间没有收入",
+  "@analyticsNoPreviousIncome": {
+    "description": "Explains that income amounts were zero in the previous comparison period; no percentage change is shown"
+  },
+  "analyticsAmountIncreased": "增加 {amount}",
+  "@analyticsAmountIncreased": {
+    "description": "Describes the absolute increase compared with the previous period, followed in the UI by the localized percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Absolute difference formatted with the accounting currency and locale, without a negative sign"
+      }
+    }
+  },
+  "analyticsAmountDecreased": "减少 {amount}",
+  "@analyticsAmountDecreased": {
+    "description": "Describes the absolute decrease compared with the previous period, followed in the UI by the localized percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Absolute difference formatted with the accounting currency and locale, without a negative sign"
+      }
+    }
+  },
+  "analyticsAmountUnchanged": "无变化",
+  "@analyticsAmountUnchanged": {
+    "description": "Comparison status when current and previous amounts are equal, including two zero amounts"
   },
   "noPreviousAmount": "没有先前金额",
   "@noPreviousAmount": {
@@ -515,6 +551,10 @@
   "saveBudget": "节省预算",
   "@saveBudget": {
     "description": "Budget editor label: Save budget."
+  },
+  "budgetActions": "预算操作",
+  "@budgetActions": {
+    "description": "Tooltip for the budget editor actions menu."
   },
   "deleteBudget": "删除预算",
   "@deleteBudget": {
@@ -836,6 +876,14 @@
   "@errorConversion": {
     "description": "Validation error when conversion yields zero or an out-of-range amount."
   },
+  "errorBudgetExists": "所选月份已存在此类别的预算",
+  "@errorBudgetExists": {
+    "description": "Moving the budget would overwrite an existing budget in the selected month; neither budget is changed"
+  },
+  "errorBudgetChanged": "预算已更改，请重新打开后重试",
+  "@errorBudgetChanged": {
+    "description": "The original budget changed or was removed after opening the editor; saving is rejected to preserve current data"
+  },
   "errorGeneric": "无法完成此操作。您保存的数据是安全的。请再试一次",
   "@errorGeneric": {
     "description": "General operation failure message reassuring that saved data remains safe."
@@ -909,6 +957,14 @@
   "conversionCancelledResult": "备份已取消。没有任何改变",
   "@conversionCancelledResult": {
     "description": "Feedback that currency conversion did not change data because the mandatory backup was cancelled."
+  },
+  "copiedBudgetsTitle": "预算已复制",
+  "@copiedBudgetsTitle": {
+    "description": "Success notification title after copying the previous month’s budgets"
+  },
+  "copiedBudgetsDescription": "已保留现有额度",
+  "@copiedBudgetsDescription": {
+    "description": "Success notification detail confirming that existing budget limits were preserved during copying"
   },
   "copiedBudgetsResult": "复制上个月。保留现有限制",
   "@copiedBudgetsResult": {

@@ -69,6 +69,59 @@ Prod запрещает Test Store даже при debug-запуске. В prof
 
 ## Запуск и сборка вручную
 
+Из корня проекта доступны команды [Makefile](../Makefile):
+
+| Команда | Результат | Режим и окружение |
+| --- | --- | --- |
+| `make apk_dev` | `build/app/outputs/flutter-apk/app-debug.apk` | debug + dev.env |
+| `make apk_prod` | `build/app/outputs/flutter-apk/app-release.apk` | release + prod.env |
+| `make ios_dev` | `.app` в `build/ios/iphoneos/` | debug + dev.env |
+| `make ios_prod` | `.app` в `build/ios/iphoneos/` | release + prod.env |
+| `make ipa_dev` | `.ipa` в `build/ios/ipa/` | debug + dev.env, development export |
+| `make ipa_prod` | `.ipa` в `build/ios/ipa/` | release + prod.env, App Store export |
+
+`make` или `make help` выводит справку без сборки. Если env-файл отсутствует,
+команда завершится с ошибкой. Dev использует debug, чтобы оставались доступны
+RevenueCat Test Store и инструменты разработки. Текущие application ID и
+хранилище общие для dev/prod: отдельные нативные flavors не создаются.
+
+Дополнительные параметры:
+
+```sh
+# Версия и номер сборки; без переопределения берутся из pubspec.yaml
+make apk_prod BUILD_NAME=1.0.0 BUILD_NUMBER=10
+
+# Другой Flutter SDK или env-файл
+make apk_dev FLUTTER=/path/to/flutter/bin/flutter DEV_ENV=config/local.dev.env
+
+# Дополнительные флаги Flutter
+make apk_prod EXTRA_ARGS=--split-per-abi
+
+# Только .app без подписи, для последующей ручной подписи
+make ios_prod EXTRA_ARGS=--no-codesign
+
+# Собственные настройки экспорта IPA
+make ipa_prod EXTRA_ARGS='--export-options-plist=/path/to/ExportOptions.plist'
+```
+
+iOS требует macOS и настроенный Xcode. По умолчанию iOS-сборки подписываются:
+для установки и экспорта IPA нужны соответствующие сертификаты и provisioning
+profiles. `ipa_dev` предназначен для зарегистрированных устройств разработки;
+`ipa_prod` — для App Store / TestFlight. `--no-codesign` применяйте к `ios_*`:
+без подписи Flutter пропускает экспорт IPA. iOS-артефакты следующей сборки
+могут заменить предыдущие в стандартном каталоге Flutter.
+
+Android release пока подписывается debug-ключом из существующей конфигурации
+Gradle. `apk_prod` создаёт универсальный APK для всех архитектур, выбирает
+prod-окружение и release-режим; перед публикацией
+в магазине отдельно настройте release signing.
+
+Android собирается с `compileSdk = 37` и AGP 9.1.1 при Gradle 9.3.1:
+Lifecycle Compose 2.11 требует API 37. В SDK Manager должна быть установлена
+Android SDK Platform 37.0. `minSdk` и `targetSdk` продолжают использовать
+значения Flutter. Совместимость AGP и SDK:
+[Android Gradle plugin 9.1.1](https://developer.android.com/build/releases/agp-9-1-0-release-notes).
+
 VS Code: конфигурации **Cashify Dev** (debug + dev.env) и **Cashify Prod**
 (release + prod.env) находятся в `.vscode/launch.json` и не содержат ключей.
 Android Studio: добавьте соответствующий `--dart-define-from-file` в Additional

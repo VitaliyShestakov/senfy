@@ -1,9 +1,16 @@
 import 'package:cashify/core/app_language.dart';
 import 'package:cashify/core/failures.dart';
+import 'package:cashify/features/subscription/domain/premium_preview.dart';
 import 'package:cashify/features/subscription/domain/subscription.dart';
 
 sealed class SubscriptionEvent {
   const SubscriptionEvent();
+}
+
+final class SubscriptionPreviewSelected extends SubscriptionEvent {
+  const SubscriptionPreviewSelected(this.mode);
+
+  final PremiumPreviewMode mode;
 }
 
 class SubscriptionDetailsChanged extends SubscriptionEvent {

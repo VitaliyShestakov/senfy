@@ -4,42 +4,19 @@ import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:cashify/shared/theme/foundations/neutral_surface_theme.dart';
 import 'package:cashify/shared/ui_kit/pickers/cupertino_date_picker_sheet.dart';
 import 'package:cashify/shared/ui_kit/pickers/date_picker_mode.dart';
-import 'package:cashify/shared/ui_kit/pickers/material_period_picker_dialog.dart';
 import 'package:flutter/material.dart';
 
 export 'package:cashify/shared/ui_kit/pickers/date_picker_mode.dart'
     show AppDatePickerMode;
 
-/// Period pickers never expose a day; full dates belong to transaction forms.
+/// Periods use the same wheels on every platform; full dates remain adaptive.
 Future<DateTime?> showAppDatePicker(
   BuildContext context, {
   required DateTime initialDate,
   AppDatePickerMode mode = .date,
 }) {
   final date = AppDatePickerRange.normalize(initialDate, mode);
-  if (context.theme.platform == .iOS) {
-    return showModalBottomSheet<DateTime>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: false,
-      shape: const RoundedRectangleBorder(
-        borderRadius: AppPickerTokens.sheetRadius,
-      ),
-      clipBehavior: .antiAlias,
-      backgroundColor: AppNeutralSurfaceTheme.backgroundFor(
-        context.theme.brightness,
-      ),
-      elevation: 0,
-      constraints: const BoxConstraints(maxWidth: AppSizes.sheetWidth),
-      sheetAnimationStyle: AppMotion.quickSheet,
-      builder: (context) => Theme(
-        data: AppNeutralSurfaceTheme.build(context.theme),
-        child: AppCupertinoDatePickerSheet(initialDate: date, mode: mode),
-      ),
-    );
-  }
-  if (mode == .date) {
+  if (mode == .date && context.theme.platform != .iOS) {
     return showDatePicker(
       context: context,
       initialDate: date,
@@ -51,11 +28,24 @@ Future<DateTime?> showAppDatePicker(
       ),
     );
   }
-  return showDialog<DateTime>(
+  return showModalBottomSheet<DateTime>(
     context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: false,
+    shape: const RoundedRectangleBorder(
+      borderRadius: AppPickerTokens.sheetRadius,
+    ),
+    clipBehavior: .antiAlias,
+    backgroundColor: AppNeutralSurfaceTheme.backgroundFor(
+      context.theme.brightness,
+    ),
+    elevation: 0,
+    constraints: const BoxConstraints(maxWidth: AppSizes.sheetWidth),
+    sheetAnimationStyle: AppMotion.quickSheet,
     builder: (context) => Theme(
       data: AppNeutralSurfaceTheme.build(context.theme),
-      child: AppMaterialPeriodPickerDialog(initialDate: date, mode: mode),
+      child: AppCupertinoDatePickerSheet(initialDate: date, mode: mode),
     ),
   );
 }

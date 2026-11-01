@@ -346,6 +346,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get categoryBudgets => 'Προϋπολογισμοί κατηγορίας';
 
   @override
+  String get addBudgetShort => 'Προσθήκη';
+
+  @override
   String get addBudget => 'Προσθήκη προϋπολογισμού';
 
   @override
@@ -386,11 +389,31 @@ class AppLocalizationsEl extends AppLocalizations {
   String get explorePremium => 'Ανακαλύψτε το Premium';
 
   @override
-  String get comparedWithThePreviousPeriod =>
-      'Σε σύγκριση με την προηγούμενη περίοδο';
+  String get comparedWithThePreviousPeriod => 'Σύγκριση περιόδων';
 
   @override
-  String get byCategory => 'ΚΑΤΑ ΚΑΤΗΓΟΡΙΑ';
+  String get byCategory => 'Κατά κατηγορία';
+
+  @override
+  String get analyticsNoPreviousExpenses =>
+      'Δεν υπήρχαν έξοδα την προηγούμενη περίοδο';
+
+  @override
+  String get analyticsNoPreviousIncome =>
+      'Δεν υπήρχαν έσοδα την προηγούμενη περίοδο';
+
+  @override
+  String analyticsAmountIncreased(String amount) {
+    return '$amount περισσότερα';
+  }
+
+  @override
+  String analyticsAmountDecreased(String amount) {
+    return '$amount λιγότερα';
+  }
+
+  @override
+  String get analyticsAmountUnchanged => 'Χωρίς αλλαγή';
 
   @override
   String get noPreviousAmount => 'Δεν υπάρχει προηγούμενο ποσό';
@@ -416,6 +439,9 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get saveBudget => 'Εξοικονόμηση προϋπολογισμού';
+
+  @override
+  String get budgetActions => 'Ενέργειες προϋπολογισμού';
 
   @override
   String get deleteBudget => 'Διαγραφή προϋπολογισμού';
@@ -680,6 +706,13 @@ class AppLocalizationsEl extends AppLocalizations {
       'Ελέγξτε τα δεδομένα σας. Τα ποσά που έχουν μετατραπεί πρέπει να παραμένουν πάνω από το μηδέν και εντός του εύρους';
 
   @override
+  String get errorBudgetExists =>
+      'Υπάρχει ήδη προϋπολογισμός για αυτή την κατηγορία στον επιλεγμένο μήνα';
+
+  @override
+  String get errorBudgetChanged => 'Ο προϋπολογισμός άλλαξε — ανοίξτε τον ξανά';
+
+  @override
   String get errorGeneric =>
       'Δεν ήταν δυνατή η ολοκλήρωση αυτής της ενέργειας. Τα αποθηκευμένα δεδομένα σας είναι ασφαλή. Δοκιμάστε ξανά';
 
@@ -739,6 +772,12 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get conversionCancelledResult =>
       'Η δημιουργία αντιγράφων ασφαλείας ακυρώθηκε. Δεν άλλαξε τίποτα';
+
+  @override
+  String get copiedBudgetsTitle => 'Οι προϋπολογισμοί αντιγράφηκαν';
+
+  @override
+  String get copiedBudgetsDescription => 'Τα υπάρχοντα όρια διατηρήθηκαν';
 
   @override
   String get copiedBudgetsResult =>

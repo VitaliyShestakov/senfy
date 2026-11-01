@@ -6,11 +6,12 @@ import 'package:g1455/g1455.dart';
 
 abstract final class AppNoticeSnackBarTokens {
   static const duration = Duration(milliseconds: 2500);
-  static const leadingSize = AppSizes.icon + AppSpacing.sm;
+  static const leadingSize = 36.0;
+  static const iconSize = 20.0;
   static const radius = AppRadii.control;
   static const EdgeInsets padding = .symmetric(
     horizontal: AppSpacing.md,
-    vertical: AppSpacing.sm,
+    vertical: AppSpacing.md,
   );
   static const EdgeInsets margin = .fromLTRB(
     AppSpacing.xl,
@@ -22,16 +23,41 @@ abstract final class AppNoticeSnackBarTokens {
   static GlassFinish finishFor(BuildContext context) =>
       AppFloatingGlassTokens.finishFor(context);
 
-  static BoxDecoration decorationFor(BuildContext context) => BoxDecoration(
+  static BoxDecoration decorationFor(
+    BuildContext context, {
+    Color? accentColor,
+  }) => BoxDecoration(
     borderRadius: .circular(radius),
     // Keep chart colours and labels behind the glass from competing with text.
     color: AppFloatingGlassTokens.overlayFor(context),
     border: Border.all(
-      color: context.isDark
-          ? AppColors.mutedDark.withValues(alpha: .42)
-          : AppColors.inputOutlineLight.withValues(alpha: .9),
+      color:
+          accentColor?.withValues(alpha: context.isDark ? .5 : .3) ??
+          (context.isDark
+              ? AppColors.mutedDark.withValues(alpha: .42)
+              : AppColors.inputOutlineLight.withValues(alpha: .9)),
     ),
   );
+
+  static BoxDecoration iconDecorationFor(Color color) => BoxDecoration(
+    borderRadius: .circular(10),
+    border: Border.all(color: color.withValues(alpha: .28)),
+  );
+
+  static TextStyle titleStyleFor(BuildContext context) =>
+      (context.textTheme.bodyMedium ?? const TextStyle()).copyWith(
+        fontSize: 14,
+        fontWeight: .w600,
+        height: 1.3,
+        color: context.colorScheme.onSurface,
+      );
+
+  static TextStyle detailStyleFor(BuildContext context) =>
+      (context.textTheme.bodySmall ?? const TextStyle()).copyWith(
+        fontSize: 13,
+        height: 1.4,
+        color: context.colorScheme.onSurfaceVariant,
+      );
 
   static List<BoxShadow> shadowsFor(BuildContext context) => <BoxShadow>[
     BoxShadow(

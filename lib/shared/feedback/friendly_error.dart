@@ -15,6 +15,8 @@ String friendlyError(BuildContext context, Object error) {
       .categoryName => l10n.enterACategoryName,
       .undo => l10n.errorUndo,
       .overflow || .entry || .budget => l10n.errorConversion,
+      .budgetExists => l10n.errorBudgetExists,
+      .budgetChanged => l10n.errorBudgetChanged,
       .subscriptionNetwork => l10n.subscriptionNetwork,
       .subscriptionConfiguration => l10n.subscriptionConfiguration,
       .subscriptionUnavailable => l10n.subscriptionUnavailable,

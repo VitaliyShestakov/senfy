@@ -9,6 +9,8 @@ enum FailureCode {
   categories,
   entry,
   budget,
+  budgetExists,
+  budgetChanged,
   settings,
   backup,
   backupVersion,

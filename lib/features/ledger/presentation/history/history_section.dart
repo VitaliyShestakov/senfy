@@ -45,6 +45,7 @@ class _HistorySectionState extends State<HistorySection> {
     final bloc = context.read<HomeBloc>();
     final ledger = state.ledger;
     final groups = state.history;
+    final firstDate = groups.keys.firstOrNull;
     final animationScope = _HistoryAnimationScope(
       period: state.historyPeriod.date,
       yearly: state.historyPeriod.yearly,
@@ -183,7 +184,12 @@ class _HistorySectionState extends State<HistorySection> {
                   crossAxisAlignment: .stretch,
                   children: [
                     Padding(
-                      padding: const .fromLTRB(4, 12, 4, 8),
+                      padding: .fromLTRB(
+                        AppSpacing.xs,
+                        group.key == firstDate ? AppSpacing.xs : AppSpacing.md,
+                        AppSpacing.xs,
+                        AppSpacing.sm,
+                      ),
                       child: Text(
                         DateFormat.yMMMd(context.localeName)
                             .format(parseDate(group.key)),
@@ -356,9 +362,9 @@ class _HistoryResultsHeader extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const .fromLTRB(
       AppSpacing.xs,
-      AppSpacing.xxl,
+      AppSpacing.lg,
       AppSpacing.xs,
-      AppSpacing.md,
+      AppSpacing.sm,
     ),
     child: SizedBox(
       width: double.infinity,
@@ -375,23 +381,9 @@ class _HistoryResultsHeader extends StatelessWidget {
               style: AppFilterTokens.resultsTitleFor(context),
             ),
           ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: context.isDark
-                  ? AppColors.inputDark
-                  : AppColors.inputLight,
-              borderRadius: .circular(AppRadii.badge),
-            ),
-            child: Padding(
-              padding: const .symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.xs,
-              ),
-              child: Text(
-                context.l10n.transactionsFound(count),
-                style: AppFilterTokens.resultsCountFor(context),
-              ),
-            ),
+          Text(
+            context.l10n.transactionsFound(count),
+            style: AppFilterTokens.resultsCountFor(context),
           ),
         ],
       ),

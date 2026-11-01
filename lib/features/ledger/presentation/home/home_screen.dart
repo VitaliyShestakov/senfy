@@ -37,6 +37,7 @@ import 'package:cashify/shared/ui_kit/feedback/animated_empty_state.dart';
 import 'package:cashify/shared/ui_kit/feedback/app_empty_state.dart';
 import 'package:cashify/shared/ui_kit/feedback/app_message.dart';
 import 'package:cashify/shared/ui_kit/feedback/feature_discovery_overlay.dart';
+import 'package:cashify/shared/ui_kit/feedback/notice_snack_bar.dart';
 import 'package:cashify/shared/ui_kit/feedback/premium_badge.dart';
 import 'package:cashify/shared/ui_kit/layout/animated_embedded_list.dart';
 import 'package:cashify/shared/ui_kit/layout/app_brand_mark.dart';
@@ -133,23 +134,32 @@ class _HomeScreenState extends State<_HomeView> {
     context.read<AnalyticsBloc>().add(AnalyticsEffectHandled(effect.id));
 
     if (effect is BudgetEditorRequestedEffect) {
-      showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        constraints: const BoxConstraints(maxWidth: AppSizes.sheetWidth),
-        builder: (_) => BudgetEditor(
-          ledger: state.ledger,
-          month: effect.month,
-          budget: effect.budget,
-        ),
-      );
+      final analytics = context.read<AnalyticsBloc>();
+      showBudgetEditor(
+        context,
+        ledger: state.ledger,
+        month: effect.month,
+        budget: effect.budget,
+      ).then((month) {
+        if (month != null && !analytics.isClosed) {
+          analytics.add(BudgetMonthSelected(month));
+        }
+      });
     }
     if (effect is PaywallRequestedEffect) {
       showPremium(context, feature: effect.feature);
     }
     if (effect is NoticeEffect) {
-      showAppMessage(context, noticeText(context, effect.notice));
+      if (effect.notice == .budgetsCopied) {
+        showAppNoticeSnackBar(
+          context,
+          context.l10n.copiedBudgetsDescription,
+          title: context.l10n.copiedBudgetsTitle,
+          icon: Icons.library_add_check_outlined,
+        );
+      } else {
+        showAppMessage(context, noticeText(context, effect.notice));
+      }
     }
     if (effect is FailureEffect) {
       showAppMessage(context, friendlyError(context, effect.failure));
@@ -284,20 +294,25 @@ class _HomeScreenState extends State<_HomeView> {
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 16),
-                              if (tab != .settings)
-                                BlocSelector<
-                                  SubscriptionBloc,
-                                  SubscriptionState,
-                                  bool
-                                >(
-                                  selector: (state) => state.isPremium,
-                                  builder: (context, isActive) =>
-                                      AppPremiumBadge(
-                                        isActive: isActive,
-                                        onPressed: () => showPremium(context),
+                              BlocSelector<
+                                SubscriptionBloc,
+                                SubscriptionState,
+                                bool
+                              >(
+                                selector: (state) => state.isPremium,
+                                builder: (context, isActive) =>
+                                    tab == .settings && !isActive
+                                    ? const SizedBox.shrink()
+                                    : Padding(
+                                        padding: const .only(
+                                          left: AppSpacing.lg,
+                                        ),
+                                        child: AppPremiumBadge(
+                                          isActive: isActive,
+                                          onPressed: () => showPremium(context),
+                                        ),
                                       ),
-                                ),
+                              ),
                             ],
                           ),
                           if (tab != .overview) ...[
@@ -353,9 +368,33 @@ class _HomeScreenState extends State<_HomeView> {
                             ),
                             AppSectionTitle(
                               context.l10n.recentTransactions,
+                              style: AppTypography.compactSectionTitleFor(
+                                context,
+                              ),
+                              padding: const .fromLTRB(
+                                AppSpacing.xs,
+                                AppSpacing.xl,
+                                AppSpacing.xs,
+                                AppSpacing.sm,
+                              ),
                               trailing: AppTextButton(
                                 onPressed: () =>
                                     bloc.add(const HomeTabSelected(.history)),
+                                style: TextButton.styleFrom(
+                                  minimumSize: const Size(44, 44),
+                                  padding: const .symmetric(
+                                    horizontal: AppSpacing.sm,
+                                    vertical: AppSpacing.sm,
+                                  ),
+                                  tapTargetSize: .shrinkWrap,
+                                  alignment: .center,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: .circular(AppRadii.control),
+                                  ),
+                                  splashFactory: InkRipple.splashFactory,
+                                  overlayColor: context.colorScheme.primary
+                                      .withValues(alpha: .08),
+                                ),
                                 child: Text(context.l10n.seeAll),
                               ),
                             ),

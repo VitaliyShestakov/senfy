@@ -342,6 +342,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get categoryBudgets => 'Proračuni kategorija';
 
   @override
+  String get addBudgetShort => 'Dodaj';
+
+  @override
   String get addBudget => 'Dodajte proračun';
 
   @override
@@ -382,11 +385,31 @@ class AppLocalizationsHr extends AppLocalizations {
   String get explorePremium => 'Otvori Premium';
 
   @override
-  String get comparedWithThePreviousPeriod =>
-      'U usporedbi s prethodnim razdobljem';
+  String get comparedWithThePreviousPeriod => 'Usporedba razdoblja';
 
   @override
-  String get byCategory => 'PREMA KATEGORIJI';
+  String get byCategory => 'Prema kategoriji';
+
+  @override
+  String get analyticsNoPreviousExpenses =>
+      'U prethodnom razdoblju nije bilo troškova';
+
+  @override
+  String get analyticsNoPreviousIncome =>
+      'U prethodnom razdoblju nije bilo prihoda';
+
+  @override
+  String analyticsAmountIncreased(String amount) {
+    return '$amount više';
+  }
+
+  @override
+  String analyticsAmountDecreased(String amount) {
+    return '$amount manje';
+  }
+
+  @override
+  String get analyticsAmountUnchanged => 'Bez promjene';
 
   @override
   String get noPreviousAmount => 'Nema prethodnog iznosa';
@@ -412,6 +435,9 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get saveBudget => 'Uštedite proračun';
+
+  @override
+  String get budgetActions => 'Radnje s proračunom';
 
   @override
   String get deleteBudget => 'Izbriši proračun';
@@ -674,6 +700,14 @@ class AppLocalizationsHr extends AppLocalizations {
       'Provjerite svoje podatke. Preračunati iznosi moraju ostati iznad nule i unutar raspona';
 
   @override
+  String get errorBudgetExists =>
+      'Za ovu kategoriju već postoji budžet u odabranom mjesecu';
+
+  @override
+  String get errorBudgetChanged =>
+      'Budžet je promijenjen — otvorite ga ponovno';
+
+  @override
   String get errorGeneric =>
       'Nije moguće dovršiti ovu radnju. Vaši spremljeni podaci su sigurni. Pokušajte ponovno';
 
@@ -731,6 +765,12 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get conversionCancelledResult =>
       'Sigurnosno kopiranje otkazano. Ništa se nije promijenilo';
+
+  @override
+  String get copiedBudgetsTitle => 'Budžeti su kopirani';
+
+  @override
+  String get copiedBudgetsDescription => 'Postojeća ograničenja su sačuvana';
 
   @override
   String get copiedBudgetsResult =>

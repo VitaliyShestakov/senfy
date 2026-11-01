@@ -344,6 +344,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get categoryBudgets => 'Budgets des catégories';
 
   @override
+  String get addBudgetShort => 'Ajouter';
+
+  @override
   String get addBudget => 'Ajouter un budget';
 
   @override
@@ -384,11 +387,31 @@ class AppLocalizationsFr extends AppLocalizations {
   String get explorePremium => 'Découvrir Premium';
 
   @override
-  String get comparedWithThePreviousPeriod =>
-      'Par rapport à la période précédente';
+  String get comparedWithThePreviousPeriod => 'Comparaison des périodes';
 
   @override
-  String get byCategory => 'PAR CATÉGORIE';
+  String get byCategory => 'Par catégorie';
+
+  @override
+  String get analyticsNoPreviousExpenses =>
+      'Aucune dépense sur la période précédente';
+
+  @override
+  String get analyticsNoPreviousIncome =>
+      'Aucun revenu sur la période précédente';
+
+  @override
+  String analyticsAmountIncreased(String amount) {
+    return '$amount de plus';
+  }
+
+  @override
+  String analyticsAmountDecreased(String amount) {
+    return '$amount de moins';
+  }
+
+  @override
+  String get analyticsAmountUnchanged => 'Aucun changement';
 
   @override
   String get noPreviousAmount => 'Aucun montant précédent';
@@ -414,6 +437,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get saveBudget => 'Économisez le budget';
+
+  @override
+  String get budgetActions => 'Actions du budget';
 
   @override
   String get deleteBudget => 'Supprimer le budget';
@@ -678,6 +704,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vérifiez vos données. Les montants convertis doivent rester au-dessus de zéro et dans la plage';
 
   @override
+  String get errorBudgetExists =>
+      'Un budget existe déjà pour cette catégorie au mois sélectionné';
+
+  @override
+  String get errorBudgetChanged => 'Le budget a changé — ouvrez-le à nouveau';
+
+  @override
   String get errorGeneric =>
       'Impossible de terminer cette action. Vos données enregistrées sont en sécurité. Veuillez réessayer';
 
@@ -736,6 +769,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get conversionCancelledResult =>
       'Sauvegarde annulée. Rien n\'a été changé';
+
+  @override
+  String get copiedBudgetsTitle => 'Budgets copiés';
+
+  @override
+  String get copiedBudgetsDescription =>
+      'Les limites existantes sont conservées';
 
   @override
   String get copiedBudgetsResult =>

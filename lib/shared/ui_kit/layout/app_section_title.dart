@@ -2,17 +2,27 @@ import 'package:cashify/shared/extensions/build_context_extensions.dart';
 import 'package:flutter/material.dart';
 
 class AppSectionTitle extends StatelessWidget {
-  const AppSectionTitle(this.title, {super.key, this.trailing});
+  const AppSectionTitle(
+    this.title, {
+    super.key,
+    this.trailing,
+    this.style,
+    this.padding = const EdgeInsets.only(top: 24, bottom: 12),
+  });
 
   final String title;
   final Widget? trailing;
+  final TextStyle? style;
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const .only(top: 24, bottom: 12),
+    padding: padding,
     child: Row(
       children: [
-        Expanded(child: Text(title, style: context.textTheme.titleMedium)),
+        Expanded(
+          child: Text(title, style: style ?? context.textTheme.titleMedium),
+        ),
         ?trailing,
       ],
     ),

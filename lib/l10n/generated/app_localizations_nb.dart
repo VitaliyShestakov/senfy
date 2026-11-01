@@ -339,6 +339,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get categoryBudgets => 'Kategoribudsjetter';
 
   @override
+  String get addBudgetShort => 'Legg til';
+
+  @override
   String get addBudget => 'Legg til budsjett';
 
   @override
@@ -379,11 +382,29 @@ class AppLocalizationsNb extends AppLocalizations {
   String get explorePremium => 'Se Premium';
 
   @override
-  String get comparedWithThePreviousPeriod =>
-      'Sammenlignet med forrige periode';
+  String get comparedWithThePreviousPeriod => 'Sammenligning av perioder';
 
   @override
-  String get byCategory => 'ETTER KATEGORI';
+  String get byCategory => 'Etter kategori';
+
+  @override
+  String get analyticsNoPreviousExpenses => 'Ingen utgifter i forrige periode';
+
+  @override
+  String get analyticsNoPreviousIncome => 'Ingen inntekter i forrige periode';
+
+  @override
+  String analyticsAmountIncreased(String amount) {
+    return '$amount mer';
+  }
+
+  @override
+  String analyticsAmountDecreased(String amount) {
+    return '$amount mindre';
+  }
+
+  @override
+  String get analyticsAmountUnchanged => 'Ingen endring';
 
   @override
   String get noPreviousAmount => 'Ingen tidligere beløp';
@@ -409,6 +430,9 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get saveBudget => 'Spar budsjett';
+
+  @override
+  String get budgetActions => 'Budsjetthandlinger';
 
   @override
   String get deleteBudget => 'Slett budsjett';
@@ -669,6 +693,13 @@ class AppLocalizationsNb extends AppLocalizations {
       'Sjekk dataene dine. Konverterte beløp må holde seg over null og innenfor området';
 
   @override
+  String get errorBudgetExists =>
+      'Det finnes allerede et budsjett for denne kategorien i den valgte måneden';
+
+  @override
+  String get errorBudgetChanged => 'Budsjettet er endret — åpne det på nytt';
+
+  @override
   String get errorGeneric =>
       'Kunne ikke fullføre denne handlingen. Dine lagrede data er trygge. Vennligst prøv igjen';
 
@@ -727,6 +758,12 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get conversionCancelledResult =>
       'Sikkerhetskopiering kansellert. Ingenting ble endret';
+
+  @override
+  String get copiedBudgetsTitle => 'Budsjetter kopiert';
+
+  @override
+  String get copiedBudgetsDescription => 'Eksisterende grenser er beholdt';
 
   @override
   String get copiedBudgetsResult =>

@@ -732,6 +732,12 @@ abstract class AppLocalizations {
   /// **'Category budgets'**
   String get categoryBudgets;
 
+  /// Compact add action beside the category budgets section heading; opens the budget editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addBudgetShort;
+
   /// Analytics label: Add budget.
   ///
   /// In en, this message translates to:
@@ -804,17 +810,47 @@ abstract class AppLocalizations {
   /// **'Open Premium'**
   String get explorePremium;
 
-  /// Analytics label: Compared with the previous period.
+  /// Heading for the summary comparing the selected period with the preceding period.
   ///
   /// In en, this message translates to:
-  /// **'Compared with the previous period'**
+  /// **'Period comparison'**
   String get comparedWithThePreviousPeriod;
 
   /// Section heading for the previous-period comparison by expense category.
   ///
   /// In en, this message translates to:
-  /// **'BY CATEGORY'**
+  /// **'By category'**
   String get byCategory;
+
+  /// Explains that expense amounts were zero in the previous comparison period; no percentage change is shown
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses in the previous period'**
+  String get analyticsNoPreviousExpenses;
+
+  /// Explains that income amounts were zero in the previous comparison period; no percentage change is shown
+  ///
+  /// In en, this message translates to:
+  /// **'No income in the previous period'**
+  String get analyticsNoPreviousIncome;
+
+  /// Describes the absolute increase compared with the previous period, followed in the UI by the localized percentage
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more'**
+  String analyticsAmountIncreased(String amount);
+
+  /// Describes the absolute decrease compared with the previous period, followed in the UI by the localized percentage
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} less'**
+  String analyticsAmountDecreased(String amount);
+
+  /// Comparison status when current and previous amounts are equal, including two zero amounts
+  ///
+  /// In en, this message translates to:
+  /// **'No change'**
+  String get analyticsAmountUnchanged;
 
   /// Explanation shown when a percentage change cannot be calculated because the previous amount is zero.
   ///
@@ -857,6 +893,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save budget'**
   String get saveBudget;
+
+  /// Tooltip for the budget editor actions menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget actions'**
+  String get budgetActions;
 
   /// Budget editor label: Delete budget.
   ///
@@ -1320,6 +1362,18 @@ abstract class AppLocalizations {
   /// **'Check your data. Converted amounts must stay above zero and within range'**
   String get errorConversion;
 
+  /// Moving the budget would overwrite an existing budget in the selected month; neither budget is changed
+  ///
+  /// In en, this message translates to:
+  /// **'A budget for this category already exists in the selected month'**
+  String get errorBudgetExists;
+
+  /// The original budget changed or was removed after opening the editor; saving is rejected to preserve current data
+  ///
+  /// In en, this message translates to:
+  /// **'This budget changed — reopen it and try again'**
+  String get errorBudgetChanged;
+
   /// General operation failure message reassuring that saved data remains safe.
   ///
   /// In en, this message translates to:
@@ -1421,6 +1475,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Backup cancelled. Nothing was changed'**
   String get conversionCancelledResult;
+
+  /// Success notification title after copying the previous month’s budgets
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets copied'**
+  String get copiedBudgetsTitle;
+
+  /// Success notification detail confirming that existing budget limits were preserved during copying
+  ///
+  /// In en, this message translates to:
+  /// **'Existing limits were kept'**
+  String get copiedBudgetsDescription;
 
   /// Feedback that previous-month budgets were copied and existing limits retained.
   ///

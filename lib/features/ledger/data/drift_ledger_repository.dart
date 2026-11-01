@@ -200,11 +200,11 @@ class DriftLedgerRepository implements LedgerRepository {
       });
 
   @override
-  Future<void> saveBudget(CategoryBudget budget) =>
+  Future<void> saveBudget(CategoryBudget budget, {CategoryBudget? original}) =>
       database.transaction(() async {
         access.require(.budgets);
         final ledger = await read();
-        LedgerRules.budgetChange(ledger, budget);
+        LedgerRules.budgetChange(ledger, budget, original: original);
         await database
             .into(database.budgetRows)
             .insertOnConflictUpdate(
@@ -213,6 +213,13 @@ class DriftLedgerRepository implements LedgerRepository {
                 payload: jsonEncode(CategoryBudgetDto.encode(budget)),
               ),
             );
+        if (original != null && original.month != budget.month) {
+          await (database.delete(database.budgetRows)..where(
+                (row) =>
+                    row.id.equals('${original.month}:${original.categoryId}'),
+              ))
+              .go();
+        }
       });
 
   @override

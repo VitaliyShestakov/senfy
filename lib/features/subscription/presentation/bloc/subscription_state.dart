@@ -1,4 +1,5 @@
 import 'package:cashify/core/failures.dart';
+import 'package:cashify/features/subscription/domain/premium_preview.dart';
 import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
 import 'package:cashify/shared/presentation/failure_state.dart';
@@ -13,6 +14,7 @@ final class SubscriptionState implements AppFailureState {
     this.busy = false,
     this.error,
     this.effect,
+    this.previewMode,
   });
 
   final SubscriptionDetails details;
@@ -24,6 +26,7 @@ final class SubscriptionState implements AppFailureState {
   @override
   final DomainFailure? error;
   final PresentationEffect? effect;
+  final PremiumPreviewMode? previewMode;
 
   PremiumStatus get status => details.status;
 
@@ -40,6 +43,7 @@ final class SubscriptionState implements AppFailureState {
     bool clearError = false,
     PresentationEffect? effect,
     bool clearEffect = false,
+    PremiumPreviewMode? previewMode,
   }) => .new(
     details: details ?? this.details,
     plans: plans ?? this.plans,
@@ -49,5 +53,6 @@ final class SubscriptionState implements AppFailureState {
     busy: busy ?? this.busy,
     error: clearError ? null : error ?? this.error,
     effect: clearEffect ? null : effect ?? this.effect,
+    previewMode: previewMode ?? this.previewMode,
   );
 }

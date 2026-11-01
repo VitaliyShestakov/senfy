@@ -338,6 +338,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryBudgets => 'Category budgets';
 
   @override
+  String get addBudgetShort => 'Add';
+
+  @override
   String get addBudget => 'Add budget';
 
   @override
@@ -378,11 +381,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get explorePremium => 'Open Premium';
 
   @override
-  String get comparedWithThePreviousPeriod =>
-      'Compared with the previous period';
+  String get comparedWithThePreviousPeriod => 'Period comparison';
 
   @override
-  String get byCategory => 'BY CATEGORY';
+  String get byCategory => 'By category';
+
+  @override
+  String get analyticsNoPreviousExpenses =>
+      'No expenses in the previous period';
+
+  @override
+  String get analyticsNoPreviousIncome => 'No income in the previous period';
+
+  @override
+  String analyticsAmountIncreased(String amount) {
+    return '$amount more';
+  }
+
+  @override
+  String analyticsAmountDecreased(String amount) {
+    return '$amount less';
+  }
+
+  @override
+  String get analyticsAmountUnchanged => 'No change';
 
   @override
   String get noPreviousAmount => 'No previous amount';
@@ -408,6 +430,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveBudget => 'Save budget';
+
+  @override
+  String get budgetActions => 'Budget actions';
 
   @override
   String get deleteBudget => 'Delete budget';
@@ -669,6 +694,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check your data. Converted amounts must stay above zero and within range';
 
   @override
+  String get errorBudgetExists =>
+      'A budget for this category already exists in the selected month';
+
+  @override
+  String get errorBudgetChanged =>
+      'This budget changed — reopen it and try again';
+
+  @override
   String get errorGeneric =>
       'Could not complete this action. Your saved data is safe. Please try again';
 
@@ -726,6 +759,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get conversionCancelledResult =>
       'Backup cancelled. Nothing was changed';
+
+  @override
+  String get copiedBudgetsTitle => 'Budgets copied';
+
+  @override
+  String get copiedBudgetsDescription => 'Existing limits were kept';
 
   @override
   String get copiedBudgetsResult =>

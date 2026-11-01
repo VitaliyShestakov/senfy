@@ -339,6 +339,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get categoryBudgets => 'Бюджеты по категориям';
 
   @override
+  String get addBudgetShort => 'Добавить';
+
+  @override
   String get addBudget => 'Добавить бюджет';
 
   @override
@@ -379,10 +382,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get explorePremium => 'Открыть Premium';
 
   @override
-  String get comparedWithThePreviousPeriod => 'Сравнение с предыдущим периодом';
+  String get comparedWithThePreviousPeriod => 'Сравнение периодов';
 
   @override
-  String get byCategory => 'ПО КАТЕГОРИЯМ';
+  String get byCategory => 'По категориям';
+
+  @override
+  String get analyticsNoPreviousExpenses =>
+      'В предыдущем периоде расходов не было';
+
+  @override
+  String get analyticsNoPreviousIncome =>
+      'В предыдущем периоде доходов не было';
+
+  @override
+  String analyticsAmountIncreased(String amount) {
+    return 'На $amount больше';
+  }
+
+  @override
+  String analyticsAmountDecreased(String amount) {
+    return 'На $amount меньше';
+  }
+
+  @override
+  String get analyticsAmountUnchanged => 'Без изменений';
 
   @override
   String get noPreviousAmount => 'Ранее операций не было';
@@ -408,6 +432,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get saveBudget => 'Сохранить бюджет';
+
+  @override
+  String get budgetActions => 'Действия с бюджетом';
 
   @override
   String get deleteBudget => 'Удалить бюджет';
@@ -672,6 +699,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Проверьте данные. После пересчёта суммы должны быть больше нуля и в допустимом диапазоне';
 
   @override
+  String get errorBudgetExists =>
+      'Для этой категории уже есть бюджет на выбранный месяц';
+
+  @override
+  String get errorBudgetChanged => 'Бюджет изменился — откройте его заново';
+
+  @override
   String get errorGeneric =>
       'Не удалось выполнить действие. Сохранённые данные не потеряны. Попробуйте ещё раз';
 
@@ -729,6 +763,12 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get conversionCancelledResult =>
       'Сохранение копии отменено. Данные не изменены';
+
+  @override
+  String get copiedBudgetsTitle => 'Бюджеты скопированы';
+
+  @override
+  String get copiedBudgetsDescription => 'Ранее заданные лимиты сохранены';
 
   @override
   String get copiedBudgetsResult =>

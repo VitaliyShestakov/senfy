@@ -323,6 +323,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get categoryBudgets => '类别预算';
 
   @override
+  String get addBudgetShort => '添加';
+
+  @override
   String get addBudget => '添加预算';
 
   @override
@@ -359,10 +362,29 @@ class AppLocalizationsZh extends AppLocalizations {
   String get explorePremium => '了解 Premium';
 
   @override
-  String get comparedWithThePreviousPeriod => '与上期相比';
+  String get comparedWithThePreviousPeriod => '期间对比';
 
   @override
   String get byCategory => '按类别';
+
+  @override
+  String get analyticsNoPreviousExpenses => '上一期间没有支出';
+
+  @override
+  String get analyticsNoPreviousIncome => '上一期间没有收入';
+
+  @override
+  String analyticsAmountIncreased(String amount) {
+    return '增加 $amount';
+  }
+
+  @override
+  String analyticsAmountDecreased(String amount) {
+    return '减少 $amount';
+  }
+
+  @override
+  String get analyticsAmountUnchanged => '无变化';
 
   @override
   String get noPreviousAmount => '没有先前金额';
@@ -388,6 +410,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get saveBudget => '节省预算';
+
+  @override
+  String get budgetActions => '预算操作';
 
   @override
   String get deleteBudget => '删除预算';
@@ -632,6 +657,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get errorConversion => '请检查数据。转换后的金额必须大于零且不超出允许范围';
 
   @override
+  String get errorBudgetExists => '所选月份已存在此类别的预算';
+
+  @override
+  String get errorBudgetChanged => '预算已更改，请重新打开后重试';
+
+  @override
   String get errorGeneric => '无法完成此操作。您保存的数据是安全的。请再试一次';
 
   @override
@@ -683,6 +714,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get conversionCancelledResult => '备份已取消。没有任何改变';
+
+  @override
+  String get copiedBudgetsTitle => '预算已复制';
+
+  @override
+  String get copiedBudgetsDescription => '已保留现有额度';
 
   @override
   String get copiedBudgetsResult => '复制上个月。保留现有限制';

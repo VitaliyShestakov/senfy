@@ -5,7 +5,7 @@ import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-/// An input surface only; the entry Bloc owns decimal editing and validation.
+/// Input-only surface; the feature Bloc owns decimal editing and validation.
 class AppAmountKeypad extends StatelessWidget {
   const AppAmountKeypad({
     super.key,

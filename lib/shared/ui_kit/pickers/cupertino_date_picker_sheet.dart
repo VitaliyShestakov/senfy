@@ -4,8 +4,8 @@ import 'package:cashify/shared/extensions/build_context_extensions.dart';
 import 'package:cashify/shared/theme/components/picker_tokens.dart';
 import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:cashify/shared/theme/foundations/app_typography.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_primary_button.dart';
 import 'package:cashify/shared/ui_kit/buttons/app_secondary_button.dart';
+import 'package:cashify/shared/ui_kit/layout/sheet_header.dart';
 import 'package:cashify/shared/ui_kit/pickers/date_picker_mode.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -94,38 +94,10 @@ class _AppCupertinoDatePickerSheetState
           child: Column(
             mainAxisSize: .min,
             children: [
-              Padding(
+              AppSheetHeader(
+                title: title,
+                onClose: () => Navigator.pop(context),
                 padding: AppPickerTokens.headerPadding,
-                child: Row(
-                  children: [
-                    Icon(
-                      switch (widget.mode) {
-                        .date => Icons.calendar_today_outlined,
-                        .month => Icons.date_range_outlined,
-                        .year => Icons.event_note_outlined,
-                      },
-                      color: scheme.onSurfaceVariant,
-                      size: AppSizes.icon,
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          title,
-                          style: AppTypography.pickerTitleStyleFor(context),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    IconButton.outlined(
-                      tooltip: context.l10n.close,
-                      onPressed: () => Navigator.pop(context),
-                      style: AppPickerTokens.closeStyleFor(context),
-                      icon: const Icon(Icons.close_rounded),
-                    ),
-                  ],
-                ),
               ),
               Padding(
                 padding: AppPickerTokens.wheelPadding,
@@ -170,7 +142,7 @@ class _AppCupertinoDatePickerSheetState
                     ),
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
-                      child: AppPrimaryButton.icon(
+                      child: AppSecondaryButton.icon(
                         onPressed: () => Navigator.pop(context, _selection),
                         style: AppPickerTokens.doneStyleFor(context),
                         icon: const Icon(Icons.check_rounded, size: 20),

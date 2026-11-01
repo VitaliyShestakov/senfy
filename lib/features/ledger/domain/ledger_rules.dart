@@ -51,7 +51,33 @@ abstract final class LedgerRules {
     ).validate();
   }
 
-  static void budgetChange(Ledger ledger, CategoryBudget budget) {
+  static void budgetChange(
+    Ledger ledger,
+    CategoryBudget budget, {
+    CategoryBudget? original,
+  }) {
+    if (original != null) {
+      final previous = ledger.budgets
+          .where(
+            (item) =>
+                item.month == original.month &&
+                item.categoryId == original.categoryId,
+          )
+          .firstOrNull;
+      if (previous == null ||
+          previous.amount != original.amount ||
+          budget.categoryId != original.categoryId) {
+        throw const DomainFailure(.budgetChanged);
+      }
+      if (budget.month != original.month &&
+          ledger.budgets.any(
+            (item) =>
+                item.month == budget.month &&
+                item.categoryId == budget.categoryId,
+          )) {
+        throw const DomainFailure(.budgetExists);
+      }
+    }
     if (ledger.category(budget.categoryId).archived) {
       throw const DomainFailure(.category);
     }

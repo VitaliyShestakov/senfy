@@ -339,6 +339,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get categoryBudgets => 'Budżety kategorii';
 
   @override
+  String get addBudgetShort => 'Dodaj';
+
+  @override
   String get addBudget => 'Dodaj budżet';
 
   @override
@@ -379,11 +382,30 @@ class AppLocalizationsPl extends AppLocalizations {
   String get explorePremium => 'Poznaj Premium';
 
   @override
-  String get comparedWithThePreviousPeriod =>
-      'W porównaniu z poprzednim okresem';
+  String get comparedWithThePreviousPeriod => 'Porównanie okresów';
 
   @override
-  String get byCategory => 'WEDŁUG KATEGORII';
+  String get byCategory => 'Według kategorii';
+
+  @override
+  String get analyticsNoPreviousExpenses =>
+      'Brak wydatków w poprzednim okresie';
+
+  @override
+  String get analyticsNoPreviousIncome => 'Brak dochodów w poprzednim okresie';
+
+  @override
+  String analyticsAmountIncreased(String amount) {
+    return 'O $amount więcej';
+  }
+
+  @override
+  String analyticsAmountDecreased(String amount) {
+    return 'O $amount mniej';
+  }
+
+  @override
+  String get analyticsAmountUnchanged => 'Bez zmian';
 
   @override
   String get noPreviousAmount => 'Brak poprzedniej kwoty';
@@ -409,6 +431,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get saveBudget => 'Oszczędź budżet';
+
+  @override
+  String get budgetActions => 'Działania budżetu';
 
   @override
   String get deleteBudget => 'Usuń budżet';
@@ -675,6 +700,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Sprawdź swoje dane. Przeliczone kwoty muszą pozostać powyżej zera i mieścić się w zakresie';
 
   @override
+  String get errorBudgetExists =>
+      'Budżet dla tej kategorii już istnieje w wybranym miesiącu';
+
+  @override
+  String get errorBudgetChanged =>
+      'Budżet został zmieniony — otwórz go ponownie';
+
+  @override
   String get errorGeneric =>
       'Nie można ukończyć tej akcji. Twoje zapisane dane są bezpieczne. Spróbuj ponownie';
 
@@ -733,6 +766,13 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get conversionCancelledResult =>
       'Tworzenie kopii zapasowej anulowane. Nic nie zostało zmienione';
+
+  @override
+  String get copiedBudgetsTitle => 'Budżety skopiowane';
+
+  @override
+  String get copiedBudgetsDescription =>
+      'Dotychczasowe limity zostały zachowane';
 
   @override
   String get copiedBudgetsResult =>

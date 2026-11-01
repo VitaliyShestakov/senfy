@@ -420,6 +420,10 @@
   "@categoryBudgets": {
     "description": "Analytics label: Category budgets."
   },
+  "addBudgetShort": "Tambah",
+  "@addBudgetShort": {
+    "description": "Compact add action beside the category budgets section heading; opens the budget editor."
+  },
   "addBudget": "Tambahkan belanjawan",
   "@addBudget": {
     "description": "Analytics label: Add budget."
@@ -468,13 +472,45 @@
   "@explorePremium": {
     "description": "Analytics label: Explore Premium."
   },
-  "comparedWithThePreviousPeriod": "Berbanding dengan tempoh sebelumnya",
+  "comparedWithThePreviousPeriod": "Perbandingan tempoh",
   "@comparedWithThePreviousPeriod": {
-    "description": "Analytics label: Compared with the previous period."
+    "description": "Heading for the summary comparing the selected period with the preceding period."
   },
-  "byCategory": "MENGIKUT KATEGORI",
+  "byCategory": "Mengikut kategori",
   "@byCategory": {
     "description": "Section heading for the previous-period comparison by expense category."
+  },
+  "analyticsNoPreviousExpenses": "Tiada perbelanjaan dalam tempoh sebelumnya",
+  "@analyticsNoPreviousExpenses": {
+    "description": "Explains that expense amounts were zero in the previous comparison period; no percentage change is shown"
+  },
+  "analyticsNoPreviousIncome": "Tiada pendapatan dalam tempoh sebelumnya",
+  "@analyticsNoPreviousIncome": {
+    "description": "Explains that income amounts were zero in the previous comparison period; no percentage change is shown"
+  },
+  "analyticsAmountIncreased": "Bertambah {amount}",
+  "@analyticsAmountIncreased": {
+    "description": "Describes the absolute increase compared with the previous period, followed in the UI by the localized percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Absolute difference formatted with the accounting currency and locale, without a negative sign"
+      }
+    }
+  },
+  "analyticsAmountDecreased": "Berkurang {amount}",
+  "@analyticsAmountDecreased": {
+    "description": "Describes the absolute decrease compared with the previous period, followed in the UI by the localized percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Absolute difference formatted with the accounting currency and locale, without a negative sign"
+      }
+    }
+  },
+  "analyticsAmountUnchanged": "Tiada perubahan",
+  "@analyticsAmountUnchanged": {
+    "description": "Comparison status when current and previous amounts are equal, including two zero amounts"
   },
   "noPreviousAmount": "Tiada jumlah sebelumnya",
   "@noPreviousAmount": {
@@ -515,6 +551,10 @@
   "saveBudget": "Jimat bajet",
   "@saveBudget": {
     "description": "Budget editor label: Save budget."
+  },
+  "budgetActions": "Tindakan bajet",
+  "@budgetActions": {
+    "description": "Tooltip for the budget editor actions menu."
   },
   "deleteBudget": "Padam belanjawan",
   "@deleteBudget": {
@@ -836,6 +876,14 @@
   "@errorConversion": {
     "description": "Validation error when conversion yields zero or an out-of-range amount."
   },
+  "errorBudgetExists": "Bajet untuk kategori ini sudah wujud dalam bulan yang dipilih",
+  "@errorBudgetExists": {
+    "description": "Moving the budget would overwrite an existing budget in the selected month; neither budget is changed"
+  },
+  "errorBudgetChanged": "Bajet ini telah berubah — buka semula dan cuba lagi",
+  "@errorBudgetChanged": {
+    "description": "The original budget changed or was removed after opening the editor; saving is rejected to preserve current data"
+  },
   "errorGeneric": "Tidak dapat menyelesaikan tindakan ini. Data anda yang disimpan selamat. Sila cuba lagi",
   "@errorGeneric": {
     "description": "General operation failure message reassuring that saved data remains safe."
@@ -909,6 +957,14 @@
   "conversionCancelledResult": "Sandaran dibatalkan. Tiada apa-apa yang diubah",
   "@conversionCancelledResult": {
     "description": "Feedback that currency conversion did not change data because the mandatory backup was cancelled."
+  },
+  "copiedBudgetsTitle": "Bajet disalin",
+  "@copiedBudgetsTitle": {
+    "description": "Success notification title after copying the previous month’s budgets"
+  },
+  "copiedBudgetsDescription": "Had sedia ada dikekalkan",
+  "@copiedBudgetsDescription": {
+    "description": "Success notification detail confirming that existing budget limits were preserved during copying"
   },
   "copiedBudgetsResult": "Bulan sebelumnya disalin. Had sedia ada dikekalkan",
   "@copiedBudgetsResult": {

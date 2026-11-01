@@ -4,7 +4,7 @@ import 'package:cashify/shared/theme/components/snack_bar_motion_tokens.dart';
 import 'package:cashify/shared/theme/components/undo_snack_bar_tokens.dart';
 import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:cashify/shared/ui_kit/feedback/animated_snack_bar.dart';
-import 'package:cashify/shared/ui_kit/layout/tinted_icon.dart';
+import 'package:cashify/shared/ui_kit/layout/icon_badge.dart';
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart';
 
@@ -12,6 +12,7 @@ import 'package:g1455/g1455.dart';
 void showAppNoticeSnackBar(
   BuildContext context,
   String message, {
+  String? title,
   IconData? icon,
   Color? accentColor,
 }) {
@@ -32,37 +33,85 @@ void showAppNoticeSnackBar(
       padding: .zero,
       duration: AppNoticeSnackBarTokens.duration,
       persist: false,
-      content: _NoticeSurface(
-        child: Row(
-          children: [
-            if (icon != null) ...[
-              ExcludeSemantics(
-                child: AppTintedIcon(
-                  icon: icon,
-                  color: accentColor ?? context.colorScheme.primary,
-                  size: AppNoticeSnackBarTokens.leadingSize,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-            ],
-            Expanded(
-              child: Text(
-                message,
-                style: AppUndoSnackBarTokens.messageStyleFor(context),
-              ),
-            ),
-          ],
-        ),
+      content: _NoticeContent(
+        message: message,
+        title: title,
+        icon: icon,
+        accentColor: accentColor,
       ),
     ),
     snackBarAnimationStyle: AppSnackBarMotion.style,
   );
 }
 
+class _NoticeContent extends StatelessWidget {
+  const _NoticeContent({
+    required this.message,
+    required this.title,
+    required this.icon,
+    required this.accentColor,
+  });
+
+  final String message;
+  final String? title;
+  final IconData? icon;
+  final Color? accentColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final leading = icon;
+    final heading = title;
+    final color = accentColor ?? context.colorScheme.primary;
+    return _NoticeSurface(
+      accentColor: leading == null ? null : color,
+      child: Row(
+        children: [
+          if (leading != null) ...[
+            ExcludeSemantics(
+              child: AppIconBadge(
+                size: AppNoticeSnackBarTokens.leadingSize,
+                decoration: AppNoticeSnackBarTokens.iconDecorationFor(color),
+                child: Icon(
+                  leading,
+                  color: color,
+                  size: AppNoticeSnackBarTokens.iconSize,
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.md),
+          ],
+          Expanded(
+            child: Column(
+              mainAxisSize: .min,
+              crossAxisAlignment: .start,
+              children: [
+                if (heading != null) ...[
+                  Text(
+                    heading,
+                    style: AppNoticeSnackBarTokens.titleStyleFor(context),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                ],
+                Text(
+                  message,
+                  style: heading == null
+                      ? AppUndoSnackBarTokens.messageStyleFor(context)
+                      : AppNoticeSnackBarTokens.detailStyleFor(context),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _NoticeSurface extends StatelessWidget {
-  const _NoticeSurface({required this.child});
+  const _NoticeSurface({required this.child, this.accentColor});
 
   final Widget child;
+  final Color? accentColor;
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +139,10 @@ class _NoticeSurface extends StatelessWidget {
         borderRadius: radius,
         finish: AppNoticeSnackBarTokens.finishFor(context),
         child: DecoratedBox(
-          decoration: AppNoticeSnackBarTokens.decorationFor(context),
+          decoration: AppNoticeSnackBarTokens.decorationFor(
+            context,
+            accentColor: accentColor,
+          ),
           child: content,
         ),
       ),

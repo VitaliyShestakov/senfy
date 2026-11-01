@@ -117,6 +117,19 @@ class _SettingsViewState extends State<_SettingsContent> {
           return Column(
             crossAxisAlignment: .start,
             children: [
+              if (subscription.previewMode != null) ...[
+                const SizedBox(height: AppSpacing.lg),
+                _SettingsPremiumPreview(
+                  isPremium: subscription.isPremium,
+                  onChanged: busy || subscription.busy
+                      ? null
+                      : (enabled) => context.read<SubscriptionBloc>().add(
+                          SubscriptionPreviewSelected(
+                            enabled ? .premium : .free,
+                          ),
+                        ),
+                ),
+              ],
               if (!subscription.isPremium) ...[
                 const SizedBox(height: AppSpacing.lg),
                 _SettingsPremiumCard(isActive: false, onTap: _premium),
@@ -375,6 +388,47 @@ class _SettingsSectionTitle extends StatelessWidget {
   );
 }
 
+class _SettingsPremiumPreview extends StatelessWidget {
+  const _SettingsPremiumPreview({
+    required this.isPremium,
+    required this.onChanged,
+  });
+
+  final bool isPremium;
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    padding: .zero,
+    child: Column(
+      mainAxisSize: .min,
+      crossAxisAlignment: .stretch,
+      children: [
+        MergeSemantics(
+          child: AppSettingsActionRow(
+            icon: Icons.science_outlined,
+            title: context.l10n.testPremiumAccess,
+            interactive: false,
+            trailing: Switch.adaptive(value: isPremium, onChanged: onChanged),
+          ),
+        ),
+        Padding(
+          padding: const .fromLTRB(
+            AppSpacing.lg,
+            0,
+            AppSpacing.lg,
+            AppSpacing.lg,
+          ),
+          child: Text(
+            context.l10n.onlyVisibleInDebugBuildsDoesNot,
+            style: context.textTheme.bodySmall,
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 class _SettingsPremiumCard extends StatelessWidget {
   const _SettingsPremiumCard({required this.isActive, required this.onTap});
 
@@ -388,7 +442,7 @@ class _SettingsPremiumCard extends StatelessWidget {
     subtitle: isActive
         ? context.l10n.premiumActive
         : context.l10n.moreInsightIntoYourEveryday,
-    icon: isActive ? Icons.verified_rounded : null,
+    icon: Icons.diamond_outlined,
     onPressed: onTap,
   );
 }
@@ -442,7 +496,9 @@ class _SettingsBackupSection extends StatelessWidget {
                       children: [
                         Text(
                           context.l10n.backupStorageHelpTitle,
-                          style: AppSettingsActionTokens.actionLabelFor(context),
+                          style: AppSettingsActionTokens.actionLabelFor(
+                            context,
+                          ),
                         ),
                         const SizedBox(height: AppSpacing.xs),
                         Text(

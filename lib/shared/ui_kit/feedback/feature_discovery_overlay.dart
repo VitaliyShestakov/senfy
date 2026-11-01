@@ -588,7 +588,7 @@ class _DiscoveryCard extends StatelessWidget {
               child: AppTextButton(
                 onPressed: onDismiss,
                 style: AppFeatureDiscoveryTokens.skipStyleFor(context),
-                child: Text(context.l10n.discoverySkip, textAlign: .end),
+                child: Text(context.l10n.discoverySkip, textAlign: .center),
               ),
             ),
           ),

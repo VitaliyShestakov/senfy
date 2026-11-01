@@ -17,7 +17,7 @@ abstract interface class LedgerRepository {
 
   Future<void> saveCategory(Category category);
 
-  Future<void> saveBudget(CategoryBudget budget);
+  Future<void> saveBudget(CategoryBudget budget, {CategoryBudget? original});
 
   Future<void> deleteBudget(CategoryBudget budget);
 

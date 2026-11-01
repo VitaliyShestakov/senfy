@@ -340,6 +340,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get categoryBudgets => 'Категория бюджети';
 
   @override
+  String get addBudgetShort => 'Добавяне';
+
+  @override
   String get addBudget => 'Добавете бюджет';
 
   @override
@@ -380,10 +383,30 @@ class AppLocalizationsBg extends AppLocalizations {
   String get explorePremium => 'Отвори Premium';
 
   @override
-  String get comparedWithThePreviousPeriod => 'В сравнение с предходния период';
+  String get comparedWithThePreviousPeriod => 'Сравнение на периоди';
 
   @override
-  String get byCategory => 'ПО КАТЕГОРИЯ';
+  String get byCategory => 'По категория';
+
+  @override
+  String get analyticsNoPreviousExpenses =>
+      'Няма разходи през предходния период';
+
+  @override
+  String get analyticsNoPreviousIncome => 'Няма приходи през предходния период';
+
+  @override
+  String analyticsAmountIncreased(String amount) {
+    return 'С $amount повече';
+  }
+
+  @override
+  String analyticsAmountDecreased(String amount) {
+    return 'С $amount по-малко';
+  }
+
+  @override
+  String get analyticsAmountUnchanged => 'Без промяна';
 
   @override
   String get noPreviousAmount => 'Няма предишна сума';
@@ -409,6 +432,9 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get saveBudget => 'Спестете бюджет';
+
+  @override
+  String get budgetActions => 'Действия с бюджета';
 
   @override
   String get deleteBudget => 'Изтриване на бюджет';
@@ -673,6 +699,13 @@ class AppLocalizationsBg extends AppLocalizations {
       'Проверете вашите данни. Преобразуваните суми трябва да останат над нулата и в диапазона';
 
   @override
+  String get errorBudgetExists =>
+      'За тази категория вече има бюджет за избрания месец';
+
+  @override
+  String get errorBudgetChanged => 'Бюджетът е променен — отворете го отново';
+
+  @override
   String get errorGeneric =>
       'Не може да завърши това действие. Вашите запазени данни са в безопасност. Моля, опитайте отново';
 
@@ -731,6 +764,12 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get conversionCancelledResult =>
       'Архивирането е отменено. Нищо не е променено';
+
+  @override
+  String get copiedBudgetsTitle => 'Бюджетите са копирани';
+
+  @override
+  String get copiedBudgetsDescription => 'Зададените лимити са запазени';
 
   @override
   String get copiedBudgetsResult =>

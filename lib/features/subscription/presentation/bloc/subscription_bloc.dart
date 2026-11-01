@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cashify/core/failures.dart';
+import 'package:cashify/features/subscription/domain/premium_preview.dart';
 import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:cashify/features/subscription/presentation/bloc/subscription_event.dart';
 import 'package:cashify/features/subscription/presentation/bloc/subscription_state.dart';
@@ -17,10 +18,12 @@ final class SubscriptionBloc
   SubscriptionBloc(
     this.repository, {
     this.ui = const UnavailableSubscriptionUi(),
+    this.preview,
   }) : super(
          SubscriptionState(
            details: repository.details,
            plans: repository.plans,
+           previewMode: preview?.mode,
          ),
        ) {
     on<SubscriptionDetailsChanged>(_onDetailsChanged);
@@ -33,6 +36,7 @@ final class SubscriptionBloc
     on<SubscriptionUiFinished>(_onUiFinished);
     on<SubscriptionUiFailed>(_onUiFailed);
     on<SubscriptionEffectHandled>(_onEffectHandled);
+    on<SubscriptionPreviewSelected>(_onPreviewSelected);
 
     _subscription = repository.watchDetails().listen(_detailsChanged);
     add(const SubscriptionRefreshRequested());
@@ -40,9 +44,29 @@ final class SubscriptionBloc
 
   final SubscriptionRepository repository;
   final SubscriptionUi ui;
+  final PremiumPreviewController? preview;
   late final StreamSubscription<SubscriptionDetails> _subscription;
   int _nextEffectId = 0;
   bool _refreshing = false;
+
+  void _onPreviewSelected(
+    SubscriptionPreviewSelected event,
+    Emitter<SubscriptionState> emit,
+  ) {
+    final controller = preview;
+    if (controller == null || state.busy) {
+      return;
+    }
+    controller.setMode(event.mode);
+    emit(
+      state.copyWith(
+        details: repository.details,
+        previewMode: controller.mode,
+        clearError: true,
+        clearEffect: true,
+      ),
+    );
+  }
 
   void _detailsChanged(SubscriptionDetails details) {
     if (!isClosed) {
@@ -54,7 +78,11 @@ final class SubscriptionBloc
     SubscriptionDetailsChanged event,
     Emitter<SubscriptionState> emit,
   ) {
-    emit(state.copyWith(details: event.details));
+    emit(
+      state.copyWith(
+        details: preview == null ? event.details : repository.details,
+      ),
+    );
   }
 
   Future<void> _onRefreshRequested(

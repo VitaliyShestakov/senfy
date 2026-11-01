@@ -98,6 +98,17 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   child: ListView(
                     padding: AppSpacing.page,
                     children: [
+                      if (state.previewMode == .premium ||
+                          state.previewMode == .free) ...[
+                        AppCard(
+                          color: context.colorScheme.surfaceContainerLow,
+                          child: Text(
+                            context.l10n.onlyVisibleInDebugBuildsDoesNot,
+                            style: context.textTheme.bodySmall,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                      ],
                       _SubscriptionDetailsCard(
                         details: state.details,
                         onRestore: busy
@@ -108,6 +119,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         onUpgrade: busy ? null : _upgrade,
                       ),
                       if (state.isPremium &&
+                          state.previewMode != .premium &&
                           state.details.environment == .store) ...[
                         const SizedBox(height: AppSpacing.md),
                         AppTextButton(

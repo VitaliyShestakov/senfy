@@ -340,6 +340,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get categoryBudgets => 'Бюджети категорій';
 
   @override
+  String get addBudgetShort => 'Додати';
+
+  @override
   String get addBudget => 'Додайте бюджет';
 
   @override
@@ -380,10 +383,31 @@ class AppLocalizationsUk extends AppLocalizations {
   String get explorePremium => 'Відкрити Premium';
 
   @override
-  String get comparedWithThePreviousPeriod => 'Порівняно з попереднім періодом';
+  String get comparedWithThePreviousPeriod => 'Порівняння періодів';
 
   @override
-  String get byCategory => 'ЗА КАТЕГОРІЄЮ';
+  String get byCategory => 'За категорією';
+
+  @override
+  String get analyticsNoPreviousExpenses =>
+      'У попередньому періоді витрат не було';
+
+  @override
+  String get analyticsNoPreviousIncome =>
+      'У попередньому періоді доходів не було';
+
+  @override
+  String analyticsAmountIncreased(String amount) {
+    return 'На $amount більше';
+  }
+
+  @override
+  String analyticsAmountDecreased(String amount) {
+    return 'На $amount менше';
+  }
+
+  @override
+  String get analyticsAmountUnchanged => 'Без змін';
 
   @override
   String get noPreviousAmount => 'Немає попередньої суми';
@@ -409,6 +433,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get saveBudget => 'Економія бюджету';
+
+  @override
+  String get budgetActions => 'Дії з бюджетом';
 
   @override
   String get deleteBudget => 'Видалити бюджет';
@@ -674,6 +701,13 @@ class AppLocalizationsUk extends AppLocalizations {
       'Перевірте дані. Конвертовані суми мають бути більшими за нуль і не перевищувати допустимий розмір';
 
   @override
+  String get errorBudgetExists =>
+      'Для цієї категорії вже є бюджет на вибраний місяць';
+
+  @override
+  String get errorBudgetChanged => 'Бюджет змінився — відкрийте його знову';
+
+  @override
   String get errorGeneric =>
       'Не вдалося завершити цю дію. Ваші збережені дані в безпеці. Повторіть спробу';
 
@@ -732,6 +766,12 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get conversionCancelledResult =>
       'Резервне копіювання скасовано. Нічого не змінилося';
+
+  @override
+  String get copiedBudgetsTitle => 'Бюджети скопійовано';
+
+  @override
+  String get copiedBudgetsDescription => 'Попередні ліміти збережено';
 
   @override
   String get copiedBudgetsResult =>

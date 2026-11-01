@@ -130,9 +130,9 @@ abstract final class AppPremiumGlassTokens {
   ) => (context.textTheme.labelLarge ?? const TextStyle()).copyWith(
     color: foregroundFor(context, variant),
     fontSize: variant == .badge ? 13 : 16,
-    fontWeight: .w600,
+    fontWeight: variant == .badge ? .w700 : .w600,
     height: 1.25,
-    letterSpacing: 0,
+    letterSpacing: variant == .badge ? .6 : 0,
   );
 
   static TextStyle subtitleFor(BuildContext context) =>

@@ -29,15 +29,17 @@ import 'package:cashify/shared/ui_kit/feedback/app_confirmation.dart';
 import 'package:cashify/shared/ui_kit/feedback/app_message.dart';
 import 'package:cashify/shared/ui_kit/feedback/notice_snack_bar.dart';
 import 'package:cashify/shared/ui_kit/feedback/undo_snack_bar.dart';
+import 'package:cashify/shared/ui_kit/inputs/amount_input_field.dart';
 import 'package:cashify/shared/ui_kit/inputs/amount_keypad.dart';
 import 'package:cashify/shared/ui_kit/layout/sheet_header.dart';
+import 'package:cashify/shared/ui_kit/menus/delete_actions_menu.dart';
 import 'package:cashify/shared/ui_kit/pickers/adaptive_date_picker.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:g1455/g1455.dart';
-import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+import 'package:intl/intl.dart' show DateFormat;
 
 Future<void> openEditor(
   BuildContext context,
@@ -419,62 +421,6 @@ class _EntryEditorState extends State<_EntryEditorView> {
   }
 }
 
-enum _EntryAction { delete }
-
-class _EntryActionsMenu extends StatelessWidget {
-  const _EntryActionsMenu({required this.enabled, required this.onDelete});
-
-  final bool enabled;
-  final VoidCallback onDelete;
-
-  @override
-  Widget build(BuildContext context) => PopupMenuButton<_EntryAction>(
-    enabled: enabled,
-    tooltip: context.l10n.transactionActions,
-    icon: const Icon(Icons.more_horiz_rounded),
-    style: AppEntryEditorTokens.menuButtonFor(context),
-    position: .under,
-    offset: AppEntryEditorTokens.menuOffset,
-    color: context.colorScheme.surface,
-    surfaceTintColor: AppColors.transparent,
-    shape: AppEntryEditorTokens.menuShapeFor(context),
-    clipBehavior: .antiAlias,
-    constraints: AppEntryEditorTokens.menuConstraints,
-    menuPadding: const .symmetric(vertical: AppSpacing.xs),
-    elevation: 8,
-    shadowColor: context.colorScheme.shadow.withValues(alpha: .18),
-    onSelected: (action) {
-      switch (action) {
-        case .delete:
-          onDelete();
-      }
-    },
-    itemBuilder: (context) => <PopupMenuEntry<_EntryAction>>[
-      PopupMenuItem<_EntryAction>(
-        value: .delete,
-        height: AppEntryEditorTokens.menuItemHeight,
-        padding: AppEntryEditorTokens.menuItemPadding,
-        child: Row(
-          children: [
-            Icon(
-              Icons.delete_outline_rounded,
-              size: 20,
-              color: context.colorScheme.error,
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Text(
-                context.l10n.deleteTransaction,
-                style: AppEntryEditorTokens.menuLabelFor(context),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ],
-  );
-}
-
 class _EntryCategoryCarousel extends StatefulWidget {
   const _EntryCategoryCarousel({
     required this.categories,
@@ -810,119 +756,6 @@ class _EntryTypeSelector extends StatelessWidget {
   );
 }
 
-class _EntryAmountField extends StatelessWidget {
-  const _EntryAmountField({
-    required this.amount,
-    required this.currency,
-    required this.enabled,
-    required this.onTap,
-    this.error,
-  });
-
-  final String amount;
-  final Currency currency;
-  final bool enabled;
-  final VoidCallback onTap;
-  final String? error;
-
-  @override
-  Widget build(BuildContext context) {
-    final formatter = NumberFormat.decimalPattern(context.localeName);
-    final parts = amount.replaceAll(',', '.').split('.');
-    final whole = int.tryParse(parts.first) ?? 0;
-    final value =
-        '${formatter.format(whole)}'
-        '${parts.length == 2 ? '${formatter.symbols.DECIMAL_SEP}${parts.last}' : ''}';
-    return Semantics(
-      textField: true,
-      label: context.l10n.amount,
-      value: '$value ${currency.code}',
-      enabled: enabled,
-      onTap: enabled ? onTap : null,
-      child: Material(
-        color: context.colorScheme.surfaceContainerLow,
-        shape: RoundedRectangleBorder(
-          borderRadius: .circular(AppRadii.card),
-          side: BorderSide(
-            color: error == null
-                ? context.colorScheme.outlineVariant
-                : context.colorScheme.error,
-          ),
-        ),
-        clipBehavior: .antiAlias,
-        child: InkWell(
-          excludeFromSemantics: true,
-          onTap: enabled ? onTap : null,
-          child: Padding(
-            padding: const .all(AppSpacing.lg),
-            child: Column(
-              crossAxisAlignment: .stretch,
-              children: [
-                ExcludeSemantics(
-                  child: Text(
-                    context.l10n.amount,
-                    style: context.textTheme.bodySmall,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                ExcludeSemantics(
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: SizedBox(
-                          height: AppEntryEditorTokens.amountHeightFor(context),
-                          child: FittedBox(
-                            fit: .scaleDown,
-                            alignment: AlignmentDirectional.centerStart,
-                            child: Text(
-                              value,
-                              textDirection: .ltr,
-                              style: AppEntryEditorTokens.amountFor(context),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      Tooltip(
-                        message: currency.code,
-                        child: Container(
-                          constraints: const BoxConstraints(minWidth: 44),
-                          padding: const .all(AppSpacing.md),
-                          decoration: BoxDecoration(
-                            color: context.colorScheme.surfaceContainerHigh,
-                            borderRadius: .circular(AppRadii.control),
-                          ),
-                          child: Text(
-                            currency.symbol,
-                            textAlign: .center,
-                            style: context.textTheme.titleMedium,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                if (error != null) ...[
-                  const SizedBox(height: AppSpacing.xs),
-                  Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      error!,
-                      style: context.textTheme.bodySmall?.copyWith(
-                        color: context.colorScheme.error,
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _EntryMetadataBar extends StatelessWidget {
   const _EntryMetadataBar({
     required this.date,
@@ -1239,7 +1072,12 @@ class _EntryEditorHeader extends StatelessWidget {
       onClose: enabled ? onClose : null,
       secondaryAction: state.original == null
           ? null
-          : _EntryActionsMenu(enabled: enabled, onDelete: onDelete),
+          : AppDeleteActionsMenu(
+              enabled: enabled,
+              tooltip: context.l10n.transactionActions,
+              label: context.l10n.deleteTransaction,
+              onDelete: onDelete,
+            ),
       trailing: IconButton.outlined(
         tooltip: context.l10n.saveTransaction,
         onPressed: enabled ? onSave : null,
@@ -1296,7 +1134,8 @@ class _EntryEditorFields extends StatelessWidget {
           onSelected: onTypeSelected,
         ),
         const SizedBox(height: AppSpacing.md),
-        _EntryAmountField(
+        AppAmountInputField(
+          label: context.l10n.amount,
           amount: state.amount,
           currency: state.ledger.currency,
           enabled: enabled,

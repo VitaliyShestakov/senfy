@@ -10,6 +10,17 @@ abstract final class AppTypography {
     FontFeature.tabularFigures(),
   ];
 
+  static TextStyle sectionTitleFor(BuildContext context) =>
+      (context.textTheme.titleMedium ?? const TextStyle()).copyWith(
+        fontSize: 20,
+        height: 1.25,
+        fontWeight: .w700,
+        color: context.colorScheme.onSurface,
+      );
+
+  static TextStyle compactSectionTitleFor(BuildContext context) =>
+      sectionTitleFor(context).copyWith(fontSize: 18, fontWeight: .w600);
+
   static TextStyle amountStyleFor(BuildContext context) =>
       (context.textTheme.titleSmall ?? const TextStyle()).copyWith(
         fontFamily: family,

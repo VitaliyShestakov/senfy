@@ -50,9 +50,12 @@ abstract final class AppFeatureDiscoveryTokens {
 
   static ButtonStyle skipStyleFor(BuildContext context) => TextButton.styleFrom(
     minimumSize: const Size(48, 44),
-    padding: const .symmetric(vertical: AppSpacing.xs),
+    padding: const .symmetric(
+      horizontal: AppSpacing.sm,
+      vertical: AppSpacing.xs,
+    ),
     tapTargetSize: .shrinkWrap,
-    alignment: .centerRight,
+    alignment: .center,
     foregroundColor: context.colorScheme.onSurfaceVariant,
     shape: RoundedRectangleBorder(borderRadius: .circular(AppRadii.control)),
     splashFactory: NoSplash.splashFactory,

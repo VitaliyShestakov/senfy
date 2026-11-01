@@ -420,6 +420,10 @@
   "@categoryBudgets": {
     "description": "Analytics label: Category budgets."
   },
+  "addBudgetShort": "Dodaj",
+  "@addBudgetShort": {
+    "description": "Compact add action beside the category budgets section heading; opens the budget editor."
+  },
   "addBudget": "Dodaj budżet",
   "@addBudget": {
     "description": "Analytics label: Add budget."
@@ -468,13 +472,45 @@
   "@explorePremium": {
     "description": "Analytics label: Explore Premium."
   },
-  "comparedWithThePreviousPeriod": "W porównaniu z poprzednim okresem",
+  "comparedWithThePreviousPeriod": "Porównanie okresów",
   "@comparedWithThePreviousPeriod": {
-    "description": "Analytics label: Compared with the previous period."
+    "description": "Heading for the summary comparing the selected period with the preceding period."
   },
-  "byCategory": "WEDŁUG KATEGORII",
+  "byCategory": "Według kategorii",
   "@byCategory": {
     "description": "Section heading for the previous-period comparison by expense category."
+  },
+  "analyticsNoPreviousExpenses": "Brak wydatków w poprzednim okresie",
+  "@analyticsNoPreviousExpenses": {
+    "description": "Explains that expense amounts were zero in the previous comparison period; no percentage change is shown"
+  },
+  "analyticsNoPreviousIncome": "Brak dochodów w poprzednim okresie",
+  "@analyticsNoPreviousIncome": {
+    "description": "Explains that income amounts were zero in the previous comparison period; no percentage change is shown"
+  },
+  "analyticsAmountIncreased": "O {amount} więcej",
+  "@analyticsAmountIncreased": {
+    "description": "Describes the absolute increase compared with the previous period, followed in the UI by the localized percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Absolute difference formatted with the accounting currency and locale, without a negative sign"
+      }
+    }
+  },
+  "analyticsAmountDecreased": "O {amount} mniej",
+  "@analyticsAmountDecreased": {
+    "description": "Describes the absolute decrease compared with the previous period, followed in the UI by the localized percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Absolute difference formatted with the accounting currency and locale, without a negative sign"
+      }
+    }
+  },
+  "analyticsAmountUnchanged": "Bez zmian",
+  "@analyticsAmountUnchanged": {
+    "description": "Comparison status when current and previous amounts are equal, including two zero amounts"
   },
   "noPreviousAmount": "Brak poprzedniej kwoty",
   "@noPreviousAmount": {
@@ -515,6 +551,10 @@
   "saveBudget": "Oszczędź budżet",
   "@saveBudget": {
     "description": "Budget editor label: Save budget."
+  },
+  "budgetActions": "Działania budżetu",
+  "@budgetActions": {
+    "description": "Tooltip for the budget editor actions menu."
   },
   "deleteBudget": "Usuń budżet",
   "@deleteBudget": {
@@ -836,6 +876,14 @@
   "@errorConversion": {
     "description": "Validation error when conversion yields zero or an out-of-range amount."
   },
+  "errorBudgetExists": "Budżet dla tej kategorii już istnieje w wybranym miesiącu",
+  "@errorBudgetExists": {
+    "description": "Moving the budget would overwrite an existing budget in the selected month; neither budget is changed"
+  },
+  "errorBudgetChanged": "Budżet został zmieniony — otwórz go ponownie",
+  "@errorBudgetChanged": {
+    "description": "The original budget changed or was removed after opening the editor; saving is rejected to preserve current data"
+  },
   "errorGeneric": "Nie można ukończyć tej akcji. Twoje zapisane dane są bezpieczne. Spróbuj ponownie",
   "@errorGeneric": {
     "description": "General operation failure message reassuring that saved data remains safe."
@@ -909,6 +957,14 @@
   "conversionCancelledResult": "Tworzenie kopii zapasowej anulowane. Nic nie zostało zmienione",
   "@conversionCancelledResult": {
     "description": "Feedback that currency conversion did not change data because the mandatory backup was cancelled."
+  },
+  "copiedBudgetsTitle": "Budżety skopiowane",
+  "@copiedBudgetsTitle": {
+    "description": "Success notification title after copying the previous month’s budgets"
+  },
+  "copiedBudgetsDescription": "Dotychczasowe limity zostały zachowane",
+  "@copiedBudgetsDescription": {
+    "description": "Success notification detail confirming that existing budget limits were preserved during copying"
   },
   "copiedBudgetsResult": "Skopiowano poprzedni miesiąc. Istniejące limity zostały utrzymane",
   "@copiedBudgetsResult": {

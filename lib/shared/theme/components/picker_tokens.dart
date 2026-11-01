@@ -33,14 +33,6 @@ abstract final class AppPickerTokens {
       .onSurface
       .withValues(alpha: context.isDark ? .08 : .04);
 
-  static ButtonStyle closeStyleFor(BuildContext context) =>
-      IconButton.styleFrom(
-        minimumSize: const .square(actionHeight),
-        foregroundColor: context.colorScheme.onSurfaceVariant,
-        side: BorderSide(color: context.colorScheme.outlineVariant),
-        shape: RoundedRectangleBorder(borderRadius: .circular(actionRadius)),
-      );
-
   static ButtonStyle cancelStyleFor(BuildContext context) =>
       OutlinedButton.styleFrom(
         minimumSize: const Size(0, actionHeight),
@@ -55,14 +47,20 @@ abstract final class AppPickerTokens {
       );
 
   static ButtonStyle doneStyleFor(BuildContext context) =>
-      FilledButton.styleFrom(
+      OutlinedButton.styleFrom(
         minimumSize: const Size(0, actionHeight),
         padding: const .symmetric(
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.md,
         ),
-        backgroundColor: context.colorScheme.onSurface,
-        foregroundColor: context.colorScheme.surface,
+        backgroundColor: AppColors.transparent,
+        foregroundColor: context.colorScheme.primary,
+        side: BorderSide(
+          color: context.colorScheme.primary.withValues(
+            alpha: MediaQuery.highContrastOf(context) ? .85 : .5,
+          ),
+          width: MediaQuery.highContrastOf(context) ? 2 : 1.2,
+        ),
         shape: RoundedRectangleBorder(borderRadius: .circular(actionRadius)),
         textStyle: AppTypography.pickerActionStyleFor(context),
       );

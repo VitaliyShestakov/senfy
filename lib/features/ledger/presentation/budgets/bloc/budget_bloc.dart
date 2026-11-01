@@ -1,7 +1,9 @@
+import 'package:cashify/core/amount_input.dart';
 import 'package:cashify/features/ledger/domain/ledger.dart';
 import 'package:cashify/features/ledger/domain/ledger_repository.dart';
 import 'package:cashify/features/ledger/presentation/budgets/bloc/budget_event.dart';
 import 'package:cashify/features/ledger/presentation/budgets/bloc/budget_state.dart';
+import 'package:cashify/features/ledger/presentation/budgets/budget_effect.dart';
 import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:cashify/features/subscription/presentation/effects/subscription_effect.dart';
 import 'package:cashify/shared/formatting/formatters.dart';
@@ -21,12 +23,17 @@ final class BudgetBloc extends Bloc<BudgetEvent, BudgetState> {
          BudgetState(
            ledger: ledger,
            original: budget,
-           month: month,
+           month: budget == null
+               ? DateTime(month.year, month.month)
+               : DateTime.parse('${budget.month}-01'),
            categoryId: budget?.categoryId,
            amount: budget == null ? '' : ledger.currency.input(budget.amount),
          ),
        ) {
     on<BudgetAmountChanged>(_onBudgetAmountChanged);
+    on<BudgetAmountKeyPressed>(_onAmountKeyPressed);
+    on<BudgetAmountCleared>(_onAmountCleared);
+    on<BudgetMonthChanged>(_onMonthChanged);
     on<BudgetCategorySelected>(_onBudgetCategorySelected);
     on<BudgetLedgerUpdated>(_onBudgetLedgerUpdated);
     on<BudgetSaveRequested>(_onBudgetSaveRequested);
@@ -36,6 +43,45 @@ final class BudgetBloc extends Bloc<BudgetEvent, BudgetState> {
 
   final LedgerRepository _repository;
   int _nextEffectId = 0;
+
+  void _onAmountKeyPressed(
+    BudgetAmountKeyPressed event,
+    Emitter<BudgetState> emit,
+  ) {
+    if (state.busy ||
+        (event.key == .decimal && state.ledger.currency.digits == 0)) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        amount: applyAmountInputKey(
+          state.amount,
+          event.key,
+          fractionDigits: state.ledger.currency.digits,
+        ),
+        status: .idle,
+        clearError: true,
+      ),
+    );
+  }
+
+  void _onAmountCleared(BudgetAmountCleared event, Emitter<BudgetState> emit) {
+    if (!state.busy) {
+      emit(state.copyWith(amount: '', status: .idle, clearError: true));
+    }
+  }
+
+  void _onMonthChanged(BudgetMonthChanged event, Emitter<BudgetState> emit) {
+    if (!state.busy) {
+      emit(
+        state.copyWith(
+          month: DateTime(event.month.year, event.month.month),
+          status: .idle,
+          clearError: true,
+        ),
+      );
+    }
+  }
 
   void _onBudgetAmountChanged(
     BudgetAmountChanged event,
@@ -87,14 +133,18 @@ final class BudgetBloc extends Bloc<BudgetEvent, BudgetState> {
         CategoryBudget(
           categoryId: draft.categoryId!,
           month: monthKey(draft.month),
-          amount: parseMoney(draft.amount, draft.ledger.currency),
+          amount: parseMoney(
+            amountInputForValidation(draft.amount),
+            draft.ledger.currency,
+          ),
         ),
+        original: draft.original,
       );
       if (!emit.isDone) {
         emit(
           state.copyWith(
             status: .success,
-            effect: CloseFormEffect(++_nextEffectId),
+            effect: BudgetSavedEffect(++_nextEffectId, draft.month),
           ),
         );
       }

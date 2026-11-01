@@ -1,5 +1,6 @@
 import 'package:cashify/shared/extensions/build_context_extensions.dart';
 import 'package:cashify/shared/theme/foundations/app_tokens.dart';
+import 'package:cashify/shared/theme/foundations/app_typography.dart';
 import 'package:flutter/material.dart';
 
 abstract final class AppFilterTokens {
@@ -21,18 +22,14 @@ abstract final class AppFilterTokens {
       labelFor(context).copyWith(fontWeight: .w600);
 
   static TextStyle resultsTitleFor(BuildContext context) =>
-      (context.textTheme.titleMedium ?? const TextStyle()).copyWith(
-        fontSize: 20,
-        height: 1.25,
-        fontWeight: .w700,
-        color: context.colorScheme.onSurface,
-      );
+      AppTypography.sectionTitleFor(context);
 
   static TextStyle resultsCountFor(BuildContext context) =>
       (context.textTheme.bodySmall ?? const TextStyle()).copyWith(
         fontSize: 14,
         height: 1.3,
-        fontWeight: .w600,
+        fontWeight: .w500,
+        fontFeatures: AppTypography.figures,
         color: context.colorScheme.onSurfaceVariant,
       );
 }

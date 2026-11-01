@@ -26,7 +26,8 @@ class AppPremiumBadge extends StatelessWidget {
             ? context.l10n.proBadgeLabel
             : context.l10n.premiumBadgeLabel,
         semanticLabel: hint,
-        trailingIcon: isActive ? Icons.check_rounded : null,
+        icon: Icons.diamond_outlined,
+        trailingIcon: null,
         onPressed: onPressed,
       ),
     );

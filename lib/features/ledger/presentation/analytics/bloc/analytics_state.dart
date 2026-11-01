@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:cashify/features/ledger/domain/ledger.dart';
 import 'package:cashify/features/ledger/domain/reports.dart';
 import 'package:cashify/features/subscription/domain/subscription.dart';
@@ -73,12 +71,6 @@ final class AnalyticsState implements AppFailureState {
       },
     );
   }
-
-  double get annualChartMax => annual.fold<double>(
-    1,
-    (value, month) =>
-        math.max(value, math.max(month.income, month.expense).toDouble()),
-  );
 
   AnalyticsState copyWith({
     Ledger? ledger,

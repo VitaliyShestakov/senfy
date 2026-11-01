@@ -69,6 +69,7 @@ class CashifyApp extends StatelessWidget {
           create: (_) => SubscriptionBloc(
             dependencies.subscriptions,
             ui: dependencies.subscriptionUi,
+            preview: dependencies.premiumPreview,
           ),
         ),
         BlocProvider(

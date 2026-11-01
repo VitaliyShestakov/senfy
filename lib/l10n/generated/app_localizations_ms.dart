@@ -341,6 +341,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get categoryBudgets => 'Belanjawan kategori';
 
   @override
+  String get addBudgetShort => 'Tambah';
+
+  @override
   String get addBudget => 'Tambahkan belanjawan';
 
   @override
@@ -381,11 +384,31 @@ class AppLocalizationsMs extends AppLocalizations {
   String get explorePremium => 'Lihat Premium';
 
   @override
-  String get comparedWithThePreviousPeriod =>
-      'Berbanding dengan tempoh sebelumnya';
+  String get comparedWithThePreviousPeriod => 'Perbandingan tempoh';
 
   @override
-  String get byCategory => 'MENGIKUT KATEGORI';
+  String get byCategory => 'Mengikut kategori';
+
+  @override
+  String get analyticsNoPreviousExpenses =>
+      'Tiada perbelanjaan dalam tempoh sebelumnya';
+
+  @override
+  String get analyticsNoPreviousIncome =>
+      'Tiada pendapatan dalam tempoh sebelumnya';
+
+  @override
+  String analyticsAmountIncreased(String amount) {
+    return 'Bertambah $amount';
+  }
+
+  @override
+  String analyticsAmountDecreased(String amount) {
+    return 'Berkurang $amount';
+  }
+
+  @override
+  String get analyticsAmountUnchanged => 'Tiada perubahan';
 
   @override
   String get noPreviousAmount => 'Tiada jumlah sebelumnya';
@@ -411,6 +434,9 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get saveBudget => 'Jimat bajet';
+
+  @override
+  String get budgetActions => 'Tindakan bajet';
 
   @override
   String get deleteBudget => 'Padam belanjawan';
@@ -674,6 +700,14 @@ class AppLocalizationsMs extends AppLocalizations {
       'Semak data anda. Jumlah yang ditukar mesti kekal melebihi sifar dan dalam julat';
 
   @override
+  String get errorBudgetExists =>
+      'Bajet untuk kategori ini sudah wujud dalam bulan yang dipilih';
+
+  @override
+  String get errorBudgetChanged =>
+      'Bajet ini telah berubah — buka semula dan cuba lagi';
+
+  @override
   String get errorGeneric =>
       'Tidak dapat menyelesaikan tindakan ini. Data anda yang disimpan selamat. Sila cuba lagi';
 
@@ -731,6 +765,12 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get conversionCancelledResult =>
       'Sandaran dibatalkan. Tiada apa-apa yang diubah';
+
+  @override
+  String get copiedBudgetsTitle => 'Bajet disalin';
+
+  @override
+  String get copiedBudgetsDescription => 'Had sedia ada dikekalkan';
 
   @override
   String get copiedBudgetsResult =>

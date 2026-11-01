@@ -1,6 +1,7 @@
 import 'package:cashify/app/advertising/google_mobile_ads_bootstrap.dart';
 import 'package:cashify/app/config/app_build_configuration.dart';
 import 'package:cashify/app/data/device_launch_preferences.dart';
+import 'package:cashify/core/app_environment.dart';
 import 'package:cashify/core/diagnostics/app_logger.dart';
 import 'package:cashify/core/platform/feature_discovery_preferences.dart';
 import 'package:cashify/core/platform/launch_preferences.dart';
@@ -16,12 +17,15 @@ import 'package:cashify/features/ledger/domain/ledger_repository.dart';
 import 'package:cashify/features/ledger/domain/use_cases.dart';
 import 'package:cashify/features/settings/data/device_settings_information.dart';
 import 'package:cashify/features/settings/domain/settings_information.dart';
+import 'package:cashify/features/subscription/data/preview_subscription_repository.dart';
 import 'package:cashify/features/subscription/data/revenue_cat_subscription_repository.dart';
+import 'package:cashify/features/subscription/domain/premium_preview.dart';
 import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:cashify/features/subscription/presentation/platform/revenue_cat_subscription_ui.dart';
 import 'package:cashify/features/subscription/presentation/platform/subscription_ui.dart';
 import 'package:cashify/features/support/data/firebase_support_repository.dart';
 import 'package:cashify/features/support/domain/support_repository.dart';
+import 'package:flutter/foundation.dart';
 
 /// The single composition root. Features only receive domain contracts.
 class AppDependencies {
@@ -34,6 +38,7 @@ class AppDependencies {
     this.discoveryPreferences = const DisabledFeatureDiscoveryPreferences(),
     this.database,
     this.subscriptionUi = const UnavailableSubscriptionUi(),
+    this.premiumPreview,
     this.advertising = const DisabledInterstitialAdvertising(),
     this.settingsInformation = const UnavailableSettingsInformation(),
     this.support = const UnavailableSupportRepository(),
@@ -46,9 +51,14 @@ class AppDependencies {
   }) {
     final database = CashifyDatabase();
     final preferences = DeviceLaunchPreferences();
-    final subscriptions = RevenueCatSubscriptionRepository(
+    final storeSubscriptions = RevenueCatSubscriptionRepository(
       configuration.revenueCat,
     );
+    final preview =
+        kDebugMode && configuration.environment == AppEnvironment.dev
+        ? PreviewSubscriptionRepository(storeSubscriptions)
+        : null;
+    final SubscriptionRepository subscriptions = preview ?? storeSubscriptions;
     final adsBootstrap = GoogleMobileAdsBootstrap(
       configuration: configuration.admob,
       logger: logger,
@@ -61,7 +71,8 @@ class AppDependencies {
       ),
       backups: const FileBackupRepository(BackupFiles()),
       subscriptions: subscriptions,
-      subscriptionUi: RevenueCatSubscriptionUi(subscriptions),
+      subscriptionUi: RevenueCatSubscriptionUi(storeSubscriptions),
+      premiumPreview: preview,
       launchPreferences: preferences,
       discoveryPreferences: preferences,
       logger: logger,
@@ -91,6 +102,7 @@ class AppDependencies {
   final BackupRepository backups;
   final SubscriptionRepository subscriptions;
   final SubscriptionUi subscriptionUi;
+  final PremiumPreviewController? premiumPreview;
   final LaunchPreferences launchPreferences;
   final FeatureDiscoveryPreferences discoveryPreferences;
   final AppLogger logger;

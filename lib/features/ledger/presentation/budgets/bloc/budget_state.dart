@@ -27,6 +27,11 @@ final class BudgetState implements AppFailureState {
 
   bool get busy => status == .submitting;
 
+  DomainFailure? get amountError => switch (error?.code) {
+    .amount || .precision || .overflow => error,
+    _ => null,
+  };
+
   List<Category> get categories => List<Category>.unmodifiable(
     ledger.categories.where(
       (category) =>

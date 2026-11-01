@@ -342,6 +342,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get categoryBudgets => 'Kategori bütçeleri';
 
   @override
+  String get addBudgetShort => 'Ekle';
+
+  @override
   String get addBudget => 'Bütçe ekleyin';
 
   @override
@@ -382,11 +385,29 @@ class AppLocalizationsTr extends AppLocalizations {
   String get explorePremium => 'Premium’u keşfet';
 
   @override
-  String get comparedWithThePreviousPeriod =>
-      'Önceki dönemle karşılaştırıldığında';
+  String get comparedWithThePreviousPeriod => 'Dönem karşılaştırması';
 
   @override
-  String get byCategory => 'KATEGORİYE GÖRE';
+  String get byCategory => 'Kategoriye göre';
+
+  @override
+  String get analyticsNoPreviousExpenses => 'Önceki dönemde gider yoktu';
+
+  @override
+  String get analyticsNoPreviousIncome => 'Önceki dönemde gelir yoktu';
+
+  @override
+  String analyticsAmountIncreased(String amount) {
+    return '$amount daha fazla';
+  }
+
+  @override
+  String analyticsAmountDecreased(String amount) {
+    return '$amount daha az';
+  }
+
+  @override
+  String get analyticsAmountUnchanged => 'Değişiklik yok';
 
   @override
   String get noPreviousAmount => 'Önceki tutar yok';
@@ -412,6 +433,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get saveBudget => 'Bütçeden tasarruf edin';
+
+  @override
+  String get budgetActions => 'Bütçe işlemleri';
 
   @override
   String get deleteBudget => 'Bütçeyi sil';
@@ -672,6 +696,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Verilerinizi kontrol edin. Dönüştürülen tutarlar sıfırdan büyük ve izin verilen aralıkta olmalıdır';
 
   @override
+  String get errorBudgetExists =>
+      'Seçilen ayda bu kategori için zaten bir bütçe var';
+
+  @override
+  String get errorBudgetChanged => 'Bu bütçe değişti — yeniden açın';
+
+  @override
   String get errorGeneric =>
       'Bu işlem tamamlanamadı. Kaydedilen verileriniz güvende. Lütfen tekrar deneyin';
 
@@ -730,6 +761,12 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get conversionCancelledResult =>
       'Yedekleme iptal edildi. Hiçbir şey değişmedi';
+
+  @override
+  String get copiedBudgetsTitle => 'Bütçeler kopyalandı';
+
+  @override
+  String get copiedBudgetsDescription => 'Mevcut limitler korundu';
 
   @override
   String get copiedBudgetsResult =>
