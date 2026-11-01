@@ -80,7 +80,11 @@
   "@backupStorageAndroidLocation": {
     "description": "Explains that the user selects a destination folder when exporting on Android."
   },
-  "backupStorageRemovalHint": "На iPhone папка Cashify видалиться разом із застосунком. Заздалегідь перенесіть копію в iCloud Drive або інше місце поза цією папкою",
+  "backupStorageRemovalTitle": "Не втратьте резервну копію",
+  "@backupStorageRemovalTitle": {
+    "description": "Prominent heading of the warning about protecting backups before uninstalling Cashify on iPhone."
+  },
+  "backupStorageRemovalHint": "На iPhone видалення Cashify також видалить резервні копії з папки застосунку\n\nПеред видаленням відкрийте «Файли» та перенесіть копію в iCloud Drive або іншу папку поза Cashify",
   "@backupStorageRemovalHint": {
     "description": "Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first."
   },
@@ -360,9 +364,13 @@
   "@premiumCategoriesShortTitle": {
     "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
   },
-  "analyticsPremiumTitle": "Ваші фінанси — зрозуміліше",
+  "analyticsPremiumTitle": "Більше контролю",
   "@analyticsPremiumTitle": {
-    "description": "Heading of the static Premium analytics introduction shown without paid access."
+    "description": "Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line."
+  },
+  "analyticsPremiumTitleAccent": "над фінансами",
+  "@analyticsPremiumTitleAccent": {
+    "description": "Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent."
   },
   "analyticsPremiumDescription": "Premium відкриває докладні звіти та місячні плани витрат. Ось що ви отримаєте:",
   "@analyticsPremiumDescription": {
@@ -1619,6 +1627,22 @@
   "supportMessageInvalid": "Введіть повідомлення до 2000 символів",
   "@supportMessageInvalid": {
     "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportConnectionFailed": "Не вдалося підключитися",
+  "@supportConnectionFailed": {
+    "description": "Short neutral title when the initial support connection check fails"
+  },
+  "supportConnectionHint": "Перевірте підключення до інтернету",
+  "@supportConnectionHint": {
+    "description": "Actionable suggestion to check internet access after the support connection check fails"
+  },
+  "supportConnectionRetry": "Спробувати знову",
+  "@supportConnectionRetry": {
+    "description": "Compact button that retries the support connection check without clearing the form"
+  },
+  "supportConnectionChecking": "Підключаємося…",
+  "@supportConnectionChecking": {
+    "description": "Progress label while retrying the support connection check"
   },
   "supportMessageNetwork": "Не вдалося підтвердити надсилання. Текст збережено — спробуйте ще раз",
   "@supportMessageNetwork": {

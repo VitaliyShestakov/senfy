@@ -16,8 +16,8 @@ Future<void> contactSupport(BuildContext context) async {
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    isDismissible: false,
-    enableDrag: false,
+    isDismissible: true,
+    enableDrag: true,
     showDragHandle: false,
     shape: const RoundedRectangleBorder(
       borderRadius: AppSheetHeaderTokens.borderRadius,

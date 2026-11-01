@@ -23,7 +23,7 @@
 - Use braces for control-flow blocks and keep import directives ordered.
 - Let dart format handle alignment; never use tabs or manual column padding.
 - Do not hand-edit generated Dart files. Short calls with any number of arguments and simple getters stay on one line when they fit within the line limit.
-- Use absolute package imports and exports throughout handwritten Dart code, including tests and references to neighboring files. Import application code through `package:cashify/...` and test helpers through the local dev-only `package:cashify_test_support/...` package. Relative imports and exports are not allowed. Keep generated files and relative `part` directives unchanged.
+- Use absolute package imports and exports throughout handwritten Dart code, including tests and references to neighboring application files. Import application code through `package:cashify/...`. Keep test helpers in `test/support` and use relative imports and exports for those helpers within `test`; this is the only exception. Keep generated files and relative `part` directives unchanged.
 - Group presentation code by feature flow, keeping each flow's Bloc, events and states together in a `bloc` directory. Keep feature-specific components and tokens within their feature; put genuinely reusable UI in the shared UI kit.
 
 ## Static types

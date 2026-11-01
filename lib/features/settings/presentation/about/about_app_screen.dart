@@ -3,6 +3,7 @@ import 'package:cashify/features/settings/presentation/legal/legal_document_link
 import 'package:cashify/features/settings/presentation/settings/bloc/settings_bloc.dart';
 import 'package:cashify/features/settings/presentation/settings/theme/settings_tokens.dart';
 import 'package:cashify/shared/extensions/build_context_extensions.dart';
+import 'package:cashify/shared/theme/components/brand_mark_tokens.dart';
 import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:cashify/shared/ui_kit/layout/app_brand_mark.dart';
 import 'package:cashify/shared/ui_kit/selection/preference_badge.dart';
@@ -52,9 +53,12 @@ class _AboutAppScreenState extends State<AboutAppScreen> {
                   padding: AppSettingsTokens.aboutBrandPadding,
                   child: Column(
                     children: [
-                      const ExcludeSemantics(
+                      ExcludeSemantics(
                         child: AppBrandMark(
                           size: AppSettingsTokens.aboutBrandSize,
+                          decoration: AppBrandMarkTokens.outlinedDecorationFor(
+                            context,
+                          ),
                         ),
                       ),
                       const SizedBox(height: AppSpacing.lg),

@@ -72,8 +72,11 @@ class AppLocalizationsMs extends AppLocalizations {
       'Pilih folder semasa menyimpan sandaran';
 
   @override
+  String get backupStorageRemovalTitle => 'Lindungi salinan sandaran anda';
+
+  @override
   String get backupStorageRemovalHint =>
-      'Pada iPhone, folder Cashify dipadamkan bersama aplikasi. Pindahkan sandaran ke iCloud Drive atau lokasi lain di luar folder itu terlebih dahulu';
+      'Pada iPhone, memadamkan Cashify turut memadamkan sandaran dalam folder aplikasi\n\nSebelum memadamkan aplikasi, buka Fail dan pindahkan sandaran ke iCloud Drive atau folder lain di luar Cashify';
 
   @override
   String settingsAppVersion(String version) {
@@ -291,7 +294,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get premiumCategoriesShortTitle => 'Kategori tanpa had';
 
   @override
-  String get analyticsPremiumTitle => 'Kewangan anda, lebih jelas';
+  String get analyticsPremiumTitle => 'Lebih kawalan';
+
+  @override
+  String get analyticsPremiumTitleAccent => 'terhadap kewangan anda';
 
   @override
   String get analyticsPremiumDescription =>
@@ -1263,6 +1269,18 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get supportMessageInvalid => 'Masukkan mesej sehingga 2000 aksara';
+
+  @override
+  String get supportConnectionFailed => 'Tidak dapat disambungkan';
+
+  @override
+  String get supportConnectionHint => 'Semak sambungan internet anda';
+
+  @override
+  String get supportConnectionRetry => 'Cuba lagi';
+
+  @override
+  String get supportConnectionChecking => 'Menyambung…';
 
   @override
   String get supportMessageNetwork =>

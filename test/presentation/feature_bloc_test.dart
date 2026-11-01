@@ -11,8 +11,9 @@ import 'package:cashify/features/subscription/presentation/bloc/subscription_blo
 import 'package:cashify/features/subscription/presentation/effects/subscription_effect.dart';
 import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
 import 'package:cashify/shared/presentation/operation_status.dart';
-import 'package:cashify_test_support/fixture.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../support/fixture.dart';
 
 void main() {
   late TestFixture fixture;

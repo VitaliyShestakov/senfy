@@ -80,7 +80,11 @@
   "@backupStorageAndroidLocation": {
     "description": "Explains that the user selects a destination folder when exporting on Android."
   },
-  "backupStorageRemovalHint": "На iPhone папката Cashify се изтрива заедно с приложението. Предварително преместете копието в iCloud Drive или на друго място извън тази папка",
+  "backupStorageRemovalTitle": "Запазете резервното си копие",
+  "@backupStorageRemovalTitle": {
+    "description": "Prominent heading of the warning about protecting backups before uninstalling Cashify on iPhone."
+  },
+  "backupStorageRemovalHint": "На iPhone изтриването на Cashify изтрива и резервните копия в папката на приложението\n\nПреди изтриване отворете Файлове и преместете копието в iCloud Drive или друга папка извън Cashify",
   "@backupStorageRemovalHint": {
     "description": "Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first."
   },
@@ -360,9 +364,13 @@
   "@premiumCategoriesShortTitle": {
     "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
   },
-  "analyticsPremiumTitle": "По-ясен поглед към финансите ви",
+  "analyticsPremiumTitle": "Повече контрол",
   "@analyticsPremiumTitle": {
-    "description": "Heading of the static Premium analytics introduction shown without paid access."
+    "description": "Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line."
+  },
+  "analyticsPremiumTitleAccent": "над финансите ви",
+  "@analyticsPremiumTitleAccent": {
+    "description": "Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent."
   },
   "analyticsPremiumDescription": "Premium отключва подробни отчети и месечни планове за разходи. Ето какво ще получите:",
   "@analyticsPremiumDescription": {
@@ -1619,6 +1627,22 @@
   "supportMessageInvalid": "Въведете съобщение до 2000 знака",
   "@supportMessageInvalid": {
     "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportConnectionFailed": "Неуспешно свързване",
+  "@supportConnectionFailed": {
+    "description": "Short neutral title when the initial support connection check fails"
+  },
+  "supportConnectionHint": "Проверете интернет връзката си",
+  "@supportConnectionHint": {
+    "description": "Actionable suggestion to check internet access after the support connection check fails"
+  },
+  "supportConnectionRetry": "Опитайте отново",
+  "@supportConnectionRetry": {
+    "description": "Compact button that retries the support connection check without clearing the form"
+  },
+  "supportConnectionChecking": "Свързване…",
+  "@supportConnectionChecking": {
+    "description": "Progress label while retrying the support connection check"
   },
   "supportMessageNetwork": "Изпращането не е потвърдено. Текстът е запазен — опитайте отново",
   "@supportMessageNetwork": {

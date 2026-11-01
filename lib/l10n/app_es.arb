@@ -80,7 +80,11 @@
   "@backupStorageAndroidLocation": {
     "description": "Explains that the user selects a destination folder when exporting on Android."
   },
-  "backupStorageRemovalHint": "En iPhone, la carpeta Cashify se elimina junto con la aplicación. Antes, mueve la copia a iCloud Drive o a otra ubicación fuera de esa carpeta",
+  "backupStorageRemovalTitle": "Protege tu copia de seguridad",
+  "@backupStorageRemovalTitle": {
+    "description": "Prominent heading of the warning about protecting backups before uninstalling Cashify on iPhone."
+  },
+  "backupStorageRemovalHint": "En iPhone, al eliminar Cashify también se eliminan las copias de la carpeta de la aplicación\n\nAntes de eliminarla, abre Archivos y mueve tu copia a iCloud Drive o a otra carpeta fuera de Cashify",
   "@backupStorageRemovalHint": {
     "description": "Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first."
   },
@@ -360,9 +364,13 @@
   "@premiumCategoriesShortTitle": {
     "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
   },
-  "analyticsPremiumTitle": "Tus finanzas, más claras",
+  "analyticsPremiumTitle": "Más control",
   "@analyticsPremiumTitle": {
-    "description": "Heading of the static Premium analytics introduction shown without paid access."
+    "description": "Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line."
+  },
+  "analyticsPremiumTitleAccent": "sobre tus finanzas",
+  "@analyticsPremiumTitleAccent": {
+    "description": "Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent."
   },
   "analyticsPremiumDescription": "Premium desbloquea informes detallados y planes de gastos mensuales. Esto es lo que obtendrás:",
   "@analyticsPremiumDescription": {
@@ -1619,6 +1627,22 @@
   "supportMessageInvalid": "Escribe un mensaje de hasta 2000 caracteres",
   "@supportMessageInvalid": {
     "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportConnectionFailed": "No se pudo conectar",
+  "@supportConnectionFailed": {
+    "description": "Short neutral title when the initial support connection check fails"
+  },
+  "supportConnectionHint": "Comprueba tu conexión a internet",
+  "@supportConnectionHint": {
+    "description": "Actionable suggestion to check internet access after the support connection check fails"
+  },
+  "supportConnectionRetry": "Volver a intentar",
+  "@supportConnectionRetry": {
+    "description": "Compact button that retries the support connection check without clearing the form"
+  },
+  "supportConnectionChecking": "Conectando…",
+  "@supportConnectionChecking": {
+    "description": "Progress label while retrying the support connection check"
   },
   "supportMessageNetwork": "No se pudo confirmar el envío. El texto se ha conservado — inténtalo de nuevo",
   "@supportMessageNetwork": {

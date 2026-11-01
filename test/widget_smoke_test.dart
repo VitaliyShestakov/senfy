@@ -4,9 +4,10 @@ import 'package:cashify/features/ledger/presentation/home/bloc/home_tab.dart';
 import 'package:cashify/l10n/generated/app_localizations_ru.dart';
 import 'package:cashify/shared/ui_kit/inputs/app_text_form_field.dart';
 import 'package:cashify/shared/ui_kit/navigation/bottom_navigation_bar.dart';
-import 'package:cashify_test_support/fixture.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'support/fixture.dart';
 
 void main() {
   testWidgets(

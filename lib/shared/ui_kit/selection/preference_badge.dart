@@ -4,6 +4,7 @@ import 'package:cashify/shared/extensions/build_context_extensions.dart';
 import 'package:cashify/shared/presentation/preferences/currency_visuals.dart';
 import 'package:cashify/shared/presentation/preferences/language_visuals.dart';
 import 'package:cashify/shared/theme/foundations/app_tokens.dart';
+import 'package:cashify/shared/ui_kit/layout/icon_badge.dart';
 import 'package:flutter/material.dart';
 
 class AppLanguageBadge extends StatelessWidget {
@@ -12,7 +13,7 @@ class AppLanguageBadge extends StatelessWidget {
   final AppLanguage language;
 
   @override
-  Widget build(BuildContext context) => _PreferenceBadge(
+  Widget build(BuildContext context) => AppIconBadge(
     child: Text(
       language.flag,
       textScaler: TextScaler.noScaling,
@@ -27,7 +28,7 @@ class AppCurrencyBadge extends StatelessWidget {
   final Currency currency;
 
   @override
-  Widget build(BuildContext context) => _PreferenceBadge(
+  Widget build(BuildContext context) => AppIconBadge(
     child: Text(
       currency.flag,
       textScaler: TextScaler.noScaling,
@@ -37,30 +38,17 @@ class AppCurrencyBadge extends StatelessWidget {
 }
 
 class AppPreferenceIconBadge extends StatelessWidget {
-  const AppPreferenceIconBadge({super.key, required this.icon});
+  const AppPreferenceIconBadge({super.key, required this.icon, this.color});
 
   final IconData icon;
+  final Color? color;
 
   @override
-  Widget build(BuildContext context) => _PreferenceBadge(
-    child: Icon(icon, size: AppSizes.icon, color: context.colorScheme.primary),
-  );
-}
-
-class _PreferenceBadge extends StatelessWidget {
-  const _PreferenceBadge({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: AppSizes.listLeadingSize,
-    height: AppSizes.listLeadingSize,
-    alignment: .center,
-    decoration: BoxDecoration(
-      color: context.colorScheme.surfaceContainerLow,
-      borderRadius: .circular(AppRadii.badge),
+  Widget build(BuildContext context) => AppIconBadge(
+    child: Icon(
+      icon,
+      size: AppSizes.icon,
+      color: color ?? context.colorScheme.primary,
     ),
-    child: child,
   );
 }

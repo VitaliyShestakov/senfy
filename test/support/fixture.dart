@@ -7,8 +7,9 @@ import 'package:cashify/features/ledger/data/drift_ledger_repository.dart';
 import 'package:cashify/features/ledger/domain/backup_repository.dart';
 import 'package:cashify/features/ledger/domain/ledger.dart';
 import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify_test_support/demo_subscription_repository.dart';
 import 'package:drift/native.dart';
+
+import 'demo_subscription_repository.dart';
 
 class MemoryLaunchPreferences implements LaunchPreferences {
   MemoryLaunchPreferences({this.shown = false});

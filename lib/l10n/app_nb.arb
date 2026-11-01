@@ -80,7 +80,11 @@
   "@backupStorageAndroidLocation": {
     "description": "Explains that the user selects a destination folder when exporting on Android."
   },
-  "backupStorageRemovalHint": "På iPhone slettes Cashify-mappen sammen med appen. Flytt sikkerhetskopien til iCloud Drive eller et annet sted utenfor denne mappen først",
+  "backupStorageRemovalTitle": "Ta vare på sikkerhetskopien",
+  "@backupStorageRemovalTitle": {
+    "description": "Prominent heading of the warning about protecting backups before uninstalling Cashify on iPhone."
+  },
+  "backupStorageRemovalHint": "På iPhone slettes også sikkerhetskopiene i appens mappe når du sletter Cashify\n\nFør du sletter appen, åpne Filer og flytt sikkerhetskopien til iCloud Drive eller en annen mappe utenfor Cashify",
   "@backupStorageRemovalHint": {
     "description": "Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first."
   },
@@ -360,9 +364,13 @@
   "@premiumCategoriesShortTitle": {
     "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
   },
-  "analyticsPremiumTitle": "Bedre oversikt over økonomien",
+  "analyticsPremiumTitle": "Mer kontroll",
   "@analyticsPremiumTitle": {
-    "description": "Heading of the static Premium analytics introduction shown without paid access."
+    "description": "Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line."
+  },
+  "analyticsPremiumTitleAccent": "over økonomien din",
+  "@analyticsPremiumTitleAccent": {
+    "description": "Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent."
   },
   "analyticsPremiumDescription": "Premium låser opp detaljerte rapporter og månedlige utgiftsplaner. Her er hva du får:",
   "@analyticsPremiumDescription": {
@@ -1619,6 +1627,22 @@
   "supportMessageInvalid": "Skriv en melding på opptil 2000 tegn",
   "@supportMessageInvalid": {
     "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportConnectionFailed": "Kunne ikke koble til",
+  "@supportConnectionFailed": {
+    "description": "Short neutral title when the initial support connection check fails"
+  },
+  "supportConnectionHint": "Sjekk internettforbindelsen",
+  "@supportConnectionHint": {
+    "description": "Actionable suggestion to check internet access after the support connection check fails"
+  },
+  "supportConnectionRetry": "Prøv igjen",
+  "@supportConnectionRetry": {
+    "description": "Compact button that retries the support connection check without clearing the form"
+  },
+  "supportConnectionChecking": "Kobler til…",
+  "@supportConnectionChecking": {
+    "description": "Progress label while retrying the support connection check"
   },
   "supportMessageNetwork": "Kunne ikke bekrefte sendingen. Teksten er beholdt — prøv igjen",
   "@supportMessageNetwork": {

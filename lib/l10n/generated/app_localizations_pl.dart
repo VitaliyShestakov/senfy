@@ -72,8 +72,11 @@ class AppLocalizationsPl extends AppLocalizations {
       'Wybierz folder podczas zapisywania kopii';
 
   @override
+  String get backupStorageRemovalTitle => 'Zadbaj o kopię zapasową';
+
+  @override
   String get backupStorageRemovalHint =>
-      'Na iPhonie folder Cashify jest usuwany razem z aplikacją. Wcześniej przenieś kopię do iCloud Drive lub w inne miejsce poza tym folderem';
+      'Na iPhonie usunięcie Cashify usuwa także kopie zapasowe z folderu aplikacji\n\nPrzed usunięciem aplikacji otwórz Pliki i przenieś kopię do iCloud Drive lub innego folderu poza Cashify';
 
   @override
   String settingsAppVersion(String version) {
@@ -289,7 +292,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get premiumCategoriesShortTitle => 'Kategorie bez limitu';
 
   @override
-  String get analyticsPremiumTitle => 'Twoje finanse, jaśniej';
+  String get analyticsPremiumTitle => 'Więcej kontroli';
+
+  @override
+  String get analyticsPremiumTitleAccent => 'nad finansami';
 
   @override
   String get analyticsPremiumDescription =>
@@ -1288,6 +1294,18 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get supportMessageInvalid =>
       'Wpisz wiadomość o długości do 2000 znaków';
+
+  @override
+  String get supportConnectionFailed => 'Nie udało się połączyć';
+
+  @override
+  String get supportConnectionHint => 'Sprawdź połączenie z internetem';
+
+  @override
+  String get supportConnectionRetry => 'Spróbuj ponownie';
+
+  @override
+  String get supportConnectionChecking => 'Łączenie…';
 
   @override
   String get supportMessageNetwork =>

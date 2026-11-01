@@ -3,13 +3,11 @@ import 'dart:math' as math;
 import 'package:cashify/core/diagnostics/app_logger.dart';
 import 'package:cashify/shared/extensions/build_context_extensions.dart';
 import 'package:cashify/shared/theme/components/feature_discovery_tokens.dart';
-import 'package:cashify/shared/theme/components/glass_control_tokens.dart';
 import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:cashify/shared/ui_kit/buttons/app_secondary_button.dart';
 import 'package:cashify/shared/ui_kit/buttons/app_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:g1455/g1455.dart';
 
 class AppFeatureDiscoveryStep<T extends State<StatefulWidget>> {
   const AppFeatureDiscoveryStep({
@@ -365,7 +363,9 @@ class _FeatureDiscoveryOverlay extends StatelessWidget {
         const SingleActivator(LogicalKeyboardKey.enter): onNext,
         const SingleActivator(LogicalKeyboardKey.space): onNext,
         const SingleActivator(LogicalKeyboardKey.arrowRight): onNext,
-        const SingleActivator(LogicalKeyboardKey.arrowLeft): onBack,
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): stepIndex > 0
+            ? onBack
+            : () {},
       },
       child: Focus(
         autofocus: true,
@@ -475,41 +475,20 @@ class _DiscoveryNextButton extends StatelessWidget {
   final bool isLastStep;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      borderRadius: .circular(AppRadii.control),
-      boxShadow: AppFeatureDiscoveryTokens.nextShadowsFor(context),
-    ),
-    child: DecoratedBox(
-      position: .foreground,
-      decoration: AppFeatureDiscoveryTokens.nextOutlineFor(context),
-      child: GlassButton(
-        onPressed: onPressed,
-        semanticLabel: label,
-        borderRadius: .circular(AppRadii.control),
-        finish: AppFeatureDiscoveryTokens.nextFinishFor(context),
-        pressedOverlay: context.colorScheme.onSurface.withValues(alpha: .05),
-        minSize: const Size(0, AppFeatureDiscoveryTokens.actionHeight),
-        padding: const .all(AppSpacing.md),
-        child: Row(
-          mainAxisAlignment: .center,
-          children: [
-            Flexible(
-              child: Text(
-                label,
-                textAlign: .center,
-                style: AppFeatureDiscoveryTokens.actionLabelFor(context),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Icon(
-              isLastStep ? Icons.check_rounded : Icons.arrow_forward_rounded,
-              size: AppGlassControlTokens.iconSize,
-              color: context.colorScheme.onSurface,
-            ),
-          ],
+  Widget build(BuildContext context) => AppSecondaryButton(
+    onPressed: onPressed,
+    style: AppFeatureDiscoveryTokens.nextStyleFor(context),
+    child: Row(
+      mainAxisAlignment: .center,
+      children: [
+        Flexible(child: Text(label, textAlign: .center)),
+        const SizedBox(width: AppSpacing.sm),
+        Icon(
+          isLastStep ? Icons.check_rounded : Icons.arrow_forward_rounded,
+          size: AppFeatureDiscoveryTokens.actionIconSize,
+          color: context.colorScheme.primary,
         ),
-      ),
+      ],
     ),
   );
 }
@@ -629,20 +608,24 @@ class _DiscoveryCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: .stretch,
           children: [
-            if (stepIndex > 0) ...[
-              Expanded(
+            Expanded(
+              child: GestureDetector(
+                // Keep taps on the disabled button from advancing the overlay.
+                excludeFromSemantics: true,
+                behavior: .opaque,
+                onTap: stepIndex == 0 ? () {} : null,
                 child: AppSecondaryButton.icon(
-                  onPressed: onBack,
+                  onPressed: stepIndex > 0 ? onBack : null,
                   style: AppFeatureDiscoveryTokens.backStyleFor(context),
                   icon: const Icon(
                     Icons.arrow_back_rounded,
-                    size: AppGlassControlTokens.iconSize,
+                    size: AppFeatureDiscoveryTokens.actionIconSize,
                   ),
                   label: Text(context.l10n.discoveryBack, textAlign: .center),
                 ),
               ),
-              const SizedBox(width: AppSpacing.sm),
-            ],
+            ),
+            const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: _DiscoveryNextButton(
                 onPressed: onNext,

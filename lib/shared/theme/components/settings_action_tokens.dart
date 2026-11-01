@@ -3,7 +3,7 @@ import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
 
 abstract final class AppSettingsActionTokens {
-  static const actionLeadingSize = 40.0;
+  static const actionLeadingSize = AppSizes.listLeadingSize;
 
   static const actionRowHeight = 68.0;
 

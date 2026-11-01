@@ -73,8 +73,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wählen Sie beim Speichern der Sicherung einen Ordner aus';
 
   @override
+  String get backupStorageRemovalTitle =>
+      'Bewahren Sie Ihre Sicherung sicher auf';
+
+  @override
   String get backupStorageRemovalHint =>
-      'Auf dem iPhone wird der Ordner Cashify zusammen mit der App gelöscht. Verschieben Sie die Sicherung vorher nach iCloud Drive oder an einen anderen Ort außerhalb dieses Ordners';
+      'Auf dem iPhone werden beim Löschen von Cashify auch die Sicherungen im App-Ordner gelöscht\n\nÖffnen Sie vorher Dateien und verschieben Sie die Sicherung nach iCloud Drive oder in einen anderen Ordner außerhalb von Cashify';
 
   @override
   String settingsAppVersion(String version) {
@@ -292,7 +296,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get premiumCategoriesShortTitle => 'Unbegrenzte Kategorien';
 
   @override
-  String get analyticsPremiumTitle => 'Ihre Finanzen, klarer im Blick';
+  String get analyticsPremiumTitle => 'Mehr Kontrolle';
+
+  @override
+  String get analyticsPremiumTitleAccent => 'über Ihre Finanzen';
 
   @override
   String get analyticsPremiumDescription =>
@@ -1282,6 +1289,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get supportMessageInvalid =>
       'Gib eine Nachricht mit höchstens 2000 Zeichen ein';
+
+  @override
+  String get supportConnectionFailed => 'Verbindung fehlgeschlagen';
+
+  @override
+  String get supportConnectionHint => 'Prüfe deine Internetverbindung';
+
+  @override
+  String get supportConnectionRetry => 'Erneut versuchen';
+
+  @override
+  String get supportConnectionChecking => 'Verbindung wird hergestellt…';
 
   @override
   String get supportMessageNetwork =>

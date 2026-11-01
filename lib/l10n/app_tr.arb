@@ -80,7 +80,11 @@
   "@backupStorageAndroidLocation": {
     "description": "Explains that the user selects a destination folder when exporting on Android."
   },
-  "backupStorageRemovalHint": "iPhone’da Cashify klasörü uygulamayla birlikte silinir. Önce yedeği iCloud Drive’a veya bu klasörün dışındaki başka bir konuma taşıyın",
+  "backupStorageRemovalTitle": "Yedeğinizi güvende tutun",
+  "@backupStorageRemovalTitle": {
+    "description": "Prominent heading of the warning about protecting backups before uninstalling Cashify on iPhone."
+  },
+  "backupStorageRemovalHint": "iPhone’da Cashify’ı silmek uygulama klasöründeki yedekleri de siler\n\nUygulamayı silmeden önce Dosyalar’ı açıp yedeğinizi iCloud Drive’a veya Cashify dışındaki başka bir klasöre taşıyın",
   "@backupStorageRemovalHint": {
     "description": "Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first."
   },
@@ -360,9 +364,13 @@
   "@premiumCategoriesShortTitle": {
     "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
   },
-  "analyticsPremiumTitle": "Finanslarınız daha net",
+  "analyticsPremiumTitle": "Daha fazla kontrol",
   "@analyticsPremiumTitle": {
-    "description": "Heading of the static Premium analytics introduction shown without paid access."
+    "description": "Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line."
+  },
+  "analyticsPremiumTitleAccent": "mali durumunuz üzerinde",
+  "@analyticsPremiumTitleAccent": {
+    "description": "Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent."
   },
   "analyticsPremiumDescription": "Premium, ayrıntılı raporların ve aylık harcama planlarının kilidini açar. İşte alacağınız şey:",
   "@analyticsPremiumDescription": {
@@ -1619,6 +1627,22 @@
   "supportMessageInvalid": "En fazla 2000 karakterlik bir mesaj yazın",
   "@supportMessageInvalid": {
     "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportConnectionFailed": "Bağlantı kurulamadı",
+  "@supportConnectionFailed": {
+    "description": "Short neutral title when the initial support connection check fails"
+  },
+  "supportConnectionHint": "İnternet bağlantınızı kontrol edin",
+  "@supportConnectionHint": {
+    "description": "Actionable suggestion to check internet access after the support connection check fails"
+  },
+  "supportConnectionRetry": "Yeniden dene",
+  "@supportConnectionRetry": {
+    "description": "Compact button that retries the support connection check without clearing the form"
+  },
+  "supportConnectionChecking": "Bağlanıyor…",
+  "@supportConnectionChecking": {
+    "description": "Progress label while retrying the support connection check"
   },
   "supportMessageNetwork": "Gönderim doğrulanamadı. Metniniz korundu — tekrar deneyin",
   "@supportMessageNetwork": {

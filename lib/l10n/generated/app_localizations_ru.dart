@@ -72,8 +72,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Папку выбираете при сохранении копии';
 
   @override
+  String get backupStorageRemovalTitle => 'Не потеряйте резервную копию';
+
+  @override
   String get backupStorageRemovalHint =>
-      'На iPhone папка Cashify удалится вместе с приложением. Заранее перенесите копию в iCloud Drive или другое место вне этой папки';
+      'На iPhone удаление Cashify удалит и резервные копии из папки приложения\n\nДо удаления откройте «Файлы» и перенесите копию в iCloud Drive или другую папку вне Cashify';
 
   @override
   String settingsAppVersion(String version) {
@@ -289,7 +292,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get premiumCategoriesShortTitle => 'Категории без ограничений';
 
   @override
-  String get analyticsPremiumTitle => 'Ваши финансы — яснее';
+  String get analyticsPremiumTitle => 'Больше контроля';
+
+  @override
+  String get analyticsPremiumTitleAccent => 'над финансами';
 
   @override
   String get analyticsPremiumDescription =>
@@ -1283,6 +1289,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get supportMessageInvalid => 'Введите сообщение до 2000 символов';
+
+  @override
+  String get supportConnectionFailed => 'Не удалось подключиться';
+
+  @override
+  String get supportConnectionHint => 'Проверьте подключение к интернету';
+
+  @override
+  String get supportConnectionRetry => 'Попробовать снова';
+
+  @override
+  String get supportConnectionChecking => 'Подключаемся…';
 
   @override
   String get supportMessageNetwork =>

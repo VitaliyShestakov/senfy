@@ -80,7 +80,11 @@
   "@backupStorageAndroidLocation": {
     "description": "Explains that the user selects a destination folder when exporting on Android."
   },
-  "backupStorageRemovalHint": "Στο iPhone, ο φάκελος Cashify διαγράφεται μαζί με την εφαρμογή. Μεταφέρετε πρώτα το αντίγραφο στο iCloud Drive ή σε άλλη τοποθεσία εκτός αυτού του φακέλου",
+  "backupStorageRemovalTitle": "Προστατέψτε το αντίγραφο ασφαλείας",
+  "@backupStorageRemovalTitle": {
+    "description": "Prominent heading of the warning about protecting backups before uninstalling Cashify on iPhone."
+  },
+  "backupStorageRemovalHint": "Στο iPhone, η διαγραφή του Cashify διαγράφει και τα αντίγραφα ασφαλείας στον φάκελο της εφαρμογής\n\nΠριν διαγράψετε την εφαρμογή, ανοίξτε τα Αρχεία και μεταφέρετε το αντίγραφο στο iCloud Drive ή σε άλλον φάκελο εκτός Cashify",
   "@backupStorageRemovalHint": {
     "description": "Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first."
   },
@@ -360,9 +364,13 @@
   "@premiumCategoriesShortTitle": {
     "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
   },
-  "analyticsPremiumTitle": "Τα οικονομικά σας, πιο ξεκάθαρα",
+  "analyticsPremiumTitle": "Περισσότερος έλεγχος",
   "@analyticsPremiumTitle": {
-    "description": "Heading of the static Premium analytics introduction shown without paid access."
+    "description": "Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line."
+  },
+  "analyticsPremiumTitleAccent": "στα οικονομικά σας",
+  "@analyticsPremiumTitleAccent": {
+    "description": "Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent."
   },
   "analyticsPremiumDescription": "Το Premium ξεκλειδώνει λεπτομερείς αναφορές και μηνιαία σχέδια δαπανών. Να τι θα πάρετε:",
   "@analyticsPremiumDescription": {
@@ -1619,6 +1627,22 @@
   "supportMessageInvalid": "Γράψτε ένα μήνυμα έως 2000 χαρακτήρες",
   "@supportMessageInvalid": {
     "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportConnectionFailed": "Η σύνδεση απέτυχε",
+  "@supportConnectionFailed": {
+    "description": "Short neutral title when the initial support connection check fails"
+  },
+  "supportConnectionHint": "Ελέγξτε τη σύνδεσή σας στο διαδίκτυο",
+  "@supportConnectionHint": {
+    "description": "Actionable suggestion to check internet access after the support connection check fails"
+  },
+  "supportConnectionRetry": "Δοκιμάστε ξανά",
+  "@supportConnectionRetry": {
+    "description": "Compact button that retries the support connection check without clearing the form"
+  },
+  "supportConnectionChecking": "Σύνδεση…",
+  "@supportConnectionChecking": {
+    "description": "Progress label while retrying the support connection check"
   },
   "supportMessageNetwork": "Δεν επιβεβαιώθηκε η αποστολή. Το κείμενο διατηρήθηκε — δοκιμάστε ξανά",
   "@supportMessageNetwork": {

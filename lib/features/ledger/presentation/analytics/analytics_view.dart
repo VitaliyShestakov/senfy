@@ -311,7 +311,7 @@ class _AnalyticsPremiumPreview extends StatelessWidget {
         Row(
           children: [
             AppPremiumSpark(
-              color: AppPremiumGlassTokens.goldFor(context),
+              color: AppPremiumGlassTokens.accentFor(context),
               size: AppPremiumGlassTokens.iconSizeFor(.badge),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -323,12 +323,22 @@ class _AnalyticsPremiumPreview extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: AppSpacing.md),
-        Text(
-          context.l10n.analyticsPremiumTitle,
+        const SizedBox(height: AppSpacing.xl),
+        Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(text: '${context.l10n.analyticsPremiumTitle}\n'),
+              TextSpan(
+                text: context.l10n.analyticsPremiumTitleAccent,
+                style: TextStyle(
+                  color: AppPremiumGlassTokens.accentFor(context),
+                ),
+              ),
+            ],
+          ),
           style: AppPremiumGlassTokens.titleFor(context),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.xxl),
         AppEmbeddedList<({IconData icon, String title})>(
           items: <({IconData icon, String title})>[
             (
@@ -350,30 +360,32 @@ class _AnalyticsPremiumPreview extends StatelessWidget {
             (icon: Icons.block_rounded, title: context.l10n.premiumAdFreeTitle),
           ],
           separatorBuilder: (context, index) =>
-              Divider(color: AppPremiumGlassTokens.dividerFor(context)),
-          itemBuilder: (context, feature) => Padding(
-            padding: const .symmetric(vertical: AppSpacing.md),
-            child: Row(
-              children: [
-                ExcludeSemantics(
+              const SizedBox(height: AppSpacing.sm),
+          itemBuilder: (context, feature) => Row(
+            children: [
+              ExcludeSemantics(
+                child: Container(
+                  width: AppPremiumGlassTokens.featureTileSize,
+                  height: AppPremiumGlassTokens.featureTileSize,
+                  decoration: AppPremiumGlassTokens.featureTileFor(context),
                   child: Icon(
                     feature.icon,
                     size: AppPremiumGlassTokens.featureIconSize,
-                    color: AppPremiumGlassTokens.goldFor(context),
+                    color: AppPremiumGlassTokens.accentFor(context),
                   ),
                 ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Text(
-                    feature.title,
-                    style: AppPremiumGlassTokens.featureFor(context),
-                  ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Text(
+                  feature.title,
+                  style: AppPremiumGlassTokens.featureFor(context),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.xxl),
         AppPremiumGlassButton(
           onPressed: onExplore,
           label: context.l10n.explorePremium,

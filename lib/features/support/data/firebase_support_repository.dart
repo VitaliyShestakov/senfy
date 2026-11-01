@@ -85,7 +85,7 @@ class FirebaseSupportRepository implements SupportRepository {
   }
 
   @override
-  Future<DateTime?> nextAllowedSendAt() => _guard(() async {
+  Future<DateTime?> nextAllowedSendAt() => _guard(.availability, () async {
     await (_initializing ??= _initialize());
     final snapshot = await _collection(_limitsCollection)
         .doc(_senderId)
@@ -113,7 +113,7 @@ class FirebaseSupportRepository implements SupportRepository {
     }
     _sending = true;
     try {
-      await _guard(() async {
+      await _guard(.sending, () async {
         await (_initializing ??= _initialize());
         // Reuse the document id after a lost response to avoid duplicates.
         if (_pendingMessage != text || _pendingEmail != replyEmail) {
@@ -164,16 +164,23 @@ class FirebaseSupportRepository implements SupportRepository {
     }
   }
 
-  Future<T> _guard<T>(Future<T> Function() operation) async {
+  Future<T> _guard<T>(
+    _SupportOperation operation,
+    Future<T> Function() action,
+  ) async {
     try {
-      return await operation();
+      return await action();
     } on SupportException {
       rethrow;
     } on TimeoutException {
+      logger.log(.warning, 'Support ${operation.name} failed (timeout)');
       throw const SupportException(.network);
     } on FirebaseException catch (error) {
       // Never log user text, contact details or raw SDK error details.
-      logger.log(.warning, 'Support request failed (${error.code})');
+      logger.log(
+        .warning,
+        'Support ${operation.name} failed (${error.plugin}/${error.code})',
+      );
       throw SupportException(switch (error.code) {
         'network-request-failed' ||
         'unavailable' ||
@@ -184,8 +191,10 @@ class FirebaseSupportRepository implements SupportRepository {
         _ => .unavailable,
       });
     } catch (_) {
-      logger.log(.warning, 'Support storage unavailable');
+      logger.log(.warning, 'Support ${operation.name} failed (unexpected)');
       throw const SupportException(.unavailable);
     }
   }
 }
+
+enum _SupportOperation { availability, sending }

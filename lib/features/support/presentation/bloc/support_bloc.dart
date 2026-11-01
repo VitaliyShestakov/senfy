@@ -17,25 +17,42 @@ class SupportBloc extends Bloc<SupportEvent, SupportState> {
 
   final SupportRepository repository;
   Timer? _cooldownTimer;
+  bool _checkingAvailability = false;
 
   Future<void> _opened(SupportOpened event, Emitter<SupportState> emit) async {
+    if (_checkingAvailability || state.status != .editing) {
+      return;
+    }
+    _checkingAvailability = true;
+    emit(
+      state.copyWith(
+        availability: state.availability == .unavailable
+            ? .retrying
+            : .checking,
+      ),
+    );
+
     try {
       final next = await repository.nextAllowedSendAt();
       if (!emit.isDone) {
         final active = next != null && next.isAfter(DateTime.now())
             ? next
             : null;
-        emit(state.copyWith(checkingLimit: false, nextAllowedAt: active));
+        emit(
+          state.copyWith(
+            availability: .ready,
+            nextAllowedAt: active,
+            clearCooldown: active == null,
+          ),
+        );
         _scheduleCooldown(active);
-      }
-    } on SupportException catch (error) {
-      if (!emit.isDone) {
-        emit(state.copyWith(checkingLimit: false, failure: error.failure));
       }
     } catch (_) {
       if (!emit.isDone) {
-        emit(state.copyWith(checkingLimit: false, failure: .unavailable));
+        emit(state.copyWith(availability: .unavailable));
       }
+    } finally {
+      _checkingAvailability = false;
     }
   }
 

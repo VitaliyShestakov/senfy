@@ -73,8 +73,11 @@ class AppLocalizationsHr extends AppLocalizations {
       'Odaberite mapu pri spremanju sigurnosne kopije';
 
   @override
+  String get backupStorageRemovalTitle => 'Zaštitite sigurnosnu kopiju';
+
+  @override
   String get backupStorageRemovalHint =>
-      'Na iPhoneu se mapa Cashify briše zajedno s aplikacijom. Prije toga premjestite kopiju na iCloud Drive ili na drugo mjesto izvan te mape';
+      'Na iPhoneu se brisanjem Cashifyja brišu i sigurnosne kopije u mapi aplikacije\n\nPrije brisanja otvorite Datoteke i premjestite kopiju na iCloud Drive ili u drugu mapu izvan Cashifyja';
 
   @override
   String settingsAppVersion(String version) {
@@ -292,7 +295,10 @@ class AppLocalizationsHr extends AppLocalizations {
   String get premiumCategoriesShortTitle => 'Neograničene kategorije';
 
   @override
-  String get analyticsPremiumTitle => 'Jasniji pogled na vaše financije';
+  String get analyticsPremiumTitle => 'Više kontrole';
+
+  @override
+  String get analyticsPremiumTitleAccent => 'nad financijama';
 
   @override
   String get analyticsPremiumDescription =>
@@ -1283,6 +1289,18 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get supportMessageInvalid => 'Unesite poruku do 2000 znakova';
+
+  @override
+  String get supportConnectionFailed => 'Povezivanje nije uspjelo';
+
+  @override
+  String get supportConnectionHint => 'Provjerite internetsku vezu';
+
+  @override
+  String get supportConnectionRetry => 'Pokušajte ponovno';
+
+  @override
+  String get supportConnectionChecking => 'Povezivanje…';
 
   @override
   String get supportMessageNetwork =>

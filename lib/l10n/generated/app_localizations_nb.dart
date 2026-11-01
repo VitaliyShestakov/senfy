@@ -72,8 +72,11 @@ class AppLocalizationsNb extends AppLocalizations {
       'Velg en mappe når du lagrer sikkerhetskopien';
 
   @override
+  String get backupStorageRemovalTitle => 'Ta vare på sikkerhetskopien';
+
+  @override
   String get backupStorageRemovalHint =>
-      'På iPhone slettes Cashify-mappen sammen med appen. Flytt sikkerhetskopien til iCloud Drive eller et annet sted utenfor denne mappen først';
+      'På iPhone slettes også sikkerhetskopiene i appens mappe når du sletter Cashify\n\nFør du sletter appen, åpne Filer og flytt sikkerhetskopien til iCloud Drive eller en annen mappe utenfor Cashify';
 
   @override
   String settingsAppVersion(String version) {
@@ -289,7 +292,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get premiumCategoriesShortTitle => 'Ubegrensede kategorier';
 
   @override
-  String get analyticsPremiumTitle => 'Bedre oversikt over økonomien';
+  String get analyticsPremiumTitle => 'Mer kontroll';
+
+  @override
+  String get analyticsPremiumTitleAccent => 'over økonomien din';
 
   @override
   String get analyticsPremiumDescription =>
@@ -1273,6 +1279,18 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get supportMessageInvalid => 'Skriv en melding på opptil 2000 tegn';
+
+  @override
+  String get supportConnectionFailed => 'Kunne ikke koble til';
+
+  @override
+  String get supportConnectionHint => 'Sjekk internettforbindelsen';
+
+  @override
+  String get supportConnectionRetry => 'Prøv igjen';
+
+  @override
+  String get supportConnectionChecking => 'Kobler til…';
 
   @override
   String get supportMessageNetwork =>

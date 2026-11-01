@@ -80,7 +80,11 @@
   "@backupStorageAndroidLocation": {
     "description": "Explains that the user selects a destination folder when exporting on Android."
   },
-  "backupStorageRemovalHint": "Auf dem iPhone wird der Ordner Cashify zusammen mit der App gelöscht. Verschieben Sie die Sicherung vorher nach iCloud Drive oder an einen anderen Ort außerhalb dieses Ordners",
+  "backupStorageRemovalTitle": "Bewahren Sie Ihre Sicherung sicher auf",
+  "@backupStorageRemovalTitle": {
+    "description": "Prominent heading of the warning about protecting backups before uninstalling Cashify on iPhone."
+  },
+  "backupStorageRemovalHint": "Auf dem iPhone werden beim Löschen von Cashify auch die Sicherungen im App-Ordner gelöscht\n\nÖffnen Sie vorher Dateien und verschieben Sie die Sicherung nach iCloud Drive oder in einen anderen Ordner außerhalb von Cashify",
   "@backupStorageRemovalHint": {
     "description": "Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first."
   },
@@ -360,9 +364,13 @@
   "@premiumCategoriesShortTitle": {
     "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
   },
-  "analyticsPremiumTitle": "Ihre Finanzen, klarer im Blick",
+  "analyticsPremiumTitle": "Mehr Kontrolle",
   "@analyticsPremiumTitle": {
-    "description": "Heading of the static Premium analytics introduction shown without paid access."
+    "description": "Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line."
+  },
+  "analyticsPremiumTitleAccent": "über Ihre Finanzen",
+  "@analyticsPremiumTitleAccent": {
+    "description": "Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent."
   },
   "analyticsPremiumDescription": "Premium schaltet detaillierte Berichte und monatliche Ausgabenpläne frei. Folgendes erhalten Sie:",
   "@analyticsPremiumDescription": {
@@ -1619,6 +1627,22 @@
   "supportMessageInvalid": "Gib eine Nachricht mit höchstens 2000 Zeichen ein",
   "@supportMessageInvalid": {
     "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportConnectionFailed": "Verbindung fehlgeschlagen",
+  "@supportConnectionFailed": {
+    "description": "Short neutral title when the initial support connection check fails"
+  },
+  "supportConnectionHint": "Prüfe deine Internetverbindung",
+  "@supportConnectionHint": {
+    "description": "Actionable suggestion to check internet access after the support connection check fails"
+  },
+  "supportConnectionRetry": "Erneut versuchen",
+  "@supportConnectionRetry": {
+    "description": "Compact button that retries the support connection check without clearing the form"
+  },
+  "supportConnectionChecking": "Verbindung wird hergestellt…",
+  "@supportConnectionChecking": {
+    "description": "Progress label while retrying the support connection check"
   },
   "supportMessageNetwork": "Der Versand konnte nicht bestätigt werden. Dein Text bleibt erhalten — versuche es erneut",
   "@supportMessageNetwork": {

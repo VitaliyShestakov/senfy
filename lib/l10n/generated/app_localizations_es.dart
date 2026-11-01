@@ -72,8 +72,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elige una carpeta al guardar la copia';
 
   @override
+  String get backupStorageRemovalTitle => 'Protege tu copia de seguridad';
+
+  @override
   String get backupStorageRemovalHint =>
-      'En iPhone, la carpeta Cashify se elimina junto con la aplicación. Antes, mueve la copia a iCloud Drive o a otra ubicación fuera de esa carpeta';
+      'En iPhone, al eliminar Cashify también se eliminan las copias de la carpeta de la aplicación\n\nAntes de eliminarla, abre Archivos y mueve tu copia a iCloud Drive o a otra carpeta fuera de Cashify';
 
   @override
   String settingsAppVersion(String version) {
@@ -292,7 +295,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get premiumCategoriesShortTitle => 'Categorías ilimitadas';
 
   @override
-  String get analyticsPremiumTitle => 'Tus finanzas, más claras';
+  String get analyticsPremiumTitle => 'Más control';
+
+  @override
+  String get analyticsPremiumTitleAccent => 'sobre tus finanzas';
 
   @override
   String get analyticsPremiumDescription =>
@@ -1282,6 +1288,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get supportMessageInvalid =>
       'Escribe un mensaje de hasta 2000 caracteres';
+
+  @override
+  String get supportConnectionFailed => 'No se pudo conectar';
+
+  @override
+  String get supportConnectionHint => 'Comprueba tu conexión a internet';
+
+  @override
+  String get supportConnectionRetry => 'Volver a intentar';
+
+  @override
+  String get supportConnectionChecking => 'Conectando…';
 
   @override
   String get supportMessageNetwork =>

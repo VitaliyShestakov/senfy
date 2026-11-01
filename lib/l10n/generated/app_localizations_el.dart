@@ -73,8 +73,11 @@ class AppLocalizationsEl extends AppLocalizations {
       'Επιλέξτε φάκελο κατά την αποθήκευση του αντιγράφου';
 
   @override
+  String get backupStorageRemovalTitle => 'Προστατέψτε το αντίγραφο ασφαλείας';
+
+  @override
   String get backupStorageRemovalHint =>
-      'Στο iPhone, ο φάκελος Cashify διαγράφεται μαζί με την εφαρμογή. Μεταφέρετε πρώτα το αντίγραφο στο iCloud Drive ή σε άλλη τοποθεσία εκτός αυτού του φακέλου';
+      'Στο iPhone, η διαγραφή του Cashify διαγράφει και τα αντίγραφα ασφαλείας στον φάκελο της εφαρμογής\n\nΠριν διαγράψετε την εφαρμογή, ανοίξτε τα Αρχεία και μεταφέρετε το αντίγραφο στο iCloud Drive ή σε άλλον φάκελο εκτός Cashify';
 
   @override
   String settingsAppVersion(String version) {
@@ -295,7 +298,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get premiumCategoriesShortTitle => 'Απεριόριστες κατηγορίες';
 
   @override
-  String get analyticsPremiumTitle => 'Τα οικονομικά σας, πιο ξεκάθαρα';
+  String get analyticsPremiumTitle => 'Περισσότερος έλεγχος';
+
+  @override
+  String get analyticsPremiumTitleAccent => 'στα οικονομικά σας';
 
   @override
   String get analyticsPremiumDescription =>
@@ -1289,6 +1295,18 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get supportMessageInvalid => 'Γράψτε ένα μήνυμα έως 2000 χαρακτήρες';
+
+  @override
+  String get supportConnectionFailed => 'Η σύνδεση απέτυχε';
+
+  @override
+  String get supportConnectionHint => 'Ελέγξτε τη σύνδεσή σας στο διαδίκτυο';
+
+  @override
+  String get supportConnectionRetry => 'Δοκιμάστε ξανά';
+
+  @override
+  String get supportConnectionChecking => 'Σύνδεση…';
 
   @override
   String get supportMessageNetwork =>

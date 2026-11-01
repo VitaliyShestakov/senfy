@@ -174,6 +174,7 @@ class _CurrencyScreenState extends State<_CurrencyScreenView> {
                         target: target,
                         controller: rate,
                         enabled: !busy,
+                        onTargetPressed: _selectTarget,
                         onChanged: (value) =>
                             bloc.add(CurrencyRateChanged(value)),
                       ),

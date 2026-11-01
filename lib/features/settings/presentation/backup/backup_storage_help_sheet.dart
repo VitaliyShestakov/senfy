@@ -1,6 +1,5 @@
-import 'package:cashify/features/settings/presentation/settings/theme/settings_tokens.dart';
+import 'package:cashify/features/settings/presentation/backup/theme/backup_storage_tokens.dart';
 import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/settings_action_tokens.dart';
 import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:cashify/shared/ui_kit/layout/app_card.dart';
 import 'package:cashify/shared/ui_kit/layout/sheet_header.dart';
@@ -43,31 +42,7 @@ class BackupStorageHelpSheet extends StatelessWidget {
                   message: context.l10n.backupStorageAndroidLocation,
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                DecoratedBox(
-                  decoration: AppSettingsTokens.noteDecorationFor(context),
-                  child: Padding(
-                    padding: const .all(AppSpacing.md),
-                    child: Row(
-                      crossAxisAlignment: .start,
-                      children: [
-                        ExcludeSemantics(
-                          child: Icon(
-                            Icons.verified_user_outlined,
-                            size: AppSettingsTokens.noteIconSize,
-                            color: context.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: Text(
-                            context.l10n.backupStorageRemovalHint,
-                            style: AppSettingsActionTokens.subtitleFor(context),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                const _StorageWarning(),
               ],
             ),
           ),
@@ -91,6 +66,8 @@ class _StorageLocation extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AppCard(
     padding: const .all(AppSpacing.lg),
+    color: context.colorScheme.surfaceContainerLow,
+    border: AppBackupStorageTokens.locationBorderFor(context),
     child: Column(
       crossAxisAlignment: .stretch,
       children: [
@@ -99,8 +76,48 @@ class _StorageLocation extends StatelessWidget {
             ExcludeSemantics(
               child: Icon(
                 icon,
-                size: AppSettingsTokens.noteIconSize,
+                size: AppSizes.icon,
                 color: context.colorScheme.primary,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(
+                  title,
+                  style: AppBackupStorageTokens.locationTitleFor(context),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.md),
+        Text(message, style: AppBackupStorageTokens.locationBodyFor(context)),
+      ],
+    ),
+  );
+}
+
+class _StorageWarning extends StatelessWidget {
+  const _StorageWarning();
+
+  @override
+  Widget build(BuildContext context) => AppCard(
+    padding: const .all(AppSpacing.lg),
+    color: AppBackupStorageTokens.warningBackgroundFor(context),
+    border: AppBackupStorageTokens.warningBorderFor(context),
+    child: Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        Row(
+          crossAxisAlignment: .center,
+          children: [
+            ExcludeSemantics(
+              child: Icon(
+                Icons.warning_amber_rounded,
+                color: context.colorScheme.error,
+                size: AppSizes.icon,
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -108,15 +125,18 @@ class _StorageLocation extends StatelessWidget {
               child: Semantics(
                 header: true,
                 child: Text(
-                  title,
-                  style: AppSettingsTokens.storageTitleFor(context),
+                  context.l10n.backupStorageRemovalTitle,
+                  style: AppBackupStorageTokens.warningTitleFor(context),
                 ),
               ),
             ),
           ],
         ),
-        const SizedBox(height: AppSpacing.sm),
-        Text(message, style: AppSettingsTokens.storageBodyFor(context)),
+        const SizedBox(height: AppSpacing.md),
+        Text(
+          context.l10n.backupStorageRemovalHint,
+          style: AppBackupStorageTokens.warningBodyFor(context),
+        ),
       ],
     ),
   );

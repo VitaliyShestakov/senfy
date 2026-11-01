@@ -35,7 +35,6 @@ import 'package:cashify/shared/ui_kit/feedback/app_message.dart';
 import 'package:cashify/shared/ui_kit/feedback/notice_snack_bar.dart';
 import 'package:cashify/shared/ui_kit/layout/app_brand_mark.dart';
 import 'package:cashify/shared/ui_kit/layout/app_card.dart';
-import 'package:cashify/shared/ui_kit/layout/tinted_icon.dart';
 import 'package:cashify/shared/ui_kit/selection/preference_badge.dart';
 import 'package:cashify/shared/ui_kit/selection/preference_field.dart';
 import 'package:cashify/shared/ui_kit/selection/settings_action_row.dart';
@@ -118,8 +117,7 @@ class _SettingsViewState extends State<_SettingsContent> {
           return Column(
             crossAxisAlignment: .start,
             children: [
-              if (subscription.status == .free ||
-                  subscription.status == .expired) ...[
+              if (!subscription.isPremium) ...[
                 const SizedBox(height: AppSpacing.lg),
                 _SettingsPremiumCard(isActive: false, onTap: _premium),
               ],
@@ -433,15 +431,9 @@ class _SettingsBackupSection extends StatelessWidget {
             child: Padding(
               padding: const .all(AppSpacing.lg),
               child: Row(
-                crossAxisAlignment: .start,
                 children: [
-                  ExcludeSemantics(
-                    child: AppTintedIcon(
-                      icon: Icons.verified_user_outlined,
-                      color: context.colorScheme.primary,
-                      size: AppSettingsTokens.backupHintLeadingSize,
-                      iconSize: AppSettingsTokens.noteIconSize,
-                    ),
+                  const ExcludeSemantics(
+                    child: AppPreferenceIconBadge(icon: Icons.folder_outlined),
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
@@ -449,31 +441,23 @@ class _SettingsBackupSection extends StatelessWidget {
                       crossAxisAlignment: .start,
                       children: [
                         Text(
+                          context.l10n.backupStorageHelpTitle,
+                          style: AppSettingsActionTokens.actionLabelFor(context),
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
                           context.l10n.backupStorageWarning,
                           style: AppSettingsActionTokens.subtitleFor(context),
                         ),
-                        const SizedBox(height: AppSpacing.sm),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                context.l10n.backupStorageHelpTitle,
-                                style: AppSettingsTokens.backupHintLinkFor(
-                                  context,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.sm),
-                            ExcludeSemantics(
-                              child: Icon(
-                                Icons.chevron_right_rounded,
-                                size: AppSettingsTokens.noteIconSize,
-                                color: context.colorScheme.primary,
-                              ),
-                            ),
-                          ],
-                        ),
                       ],
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  ExcludeSemantics(
+                    child: Icon(
+                      Icons.chevron_right_rounded,
+                      size: AppSizes.icon,
+                      color: context.colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],

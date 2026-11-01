@@ -2,13 +2,15 @@ import 'package:cashify/features/support/domain/support_repository.dart';
 
 enum SupportStatus { editing, sending, accepted }
 
+enum SupportAvailability { checking, retrying, ready, unavailable }
+
 class SupportState {
   const SupportState({
     this.email = '',
     this.message = '',
     this.status = .editing,
     this.failure,
-    this.checkingLimit = true,
+    this.availability = .checking,
     this.nextAllowedAt,
   });
 
@@ -16,12 +18,12 @@ class SupportState {
   final String message;
   final SupportStatus status;
   final SupportFailure? failure;
-  final bool checkingLimit;
+  final SupportAvailability availability;
   final DateTime? nextAllowedAt;
 
   bool get canSend =>
       status == .editing &&
-      !checkingLimit &&
+      availability == .ready &&
       nextAllowedAt == null &&
       email.trim().isNotEmpty &&
       message.trim().isNotEmpty;
@@ -31,7 +33,7 @@ class SupportState {
     String? message,
     SupportStatus? status,
     SupportFailure? failure,
-    bool? checkingLimit,
+    SupportAvailability? availability,
     DateTime? nextAllowedAt,
     bool clearCooldown = false,
   }) => SupportState(
@@ -39,7 +41,7 @@ class SupportState {
     message: message ?? this.message,
     status: status ?? this.status,
     failure: failure,
-    checkingLimit: checkingLimit ?? this.checkingLimit,
+    availability: availability ?? this.availability,
     nextAllowedAt: clearCooldown ? null : nextAllowedAt ?? this.nextAllowedAt,
   );
 }

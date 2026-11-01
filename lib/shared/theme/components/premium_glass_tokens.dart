@@ -6,54 +6,68 @@ import 'package:g1455/g1455.dart';
 enum PremiumGlassVariant { badge, action, card }
 
 abstract final class AppPremiumGlassTokens {
-  static const _goldLight = Color(0xFF946921);
+  static const _accentLight = Color(0xFF946921);
   static const _goldDark = Color(0xFFE4C486);
-  static const _surfaceDark = Color(0xFF192C36);
-  static const _sheenDark = Color(0xFF243943);
-  static const _surfaceLight = Color(0xFFFFFEFC);
+  static const _surfaceDark = Color(0xFF041B25);
+  static const _sheenDark = Color(0xFF0A303B);
+  static const _surfaceLight = Color(0xFFFFFEFA);
   static const _foregroundDark = Color(0xFFF5F7F9);
   static const _mutedDark = Color(0xFFB7C3CC);
   static const _outlineLight = Color(0xFFD9C7A3);
-  static const _outlineDark = Color(0xFF92784C);
-  static const _actionLightStart = Color(0xFFFFF6E4);
-  static const _actionLightEnd = Color(0xFFF1DEB8);
+  static const _outlineDark = Color(0xFFBD9C60);
+  static const _actionLightStart = Color(0xFFFFEDC8);
+  static const _actionLightEnd = Color(0xFFE9CB93);
   static const _actionDarkStart = Color(0xFFFFEDC8);
   static const _actionDarkEnd = Color(0xFFE9CB93);
   static const pressedScale = .985;
   static const pressDuration = Duration(milliseconds: 140);
   static const minHeight = 44.0;
-  static const actionHeight = 48.0;
+  static const actionHeight = 52.0;
   static const cardHeight = 80.0;
   static const arrowSize = 20.0;
   static const featureIconSize = 24.0;
+  static const featureTileSize = 38.0;
+  static const featureTileRadius = 12.0;
   static const bannerSeparatorHeight = 32.0;
-  static const chartWidth = 170.0;
-  static const chartHeight = 100.0;
+  static const chartWidthFraction = .46;
+  static const chartAspectRatio = .8;
   static const chartStroke = 1.3;
   static const chartPointRadius = 3.0;
 
   static Color foregroundFor(
     BuildContext context, [
     PremiumGlassVariant variant = .card,
-  ]) => variant == .action || !context.isDark
+  ]) => variant == .action
       ? AppColors.inkLight
-      : _foregroundDark;
+      : (context.isDark ? _foregroundDark : AppColors.inkLight);
 
   static Color secondaryFor(BuildContext context) =>
       context.isDark ? _mutedDark : AppColors.mutedLight;
 
-  static Color goldFor(BuildContext context) =>
-      context.isDark ? _goldDark : _goldLight;
+  static Color accentFor(BuildContext context) =>
+      context.isDark ? _goldDark : _accentLight;
+
+  static BoxDecoration featureTileFor(BuildContext context) => BoxDecoration(
+    color: accentFor(context).withValues(alpha: context.isDark ? .07 : .06),
+    borderRadius: .circular(featureTileRadius),
+    border: Border.all(
+      color: accentFor(context).withValues(alpha: .16),
+      width: outlineWidthFor(context),
+    ),
+  );
 
   static Color outlineFor(BuildContext context) =>
       MediaQuery.highContrastOf(context)
-      ? goldFor(context)
+      ? accentFor(context)
       : context.isDark
       ? _outlineDark
       : _outlineLight;
 
   static double outlineWidthFor(BuildContext context) =>
       MediaQuery.highContrastOf(context) ? 2 : 1;
+
+  static Border panelBorderFor(BuildContext context) =>
+      Border.all(color: outlineFor(context), width: outlineWidthFor(context));
 
   static Color backgroundFor(
     BuildContext context,
@@ -131,12 +145,12 @@ abstract final class AppPremiumGlassTokens {
   static TextStyle eyebrowFor(BuildContext context) =>
       (context.textTheme.titleSmall ?? const TextStyle()).copyWith(
         fontWeight: .w600,
-        color: goldFor(context),
+        color: accentFor(context),
       );
 
   static TextStyle titleFor(BuildContext context) =>
       (context.textTheme.headlineSmall ?? const TextStyle()).copyWith(
-        fontSize: 24,
+        fontSize: 26,
         fontWeight: .w700,
         letterSpacing: -.5,
         height: 1.2,
@@ -174,7 +188,7 @@ abstract final class AppPremiumGlassTokens {
   );
 
   static Color pressedOverlayFor(BuildContext context) =>
-      goldFor(context).withValues(alpha: context.isDark ? .1 : .06);
+      accentFor(context).withValues(alpha: context.isDark ? .1 : .06);
 
   static List<BoxShadow> shadowsFor(BuildContext context) => <BoxShadow>[
     BoxShadow(

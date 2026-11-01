@@ -36,8 +36,6 @@ dependencies:
   firebase_app_check: ^0.5.1
 
 dev_dependencies:
-  cashify_test_support:
-    path: packages/cashify_test_support
   flutter_test:
     sdk: flutter
   drift_dev: ^2.35.2

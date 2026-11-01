@@ -3,6 +3,7 @@ import 'package:cashify/shared/extensions/build_context_extensions.dart';
 import 'package:cashify/shared/theme/components/exchange_rate_tokens.dart';
 import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:cashify/shared/theme/foundations/neutral_surface_theme.dart';
+import 'package:cashify/shared/ui_kit/buttons/app_text_button.dart';
 import 'package:cashify/shared/ui_kit/inputs/app_text_field.dart';
 import 'package:cashify/shared/ui_kit/inputs/input_decorations.dart';
 import 'package:cashify/shared/ui_kit/layout/app_card.dart';
@@ -17,6 +18,7 @@ class AppExchangeRateField extends StatelessWidget {
     required this.target,
     required this.controller,
     required this.onChanged,
+    required this.onTargetPressed,
     this.enabled = true,
   });
 
@@ -24,6 +26,7 @@ class AppExchangeRateField extends StatelessWidget {
   final Currency target;
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
+  final VoidCallback onTargetPressed;
   final bool enabled;
 
   @override
@@ -34,6 +37,7 @@ class AppExchangeRateField extends StatelessWidget {
       target: target,
       controller: controller,
       onChanged: onChanged,
+      onTargetPressed: onTargetPressed,
       enabled: enabled,
     ),
   );
@@ -66,6 +70,7 @@ class _ExchangeRateContent extends StatelessWidget {
     required this.target,
     required this.controller,
     required this.onChanged,
+    required this.onTargetPressed,
     required this.enabled,
   });
 
@@ -74,6 +79,7 @@ class _ExchangeRateContent extends StatelessWidget {
 
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
+  final VoidCallback onTargetPressed;
 
   final bool enabled;
 
@@ -90,7 +96,10 @@ class _ExchangeRateContent extends StatelessWidget {
                 context.textScaler.scale(16) >
                     AppExchangeRateTokens.directionMaxFontSize;
             final from = _CurrencyUnit(currency: source, showUnit: true);
-            final to = _CurrencyUnit(currency: target);
+            final to = _TargetCurrencyButton(
+              currency: target,
+              onPressed: enabled ? onTargetPressed : null,
+            );
             final arrow = ExcludeSemantics(
               child: Icon(
                 stacked
@@ -150,6 +159,36 @@ class _ExchangeRateContent extends StatelessWidget {
           onChanged: onChanged,
         ),
       ],
+    ),
+  );
+}
+
+class _TargetCurrencyButton extends StatelessWidget {
+  const _TargetCurrencyButton({
+    required this.currency,
+    required this.onPressed,
+  });
+
+  final Currency currency;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: context.l10n.changeCurrency,
+    child: AppTextButton(
+      onPressed: onPressed,
+      style: AppExchangeRateTokens.currencyButtonFor(context),
+      child: Row(
+        children: [
+          ExcludeSemantics(child: AppCurrencyBadge(currency: currency)),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Text(currency.code, style: context.textTheme.titleMedium),
+          ),
+          const SizedBox(width: AppSpacing.xs),
+          const ExcludeSemantics(child: Icon(Icons.expand_more_rounded)),
+        ],
+      ),
     ),
   );
 }

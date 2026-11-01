@@ -25,6 +25,7 @@ import 'package:cashify/shared/feedback/friendly_error.dart';
 import 'package:cashify/shared/feedback/notice_text.dart';
 import 'package:cashify/shared/formatting/formatters.dart';
 import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
+import 'package:cashify/shared/theme/components/brand_mark_tokens.dart';
 import 'package:cashify/shared/theme/components/chart_tokens.dart';
 import 'package:cashify/shared/theme/components/outlined_action_tokens.dart';
 import 'package:cashify/shared/theme/foundations/app_tokens.dart';
@@ -262,7 +263,12 @@ class _HomeScreenState extends State<_HomeView> {
                         children: [
                           Row(
                             children: [
-                              const AppBrandMark(),
+                              AppBrandMark(
+                                decoration:
+                                    AppBrandMarkTokens.outlinedDecorationFor(
+                                      context,
+                                    ),
+                              ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: FittedBox(

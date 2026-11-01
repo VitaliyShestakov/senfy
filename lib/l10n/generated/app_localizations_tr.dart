@@ -72,8 +72,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yedeği kaydederken bir klasör seçin';
 
   @override
+  String get backupStorageRemovalTitle => 'Yedeğinizi güvende tutun';
+
+  @override
   String get backupStorageRemovalHint =>
-      'iPhone’da Cashify klasörü uygulamayla birlikte silinir. Önce yedeği iCloud Drive’a veya bu klasörün dışındaki başka bir konuma taşıyın';
+      'iPhone’da Cashify’ı silmek uygulama klasöründeki yedekleri de siler\n\nUygulamayı silmeden önce Dosyalar’ı açıp yedeğinizi iCloud Drive’a veya Cashify dışındaki başka bir klasöre taşıyın';
 
   @override
   String settingsAppVersion(String version) {
@@ -292,7 +295,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get premiumCategoriesShortTitle => 'Sınırsız kategori';
 
   @override
-  String get analyticsPremiumTitle => 'Finanslarınız daha net';
+  String get analyticsPremiumTitle => 'Daha fazla kontrol';
+
+  @override
+  String get analyticsPremiumTitleAccent => 'mali durumunuz üzerinde';
 
   @override
   String get analyticsPremiumDescription =>
@@ -1263,6 +1269,18 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get supportMessageInvalid =>
       'En fazla 2000 karakterlik bir mesaj yazın';
+
+  @override
+  String get supportConnectionFailed => 'Bağlantı kurulamadı';
+
+  @override
+  String get supportConnectionHint => 'İnternet bağlantınızı kontrol edin';
+
+  @override
+  String get supportConnectionRetry => 'Yeniden dene';
+
+  @override
+  String get supportConnectionChecking => 'Bağlanıyor…';
 
   @override
   String get supportMessageNetwork =>

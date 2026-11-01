@@ -246,10 +246,16 @@ abstract class AppLocalizations {
   /// **'Choose a folder when saving your backup'**
   String get backupStorageAndroidLocation;
 
+  /// Prominent heading of the warning about protecting backups before uninstalling Cashify on iPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your backup safe'**
+  String get backupStorageRemovalTitle;
+
   /// Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first.
   ///
   /// In en, this message translates to:
-  /// **'On iPhone, the Cashify folder is deleted with the app. Move your backup to iCloud Drive or another location outside that folder first'**
+  /// **'On iPhone, deleting Cashify also deletes backups in the app’s folder\n\nBefore deleting the app, open Files and move your backup to iCloud Drive or another folder outside Cashify'**
   String get backupStorageRemovalHint;
 
   /// App version badge displayed separately from the brand and tagline in the settings footer.
@@ -642,11 +648,17 @@ abstract class AppLocalizations {
   /// **'Unlimited categories'**
   String get premiumCategoriesShortTitle;
 
-  /// Heading of the static Premium analytics introduction shown without paid access.
+  /// Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line.
   ///
   /// In en, this message translates to:
-  /// **'Your finances, made clear'**
+  /// **'More control'**
   String get analyticsPremiumTitle;
+
+  /// Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent.
+  ///
+  /// In en, this message translates to:
+  /// **'over your finances'**
+  String get analyticsPremiumTitleAccent;
 
   /// Explains that the following analytics features require Premium, without interactive locked controls.
   ///
@@ -2333,6 +2345,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a message of up to 2000 characters'**
   String get supportMessageInvalid;
+
+  /// Short neutral title when the initial support connection check fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t connect'**
+  String get supportConnectionFailed;
+
+  /// Actionable suggestion to check internet access after the support connection check fails
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection'**
+  String get supportConnectionHint;
+
+  /// Compact button that retries the support connection check without clearing the form
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get supportConnectionRetry;
+
+  /// Progress label while retrying the support connection check
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get supportConnectionChecking;
 
   /// Network or timeout failure; the current message remains in the editor
   ///

@@ -1,7 +1,7 @@
 import 'package:cashify/shared/extensions/build_context_extensions.dart';
 import 'package:cashify/shared/theme/components/settings_action_tokens.dart';
 import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/layout/tinted_icon.dart';
+import 'package:cashify/shared/ui_kit/selection/preference_badge.dart';
 import 'package:flutter/material.dart';
 
 /// A compact, full-width action inside a clipped settings card.
@@ -38,15 +38,13 @@ class AppSettingsActionRow extends StatelessWidget {
         child: Row(
           children: [
             ExcludeSemantics(
-              child: AppTintedIcon(
+              child: AppPreferenceIconBadge(
                 icon: icon,
                 color:
                     iconColor ??
                     (accented
                         ? context.colorScheme.primary
                         : context.colorScheme.onSurfaceVariant),
-                size: AppSettingsActionTokens.actionLeadingSize,
-                iconSize: AppSizes.icon,
               ),
             ),
             const SizedBox(width: AppSpacing.md),

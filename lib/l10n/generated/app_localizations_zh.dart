@@ -70,8 +70,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupStorageAndroidLocation => '保存备份时选择存储文件夹';
 
   @override
+  String get backupStorageRemovalTitle => '请妥善保管备份';
+
+  @override
   String get backupStorageRemovalHint =>
-      '在 iPhone 上，删除应用也会删除 Cashify 文件夹。请提前将备份转移到 iCloud Drive 或该文件夹之外的位置';
+      '在 iPhone 上删除 Cashify 时，应用文件夹中的备份也会被删除\n\n删除应用前，请打开“文件”，将备份移至 iCloud Drive 或 Cashify 之外的其他文件夹';
 
   @override
   String settingsAppVersion(String version) {
@@ -278,7 +281,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get premiumCategoriesShortTitle => '不限数量的分类';
 
   @override
-  String get analyticsPremiumTitle => '让财务更清晰';
+  String get analyticsPremiumTitle => '更好地掌控';
+
+  @override
+  String get analyticsPremiumTitleAccent => '您的财务';
 
   @override
   String get analyticsPremiumDescription => 'Premium 解锁详细报告和每月支出计划。您将得到以下结果：';
@@ -1181,6 +1187,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get supportMessageInvalid => '请输入不超过 2000 个字符的消息';
+
+  @override
+  String get supportConnectionFailed => '无法连接';
+
+  @override
+  String get supportConnectionHint => '请检查网络连接';
+
+  @override
+  String get supportConnectionRetry => '重试连接';
+
+  @override
+  String get supportConnectionChecking => '正在连接…';
 
   @override
   String get supportMessageNetwork => '无法确认是否发送成功，文本已保留，请重试';

@@ -8,7 +8,7 @@ import 'package:g1455/g1455.dart';
 export 'package:cashify/shared/theme/components/premium_glass_tokens.dart'
     show PremiumGlassVariant;
 
-/// A dense light or graphite Premium surface with a restrained gold outline.
+/// A themed Premium surface with gold accents.
 class AppPremiumGlassButton extends StatefulWidget {
   const AppPremiumGlassButton({
     super.key,
@@ -188,7 +188,7 @@ class _PremiumButtonContent extends StatelessWidget {
               trailing,
               color: variant == .action
                   ? AppPremiumGlassTokens.foregroundFor(context, variant)
-                  : AppPremiumGlassTokens.goldFor(context),
+                  : AppPremiumGlassTokens.accentFor(context),
               size: AppPremiumGlassTokens.arrowSize,
             ),
           ),
@@ -208,7 +208,7 @@ class _PremiumButtonLeading extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = variant == .action
         ? AppPremiumGlassTokens.foregroundFor(context, variant)
-        : AppPremiumGlassTokens.goldFor(context);
+        : AppPremiumGlassTokens.accentFor(context);
     final size = AppPremiumGlassTokens.iconSizeFor(variant);
     return ExcludeSemantics(
       child: icon == null

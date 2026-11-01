@@ -1,5 +1,4 @@
 import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/settings_action_tokens.dart';
 import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
 
@@ -10,10 +9,6 @@ abstract final class AppSettingsTokens {
     AppSpacing.xs,
     AppSpacing.md,
   );
-
-  static const noteIconSize = 20.0;
-
-  static const backupHintLeadingSize = AppSizes.listLeadingSize;
 
   static const preferenceDividerIndent =
       AppSpacing.lg + AppSizes.listLeadingSize + AppSpacing.md;
@@ -31,12 +26,6 @@ abstract final class AppSettingsTokens {
         height: 1.3,
         letterSpacing: -.2,
         color: context.colorScheme.onSurface,
-      );
-
-  static TextStyle storageTitleFor(BuildContext context) =>
-      (context.textTheme.bodyMedium ?? const TextStyle()).copyWith(
-        fontWeight: .w600,
-        color: context.colorScheme.onSurfaceVariant,
       );
 
   static TextStyle storageBodyFor(BuildContext context) =>
@@ -59,13 +48,4 @@ abstract final class AppSettingsTokens {
         fontWeight: .w500,
         color: context.colorScheme.onSurfaceVariant,
       );
-
-  static BoxDecoration noteDecorationFor(BuildContext context) => BoxDecoration(
-    borderRadius: .circular(AppRadii.control),
-    border: Border.all(color: context.colorScheme.outlineVariant),
-  );
-
-  static TextStyle backupHintLinkFor(BuildContext context) =>
-      AppSettingsActionTokens.subtitleFor(context)
-          .copyWith(fontWeight: .w600, color: context.colorScheme.primary);
 }

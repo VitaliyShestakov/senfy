@@ -1,7 +1,6 @@
 import 'package:cashify/shared/extensions/build_context_extensions.dart';
 import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:g1455/g1455.dart';
 
 abstract final class AppFeatureDiscoveryTokens {
   static const labelWidth = 320.0;
@@ -12,6 +11,7 @@ abstract final class AppFeatureDiscoveryTokens {
     AppSpacing.xl,
   );
   static const actionHeight = 48.0;
+  static const actionIconSize = 20.0;
   static const arrowInset = AppSpacing.xxl;
   static const targetPadding = 8.0;
   static const arrowLength = 32.0;
@@ -60,43 +60,34 @@ abstract final class AppFeatureDiscoveryTokens {
     textStyle: metaStyleFor(context),
   );
 
-  static GlassFinish nextFinishFor(BuildContext context) => context.isDark
-      ? GlassFinish.regularDark.copyWith(
-          tint: AppColors.inputDark.withValues(alpha: .85),
-          rim: AppColors.onBrand.withValues(alpha: .2),
-        )
-      : GlassFinish.regularLight.copyWith(
-          tint: AppColors.inputLight.withValues(alpha: .9),
-          rim: AppColors.onBrand.withValues(alpha: .9),
-        );
-
   static TextStyle actionLabelFor(BuildContext context) =>
       (context.textTheme.labelLarge ?? const TextStyle()).copyWith(
         fontSize: 14,
         height: 1.3,
         fontWeight: .w600,
+        letterSpacing: 0,
         color: context.colorScheme.onSurface,
       );
 
-  static BoxDecoration nextOutlineFor(BuildContext context) => BoxDecoration(
-    borderRadius: .circular(AppRadii.control),
-    border: Border.all(
-      color: context.colorScheme.onSurface.withValues(
-        alpha: MediaQuery.highContrastOf(context) ? .65 : .18,
-      ),
-    ),
-  );
-
-  static List<BoxShadow> nextShadowsFor(BuildContext context) => <BoxShadow>[
-    BoxShadow(
-      color: context.colorScheme.shadow.withValues(
-        alpha: context.isDark ? .15 : .06,
-      ),
-      blurRadius: AppSpacing.md,
-      spreadRadius: -3,
-      offset: const Offset(0, 3),
-    ),
-  ];
+  static ButtonStyle nextStyleFor(BuildContext context) =>
+      OutlinedButton.styleFrom(
+        minimumSize: const Size(0, actionHeight),
+        padding: const .all(AppSpacing.md),
+        backgroundColor: AppColors.transparent,
+        foregroundColor: context.colorScheme.onSurface,
+        side: BorderSide(
+          color: context.colorScheme.primary.withValues(
+            alpha: MediaQuery.highContrastOf(context) ? .85 : .5,
+          ),
+          width: MediaQuery.highContrastOf(context) ? 2 : 1.2,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: .circular(AppRadii.control),
+        ),
+        splashFactory: NoSplash.splashFactory,
+        overlayColor: context.colorScheme.primary.withValues(alpha: .06),
+        textStyle: actionLabelFor(context),
+      );
 
   static ButtonStyle backStyleFor(BuildContext context) =>
       OutlinedButton.styleFrom(
@@ -106,6 +97,7 @@ abstract final class AppFeatureDiscoveryTokens {
           vertical: AppSpacing.md,
         ),
         foregroundColor: context.colorScheme.onSurfaceVariant,
+        backgroundColor: AppColors.transparent,
         side: BorderSide(
           color: context.colorScheme.onSurfaceVariant.withValues(
             alpha: MediaQuery.highContrastOf(context) ? .8 : .35,
@@ -117,8 +109,10 @@ abstract final class AppFeatureDiscoveryTokens {
         splashFactory: NoSplash.splashFactory,
         overlayColor: context.colorScheme.onSurface.withValues(alpha: .06),
         textStyle: context.textTheme.labelLarge?.copyWith(
+          fontSize: 14,
           height: 1.3,
           fontWeight: .w500,
+          letterSpacing: 0,
         ),
       );
 }
