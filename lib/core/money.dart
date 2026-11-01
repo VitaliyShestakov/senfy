@@ -1,4 +1,4 @@
-import 'package:cashify/core/failures.dart';
+import 'package:senfy/core/failures.dart';
 
 const maxMinor = 9000000000000000;
 

@@ -1,7 +1,7 @@
-import 'package:cashify/features/ledger/data/backup_codec.dart';
-import 'package:cashify/features/ledger/data/backup_files.dart';
-import 'package:cashify/features/ledger/domain/backup_repository.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/data/backup_codec.dart';
+import 'package:senfy/features/ledger/data/backup_files.dart';
+import 'package:senfy/features/ledger/domain/backup_repository.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
 
 class FileBackupRepository implements BackupRepository {
   const FileBackupRepository(this.files);

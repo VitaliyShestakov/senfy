@@ -1,6 +1,6 @@
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_typography.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_typography.dart';
 
 abstract final class AppTheme {
   static ThemeData build(Brightness brightness) {

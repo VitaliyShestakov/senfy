@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:cashify/core/diagnostics/app_logger.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
 
 /// Installs the provider after Firebase Core and before Auth/Firestore use.
 /// Enforcement remains a separate Firebase Console setting.
@@ -11,7 +11,7 @@ class FirebaseAppCheckBootstrap {
   FirebaseAppCheckBootstrap({required this.enabled, required this.logger});
 
   static const _timeout = Duration(seconds: 10);
-  static const _control = MethodChannel('cashify/firebase_app_check');
+  static const _control = MethodChannel('senfy/firebase_app_check');
 
   final bool enabled;
   final AppLogger logger;

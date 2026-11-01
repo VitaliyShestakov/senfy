@@ -1,8 +1,8 @@
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/premium_glass_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/premium_glass_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 /// A themed Premium surface with a shared decorative growth chart.
 class AppPremiumPanel extends StatelessWidget {

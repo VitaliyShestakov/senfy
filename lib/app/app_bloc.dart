@@ -1,16 +1,16 @@
 import 'dart:async';
 
-import 'package:cashify/app/app_event.dart';
-import 'package:cashify/app/app_state.dart';
-import 'package:cashify/core/platform/launch_preferences.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/app/app_event.dart';
+import 'package:senfy/app/app_state.dart';
+import 'package:senfy/core/platform/launch_preferences.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
 
-export 'package:cashify/app/app_event.dart';
-export 'package:cashify/app/app_state.dart';
+export 'package:senfy/app/app_event.dart';
+export 'package:senfy/app/app_state.dart';
 
 final class AppBloc extends Bloc<AppEvent, AppState> {
   AppBloc({

@@ -1,9 +1,9 @@
-import 'package:cashify/core/amount_input.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/amount_keypad_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:senfy/core/amount_input.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/amount_keypad_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 /// Input-only surface; the feature Bloc owns decimal editing and validation.
 class AppAmountKeypad extends StatelessWidget {

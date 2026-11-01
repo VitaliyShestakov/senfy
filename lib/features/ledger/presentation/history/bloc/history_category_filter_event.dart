@@ -1,4 +1,4 @@
-import 'package:cashify/features/ledger/presentation/history/bloc/history_category_filter_state.dart';
+import 'package:senfy/features/ledger/presentation/history/bloc/history_category_filter_state.dart';
 
 sealed class HistoryCategoryFilterEvent {
   const HistoryCategoryFilterEvent();

@@ -1,4 +1,4 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
 
 /// Aggregate invariants evaluated inside the storage transaction to avoid races.
 abstract final class LedgerRules {

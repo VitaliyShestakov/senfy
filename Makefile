@@ -22,7 +22,7 @@ help:
 	@printf '%s\n' \
 		'apk_dev / apk_prod  Android APK' \
 		'ios_dev / ios_prod  iOS .app' \
-		'ipa_dev / ipa_prod  iOS IPA | docs: config/README.md'
+		'ipa_dev / ipa_prod  iOS IPA | docs: README.md'
 
 apk_dev ios_dev ipa_dev: MODE = debug
 apk_dev ios_dev ipa_dev: ENV_FILE = $(DEV_ENV)

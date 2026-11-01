@@ -68,9 +68,9 @@
   "@backupStorageIosTitle": {
     "description": "Heading for where financial backup files are saved on iOS."
   },
-  "backupStorageIphoneLocation": "Dateien → Auf meinem iPhone → Cashify",
+  "backupStorageIphoneLocation": "Dateien → Auf meinem iPhone → Senfy",
   "@backupStorageIphoneLocation": {
-    "description": "Path in the iPhone Files app to the Cashify documents folder."
+    "description": "Path in the iPhone Files app to the Senfy documents folder."
   },
   "backupStorageAndroidTitle": "Auf Android",
   "@backupStorageAndroidTitle": {
@@ -82,11 +82,11 @@
   },
   "backupStorageRemovalTitle": "Bewahren Sie Ihre Sicherung sicher auf",
   "@backupStorageRemovalTitle": {
-    "description": "Prominent heading of the warning about protecting backups before uninstalling Cashify on iPhone."
+    "description": "Prominent heading of the warning about protecting backups before uninstalling Senfy on iPhone."
   },
-  "backupStorageRemovalHint": "Auf dem iPhone werden beim Löschen von Cashify auch die Sicherungen im App-Ordner gelöscht\n\nÖffnen Sie vorher Dateien und verschieben Sie die Sicherung nach iCloud Drive oder in einen anderen Ordner außerhalb von Cashify",
+  "backupStorageRemovalHint": "Auf dem iPhone werden beim Löschen von Senfy auch die Sicherungen im App-Ordner gelöscht\n\nÖffnen Sie vorher Dateien und verschieben Sie die Sicherung nach iCloud Drive oder in einen anderen Ordner außerhalb von Senfy",
   "@backupStorageRemovalHint": {
-    "description": "Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first."
+    "description": "Explains that uninstalling on iPhone removes the Senfy folder and recommends moving backups outside it first."
   },
   "settingsAppVersion": "Version {version}",
   "@settingsAppVersion": {
@@ -110,11 +110,11 @@
   "@restoreBackup": {
     "description": "Settings label: Restore backup."
   },
-  "replaceDataFromACashifyFile": "Ersetzen Sie Daten aus einer Cashify-Datei",
-  "@replaceDataFromACashifyFile": {
+  "replaceDataFromASenfyFile": "Ersetzen Sie Daten aus einer Senfy-Datei",
+  "@replaceDataFromASenfyFile": {
     "description": "Supporting text for the restore-backup settings action."
   },
-  "onIphoneSavedBackupsAreInFiles": "Auf dem iPhone befinden sich gespeicherte Backups unter Dateien → Auf meinem iPhone → Cashify. Kopieren Sie sie an eine andere Stelle, bevor Sie die App löschen. Wählen Sie unter Android beim Speichern von ein Ziel aus",
+  "onIphoneSavedBackupsAreInFiles": "Auf dem iPhone befinden sich gespeicherte Backups unter Dateien → Auf meinem iPhone → Senfy. Kopieren Sie sie an eine andere Stelle, bevor Sie die App löschen. Wählen Sie unter Android beim Speichern von ein Ziel aus",
   "@onIphoneSavedBackupsAreInFiles": {
     "description": "Explains where platform backup files are saved and that iPhone backups should be copied elsewhere before uninstalling."
   },
@@ -840,9 +840,9 @@
   "@noRegistrationRequired": {
     "description": "Onboarding footer stating that registration is not required, without promising an ad-free app."
   },
-  "appName": "Cashify",
+  "appName": "Senfy",
   "@appName": {
-    "description": "Application brand name. Keep Cashify unchanged in every locale."
+    "description": "Application brand name. Keep Senfy unchanged in every locale."
   },
   "continueFree": "Weiter kostenlos",
   "@continueFree": {
@@ -1044,9 +1044,9 @@
   "@continueAction": {
     "description": "Generic confirmation button used to continue an action."
   },
-  "cashifyPremium": "Cashify Premium",
-  "@cashifyPremium": {
-    "description": "Name of the paid subscription tier. Keep the Cashify brand unchanged."
+  "senfyPremium": "Senfy Premium",
+  "@senfyPremium": {
+    "description": "Name of the paid subscription tier. Keep the Senfy brand unchanged."
   },
   "couldNotOpenYourData": "Ihre Daten konnten nicht geöffnet werden",
   "@couldNotOpenYourData": {
@@ -1388,7 +1388,7 @@
   "@discoveryAnalyticsMessage": {
     "description": "Short explanation of the Premium reports and budgets in the Analytics tab during the tour."
   },
-  "discoverySettingsMessage": "Passen Sie Cashify an und sichern Sie Ihre Daten",
+  "discoverySettingsMessage": "Passen Sie Senfy an und sichern Sie Ihre Daten",
   "@discoverySettingsMessage": {
     "description": "Short explanation of preferences, categories and backups in the Settings tab during the tour."
   },
@@ -1566,7 +1566,7 @@
   },
   "welcomeHeadline": "Wisse, wohin\ndein Geld fließt",
   "@welcomeHeadline": {
-    "description": "Main welcome headline expressing that Cashify helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts."
+    "description": "Main welcome headline expressing that Senfy helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts."
   },
   "welcomeDescription": "Einnahmen, Ausgaben und Kontostand an einem Ort",
   "@welcomeDescription": {
@@ -1650,7 +1650,7 @@
   },
   "aboutApp": "Über die App",
   "@aboutApp": {
-    "description": "Settings navigation item and page title for Cashify app information, its version and legal documents."
+    "description": "Settings navigation item and page title for Senfy app information, its version and legal documents."
   },
   "additionalSettings": "Weitere Einstellungen",
   "@additionalSettings": {

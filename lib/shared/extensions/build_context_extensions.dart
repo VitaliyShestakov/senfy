@@ -1,7 +1,7 @@
-import 'package:cashify/core/app_language.dart';
-import 'package:cashify/l10n/generated/app_localizations.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/core/app_language.dart';
+import 'package:senfy/l10n/generated/app_localizations.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 extension AppBuildContext on BuildContext {
   ThemeData get theme => Theme.of(this);

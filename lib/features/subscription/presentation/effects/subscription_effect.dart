@@ -1,5 +1,5 @@
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
 
 final class PaywallRequestedEffect extends PresentationEffect {
   const PaywallRequestedEffect(super.id, this.feature);

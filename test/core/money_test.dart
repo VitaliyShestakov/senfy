@@ -1,7 +1,7 @@
-import 'package:cashify/features/ledger/data/category_seeds.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/shared/formatting/formatters.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:senfy/features/ledger/data/category_seeds.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/shared/formatting/formatters.dart';
 
 void main() {
   test('exact positive decimal input with 0/2/3 currency digits', () {

@@ -1,18 +1,18 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/onboarding/presentation/bloc/onboarding_bloc.dart';
-import 'package:cashify/features/onboarding/presentation/theme/welcome_tokens.dart';
-import 'package:cashify/features/settings/presentation/legal/legal_document_links.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/feedback/friendly_error.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
-import 'package:cashify/shared/presentation/preferences/preference_dropdown_fields.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_primary_button.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_message.dart';
-import 'package:cashify/shared/ui_kit/layout/app_brand_mark.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/onboarding/presentation/bloc/onboarding_bloc.dart';
+import 'package:senfy/features/onboarding/presentation/theme/welcome_tokens.dart';
+import 'package:senfy/features/settings/presentation/legal/legal_document_links.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/feedback/friendly_error.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
+import 'package:senfy/shared/presentation/preferences/preference_dropdown_fields.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_primary_button.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_message.dart';
+import 'package:senfy/shared/ui_kit/layout/app_brand_mark.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key, required this.ledger});

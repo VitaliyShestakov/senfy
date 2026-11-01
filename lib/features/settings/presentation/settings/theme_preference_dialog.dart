@@ -1,10 +1,10 @@
-import 'package:cashify/features/settings/domain/app_settings.dart';
-import 'package:cashify/l10n/generated/app_localizations.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/theme/foundations/neutral_surface_theme.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_text_button.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/features/settings/domain/app_settings.dart';
+import 'package:senfy/l10n/generated/app_localizations.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/theme/foundations/neutral_surface_theme.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_text_button.dart';
 
 extension ThemePreferenceVisuals on AppThemePreference {
   String label(AppLocalizations strings) => switch (this) {

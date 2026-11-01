@@ -1,18 +1,18 @@
-import 'package:cashify/features/settings/domain/settings_information.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/features/subscription/presentation/bloc/subscription_bloc.dart';
-import 'package:cashify/features/subscription/presentation/paywall/paywall_screen.dart';
-import 'package:cashify/features/subscription/presentation/subscription/theme/subscription_tokens.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/settings_action_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_text_button.dart';
-import 'package:cashify/shared/ui_kit/feedback/notice_snack_bar.dart';
-import 'package:cashify/shared/ui_kit/layout/app_card.dart';
-import 'package:cashify/shared/ui_kit/selection/settings_action_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:senfy/features/settings/domain/settings_information.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/features/subscription/presentation/bloc/subscription_bloc.dart';
+import 'package:senfy/features/subscription/presentation/paywall/paywall_screen.dart';
+import 'package:senfy/features/subscription/presentation/subscription/theme/subscription_tokens.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/settings_action_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_text_button.dart';
+import 'package:senfy/shared/ui_kit/feedback/notice_snack_bar.dart';
+import 'package:senfy/shared/ui_kit/layout/app_card.dart';
+import 'package:senfy/shared/ui_kit/selection/settings_action_row.dart';
 
 class SubscriptionScreen extends StatefulWidget {
   const SubscriptionScreen({super.key});

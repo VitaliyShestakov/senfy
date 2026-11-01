@@ -1,9 +1,9 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/outlined_action_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_typography.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/outlined_action_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_typography.dart';
 
 abstract final class AppAnalyticsTokens {
   static const chartHeight = 224.0;

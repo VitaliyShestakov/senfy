@@ -1,11 +1,11 @@
-import 'package:cashify/app/config/admob_configuration.dart';
-import 'package:cashify/app/config/firebase_configuration.dart';
-import 'package:cashify/app/config/legal_configuration.dart';
-import 'package:cashify/core/app_environment.dart';
-import 'package:cashify/core/diagnostics/app_logger.dart';
-import 'package:cashify/features/subscription/data/revenue_cat_configuration.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:flutter/foundation.dart';
+import 'package:senfy/app/config/admob_configuration.dart';
+import 'package:senfy/app/config/firebase_configuration.dart';
+import 'package:senfy/app/config/legal_configuration.dart';
+import 'package:senfy/core/app_environment.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
+import 'package:senfy/features/subscription/data/revenue_cat_configuration.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 /// Compile-time settings are read once at the application boundary.
 class AppBuildConfiguration {

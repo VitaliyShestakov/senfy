@@ -1,5 +1,5 @@
-import 'package:cashify/shared/theme/components/snack_bar_motion_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/theme/components/snack_bar_motion_tokens.dart';
 
 /// Animates the entire native surface over the messenger's full timeline.
 /// Material 3's short opacity interval is disabled on the inner SnackBar only.

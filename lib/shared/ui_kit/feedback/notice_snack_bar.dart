@@ -1,12 +1,12 @@
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/notice_snack_bar_tokens.dart';
-import 'package:cashify/shared/theme/components/snack_bar_motion_tokens.dart';
-import 'package:cashify/shared/theme/components/undo_snack_bar_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/feedback/animated_snack_bar.dart';
-import 'package:cashify/shared/ui_kit/layout/icon_badge.dart';
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/notice_snack_bar_tokens.dart';
+import 'package:senfy/shared/theme/components/snack_bar_motion_tokens.dart';
+import 'package:senfy/shared/theme/components/undo_snack_bar_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/feedback/animated_snack_bar.dart';
+import 'package:senfy/shared/ui_kit/layout/icon_badge.dart';
 
 /// Informational feedback on denser glass that complements the navigation bar.
 void showAppNoticeSnackBar(

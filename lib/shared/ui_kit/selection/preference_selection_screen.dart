@@ -1,13 +1,13 @@
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/preference_dropdown_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/theme/foundations/neutral_surface_theme.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_empty_state.dart';
-import 'package:cashify/shared/ui_kit/inputs/app_text_field.dart';
-import 'package:cashify/shared/ui_kit/layout/app_card.dart';
-import 'package:cashify/shared/ui_kit/selection/preference_option.dart';
-import 'package:cashify/shared/ui_kit/selection/selection_tile.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/preference_dropdown_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/theme/foundations/neutral_surface_theme.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_empty_state.dart';
+import 'package:senfy/shared/ui_kit/inputs/app_text_field.dart';
+import 'package:senfy/shared/ui_kit/layout/app_card.dart';
+import 'package:senfy/shared/ui_kit/selection/preference_option.dart';
+import 'package:senfy/shared/ui_kit/selection/selection_tile.dart';
 
 /// A searchable page that returns a selection without persisting settings.
 class AppPreferenceSelectionScreen<T extends Enum> extends StatefulWidget {

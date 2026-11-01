@@ -68,9 +68,9 @@
   "@backupStorageIosTitle": {
     "description": "Heading for where financial backup files are saved on iOS."
   },
-  "backupStorageIphoneLocation": "文件 → 我的 iPhone → Cashify",
+  "backupStorageIphoneLocation": "文件 → 我的 iPhone → Senfy",
   "@backupStorageIphoneLocation": {
-    "description": "Path in the iPhone Files app to the Cashify documents folder."
+    "description": "Path in the iPhone Files app to the Senfy documents folder."
   },
   "backupStorageAndroidTitle": "在 Android 上",
   "@backupStorageAndroidTitle": {
@@ -82,11 +82,11 @@
   },
   "backupStorageRemovalTitle": "请妥善保管备份",
   "@backupStorageRemovalTitle": {
-    "description": "Prominent heading of the warning about protecting backups before uninstalling Cashify on iPhone."
+    "description": "Prominent heading of the warning about protecting backups before uninstalling Senfy on iPhone."
   },
-  "backupStorageRemovalHint": "在 iPhone 上删除 Cashify 时，应用文件夹中的备份也会被删除\n\n删除应用前，请打开“文件”，将备份移至 iCloud Drive 或 Cashify 之外的其他文件夹",
+  "backupStorageRemovalHint": "在 iPhone 上删除 Senfy 时，应用文件夹中的备份也会被删除\n\n删除应用前，请打开“文件”，将备份移至 iCloud Drive 或 Senfy 之外的其他文件夹",
   "@backupStorageRemovalHint": {
-    "description": "Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first."
+    "description": "Explains that uninstalling on iPhone removes the Senfy folder and recommends moving backups outside it first."
   },
   "settingsAppVersion": "版本 {version}",
   "@settingsAppVersion": {
@@ -110,11 +110,11 @@
   "@restoreBackup": {
     "description": "Settings label: Restore backup."
   },
-  "replaceDataFromACashifyFile": "用 Cashify 文件中的数据替换当前数据",
-  "@replaceDataFromACashifyFile": {
+  "replaceDataFromASenfyFile": "用 Senfy 文件中的数据替换当前数据",
+  "@replaceDataFromASenfyFile": {
     "description": "Supporting text for the restore-backup settings action."
   },
-  "onIphoneSavedBackupsAreInFiles": "在 iPhone 上，保存的备份位于文件 → 在我的 iPhone → Cashify 中。在删除应用程序之前将它们复制到其他地方。在 Android 上，保存 时选择目的地",
+  "onIphoneSavedBackupsAreInFiles": "在 iPhone 上，保存的备份位于文件 → 在我的 iPhone → Senfy 中。在删除应用程序之前将它们复制到其他地方。在 Android 上，保存 时选择目的地",
   "@onIphoneSavedBackupsAreInFiles": {
     "description": "Explains where platform backup files are saved and that iPhone backups should be copied elsewhere before uninstalling."
   },
@@ -840,9 +840,9 @@
   "@noRegistrationRequired": {
     "description": "Onboarding footer stating that registration is not required, without promising an ad-free app."
   },
-  "appName": "Cashify",
+  "appName": "Senfy",
   "@appName": {
-    "description": "Application brand name. Keep Cashify unchanged in every locale."
+    "description": "Application brand name. Keep Senfy unchanged in every locale."
   },
   "continueFree": "继续免费",
   "@continueFree": {
@@ -1044,9 +1044,9 @@
   "@continueAction": {
     "description": "Generic confirmation button used to continue an action."
   },
-  "cashifyPremium": "Cashify Premium",
-  "@cashifyPremium": {
-    "description": "Name of the paid subscription tier. Keep the Cashify brand unchanged."
+  "senfyPremium": "Senfy Premium",
+  "@senfyPremium": {
+    "description": "Name of the paid subscription tier. Keep the Senfy brand unchanged."
   },
   "couldNotOpenYourData": "无法打开您的数据",
   "@couldNotOpenYourData": {
@@ -1388,7 +1388,7 @@
   "@discoveryAnalyticsMessage": {
     "description": "Short explanation of the Premium reports and budgets in the Analytics tab during the tour."
   },
-  "discoverySettingsMessage": "按喜好设置 Cashify，别忘了备份数据",
+  "discoverySettingsMessage": "按喜好设置 Senfy，别忘了备份数据",
   "@discoverySettingsMessage": {
     "description": "Short explanation of preferences, categories and backups in the Settings tab during the tour."
   },
@@ -1566,7 +1566,7 @@
   },
   "welcomeHeadline": "清楚掌握\n每一笔钱的去向",
   "@welcomeHeadline": {
-    "description": "Main welcome headline expressing that Cashify helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts."
+    "description": "Main welcome headline expressing that Senfy helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts."
   },
   "welcomeDescription": "收入、支出和结余，一目了然",
   "@welcomeDescription": {
@@ -1650,7 +1650,7 @@
   },
   "aboutApp": "关于应用",
   "@aboutApp": {
-    "description": "Settings navigation item and page title for Cashify app information, its version and legal documents."
+    "description": "Settings navigation item and page title for Senfy app information, its version and legal documents."
   },
   "additionalSettings": "更多设置",
   "@additionalSettings": {

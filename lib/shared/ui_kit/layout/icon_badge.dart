@@ -1,6 +1,6 @@
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 /// A shared, theme-backed surface for preference icons and brand marks.
 class AppIconBadge extends StatelessWidget {

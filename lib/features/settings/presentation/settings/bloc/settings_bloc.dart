@@ -1,19 +1,19 @@
 import 'dart:async';
 
-import 'package:cashify/features/advertising/domain/interstitial_advertising.dart';
-import 'package:cashify/features/ledger/domain/backup_repository.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/ledger/domain/use_cases.dart';
-import 'package:cashify/features/settings/domain/settings_information.dart';
-import 'package:cashify/features/settings/presentation/backup/backup_effect.dart';
-import 'package:cashify/features/settings/presentation/settings/bloc/settings_event.dart';
-import 'package:cashify/features/settings/presentation/settings/bloc/settings_state.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/features/advertising/domain/interstitial_advertising.dart';
+import 'package:senfy/features/ledger/domain/backup_repository.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/ledger/domain/use_cases.dart';
+import 'package:senfy/features/settings/domain/settings_information.dart';
+import 'package:senfy/features/settings/presentation/backup/backup_effect.dart';
+import 'package:senfy/features/settings/presentation/settings/bloc/settings_event.dart';
+import 'package:senfy/features/settings/presentation/settings/bloc/settings_state.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
 
-export 'package:cashify/features/settings/presentation/settings/bloc/settings_event.dart';
-export 'package:cashify/features/settings/presentation/settings/bloc/settings_state.dart';
+export 'package:senfy/features/settings/presentation/settings/bloc/settings_event.dart';
+export 'package:senfy/features/settings/presentation/settings/bloc/settings_state.dart';
 
 final class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
   SettingsBloc({

@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/navigation/navigation_item.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/navigation/navigation_item.dart';
 
 /// An even number of destinations with a separate action in the center.
 class ClassicBottomNavigationBar<T extends Enum> extends StatelessWidget {

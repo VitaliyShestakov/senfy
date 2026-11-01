@@ -1,8 +1,8 @@
-import 'package:cashify/core/failures.dart';
-import 'package:cashify/features/subscription/domain/premium_preview.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
-import 'package:cashify/shared/presentation/failure_state.dart';
+import 'package:senfy/core/failures.dart';
+import 'package:senfy/features/subscription/domain/premium_preview.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
+import 'package:senfy/shared/presentation/failure_state.dart';
 
 final class SubscriptionState implements AppFailureState {
   const SubscriptionState({

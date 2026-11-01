@@ -1,6 +1,6 @@
-import 'package:cashify/core/failures.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/core/failures.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
 
 String friendlyError(BuildContext context, Object error) {
   final l10n = context.l10n;

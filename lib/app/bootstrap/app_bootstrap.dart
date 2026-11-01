@@ -1,21 +1,21 @@
 import 'dart:async';
 
-import 'package:cashify/app/app_dependencies.dart';
-import 'package:cashify/app/cashify_app.dart';
-import 'package:cashify/app/config/app_build_configuration.dart';
-import 'package:cashify/app/diagnostics/app_bloc_observer.dart';
-import 'package:cashify/app/diagnostics/app_error_handlers.dart';
-import 'package:cashify/app/diagnostics/developer_app_logger.dart';
-import 'package:cashify/app/security/firebase_app_check_bootstrap.dart';
-import 'package:cashify/app/telemetry/firebase_telemetry.dart';
-import 'package:cashify/core/app_language.dart';
-import 'package:cashify/core/diagnostics/app_logger.dart';
-import 'package:cashify/core/telemetry/app_crash_reporter.dart';
-import 'package:cashify/shared/theme/foundations/font_licenses.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:senfy/app/app_dependencies.dart';
+import 'package:senfy/app/config/app_build_configuration.dart';
+import 'package:senfy/app/diagnostics/app_bloc_observer.dart';
+import 'package:senfy/app/diagnostics/app_error_handlers.dart';
+import 'package:senfy/app/diagnostics/developer_app_logger.dart';
+import 'package:senfy/app/security/firebase_app_check_bootstrap.dart';
+import 'package:senfy/app/senfy_app.dart';
+import 'package:senfy/app/telemetry/firebase_telemetry.dart';
+import 'package:senfy/core/app_language.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
+import 'package:senfy/core/telemetry/app_crash_reporter.dart';
+import 'package:senfy/shared/theme/foundations/font_licenses.dart';
 
 /// Initializes and launches one application instance in a shared error zone.
 class AppBootstrap {
@@ -82,7 +82,7 @@ class AppBootstrap {
 
   void _runApplication() {
     runApp(
-      CashifyApp(
+      SenfyApp(
         dependencies: _dependencies,
         initialLanguage: _initialLanguage,
         onReady: _onReady,

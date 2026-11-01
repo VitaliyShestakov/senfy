@@ -1,4 +1,4 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
 
 const _seedNames = <BuiltInCategory, (String, String)>{
   .expenseGroceries: ('Groceries', 'Продукты'),

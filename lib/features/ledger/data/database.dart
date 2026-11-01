@@ -41,8 +41,8 @@ class SettingRows extends Table {
 }
 
 @DriftDatabase(tables: [CategoryRows, EntryRows, BudgetRows, SettingRows])
-class CashifyDatabase extends _$CashifyDatabase {
-  CashifyDatabase({String name = 'cashify'})
+class SenfyDatabase extends _$SenfyDatabase {
+  SenfyDatabase({String name = 'senfy'})
     : super(
         driftDatabase(
           name: name,
@@ -52,7 +52,7 @@ class CashifyDatabase extends _$CashifyDatabase {
         ),
       );
 
-  CashifyDatabase.forTesting(super.executor);
+  SenfyDatabase.forTesting(super.executor);
 
   @override
   int get schemaVersion => 1;

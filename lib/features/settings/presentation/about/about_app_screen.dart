@@ -1,15 +1,15 @@
-import 'package:cashify/features/settings/domain/settings_information.dart';
-import 'package:cashify/features/settings/presentation/legal/legal_document_links.dart';
-import 'package:cashify/features/settings/presentation/settings/bloc/settings_bloc.dart';
-import 'package:cashify/features/settings/presentation/settings/theme/settings_tokens.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/brand_mark_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/layout/app_brand_mark.dart';
-import 'package:cashify/shared/ui_kit/selection/preference_badge.dart';
-import 'package:cashify/shared/ui_kit/selection/preference_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/features/settings/domain/settings_information.dart';
+import 'package:senfy/features/settings/presentation/legal/legal_document_links.dart';
+import 'package:senfy/features/settings/presentation/settings/bloc/settings_bloc.dart';
+import 'package:senfy/features/settings/presentation/settings/theme/settings_tokens.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/brand_mark_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/layout/app_brand_mark.dart';
+import 'package:senfy/shared/ui_kit/selection/preference_badge.dart';
+import 'package:senfy/shared/ui_kit/selection/preference_field.dart';
 
 class AboutAppScreen extends StatefulWidget {
   const AboutAppScreen({super.key});
@@ -56,9 +56,7 @@ class _AboutAppScreenState extends State<AboutAppScreen> {
                       ExcludeSemantics(
                         child: AppBrandMark(
                           size: AppSettingsTokens.aboutBrandSize,
-                          decoration: AppBrandMarkTokens.outlinedDecorationFor(
-                            context,
-                          ),
+                          decoration: AppBrandMarkTokens.decorationFor(context),
                         ),
                       ),
                       const SizedBox(height: AppSpacing.lg),

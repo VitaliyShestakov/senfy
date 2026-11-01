@@ -1,4 +1,4 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
 
 final class HistoryCategoryOption {
   const HistoryCategoryOption({required this.category, required this.label});

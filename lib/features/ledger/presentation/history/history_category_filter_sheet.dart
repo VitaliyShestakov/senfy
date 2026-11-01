@@ -1,27 +1,27 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:cashify/features/ledger/presentation/history/bloc/history_category_filter_bloc.dart';
-import 'package:cashify/features/ledger/presentation/history/theme/category_filter_sheet_tokens.dart';
-import 'package:cashify/features/ledger/presentation/home/bloc/home_bloc.dart';
-import 'package:cashify/features/ledger/presentation/shared/category_visuals.dart';
-import 'package:cashify/features/ledger/presentation/shared/ledger_widgets.dart';
-import 'package:cashify/l10n/generated/app_localizations.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/selection_grid_tokens.dart';
-import 'package:cashify/shared/theme/components/sheet_header_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/theme/foundations/neutral_surface_theme.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_primary_button.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_empty_state.dart';
-import 'package:cashify/shared/ui_kit/inputs/app_text_field.dart';
-import 'package:cashify/shared/ui_kit/layout/app_card.dart';
-import 'package:cashify/shared/ui_kit/layout/sheet_header.dart';
-import 'package:cashify/shared/ui_kit/layout/tinted_icon.dart';
-import 'package:cashify/shared/ui_kit/selection/selection_grid_tile.dart';
-import 'package:cashify/shared/ui_kit/selection/selection_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/features/ledger/presentation/history/bloc/history_category_filter_bloc.dart';
+import 'package:senfy/features/ledger/presentation/history/theme/category_filter_sheet_tokens.dart';
+import 'package:senfy/features/ledger/presentation/home/bloc/home_bloc.dart';
+import 'package:senfy/features/ledger/presentation/shared/category_visuals.dart';
+import 'package:senfy/features/ledger/presentation/shared/ledger_widgets.dart';
+import 'package:senfy/l10n/generated/app_localizations.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/selection_grid_tokens.dart';
+import 'package:senfy/shared/theme/components/sheet_header_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/theme/foundations/neutral_surface_theme.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_primary_button.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_empty_state.dart';
+import 'package:senfy/shared/ui_kit/inputs/app_text_field.dart';
+import 'package:senfy/shared/ui_kit/layout/app_card.dart';
+import 'package:senfy/shared/ui_kit/layout/sheet_header.dart';
+import 'package:senfy/shared/ui_kit/layout/tinted_icon.dart';
+import 'package:senfy/shared/ui_kit/selection/selection_grid_tile.dart';
+import 'package:senfy/shared/ui_kit/selection/selection_tile.dart';
 
 Future<HistoryCategorySelection?> showHistoryCategoryFilter(
   BuildContext context,

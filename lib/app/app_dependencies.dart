@@ -1,31 +1,31 @@
-import 'package:cashify/app/advertising/google_mobile_ads_bootstrap.dart';
-import 'package:cashify/app/config/app_build_configuration.dart';
-import 'package:cashify/app/data/device_launch_preferences.dart';
-import 'package:cashify/core/app_environment.dart';
-import 'package:cashify/core/diagnostics/app_logger.dart';
-import 'package:cashify/core/platform/feature_discovery_preferences.dart';
-import 'package:cashify/core/platform/launch_preferences.dart';
-import 'package:cashify/features/advertising/data/google_interstitial_advertising.dart';
-import 'package:cashify/features/advertising/data/shared_preferences_advertising_frequency.dart';
-import 'package:cashify/features/advertising/domain/interstitial_advertising.dart';
-import 'package:cashify/features/ledger/data/backup_files.dart';
-import 'package:cashify/features/ledger/data/database.dart';
-import 'package:cashify/features/ledger/data/drift_ledger_repository.dart';
-import 'package:cashify/features/ledger/data/file_backup_repository.dart';
-import 'package:cashify/features/ledger/domain/backup_repository.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/ledger/domain/use_cases.dart';
-import 'package:cashify/features/settings/data/device_settings_information.dart';
-import 'package:cashify/features/settings/domain/settings_information.dart';
-import 'package:cashify/features/subscription/data/preview_subscription_repository.dart';
-import 'package:cashify/features/subscription/data/revenue_cat_subscription_repository.dart';
-import 'package:cashify/features/subscription/domain/premium_preview.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/features/subscription/presentation/platform/revenue_cat_subscription_ui.dart';
-import 'package:cashify/features/subscription/presentation/platform/subscription_ui.dart';
-import 'package:cashify/features/support/data/firebase_support_repository.dart';
-import 'package:cashify/features/support/domain/support_repository.dart';
 import 'package:flutter/foundation.dart';
+import 'package:senfy/app/advertising/google_mobile_ads_bootstrap.dart';
+import 'package:senfy/app/config/app_build_configuration.dart';
+import 'package:senfy/app/data/device_launch_preferences.dart';
+import 'package:senfy/core/app_environment.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
+import 'package:senfy/core/platform/feature_discovery_preferences.dart';
+import 'package:senfy/core/platform/launch_preferences.dart';
+import 'package:senfy/features/advertising/data/google_interstitial_advertising.dart';
+import 'package:senfy/features/advertising/data/shared_preferences_advertising_frequency.dart';
+import 'package:senfy/features/advertising/domain/interstitial_advertising.dart';
+import 'package:senfy/features/ledger/data/backup_files.dart';
+import 'package:senfy/features/ledger/data/database.dart';
+import 'package:senfy/features/ledger/data/drift_ledger_repository.dart';
+import 'package:senfy/features/ledger/data/file_backup_repository.dart';
+import 'package:senfy/features/ledger/domain/backup_repository.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/ledger/domain/use_cases.dart';
+import 'package:senfy/features/settings/data/device_settings_information.dart';
+import 'package:senfy/features/settings/domain/settings_information.dart';
+import 'package:senfy/features/subscription/data/preview_subscription_repository.dart';
+import 'package:senfy/features/subscription/data/revenue_cat_subscription_repository.dart';
+import 'package:senfy/features/subscription/domain/premium_preview.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/features/subscription/presentation/platform/revenue_cat_subscription_ui.dart';
+import 'package:senfy/features/subscription/presentation/platform/subscription_ui.dart';
+import 'package:senfy/features/support/data/firebase_support_repository.dart';
+import 'package:senfy/features/support/domain/support_repository.dart';
 
 /// The single composition root. Features only receive domain contracts.
 class AppDependencies {
@@ -49,7 +49,7 @@ class AppDependencies {
     AppLogger logger = const NoopAppLogger(),
     Future<void> Function()? initializeFirebase,
   }) {
-    final database = CashifyDatabase();
+    final database = SenfyDatabase();
     final preferences = DeviceLaunchPreferences();
     final storeSubscriptions = RevenueCatSubscriptionRepository(
       configuration.revenueCat,
@@ -97,7 +97,7 @@ class AppDependencies {
     );
   }
 
-  final CashifyDatabase? database;
+  final SenfyDatabase? database;
   final LedgerRepository ledger;
   final BackupRepository backups;
   final SubscriptionRepository subscriptions;

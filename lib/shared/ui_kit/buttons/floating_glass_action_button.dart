@@ -1,7 +1,7 @@
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/floating_glass_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/floating_glass_tokens.dart';
 
 class AppFloatingGlassActionButton extends StatelessWidget {
   const AppFloatingGlassActionButton({

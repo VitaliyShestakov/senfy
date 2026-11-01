@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:cashify/app/app_dependencies.dart';
-import 'package:cashify/core/platform/launch_preferences.dart';
-import 'package:cashify/features/ledger/data/database.dart';
-import 'package:cashify/features/ledger/data/drift_ledger_repository.dart';
-import 'package:cashify/features/ledger/domain/backup_repository.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:drift/native.dart';
+import 'package:senfy/app/app_dependencies.dart';
+import 'package:senfy/core/platform/launch_preferences.dart';
+import 'package:senfy/features/ledger/data/database.dart';
+import 'package:senfy/features/ledger/data/drift_ledger_repository.dart';
+import 'package:senfy/features/ledger/domain/backup_repository.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 import 'demo_subscription_repository.dart';
 
@@ -47,7 +47,7 @@ class TestFixture {
     );
   }
 
-  final database = CashifyDatabase.forTesting(NativeDatabase.memory());
+  final database = SenfyDatabase.forTesting(NativeDatabase.memory());
   late final DriftLedgerRepository repository;
   late final MemoryLaunchPreferences preferences;
   late final DemoSubscriptionRepository subscriptions;

@@ -1,11 +1,11 @@
-import 'package:cashify/core/money.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/amount_input_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:senfy/core/money.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/amount_input_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
-export 'package:cashify/shared/theme/components/amount_input_tokens.dart'
+export 'package:senfy/shared/theme/components/amount_input_tokens.dart'
     show AppAmountInputPresentation;
 
 class AppAmountInputField extends StatelessWidget {

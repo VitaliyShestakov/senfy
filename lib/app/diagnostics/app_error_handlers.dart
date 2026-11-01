@@ -1,6 +1,6 @@
-import 'package:cashify/core/diagnostics/app_logger.dart';
-import 'package:cashify/core/telemetry/app_crash_reporter.dart';
 import 'package:flutter/foundation.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
+import 'package:senfy/core/telemetry/app_crash_reporter.dart';
 
 class AppErrorHandlers {
   const AppErrorHandlers(

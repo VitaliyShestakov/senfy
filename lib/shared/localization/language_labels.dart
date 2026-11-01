@@ -1,5 +1,5 @@
-import 'package:cashify/core/app_language.dart';
-import 'package:cashify/l10n/generated/app_localizations.dart';
+import 'package:senfy/core/app_language.dart';
+import 'package:senfy/l10n/generated/app_localizations.dart';
 
 /// Offer only locales that have a generated translation catalog.
 final List<AppLanguage> supportedAppLanguages = List<AppLanguage>.unmodifiable(

@@ -1,4 +1,4 @@
-import 'package:cashify/core/failures.dart';
+import 'package:senfy/core/failures.dart';
 
 String dateKey(DateTime value) =>
     '${value.year.toString().padLeft(4, '0')}-${value.month.toString().padLeft(2, '0')}-${value.day.toString().padLeft(2, '0')}';

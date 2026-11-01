@@ -1,10 +1,10 @@
-import 'package:cashify/features/ledger/presentation/entries/theme/entry_editor_tokens.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/outlined_action_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/inputs/app_text_field.dart';
-import 'package:cashify/shared/ui_kit/layout/sheet_header.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/features/ledger/presentation/entries/theme/entry_editor_tokens.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/outlined_action_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/inputs/app_text_field.dart';
+import 'package:senfy/shared/ui_kit/layout/sheet_header.dart';
 
 class EntryNoteEditor extends StatefulWidget {
   const EntryNoteEditor({super.key, required this.initialValue});

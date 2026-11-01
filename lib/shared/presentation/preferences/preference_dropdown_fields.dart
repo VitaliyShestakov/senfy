@@ -1,11 +1,11 @@
-import 'package:cashify/core/app_language.dart';
-import 'package:cashify/core/money.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/localization/language_labels.dart';
-import 'package:cashify/shared/ui_kit/selection/preference_badge.dart';
-import 'package:cashify/shared/ui_kit/selection/preference_dropdown.dart';
-import 'package:cashify/shared/ui_kit/selection/preference_option.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/core/app_language.dart';
+import 'package:senfy/core/money.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/localization/language_labels.dart';
+import 'package:senfy/shared/ui_kit/selection/preference_badge.dart';
+import 'package:senfy/shared/ui_kit/selection/preference_dropdown.dart';
+import 'package:senfy/shared/ui_kit/selection/preference_option.dart';
 
 class LanguagePreferenceDropdown extends StatelessWidget {
   const LanguagePreferenceDropdown({

@@ -1,4 +1,4 @@
-import 'package:cashify/features/support/domain/support_repository.dart';
+import 'package:senfy/features/support/domain/support_repository.dart';
 
 enum SupportStatus { editing, sending, accepted }
 

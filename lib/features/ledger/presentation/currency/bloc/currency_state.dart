@@ -1,9 +1,9 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/reports.dart';
-import 'package:cashify/features/ledger/domain/use_cases.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
-import 'package:cashify/shared/presentation/failure_state.dart';
-import 'package:cashify/shared/presentation/operation_status.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/reports.dart';
+import 'package:senfy/features/ledger/domain/use_cases.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
+import 'package:senfy/shared/presentation/failure_state.dart';
+import 'package:senfy/shared/presentation/operation_status.dart';
 
 final class CurrencyState implements AppFailureState {
   const CurrencyState({

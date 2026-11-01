@@ -1,11 +1,11 @@
-import 'package:cashify/core/app_language.dart';
-import 'package:cashify/core/money.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/presentation/preferences/currency_visuals.dart';
-import 'package:cashify/shared/presentation/preferences/language_visuals.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/layout/icon_badge.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/core/app_language.dart';
+import 'package:senfy/core/money.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/presentation/preferences/currency_visuals.dart';
+import 'package:senfy/shared/presentation/preferences/language_visuals.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/layout/icon_badge.dart';
 
 class AppLanguageBadge extends StatelessWidget {
   const AppLanguageBadge({super.key, required this.language});

@@ -1,7 +1,7 @@
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
 
 String subscriptionStatusText(
   BuildContext context,

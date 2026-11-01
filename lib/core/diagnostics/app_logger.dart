@@ -10,11 +10,11 @@ enum AppLogLevel {
 }
 
 enum AppLogSource {
-  app('cashify.app'),
-  framework('cashify.flutter'),
-  platform('cashify.platform'),
-  zone('cashify.zone'),
-  bloc('cashify.bloc');
+  app('senfy.app'),
+  framework('senfy.flutter'),
+  platform('senfy.platform'),
+  zone('senfy.zone'),
+  bloc('senfy.bloc');
 
   const AppLogSource(this.channel);
 

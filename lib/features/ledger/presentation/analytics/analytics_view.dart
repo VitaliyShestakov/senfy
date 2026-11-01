@@ -1,31 +1,31 @@
 import 'dart:math' as math;
 
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/reports.dart';
-import 'package:cashify/features/ledger/presentation/analytics/bloc/analytics_bloc.dart';
-import 'package:cashify/features/ledger/presentation/analytics/theme/analytics_tokens.dart';
-import 'package:cashify/features/ledger/presentation/shared/category_visuals.dart';
-import 'package:cashify/features/ledger/presentation/shared/ledger_widgets.dart';
-import 'package:cashify/features/ledger/presentation/shared/period_picker.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/formatting/formatters.dart';
-import 'package:cashify/shared/theme/components/outlined_action_tokens.dart';
-import 'package:cashify/shared/theme/components/premium_glass_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_typography.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_secondary_button.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_text_button.dart';
-import 'package:cashify/shared/ui_kit/buttons/premium_glass_button.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_empty_state.dart';
-import 'package:cashify/shared/ui_kit/layout/app_card.dart';
-import 'package:cashify/shared/ui_kit/layout/app_money_text.dart';
-import 'package:cashify/shared/ui_kit/layout/app_section_title.dart';
-import 'package:cashify/shared/ui_kit/layout/embedded_list.dart';
-import 'package:cashify/shared/ui_kit/layout/premium_panel.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/reports.dart';
+import 'package:senfy/features/ledger/presentation/analytics/bloc/analytics_bloc.dart';
+import 'package:senfy/features/ledger/presentation/analytics/theme/analytics_tokens.dart';
+import 'package:senfy/features/ledger/presentation/shared/category_visuals.dart';
+import 'package:senfy/features/ledger/presentation/shared/ledger_widgets.dart';
+import 'package:senfy/features/ledger/presentation/shared/period_picker.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/formatting/formatters.dart';
+import 'package:senfy/shared/theme/components/outlined_action_tokens.dart';
+import 'package:senfy/shared/theme/components/premium_glass_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_typography.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_secondary_button.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_text_button.dart';
+import 'package:senfy/shared/ui_kit/buttons/premium_glass_button.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_empty_state.dart';
+import 'package:senfy/shared/ui_kit/layout/app_card.dart';
+import 'package:senfy/shared/ui_kit/layout/app_money_text.dart';
+import 'package:senfy/shared/ui_kit/layout/app_section_title.dart';
+import 'package:senfy/shared/ui_kit/layout/embedded_list.dart';
+import 'package:senfy/shared/ui_kit/layout/premium_panel.dart';
 
 class AnalyticsView extends StatelessWidget {
   const AnalyticsView({super.key});
@@ -954,7 +954,7 @@ class _AnalyticsPremiumPreview extends StatelessWidget {
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Text(
-                context.l10n.cashifyPremium,
+                context.l10n.senfyPremium,
                 style: AppPremiumGlassTokens.eyebrowFor(context),
               ),
             ),

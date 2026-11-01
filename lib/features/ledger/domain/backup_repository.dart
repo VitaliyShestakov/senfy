@@ -1,4 +1,4 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
 
 abstract interface class BackupRepository {
   Future<bool> save(Ledger ledger);

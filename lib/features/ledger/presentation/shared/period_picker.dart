@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/period_picker_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_text_button.dart';
-import 'package:cashify/shared/ui_kit/pickers/adaptive_date_picker.dart';
-import 'package:cashify/shared/ui_kit/selection/app_segmented_control.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/period_picker_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_text_button.dart';
+import 'package:senfy/shared/ui_kit/pickers/adaptive_date_picker.dart';
+import 'package:senfy/shared/ui_kit/selection/app_segmented_control.dart';
 
 class PeriodPicker extends StatefulWidget {
   const PeriodPicker({

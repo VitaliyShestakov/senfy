@@ -1,12 +1,12 @@
-import 'package:cashify/core/app_language.dart';
-import 'package:cashify/core/failures.dart';
-import 'package:cashify/features/subscription/data/revenue_cat_errors.dart';
-import 'package:cashify/features/subscription/data/revenue_cat_subscription_repository.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/features/subscription/presentation/platform/subscription_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
+import 'package:senfy/core/app_language.dart';
+import 'package:senfy/core/failures.dart';
+import 'package:senfy/features/subscription/data/revenue_cat_errors.dart';
+import 'package:senfy/features/subscription/data/revenue_cat_subscription_repository.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/features/subscription/presentation/platform/subscription_ui.dart';
 
 class RevenueCatSubscriptionUi implements SubscriptionUi {
   RevenueCatSubscriptionUi(this.repository);

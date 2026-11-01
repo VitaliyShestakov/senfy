@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:cashify/core/diagnostics/app_logger.dart';
-import 'package:cashify/features/advertising/domain/interstitial_advertising.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
+import 'package:senfy/features/advertising/domain/interstitial_advertising.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 class GoogleInterstitialAdvertising
     with WidgetsBindingObserver

@@ -1,13 +1,14 @@
-import 'package:cashify/core/platform/feature_discovery_preferences.dart';
-import 'package:cashify/core/platform/launch_preferences.dart';
+import 'package:senfy/core/platform/feature_discovery_preferences.dart';
+import 'package:senfy/core/platform/launch_preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class DeviceLaunchPreferences
     implements LaunchPreferences, FeatureDiscoveryPreferences {
   DeviceLaunchPreferences() : _preferences = SharedPreferencesAsync();
 
+  static const _key = 'senfy.startup_paywall_seen.v1';
+
   final SharedPreferencesAsync _preferences;
-  static const _key = 'cashify.startup_paywall_seen.v1';
 
   @override
   Future<bool> wasPaywallShown() async =>

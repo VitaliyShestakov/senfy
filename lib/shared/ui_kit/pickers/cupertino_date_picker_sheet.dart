@@ -1,14 +1,14 @@
 import 'dart:math' as math;
 
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/picker_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_typography.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_secondary_button.dart';
-import 'package:cashify/shared/ui_kit/layout/sheet_header.dart';
-import 'package:cashify/shared/ui_kit/pickers/date_picker_mode.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/picker_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_typography.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_secondary_button.dart';
+import 'package:senfy/shared/ui_kit/layout/sheet_header.dart';
+import 'package:senfy/shared/ui_kit/pickers/date_picker_mode.dart';
 
 enum _PeriodColumn { month, year }
 

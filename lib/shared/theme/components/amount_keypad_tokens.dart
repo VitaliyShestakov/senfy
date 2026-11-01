@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/foundations/app_typography.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/foundations/app_typography.dart';
 
 abstract final class AppAmountKeypadTokens {
   static const keypadGap = 8.0;

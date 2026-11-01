@@ -1,7 +1,7 @@
-import 'package:cashify/core/app_environment.dart';
-import 'package:cashify/core/failures.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:flutter/foundation.dart';
+import 'package:senfy/core/app_environment.dart';
+import 'package:senfy/core/failures.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 class RevenueCatConfiguration {
   const RevenueCatConfiguration({

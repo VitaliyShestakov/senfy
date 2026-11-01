@@ -1,4 +1,4 @@
-import 'package:cashify/core/failures.dart';
+import 'package:senfy/core/failures.dart';
 
 enum AppLanguage {
   english('en'),

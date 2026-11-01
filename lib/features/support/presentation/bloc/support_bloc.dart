@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:cashify/features/support/domain/support_repository.dart';
-import 'package:cashify/features/support/presentation/bloc/support_event.dart';
-import 'package:cashify/features/support/presentation/bloc/support_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/features/support/domain/support_repository.dart';
+import 'package:senfy/features/support/presentation/bloc/support_event.dart';
+import 'package:senfy/features/support/presentation/bloc/support_state.dart';
 
 class SupportBloc extends Bloc<SupportEvent, SupportState> {
   SupportBloc(this.repository) : super(const SupportState()) {

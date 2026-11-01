@@ -61,7 +61,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupStorageIosTitle => '在 iOS 上';
 
   @override
-  String get backupStorageIphoneLocation => '文件 → 我的 iPhone → Cashify';
+  String get backupStorageIphoneLocation => '文件 → 我的 iPhone → Senfy';
 
   @override
   String get backupStorageAndroidTitle => '在 Android 上';
@@ -74,7 +74,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupStorageRemovalHint =>
-      '在 iPhone 上删除 Cashify 时，应用文件夹中的备份也会被删除\n\n删除应用前，请打开“文件”，将备份移至 iCloud Drive 或 Cashify 之外的其他文件夹';
+      '在 iPhone 上删除 Senfy 时，应用文件夹中的备份也会被删除\n\n删除应用前，请打开“文件”，将备份移至 iCloud Drive 或 Senfy 之外的其他文件夹';
 
   @override
   String settingsAppVersion(String version) {
@@ -91,11 +91,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get restoreBackup => '恢复数据';
 
   @override
-  String get replaceDataFromACashifyFile => '用 Cashify 文件中的数据替换当前数据';
+  String get replaceDataFromASenfyFile => '用 Senfy 文件中的数据替换当前数据';
 
   @override
   String get onIphoneSavedBackupsAreInFiles =>
-      '在 iPhone 上，保存的备份位于文件 → 在我的 iPhone → Cashify 中。在删除应用程序之前将它们复制到其他地方。在 Android 上，保存 时选择目的地';
+      '在 iPhone 上，保存的备份位于文件 → 在我的 iPhone → Senfy 中。在删除应用程序之前将它们复制到其他地方。在 Android 上，保存 时选择目的地';
 
   @override
   String get subscription => '订阅';
@@ -630,7 +630,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noRegistrationRequired => '无需注册';
 
   @override
-  String get appName => 'Cashify';
+  String get appName => 'Senfy';
 
   @override
   String get continueFree => '继续免费';
@@ -784,7 +784,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get continueAction => '继续';
 
   @override
-  String get cashifyPremium => 'Cashify Premium';
+  String get senfyPremium => 'Senfy Premium';
 
   @override
   String get couldNotOpenYourData => '无法打开您的数据';
@@ -1025,7 +1025,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get discoveryAnalyticsMessage => '用 Premium 跟踪开销，规划预算';
 
   @override
-  String get discoverySettingsMessage => '按喜好设置 Cashify，别忘了备份数据';
+  String get discoverySettingsMessage => '按喜好设置 Senfy，别忘了备份数据';
 
   @override
   String get discoveryNext => '下一步';

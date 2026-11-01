@@ -1,11 +1,11 @@
 {
-    "name": "cashify",
-    "short_name": "cashify",
+    "name": "Senfy",
+    "short_name": "Senfy",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#238D74",
+    "theme_color": "#238D74",
+    "description": "Track your income, expenses and budgets with Senfy",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

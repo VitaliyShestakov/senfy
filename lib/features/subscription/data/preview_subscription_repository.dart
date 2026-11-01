@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:cashify/features/subscription/domain/premium_preview.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
+import 'package:senfy/features/subscription/domain/premium_preview.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 /// Session-only UI access override, injected exclusively in debug development.
 class PreviewSubscriptionRepository

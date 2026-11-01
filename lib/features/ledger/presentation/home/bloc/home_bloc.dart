@@ -1,15 +1,15 @@
-import 'package:cashify/core/platform/feature_discovery_preferences.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/ledger/presentation/home/bloc/home_event.dart';
-import 'package:cashify/features/ledger/presentation/home/bloc/home_state.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/core/platform/feature_discovery_preferences.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/ledger/presentation/home/bloc/home_event.dart';
+import 'package:senfy/features/ledger/presentation/home/bloc/home_state.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
 
-export 'package:cashify/features/ledger/presentation/home/bloc/home_event.dart';
-export 'package:cashify/features/ledger/presentation/home/bloc/home_period.dart';
-export 'package:cashify/features/ledger/presentation/home/bloc/home_state.dart';
-export 'package:cashify/features/ledger/presentation/home/bloc/home_tab.dart';
+export 'package:senfy/features/ledger/presentation/home/bloc/home_event.dart';
+export 'package:senfy/features/ledger/presentation/home/bloc/home_period.dart';
+export 'package:senfy/features/ledger/presentation/home/bloc/home_state.dart';
+export 'package:senfy/features/ledger/presentation/home/bloc/home_tab.dart';
 
 final class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc({

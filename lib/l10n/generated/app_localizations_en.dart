@@ -62,7 +62,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupStorageIosTitle => 'On iOS';
 
   @override
-  String get backupStorageIphoneLocation => 'Files → On My iPhone → Cashify';
+  String get backupStorageIphoneLocation => 'Files → On My iPhone → Senfy';
 
   @override
   String get backupStorageAndroidTitle => 'On Android';
@@ -76,7 +76,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupStorageRemovalHint =>
-      'On iPhone, deleting Cashify also deletes backups in the app’s folder\n\nBefore deleting the app, open Files and move your backup to iCloud Drive or another folder outside Cashify';
+      'On iPhone, deleting Senfy also deletes backups in the app’s folder\n\nBefore deleting the app, open Files and move your backup to iCloud Drive or another folder outside Senfy';
 
   @override
   String settingsAppVersion(String version) {
@@ -93,11 +93,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreBackup => 'Restore data';
 
   @override
-  String get replaceDataFromACashifyFile => 'Replace data from a Cashify file';
+  String get replaceDataFromASenfyFile => 'Replace data from a Senfy file';
 
   @override
   String get onIphoneSavedBackupsAreInFiles =>
-      'On iPhone, saved backups are in Files → On My iPhone → Cashify. Copy them elsewhere before deleting the app. On Android, choose a destination when saving';
+      'On iPhone, saved backups are in Files → On My iPhone → Senfy. Copy them elsewhere before deleting the app. On Android, choose a destination when saving';
 
   @override
   String get subscription => 'Subscription';
@@ -662,7 +662,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noRegistrationRequired => 'No registration required';
 
   @override
-  String get appName => 'Cashify';
+  String get appName => 'Senfy';
 
   @override
   String get continueFree => 'Continue for free';
@@ -831,7 +831,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueAction => 'Continue';
 
   @override
-  String get cashifyPremium => 'Cashify Premium';
+  String get senfyPremium => 'Senfy Premium';
 
   @override
   String get couldNotOpenYourData => 'Could not open your data';
@@ -1092,7 +1092,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discoverySettingsMessage =>
-      'Make Cashify yours and back up your data';
+      'Make Senfy yours and back up your data';
 
   @override
   String get discoveryNext => 'Next';

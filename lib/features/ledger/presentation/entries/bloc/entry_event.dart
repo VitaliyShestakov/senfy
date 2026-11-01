@@ -1,5 +1,5 @@
-import 'package:cashify/core/amount_input.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
+import 'package:senfy/core/amount_input.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
 
 sealed class EntryEvent {
   const EntryEvent();

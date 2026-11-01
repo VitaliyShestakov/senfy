@@ -1,20 +1,20 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:cashify/core/failures.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:senfy/core/failures.dart';
 
 class BackupFiles {
   const BackupFiles();
 
   Future<bool> save(String source) async {
     final filename =
-        'cashify-${DateTime.now().toIso8601String().replaceAll(':', '-')}.json';
+        'senfy-${DateTime.now().toIso8601String().replaceAll(':', '-')}.json';
     // Android's Storage Access Framework also confirms that the write completed.
     if (Platform.isAndroid) {
-      return await const MethodChannel('cashify/backup').invokeMethod<bool>(
+      return await const MethodChannel('senfy/backup').invokeMethod<bool>(
             'save',
             {'filename': filename, 'content': source},
           ) ??
@@ -24,7 +24,7 @@ class BackupFiles {
       final directory = await getApplicationDocumentsDirectory();
       await File('${directory.path}/$filename')
           .writeAsString(source, flush: true);
-      return true; // Visible in Files > On My iPhone > Cashify.
+      return true; // Visible in Files > On My iPhone > Senfy.
     }
     final location = await getSaveLocation(suggestedName: filename);
     if (location == null) {
@@ -40,7 +40,7 @@ class BackupFiles {
 
   Future<String?> open() async {
     const type = XTypeGroup(
-      label: 'Cashify backup',
+      label: 'Senfy backup',
       extensions: ['json'],
       uniformTypeIdentifiers: ['public.json'],
       mimeTypes: ['application/json'],

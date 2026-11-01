@@ -1,5 +1,5 @@
-import 'package:cashify/features/advertising/domain/interstitial_advertising.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/advertising/domain/interstitial_advertising.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
 
 sealed class SettingsEvent {
   const SettingsEvent();

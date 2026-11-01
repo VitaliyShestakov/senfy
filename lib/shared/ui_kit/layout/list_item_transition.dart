@@ -1,5 +1,5 @@
-import 'package:cashify/shared/theme/components/list_motion_tokens.dart';
 import 'package:flutter/widgets.dart';
+import 'package:senfy/shared/theme/components/list_motion_tokens.dart';
 
 class AppListItemTransition extends StatelessWidget {
   const AppListItemTransition({

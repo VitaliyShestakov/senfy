@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:cashify/shared/theme/components/glass_navigation_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:senfy/shared/theme/components/glass_navigation_tokens.dart';
 
 /// Keeps its velocity when retargeted, so rapid tab taps remain continuous.
 class FloatingNavigationSelection extends StatefulWidget {

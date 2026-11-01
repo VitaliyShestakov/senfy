@@ -831,9 +831,9 @@ class SettingRowsCompanion extends UpdateCompanion<SettingRow> {
   }
 }
 
-abstract class _$CashifyDatabase extends GeneratedDatabase {
-  _$CashifyDatabase(QueryExecutor e) : super(e);
-  $CashifyDatabaseManager get managers => $CashifyDatabaseManager(this);
+abstract class _$SenfyDatabase extends GeneratedDatabase {
+  _$SenfyDatabase(QueryExecutor e) : super(e);
+  $SenfyDatabaseManager get managers => $SenfyDatabaseManager(this);
   late final $CategoryRowsTable categoryRows = $CategoryRowsTable(this);
   late final $EntryRowsTable entryRows = $EntryRowsTable(this);
   late final $BudgetRowsTable budgetRows = $BudgetRowsTable(this);
@@ -864,7 +864,7 @@ typedef $$CategoryRowsTableUpdateCompanionBuilder =
     });
 
 class $$CategoryRowsTableFilterComposer
-    extends Composer<_$CashifyDatabase, $CategoryRowsTable> {
+    extends Composer<_$SenfyDatabase, $CategoryRowsTable> {
   $$CategoryRowsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -884,7 +884,7 @@ class $$CategoryRowsTableFilterComposer
 }
 
 class $$CategoryRowsTableOrderingComposer
-    extends Composer<_$CashifyDatabase, $CategoryRowsTable> {
+    extends Composer<_$SenfyDatabase, $CategoryRowsTable> {
   $$CategoryRowsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -904,7 +904,7 @@ class $$CategoryRowsTableOrderingComposer
 }
 
 class $$CategoryRowsTableAnnotationComposer
-    extends Composer<_$CashifyDatabase, $CategoryRowsTable> {
+    extends Composer<_$SenfyDatabase, $CategoryRowsTable> {
   $$CategoryRowsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -922,7 +922,7 @@ class $$CategoryRowsTableAnnotationComposer
 class $$CategoryRowsTableTableManager
     extends
         RootTableManager<
-          _$CashifyDatabase,
+          _$SenfyDatabase,
           $CategoryRowsTable,
           CategoryRow,
           $$CategoryRowsTableFilterComposer,
@@ -932,15 +932,13 @@ class $$CategoryRowsTableTableManager
           $$CategoryRowsTableUpdateCompanionBuilder,
           (
             CategoryRow,
-            BaseReferences<_$CashifyDatabase, $CategoryRowsTable, CategoryRow>,
+            BaseReferences<_$SenfyDatabase, $CategoryRowsTable, CategoryRow>,
           ),
           CategoryRow,
           PrefetchHooks Function()
         > {
-  $$CategoryRowsTableTableManager(
-    _$CashifyDatabase db,
-    $CategoryRowsTable table,
-  ) : super(
+  $$CategoryRowsTableTableManager(_$SenfyDatabase db, $CategoryRowsTable table)
+    : super(
         TableManagerState(
           db: db,
           table: table,
@@ -966,7 +964,16 @@ class $$CategoryRowsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$CategoryRowsTable, CategoryRow>(table),
+                  BaseReferences<
+                    _$SenfyDatabase,
+                    $CategoryRowsTable,
+                    CategoryRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -975,7 +982,7 @@ class $$CategoryRowsTableTableManager
 
 typedef $$CategoryRowsTableProcessedTableManager =
     ProcessedTableManager<
-      _$CashifyDatabase,
+      _$SenfyDatabase,
       $CategoryRowsTable,
       CategoryRow,
       $$CategoryRowsTableFilterComposer,
@@ -985,7 +992,7 @@ typedef $$CategoryRowsTableProcessedTableManager =
       $$CategoryRowsTableUpdateCompanionBuilder,
       (
         CategoryRow,
-        BaseReferences<_$CashifyDatabase, $CategoryRowsTable, CategoryRow>,
+        BaseReferences<_$SenfyDatabase, $CategoryRowsTable, CategoryRow>,
       ),
       CategoryRow,
       PrefetchHooks Function()
@@ -1002,7 +1009,7 @@ typedef $$EntryRowsTableUpdateCompanionBuilder = EntryRowsCompanion Function({
 });
 
 class $$EntryRowsTableFilterComposer
-    extends Composer<_$CashifyDatabase, $EntryRowsTable> {
+    extends Composer<_$SenfyDatabase, $EntryRowsTable> {
   $$EntryRowsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1022,7 +1029,7 @@ class $$EntryRowsTableFilterComposer
 }
 
 class $$EntryRowsTableOrderingComposer
-    extends Composer<_$CashifyDatabase, $EntryRowsTable> {
+    extends Composer<_$SenfyDatabase, $EntryRowsTable> {
   $$EntryRowsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1042,7 +1049,7 @@ class $$EntryRowsTableOrderingComposer
 }
 
 class $$EntryRowsTableAnnotationComposer
-    extends Composer<_$CashifyDatabase, $EntryRowsTable> {
+    extends Composer<_$SenfyDatabase, $EntryRowsTable> {
   $$EntryRowsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1060,7 +1067,7 @@ class $$EntryRowsTableAnnotationComposer
 class $$EntryRowsTableTableManager
     extends
         RootTableManager<
-          _$CashifyDatabase,
+          _$SenfyDatabase,
           $EntryRowsTable,
           EntryRow,
           $$EntryRowsTableFilterComposer,
@@ -1070,12 +1077,12 @@ class $$EntryRowsTableTableManager
           $$EntryRowsTableUpdateCompanionBuilder,
           (
             EntryRow,
-            BaseReferences<_$CashifyDatabase, $EntryRowsTable, EntryRow>,
+            BaseReferences<_$SenfyDatabase, $EntryRowsTable, EntryRow>,
           ),
           EntryRow,
           PrefetchHooks Function()
         > {
-  $$EntryRowsTableTableManager(_$CashifyDatabase db, $EntryRowsTable table)
+  $$EntryRowsTableTableManager(_$SenfyDatabase db, $EntryRowsTable table)
     : super(
         TableManagerState(
           db: db,
@@ -1102,7 +1109,16 @@ class $$EntryRowsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$EntryRowsTable, EntryRow>(table),
+                  BaseReferences<_$SenfyDatabase, $EntryRowsTable, EntryRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1111,7 +1127,7 @@ class $$EntryRowsTableTableManager
 
 typedef $$EntryRowsTableProcessedTableManager =
     ProcessedTableManager<
-      _$CashifyDatabase,
+      _$SenfyDatabase,
       $EntryRowsTable,
       EntryRow,
       $$EntryRowsTableFilterComposer,
@@ -1119,7 +1135,7 @@ typedef $$EntryRowsTableProcessedTableManager =
       $$EntryRowsTableAnnotationComposer,
       $$EntryRowsTableCreateCompanionBuilder,
       $$EntryRowsTableUpdateCompanionBuilder,
-      (EntryRow, BaseReferences<_$CashifyDatabase, $EntryRowsTable, EntryRow>),
+      (EntryRow, BaseReferences<_$SenfyDatabase, $EntryRowsTable, EntryRow>),
       EntryRow,
       PrefetchHooks Function()
     >;
@@ -1135,7 +1151,7 @@ typedef $$BudgetRowsTableUpdateCompanionBuilder = BudgetRowsCompanion Function({
 });
 
 class $$BudgetRowsTableFilterComposer
-    extends Composer<_$CashifyDatabase, $BudgetRowsTable> {
+    extends Composer<_$SenfyDatabase, $BudgetRowsTable> {
   $$BudgetRowsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1155,7 +1171,7 @@ class $$BudgetRowsTableFilterComposer
 }
 
 class $$BudgetRowsTableOrderingComposer
-    extends Composer<_$CashifyDatabase, $BudgetRowsTable> {
+    extends Composer<_$SenfyDatabase, $BudgetRowsTable> {
   $$BudgetRowsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1175,7 +1191,7 @@ class $$BudgetRowsTableOrderingComposer
 }
 
 class $$BudgetRowsTableAnnotationComposer
-    extends Composer<_$CashifyDatabase, $BudgetRowsTable> {
+    extends Composer<_$SenfyDatabase, $BudgetRowsTable> {
   $$BudgetRowsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1193,7 +1209,7 @@ class $$BudgetRowsTableAnnotationComposer
 class $$BudgetRowsTableTableManager
     extends
         RootTableManager<
-          _$CashifyDatabase,
+          _$SenfyDatabase,
           $BudgetRowsTable,
           BudgetRow,
           $$BudgetRowsTableFilterComposer,
@@ -1203,12 +1219,12 @@ class $$BudgetRowsTableTableManager
           $$BudgetRowsTableUpdateCompanionBuilder,
           (
             BudgetRow,
-            BaseReferences<_$CashifyDatabase, $BudgetRowsTable, BudgetRow>,
+            BaseReferences<_$SenfyDatabase, $BudgetRowsTable, BudgetRow>,
           ),
           BudgetRow,
           PrefetchHooks Function()
         > {
-  $$BudgetRowsTableTableManager(_$CashifyDatabase db, $BudgetRowsTable table)
+  $$BudgetRowsTableTableManager(_$SenfyDatabase db, $BudgetRowsTable table)
     : super(
         TableManagerState(
           db: db,
@@ -1235,7 +1251,16 @@ class $$BudgetRowsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$BudgetRowsTable, BudgetRow>(table),
+                  BaseReferences<_$SenfyDatabase, $BudgetRowsTable, BudgetRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1244,7 +1269,7 @@ class $$BudgetRowsTableTableManager
 
 typedef $$BudgetRowsTableProcessedTableManager =
     ProcessedTableManager<
-      _$CashifyDatabase,
+      _$SenfyDatabase,
       $BudgetRowsTable,
       BudgetRow,
       $$BudgetRowsTableFilterComposer,
@@ -1252,10 +1277,7 @@ typedef $$BudgetRowsTableProcessedTableManager =
       $$BudgetRowsTableAnnotationComposer,
       $$BudgetRowsTableCreateCompanionBuilder,
       $$BudgetRowsTableUpdateCompanionBuilder,
-      (
-        BudgetRow,
-        BaseReferences<_$CashifyDatabase, $BudgetRowsTable, BudgetRow>,
-      ),
+      (BudgetRow, BaseReferences<_$SenfyDatabase, $BudgetRowsTable, BudgetRow>),
       BudgetRow,
       PrefetchHooks Function()
     >;
@@ -1273,7 +1295,7 @@ typedef $$SettingRowsTableUpdateCompanionBuilder =
     });
 
 class $$SettingRowsTableFilterComposer
-    extends Composer<_$CashifyDatabase, $SettingRowsTable> {
+    extends Composer<_$SenfyDatabase, $SettingRowsTable> {
   $$SettingRowsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1293,7 +1315,7 @@ class $$SettingRowsTableFilterComposer
 }
 
 class $$SettingRowsTableOrderingComposer
-    extends Composer<_$CashifyDatabase, $SettingRowsTable> {
+    extends Composer<_$SenfyDatabase, $SettingRowsTable> {
   $$SettingRowsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1313,7 +1335,7 @@ class $$SettingRowsTableOrderingComposer
 }
 
 class $$SettingRowsTableAnnotationComposer
-    extends Composer<_$CashifyDatabase, $SettingRowsTable> {
+    extends Composer<_$SenfyDatabase, $SettingRowsTable> {
   $$SettingRowsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1331,7 +1353,7 @@ class $$SettingRowsTableAnnotationComposer
 class $$SettingRowsTableTableManager
     extends
         RootTableManager<
-          _$CashifyDatabase,
+          _$SenfyDatabase,
           $SettingRowsTable,
           SettingRow,
           $$SettingRowsTableFilterComposer,
@@ -1341,12 +1363,12 @@ class $$SettingRowsTableTableManager
           $$SettingRowsTableUpdateCompanionBuilder,
           (
             SettingRow,
-            BaseReferences<_$CashifyDatabase, $SettingRowsTable, SettingRow>,
+            BaseReferences<_$SenfyDatabase, $SettingRowsTable, SettingRow>,
           ),
           SettingRow,
           PrefetchHooks Function()
         > {
-  $$SettingRowsTableTableManager(_$CashifyDatabase db, $SettingRowsTable table)
+  $$SettingRowsTableTableManager(_$SenfyDatabase db, $SettingRowsTable table)
     : super(
         TableManagerState(
           db: db,
@@ -1373,7 +1395,16 @@ class $$SettingRowsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$SettingRowsTable, SettingRow>(table),
+                  BaseReferences<
+                    _$SenfyDatabase,
+                    $SettingRowsTable,
+                    SettingRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1382,7 +1413,7 @@ class $$SettingRowsTableTableManager
 
 typedef $$SettingRowsTableProcessedTableManager =
     ProcessedTableManager<
-      _$CashifyDatabase,
+      _$SenfyDatabase,
       $SettingRowsTable,
       SettingRow,
       $$SettingRowsTableFilterComposer,
@@ -1392,15 +1423,15 @@ typedef $$SettingRowsTableProcessedTableManager =
       $$SettingRowsTableUpdateCompanionBuilder,
       (
         SettingRow,
-        BaseReferences<_$CashifyDatabase, $SettingRowsTable, SettingRow>,
+        BaseReferences<_$SenfyDatabase, $SettingRowsTable, SettingRow>,
       ),
       SettingRow,
       PrefetchHooks Function()
     >;
 
-class $CashifyDatabaseManager {
-  final _$CashifyDatabase _db;
-  $CashifyDatabaseManager(this._db);
+class $SenfyDatabaseManager {
+  final _$SenfyDatabase _db;
+  $SenfyDatabaseManager(this._db);
   $$CategoryRowsTableTableManager get categoryRows =>
       $$CategoryRowsTableTableManager(_db, _db.categoryRows);
   $$EntryRowsTableTableManager get entryRows =>

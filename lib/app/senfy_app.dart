@@ -1,35 +1,35 @@
-import 'package:cashify/app/app_bloc.dart';
-import 'package:cashify/app/app_dependencies.dart';
-import 'package:cashify/core/app_language.dart';
-import 'package:cashify/core/diagnostics/app_logger.dart';
-import 'package:cashify/core/platform/feature_discovery_preferences.dart';
-import 'package:cashify/features/advertising/domain/interstitial_advertising.dart';
-import 'package:cashify/features/ledger/domain/backup_repository.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/ledger/domain/use_cases.dart';
-import 'package:cashify/features/ledger/presentation/home/home_screen.dart';
-import 'package:cashify/features/onboarding/presentation/welcome_screen.dart';
-import 'package:cashify/features/settings/domain/settings_information.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/features/subscription/presentation/bloc/subscription_bloc.dart';
-import 'package:cashify/features/subscription/presentation/effects/subscription_effect.dart';
-import 'package:cashify/features/subscription/presentation/paywall/paywall_screen.dart';
-import 'package:cashify/features/support/domain/support_repository.dart';
-import 'package:cashify/l10n/generated/app_localizations.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/feedback/friendly_error.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
-import 'package:cashify/shared/theme/foundations/app_theme.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_primary_button.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_empty_state.dart';
-import 'package:cashify/shared/ui_kit/feedback/notice_snack_bar.dart';
-import 'package:cashify/shared/ui_kit/layout/app_glass_host.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/app/app_bloc.dart';
+import 'package:senfy/app/app_dependencies.dart';
+import 'package:senfy/core/app_language.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
+import 'package:senfy/core/platform/feature_discovery_preferences.dart';
+import 'package:senfy/features/advertising/domain/interstitial_advertising.dart';
+import 'package:senfy/features/ledger/domain/backup_repository.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/ledger/domain/use_cases.dart';
+import 'package:senfy/features/ledger/presentation/home/home_screen.dart';
+import 'package:senfy/features/onboarding/presentation/welcome_screen.dart';
+import 'package:senfy/features/settings/domain/settings_information.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/features/subscription/presentation/bloc/subscription_bloc.dart';
+import 'package:senfy/features/subscription/presentation/effects/subscription_effect.dart';
+import 'package:senfy/features/subscription/presentation/paywall/paywall_screen.dart';
+import 'package:senfy/features/support/domain/support_repository.dart';
+import 'package:senfy/l10n/generated/app_localizations.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/feedback/friendly_error.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
+import 'package:senfy/shared/theme/foundations/app_theme.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_primary_button.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_empty_state.dart';
+import 'package:senfy/shared/ui_kit/feedback/notice_snack_bar.dart';
+import 'package:senfy/shared/ui_kit/layout/app_glass_host.dart';
 
-class CashifyApp extends StatelessWidget {
-  const CashifyApp({
+class SenfyApp extends StatelessWidget {
+  const SenfyApp({
     super.key,
     required this.dependencies,
     this.initialLanguage = .english,

@@ -1,4 +1,4 @@
-import 'package:cashify/features/advertising/domain/interstitial_advertising.dart';
+import 'package:senfy/features/advertising/domain/interstitial_advertising.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Device-only presentation state; never part of financial backup data.
@@ -6,7 +6,8 @@ class SharedPreferencesAdvertisingFrequency
     implements AdvertisingFrequencyStore {
   SharedPreferencesAdvertisingFrequency() : _preferences = .new();
 
-  static const _phaseKey = 'cashify.advertising.operation_phase.v1';
+  static const _phaseKey = 'senfy.advertising.operation_phase.v1';
+
   final SharedPreferencesAsync _preferences;
 
   @override

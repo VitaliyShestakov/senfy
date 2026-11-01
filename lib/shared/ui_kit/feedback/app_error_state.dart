@@ -1,7 +1,7 @@
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_primary_button.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_empty_state.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_primary_button.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_empty_state.dart';
 
 class AppErrorState extends StatelessWidget {
   const AppErrorState({

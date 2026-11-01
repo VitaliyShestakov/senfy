@@ -1,4 +1,4 @@
-import 'package:cashify/core/app_language.dart';
+import 'package:senfy/core/app_language.dart';
 
 extension LanguagePreferenceVisuals on AppLanguage {
   String get flag => switch (this) {

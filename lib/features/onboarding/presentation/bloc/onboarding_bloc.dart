@@ -1,12 +1,12 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/onboarding/presentation/bloc/onboarding_event.dart';
-import 'package:cashify/features/onboarding/presentation/bloc/onboarding_state.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/onboarding/presentation/bloc/onboarding_event.dart';
+import 'package:senfy/features/onboarding/presentation/bloc/onboarding_state.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
 
-export 'package:cashify/features/onboarding/presentation/bloc/onboarding_event.dart';
-export 'package:cashify/features/onboarding/presentation/bloc/onboarding_state.dart';
+export 'package:senfy/features/onboarding/presentation/bloc/onboarding_event.dart';
+export 'package:senfy/features/onboarding/presentation/bloc/onboarding_state.dart';
 
 final class OnboardingBloc extends Bloc<OnboardingEvent, OnboardingState> {
   OnboardingBloc({required this._repository, required AppSettings settings})

@@ -1,5 +1,5 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/shared/presentation/failure_state.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/shared/presentation/failure_state.dart';
 
 enum AppPhase { loading, onboarding, startupPaywall, home, failure }
 

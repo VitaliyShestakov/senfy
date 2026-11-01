@@ -1,11 +1,11 @@
-import 'package:cashify/shared/theme/components/glass_navigation_tokens.dart';
-import 'package:cashify/shared/theme/components/premium_glass_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/feedback/premium_spark.dart';
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart';
+import 'package:senfy/shared/theme/components/glass_navigation_tokens.dart';
+import 'package:senfy/shared/theme/components/premium_glass_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/feedback/premium_spark.dart';
 
-export 'package:cashify/shared/theme/components/premium_glass_tokens.dart'
+export 'package:senfy/shared/theme/components/premium_glass_tokens.dart'
     show PremiumGlassVariant;
 
 /// A themed Premium surface with gold accents.

@@ -1,5 +1,5 @@
-import 'package:cashify/core/failures.dart';
-import 'package:cashify/shared/feedback/ui_notice.dart';
+import 'package:senfy/core/failures.dart';
+import 'package:senfy/shared/feedback/ui_notice.dart';
 
 /// Feature libraries extend this base with their own presentation effects.
 abstract base class PresentationEffect {

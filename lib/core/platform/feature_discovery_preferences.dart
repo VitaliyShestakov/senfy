@@ -1,5 +1,5 @@
 enum DiscoveryFeature {
-  addTransaction('cashify.feature_discovery.navigation_tour.v1');
+  addTransaction('senfy.feature_discovery.navigation_tour.v1');
 
   const DiscoveryFeature(this.preferenceKey);
 

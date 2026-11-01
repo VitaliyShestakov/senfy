@@ -1,4 +1,4 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
 
 abstract interface class LedgerRepository {
   Future<void> initialize([AppLanguage language = .english]);

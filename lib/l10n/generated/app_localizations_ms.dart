@@ -62,7 +62,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get backupStorageIosTitle => 'Pada iOS';
 
   @override
-  String get backupStorageIphoneLocation => 'Fail → Pada iPhone Saya → Cashify';
+  String get backupStorageIphoneLocation => 'Fail → Pada iPhone Saya → Senfy';
 
   @override
   String get backupStorageAndroidTitle => 'Pada Android';
@@ -76,7 +76,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get backupStorageRemovalHint =>
-      'Pada iPhone, memadamkan Cashify turut memadamkan sandaran dalam folder aplikasi\n\nSebelum memadamkan aplikasi, buka Fail dan pindahkan sandaran ke iCloud Drive atau folder lain di luar Cashify';
+      'Pada iPhone, memadamkan Senfy turut memadamkan sandaran dalam folder aplikasi\n\nSebelum memadamkan aplikasi, buka Fail dan pindahkan sandaran ke iCloud Drive atau folder lain di luar Senfy';
 
   @override
   String settingsAppVersion(String version) {
@@ -94,12 +94,11 @@ class AppLocalizationsMs extends AppLocalizations {
   String get restoreBackup => 'Pulihkan data';
 
   @override
-  String get replaceDataFromACashifyFile =>
-      'Gantikan data daripada fail Cashify';
+  String get replaceDataFromASenfyFile => 'Gantikan data daripada fail Senfy';
 
   @override
   String get onIphoneSavedBackupsAreInFiles =>
-      'Pada iPhone, sandaran yang disimpan berada dalam Fail → Pada iPhone Saya → Cashify. Salinnya di tempat lain sebelum memadamkan apl. Pada Android, pilih destinasi semasa menyimpan';
+      'Pada iPhone, sandaran yang disimpan berada dalam Fail → Pada iPhone Saya → Senfy. Salinnya di tempat lain sebelum memadamkan apl. Pada Android, pilih destinasi semasa menyimpan';
 
   @override
   String get subscription => 'Langganan';
@@ -668,7 +667,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get noRegistrationRequired => 'Tanpa pendaftaran';
 
   @override
-  String get appName => 'Cashify';
+  String get appName => 'Senfy';
 
   @override
   String get continueFree => 'Teruskan secara percuma';
@@ -836,7 +835,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get continueAction => 'Teruskan';
 
   @override
-  String get cashifyPremium => 'Cashify Premium';
+  String get senfyPremium => 'Senfy Premium';
 
   @override
   String get couldNotOpenYourData => 'Tidak dapat membuka data anda';
@@ -1096,7 +1095,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get discoverySettingsMessage =>
-      'Sesuaikan Cashify dan sandarkan data anda';
+      'Sesuaikan Senfy dan sandarkan data anda';
 
   @override
   String get discoveryNext => 'Seterusnya';

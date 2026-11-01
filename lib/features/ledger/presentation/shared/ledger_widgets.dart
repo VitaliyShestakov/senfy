@@ -1,13 +1,13 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/presentation/shared/category_visuals.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/formatting/formatters.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_typography.dart';
-import 'package:cashify/shared/ui_kit/layout/app_money_text.dart';
-import 'package:cashify/shared/ui_kit/layout/tinted_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/presentation/shared/category_visuals.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/formatting/formatters.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_typography.dart';
+import 'package:senfy/shared/ui_kit/layout/app_money_text.dart';
+import 'package:senfy/shared/ui_kit/layout/tinted_icon.dart';
 
 class CategoryAvatar extends StatelessWidget {
   const CategoryAvatar(

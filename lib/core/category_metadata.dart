@@ -1,5 +1,5 @@
-import 'package:cashify/core/entry_type.dart';
-import 'package:cashify/core/failures.dart';
+import 'package:senfy/core/entry_type.dart';
+import 'package:senfy/core/failures.dart';
 
 // Persisted category metadata; these are data values, not Flutter colors.
 const categoryColors = [

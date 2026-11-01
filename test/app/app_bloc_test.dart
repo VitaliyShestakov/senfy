@@ -1,8 +1,8 @@
-import 'package:cashify/app/app_bloc.dart';
-import 'package:cashify/features/ledger/data/drift_ledger_repository.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:senfy/app/app_bloc.dart';
+import 'package:senfy/features/ledger/data/drift_ledger_repository.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 import '../support/fixture.dart';
 

@@ -1,4 +1,4 @@
-import 'package:cashify/core/money.dart';
+import 'package:senfy/core/money.dart';
 
 extension CurrencyPreferenceVisuals on Currency {
   String get flag => switch (this) {

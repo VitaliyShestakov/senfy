@@ -1,21 +1,21 @@
-import 'package:cashify/core/money.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/formatting/formatters.dart';
-import 'package:cashify/shared/localization/language_labels.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_primary_button.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_secondary_button.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_empty_state.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_loading.dart';
-import 'package:cashify/shared/ui_kit/feedback/premium_badge.dart';
-import 'package:cashify/shared/ui_kit/inputs/app_text_field.dart';
-import 'package:cashify/shared/ui_kit/layout/app_card.dart';
-import 'package:cashify/shared/ui_kit/layout/app_money_text.dart';
-import 'package:cashify/shared/ui_kit/layout/app_section_title.dart';
-import 'package:cashify/shared/ui_kit/layout/tinted_icon.dart';
-import 'package:cashify/shared/ui_kit/selection/settings_tile.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/core/money.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/formatting/formatters.dart';
+import 'package:senfy/shared/localization/language_labels.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_primary_button.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_secondary_button.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_empty_state.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_loading.dart';
+import 'package:senfy/shared/ui_kit/feedback/premium_badge.dart';
+import 'package:senfy/shared/ui_kit/inputs/app_text_field.dart';
+import 'package:senfy/shared/ui_kit/layout/app_card.dart';
+import 'package:senfy/shared/ui_kit/layout/app_money_text.dart';
+import 'package:senfy/shared/ui_kit/layout/app_section_title.dart';
+import 'package:senfy/shared/ui_kit/layout/tinted_icon.dart';
+import 'package:senfy/shared/ui_kit/selection/settings_tile.dart';
 
 class UiKitCatalogScreen extends StatelessWidget {
   const UiKitCatalogScreen({super.key});
@@ -59,7 +59,7 @@ class UiKitCatalogScreen extends StatelessWidget {
                     const SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Text(
-                        context.l10n.cashifyPremium,
+                        context.l10n.senfyPremium,
                         style: context.textTheme.titleLarge?.copyWith(
                           color: context.colors.premium,
                         ),
@@ -99,7 +99,7 @@ class UiKitCatalogScreen extends StatelessWidget {
                   crossAxisAlignment: .start,
                   children: [
                     Text(
-                      context.l10n.cashifyPremium,
+                      context.l10n.senfyPremium,
                       style: context.textTheme.titleLarge,
                     ),
                     const SizedBox(height: AppSpacing.sm),

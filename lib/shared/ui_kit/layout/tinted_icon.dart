@@ -1,5 +1,5 @@
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 class AppTintedIcon extends StatelessWidget {
   const AppTintedIcon({

@@ -1,54 +1,54 @@
-import 'package:cashify/app/app_bloc.dart';
-import 'package:cashify/core/diagnostics/app_logger.dart';
-import 'package:cashify/core/platform/feature_discovery_preferences.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/ledger/domain/reports.dart';
-import 'package:cashify/features/ledger/presentation/analytics/analytics_effect.dart';
-import 'package:cashify/features/ledger/presentation/analytics/analytics_view.dart';
-import 'package:cashify/features/ledger/presentation/analytics/bloc/analytics_bloc.dart';
-import 'package:cashify/features/ledger/presentation/budgets/budget_editor.dart';
-import 'package:cashify/features/ledger/presentation/entries/entry_editor.dart';
-import 'package:cashify/features/ledger/presentation/history/history_section.dart';
-import 'package:cashify/features/ledger/presentation/home/bloc/home_bloc.dart';
-import 'package:cashify/features/ledger/presentation/home/theme/summary_card_tokens.dart';
-import 'package:cashify/features/ledger/presentation/shared/category_visuals.dart';
-import 'package:cashify/features/ledger/presentation/shared/ledger_widgets.dart';
-import 'package:cashify/features/ledger/presentation/shared/period_picker.dart';
-import 'package:cashify/features/settings/presentation/settings/settings_view.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/features/subscription/presentation/bloc/subscription_bloc.dart';
-import 'package:cashify/features/subscription/presentation/effects/subscription_effect.dart';
-import 'package:cashify/features/subscription/presentation/paywall/paywall_screen.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/feedback/friendly_error.dart';
-import 'package:cashify/shared/feedback/notice_text.dart';
-import 'package:cashify/shared/formatting/formatters.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
-import 'package:cashify/shared/theme/components/brand_mark_tokens.dart';
-import 'package:cashify/shared/theme/components/chart_tokens.dart';
-import 'package:cashify/shared/theme/components/outlined_action_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_typography.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_secondary_button.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_text_button.dart';
-import 'package:cashify/shared/ui_kit/charts/donut_chart.dart';
-import 'package:cashify/shared/ui_kit/feedback/animated_empty_state.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_empty_state.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_message.dart';
-import 'package:cashify/shared/ui_kit/feedback/feature_discovery_overlay.dart';
-import 'package:cashify/shared/ui_kit/feedback/notice_snack_bar.dart';
-import 'package:cashify/shared/ui_kit/feedback/premium_badge.dart';
-import 'package:cashify/shared/ui_kit/layout/animated_embedded_list.dart';
-import 'package:cashify/shared/ui_kit/layout/app_brand_mark.dart';
-import 'package:cashify/shared/ui_kit/layout/app_card.dart';
-import 'package:cashify/shared/ui_kit/layout/app_money_text.dart';
-import 'package:cashify/shared/ui_kit/layout/app_section_title.dart';
-import 'package:cashify/shared/ui_kit/layout/embedded_list.dart';
-import 'package:cashify/shared/ui_kit/navigation/bottom_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:senfy/app/app_bloc.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
+import 'package:senfy/core/platform/feature_discovery_preferences.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/ledger/domain/reports.dart';
+import 'package:senfy/features/ledger/presentation/analytics/analytics_effect.dart';
+import 'package:senfy/features/ledger/presentation/analytics/analytics_view.dart';
+import 'package:senfy/features/ledger/presentation/analytics/bloc/analytics_bloc.dart';
+import 'package:senfy/features/ledger/presentation/budgets/budget_editor.dart';
+import 'package:senfy/features/ledger/presentation/entries/entry_editor.dart';
+import 'package:senfy/features/ledger/presentation/history/history_section.dart';
+import 'package:senfy/features/ledger/presentation/home/bloc/home_bloc.dart';
+import 'package:senfy/features/ledger/presentation/home/theme/summary_card_tokens.dart';
+import 'package:senfy/features/ledger/presentation/shared/category_visuals.dart';
+import 'package:senfy/features/ledger/presentation/shared/ledger_widgets.dart';
+import 'package:senfy/features/ledger/presentation/shared/period_picker.dart';
+import 'package:senfy/features/settings/presentation/settings/settings_view.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/features/subscription/presentation/bloc/subscription_bloc.dart';
+import 'package:senfy/features/subscription/presentation/effects/subscription_effect.dart';
+import 'package:senfy/features/subscription/presentation/paywall/paywall_screen.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/feedback/friendly_error.dart';
+import 'package:senfy/shared/feedback/notice_text.dart';
+import 'package:senfy/shared/formatting/formatters.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
+import 'package:senfy/shared/theme/components/brand_mark_tokens.dart';
+import 'package:senfy/shared/theme/components/chart_tokens.dart';
+import 'package:senfy/shared/theme/components/outlined_action_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_typography.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_secondary_button.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_text_button.dart';
+import 'package:senfy/shared/ui_kit/charts/donut_chart.dart';
+import 'package:senfy/shared/ui_kit/feedback/animated_empty_state.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_empty_state.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_message.dart';
+import 'package:senfy/shared/ui_kit/feedback/feature_discovery_overlay.dart';
+import 'package:senfy/shared/ui_kit/feedback/notice_snack_bar.dart';
+import 'package:senfy/shared/ui_kit/feedback/premium_badge.dart';
+import 'package:senfy/shared/ui_kit/layout/animated_embedded_list.dart';
+import 'package:senfy/shared/ui_kit/layout/app_brand_mark.dart';
+import 'package:senfy/shared/ui_kit/layout/app_card.dart';
+import 'package:senfy/shared/ui_kit/layout/app_money_text.dart';
+import 'package:senfy/shared/ui_kit/layout/app_section_title.dart';
+import 'package:senfy/shared/ui_kit/layout/embedded_list.dart';
+import 'package:senfy/shared/ui_kit/navigation/bottom_navigation_bar.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
@@ -274,10 +274,9 @@ class _HomeScreenState extends State<_HomeView> {
                           Row(
                             children: [
                               AppBrandMark(
-                                decoration:
-                                    AppBrandMarkTokens.outlinedDecorationFor(
-                                      context,
-                                    ),
+                                decoration: AppBrandMarkTokens.decorationFor(
+                                  context,
+                                ),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
@@ -285,7 +284,7 @@ class _HomeScreenState extends State<_HomeView> {
                                   fit: .scaleDown,
                                   alignment: Alignment.centerLeft,
                                   child: Text(
-                                    context.l10n.appName.toLowerCase(),
+                                    context.l10n.appName,
                                     style: const TextStyle(
                                       fontSize: 25,
                                       fontWeight: .w800,

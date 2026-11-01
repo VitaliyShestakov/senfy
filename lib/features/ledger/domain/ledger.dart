@@ -1,8 +1,8 @@
-export 'package:cashify/core/app_language.dart';
-export 'package:cashify/core/calendar.dart';
-export 'package:cashify/core/category_metadata.dart';
-export 'package:cashify/core/entry_type.dart';
-export 'package:cashify/core/failures.dart';
-export 'package:cashify/core/money.dart';
-export 'package:cashify/features/ledger/domain/entities.dart';
-export 'package:cashify/features/settings/domain/app_settings.dart';
+export 'package:senfy/core/app_language.dart';
+export 'package:senfy/core/calendar.dart';
+export 'package:senfy/core/category_metadata.dart';
+export 'package:senfy/core/entry_type.dart';
+export 'package:senfy/core/failures.dart';
+export 'package:senfy/core/money.dart';
+export 'package:senfy/features/ledger/domain/entities.dart';
+export 'package:senfy/features/settings/domain/app_settings.dart';

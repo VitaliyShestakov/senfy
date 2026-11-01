@@ -1,13 +1,13 @@
-import 'package:cashify/shared/theme/components/floating_glass_tokens.dart';
-import 'package:cashify/shared/theme/components/glass_navigation_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/navigation/floating_navigation_selection.dart';
-import 'package:cashify/shared/ui_kit/navigation/navigation_glass_drop.dart';
-import 'package:cashify/shared/ui_kit/navigation/navigation_item.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart';
+import 'package:senfy/shared/theme/components/floating_glass_tokens.dart';
+import 'package:senfy/shared/theme/components/glass_navigation_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/navigation/floating_navigation_selection.dart';
+import 'package:senfy/shared/ui_kit/navigation/navigation_glass_drop.dart';
+import 'package:senfy/shared/ui_kit/navigation/navigation_item.dart';
 
 class LiquidGlassBottomNavigationBar<T extends Enum> extends StatefulWidget {
   const LiquidGlassBottomNavigationBar({

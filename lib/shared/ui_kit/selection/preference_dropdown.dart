@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:cashify/shared/theme/components/preference_dropdown_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/layout/app_card.dart';
-import 'package:cashify/shared/ui_kit/selection/preference_field.dart';
-import 'package:cashify/shared/ui_kit/selection/preference_option.dart';
-import 'package:cashify/shared/ui_kit/selection/selection_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:senfy/shared/theme/components/preference_dropdown_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/layout/app_card.dart';
+import 'package:senfy/shared/ui_kit/selection/preference_field.dart';
+import 'package:senfy/shared/ui_kit/selection/preference_option.dart';
+import 'package:senfy/shared/ui_kit/selection/selection_tile.dart';
 
 /// Expands in the page below its field, using exactly the same available width.
 /// A bounded inner list avoids covering the page with a platform popup route.

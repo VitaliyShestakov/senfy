@@ -1,14 +1,14 @@
-import 'package:cashify/core/money.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/exchange_rate_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/theme/foundations/neutral_surface_theme.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_text_button.dart';
-import 'package:cashify/shared/ui_kit/inputs/app_text_field.dart';
-import 'package:cashify/shared/ui_kit/inputs/input_decorations.dart';
-import 'package:cashify/shared/ui_kit/layout/app_card.dart';
-import 'package:cashify/shared/ui_kit/selection/preference_badge.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/core/money.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/exchange_rate_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/theme/foundations/neutral_surface_theme.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_text_button.dart';
+import 'package:senfy/shared/ui_kit/inputs/app_text_field.dart';
+import 'package:senfy/shared/ui_kit/inputs/input_decorations.dart';
+import 'package:senfy/shared/ui_kit/layout/app_card.dart';
+import 'package:senfy/shared/ui_kit/selection/preference_badge.dart';
 
 /// Shows the source unit, target currency and manual rate in one neutral card.
 class AppExchangeRateField extends StatelessWidget {

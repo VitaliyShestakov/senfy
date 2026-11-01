@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 
-import 'package:cashify/core/diagnostics/app_logger.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/feature_discovery_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_secondary_button.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/feature_discovery_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_secondary_button.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_text_button.dart';
 
 class AppFeatureDiscoveryStep<T extends State<StatefulWidget>> {
   const AppFeatureDiscoveryStep({

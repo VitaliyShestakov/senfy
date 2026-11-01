@@ -1,6 +1,6 @@
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/ui_kit/buttons/premium_glass_button.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/ui_kit/buttons/premium_glass_button.dart';
 
 class AppPremiumBadge extends StatelessWidget {
   const AppPremiumBadge({

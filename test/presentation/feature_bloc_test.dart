@@ -1,17 +1,17 @@
 import 'dart:async';
 
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/ledger/presentation/analytics/bloc/analytics_bloc.dart';
-import 'package:cashify/features/ledger/presentation/budgets/bloc/budget_bloc.dart';
-import 'package:cashify/features/ledger/presentation/entries/bloc/entry_bloc.dart';
-import 'package:cashify/features/ledger/presentation/home/bloc/home_bloc.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/features/subscription/presentation/bloc/subscription_bloc.dart';
-import 'package:cashify/features/subscription/presentation/effects/subscription_effect.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
-import 'package:cashify/shared/presentation/operation_status.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/ledger/presentation/analytics/bloc/analytics_bloc.dart';
+import 'package:senfy/features/ledger/presentation/budgets/bloc/budget_bloc.dart';
+import 'package:senfy/features/ledger/presentation/entries/bloc/entry_bloc.dart';
+import 'package:senfy/features/ledger/presentation/home/bloc/home_bloc.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/features/subscription/presentation/bloc/subscription_bloc.dart';
+import 'package:senfy/features/subscription/presentation/effects/subscription_effect.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
+import 'package:senfy/shared/presentation/operation_status.dart';
 
 import '../support/fixture.dart';
 

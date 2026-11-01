@@ -228,10 +228,10 @@ abstract class AppLocalizations {
   /// **'On iOS'**
   String get backupStorageIosTitle;
 
-  /// Path in the iPhone Files app to the Cashify documents folder.
+  /// Path in the iPhone Files app to the Senfy documents folder.
   ///
   /// In en, this message translates to:
-  /// **'Files → On My iPhone → Cashify'**
+  /// **'Files → On My iPhone → Senfy'**
   String get backupStorageIphoneLocation;
 
   /// Heading for where financial backup files are saved on Android.
@@ -246,16 +246,16 @@ abstract class AppLocalizations {
   /// **'Choose a folder when saving your backup'**
   String get backupStorageAndroidLocation;
 
-  /// Prominent heading of the warning about protecting backups before uninstalling Cashify on iPhone.
+  /// Prominent heading of the warning about protecting backups before uninstalling Senfy on iPhone.
   ///
   /// In en, this message translates to:
   /// **'Keep your backup safe'**
   String get backupStorageRemovalTitle;
 
-  /// Explains that uninstalling on iPhone removes the Cashify folder and recommends moving backups outside it first.
+  /// Explains that uninstalling on iPhone removes the Senfy folder and recommends moving backups outside it first.
   ///
   /// In en, this message translates to:
-  /// **'On iPhone, deleting Cashify also deletes backups in the app’s folder\n\nBefore deleting the app, open Files and move your backup to iCloud Drive or another folder outside Cashify'**
+  /// **'On iPhone, deleting Senfy also deletes backups in the app’s folder\n\nBefore deleting the app, open Files and move your backup to iCloud Drive or another folder outside Senfy'**
   String get backupStorageRemovalHint;
 
   /// App version badge displayed separately from the brand and tagline in the settings footer.
@@ -285,13 +285,13 @@ abstract class AppLocalizations {
   /// Supporting text for the restore-backup settings action.
   ///
   /// In en, this message translates to:
-  /// **'Replace data from a Cashify file'**
-  String get replaceDataFromACashifyFile;
+  /// **'Replace data from a Senfy file'**
+  String get replaceDataFromASenfyFile;
 
   /// Explains where platform backup files are saved and that iPhone backups should be copied elsewhere before uninstalling.
   ///
   /// In en, this message translates to:
-  /// **'On iPhone, saved backups are in Files → On My iPhone → Cashify. Copy them elsewhere before deleting the app. On Android, choose a destination when saving'**
+  /// **'On iPhone, saved backups are in Files → On My iPhone → Senfy. Copy them elsewhere before deleting the app. On Android, choose a destination when saving'**
   String get onIphoneSavedBackupsAreInFiles;
 
   /// Settings section heading for Premium and purchase management.
@@ -1308,10 +1308,10 @@ abstract class AppLocalizations {
   /// **'No registration required'**
   String get noRegistrationRequired;
 
-  /// Application brand name. Keep Cashify unchanged in every locale.
+  /// Application brand name. Keep Senfy unchanged in every locale.
   ///
   /// In en, this message translates to:
-  /// **'Cashify'**
+  /// **'Senfy'**
   String get appName;
 
   /// Action to dismiss the Premium offer immediately and continue using free features.
@@ -1596,11 +1596,11 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get continueAction;
 
-  /// Name of the paid subscription tier. Keep the Cashify brand unchanged.
+  /// Name of the paid subscription tier. Keep the Senfy brand unchanged.
   ///
   /// In en, this message translates to:
-  /// **'Cashify Premium'**
-  String get cashifyPremium;
+  /// **'Senfy Premium'**
+  String get senfyPremium;
 
   /// Heading on the recoverable database initialization error screen.
   ///
@@ -2037,7 +2037,7 @@ abstract class AppLocalizations {
   /// Short explanation of preferences, categories and backups in the Settings tab during the tour.
   ///
   /// In en, this message translates to:
-  /// **'Make Cashify yours and back up your data'**
+  /// **'Make Senfy yours and back up your data'**
   String get discoverySettingsMessage;
 
   /// Button advancing to the next informational step without activating the highlighted navigation control.
@@ -2232,7 +2232,7 @@ abstract class AppLocalizations {
   /// **'Save note'**
   String get saveNote;
 
-  /// Main welcome headline expressing that Cashify helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts.
+  /// Main welcome headline expressing that Senfy helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts.
   ///
   /// In en, this message translates to:
   /// **'Know where\nyour money goes'**
@@ -2358,7 +2358,7 @@ abstract class AppLocalizations {
   /// **'Cancel subscription'**
   String get cancelSubscription;
 
-  /// Settings navigation item and page title for Cashify app information, its version and legal documents.
+  /// Settings navigation item and page title for Senfy app information, its version and legal documents.
   ///
   /// In en, this message translates to:
   /// **'About the app'**

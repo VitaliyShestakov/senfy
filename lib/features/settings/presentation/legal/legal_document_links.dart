@@ -1,10 +1,10 @@
-import 'package:cashify/features/settings/domain/settings_information.dart';
-import 'package:cashify/features/settings/presentation/legal/legal_document_screen.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_text_button.dart';
-import 'package:cashify/shared/ui_kit/feedback/notice_snack_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/features/settings/domain/settings_information.dart';
+import 'package:senfy/features/settings/presentation/legal/legal_document_screen.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_text_button.dart';
+import 'package:senfy/shared/ui_kit/feedback/notice_snack_bar.dart';
 
 Future<void> openLegalDocument(
   BuildContext context,

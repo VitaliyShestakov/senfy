@@ -1,5 +1,5 @@
-import 'package:cashify/core/app_language.dart';
-import 'package:cashify/core/money.dart';
+import 'package:senfy/core/app_language.dart';
+import 'package:senfy/core/money.dart';
 
 enum AppThemePreference { system, light, dark }
 

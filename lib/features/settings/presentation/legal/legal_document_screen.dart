@@ -1,9 +1,9 @@
-import 'package:cashify/features/settings/domain/settings_information.dart';
-import 'package:cashify/features/settings/presentation/settings/theme/settings_tokens.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/layout/app_card.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/features/settings/domain/settings_information.dart';
+import 'package:senfy/features/settings/presentation/settings/theme/settings_tokens.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/layout/app_card.dart';
 
 /// An explicit placeholder until public documents are supplied in configuration.
 class LegalDocumentScreen extends StatelessWidget {

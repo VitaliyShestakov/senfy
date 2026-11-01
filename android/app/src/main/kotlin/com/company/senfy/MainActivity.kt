@@ -1,4 +1,4 @@
-package com.company.cashify
+package com.company.senfy
 
 import android.app.Activity
 import android.content.Intent
@@ -13,7 +13,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "cashify/backup")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "senfy/backup")
             .setMethodCallHandler { call, result ->
                 if (call.method != "save") {
                     result.notImplemented()

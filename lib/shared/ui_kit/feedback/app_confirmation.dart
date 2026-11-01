@@ -1,7 +1,7 @@
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/foundations/neutral_surface_theme.dart';
-import 'package:cashify/shared/ui_kit/feedback/delete_confirmation_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/foundations/neutral_surface_theme.dart';
+import 'package:senfy/shared/ui_kit/feedback/delete_confirmation_dialog.dart';
 
 enum AppConfirmationEmphasis { action, cancel }
 

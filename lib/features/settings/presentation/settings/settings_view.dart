@@ -1,45 +1,45 @@
-import 'package:cashify/app/app_bloc.dart';
-import 'package:cashify/features/advertising/domain/interstitial_advertising.dart';
-import 'package:cashify/features/ledger/domain/backup_repository.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/ledger/domain/use_cases.dart';
-import 'package:cashify/features/ledger/presentation/categories/categories_screen.dart';
-import 'package:cashify/features/ledger/presentation/currency/currency_screen.dart';
-import 'package:cashify/features/ledger/presentation/home/bloc/home_bloc.dart';
-import 'package:cashify/features/settings/domain/settings_information.dart';
-import 'package:cashify/features/settings/presentation/about/about_app_screen.dart';
-import 'package:cashify/features/settings/presentation/backup/backup_effect.dart';
-import 'package:cashify/features/settings/presentation/backup/backup_restore_dialog.dart';
-import 'package:cashify/features/settings/presentation/backup/backup_storage_help_sheet.dart';
-import 'package:cashify/features/settings/presentation/settings/bloc/settings_bloc.dart';
-import 'package:cashify/features/settings/presentation/settings/theme/settings_tokens.dart';
-import 'package:cashify/features/settings/presentation/settings/theme_preference_dialog.dart';
-import 'package:cashify/features/subscription/presentation/bloc/subscription_bloc.dart';
-import 'package:cashify/features/subscription/presentation/effects/subscription_effect.dart';
-import 'package:cashify/features/subscription/presentation/paywall/paywall_screen.dart';
-import 'package:cashify/features/subscription/presentation/subscription/subscription_screen.dart';
-import 'package:cashify/features/support/presentation/support_contact.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/feedback/friendly_error.dart';
-import 'package:cashify/shared/feedback/notice_text.dart';
-import 'package:cashify/shared/localization/language_labels.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
-import 'package:cashify/shared/presentation/preferences/language_selection_screen.dart';
-import 'package:cashify/shared/theme/components/settings_action_tokens.dart';
-import 'package:cashify/shared/theme/components/sheet_header_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/theme/foundations/neutral_surface_theme.dart';
-import 'package:cashify/shared/ui_kit/buttons/premium_glass_button.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_message.dart';
-import 'package:cashify/shared/ui_kit/feedback/notice_snack_bar.dart';
-import 'package:cashify/shared/ui_kit/layout/app_brand_mark.dart';
-import 'package:cashify/shared/ui_kit/layout/app_card.dart';
-import 'package:cashify/shared/ui_kit/selection/preference_badge.dart';
-import 'package:cashify/shared/ui_kit/selection/preference_field.dart';
-import 'package:cashify/shared/ui_kit/selection/settings_action_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/app/app_bloc.dart';
+import 'package:senfy/features/advertising/domain/interstitial_advertising.dart';
+import 'package:senfy/features/ledger/domain/backup_repository.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/ledger/domain/use_cases.dart';
+import 'package:senfy/features/ledger/presentation/categories/categories_screen.dart';
+import 'package:senfy/features/ledger/presentation/currency/currency_screen.dart';
+import 'package:senfy/features/ledger/presentation/home/bloc/home_bloc.dart';
+import 'package:senfy/features/settings/domain/settings_information.dart';
+import 'package:senfy/features/settings/presentation/about/about_app_screen.dart';
+import 'package:senfy/features/settings/presentation/backup/backup_effect.dart';
+import 'package:senfy/features/settings/presentation/backup/backup_restore_dialog.dart';
+import 'package:senfy/features/settings/presentation/backup/backup_storage_help_sheet.dart';
+import 'package:senfy/features/settings/presentation/settings/bloc/settings_bloc.dart';
+import 'package:senfy/features/settings/presentation/settings/theme/settings_tokens.dart';
+import 'package:senfy/features/settings/presentation/settings/theme_preference_dialog.dart';
+import 'package:senfy/features/subscription/presentation/bloc/subscription_bloc.dart';
+import 'package:senfy/features/subscription/presentation/effects/subscription_effect.dart';
+import 'package:senfy/features/subscription/presentation/paywall/paywall_screen.dart';
+import 'package:senfy/features/subscription/presentation/subscription/subscription_screen.dart';
+import 'package:senfy/features/support/presentation/support_contact.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/feedback/friendly_error.dart';
+import 'package:senfy/shared/feedback/notice_text.dart';
+import 'package:senfy/shared/localization/language_labels.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
+import 'package:senfy/shared/presentation/preferences/language_selection_screen.dart';
+import 'package:senfy/shared/theme/components/settings_action_tokens.dart';
+import 'package:senfy/shared/theme/components/sheet_header_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/theme/foundations/neutral_surface_theme.dart';
+import 'package:senfy/shared/ui_kit/buttons/premium_glass_button.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_message.dart';
+import 'package:senfy/shared/ui_kit/feedback/notice_snack_bar.dart';
+import 'package:senfy/shared/ui_kit/layout/app_brand_mark.dart';
+import 'package:senfy/shared/ui_kit/layout/app_card.dart';
+import 'package:senfy/shared/ui_kit/selection/preference_badge.dart';
+import 'package:senfy/shared/ui_kit/selection/preference_field.dart';
+import 'package:senfy/shared/ui_kit/selection/settings_action_row.dart';
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key, required this.ledger});
@@ -438,7 +438,7 @@ class _SettingsPremiumCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AppPremiumGlassButton(
     variant: .card,
-    label: context.l10n.cashifyPremium,
+    label: context.l10n.senfyPremium,
     subtitle: isActive
         ? context.l10n.premiumActive
         : context.l10n.moreInsightIntoYourEveryday,

@@ -1,5 +1,5 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/presentation/home/bloc/home_tab.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/presentation/home/bloc/home_tab.dart';
 
 sealed class HomeEvent {
   const HomeEvent();

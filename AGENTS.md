@@ -1,4 +1,4 @@
-# Cashify MVP
+# Senfy MVP
 
 - Keep changes focused on a small, publishable MVP. Real store billing is a separate stage; demo billing must be explicit.
 - Do not start emulators, simulators, or connected-device test runs. The user checks the app manually.
@@ -9,7 +9,8 @@
 - Shared UI must use the UI kit and theme tokens; user-visible copy belongs in ARB/gen_l10n.
 - Every ARB message must have matching `@messageKey` metadata with a description in both locales. Preserve placeholder names and types, describe their meaning, and keep plural parameters consistent across languages. Keep `required-resource-attributes` enabled.
 - Do not end user-visible localized labels, hints, validation errors, notifications or standalone display lines with a full stop. Preserve meaningful punctuation within sentences, questions, abbreviations, numbers and URLs. This applies to both Russian and English; ARB metadata descriptions are not user-visible copy.
-- Preserve existing SQLite identity/schema and version-1 financial backups. Startup presentation preferences never enter financial backups.
+- The app is not released. Do not add migrations or compatibility code for previous app names. Use `senfy.sqlite` directly and preserve its schema and version-1 financial backup format. Startup presentation preferences never enter financial backups.
+- Keep documentation in this file and a concise README.md. Do not add reports, progress logs or separate setup/checklist Markdown files unless explicitly requested.
 - The startup paywall is shown once; continuing for free is available immediately. Never add artificial launch delays.
 
 ## Code layout
@@ -23,7 +24,7 @@
 - Use braces for control-flow blocks and keep import directives ordered.
 - Let dart format handle alignment; never use tabs or manual column padding.
 - Do not hand-edit generated Dart files. Short calls with any number of arguments and simple getters stay on one line when they fit within the line limit.
-- Use absolute package imports and exports throughout handwritten Dart code, including tests and references to neighboring application files. Import application code through `package:cashify/...`. Keep test helpers in `test/support` and use relative imports and exports for those helpers within `test`; this is the only exception. Keep generated files and relative `part` directives unchanged.
+- Use absolute package imports and exports throughout handwritten Dart code, including tests and references to neighboring application files. Import application code through `package:senfy/...`. Keep test helpers in `test/support` and use relative imports and exports for those helpers within `test`; this is the only exception. Keep generated files and relative `part` directives unchanged.
 - Group presentation code by feature flow, keeping each flow's Bloc, events and states together in a `bloc` directory. Keep feature-specific components and tokens within their feature; put genuinely reusable UI in the shared UI kit.
 
 ## Static types

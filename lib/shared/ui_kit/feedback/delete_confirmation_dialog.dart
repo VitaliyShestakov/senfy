@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/confirmation_dialog_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/confirmation_dialog_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 /// Cancellation has initial focus; deletion is an explicit outlined action.
 class AppDeleteConfirmationDialog extends StatelessWidget {

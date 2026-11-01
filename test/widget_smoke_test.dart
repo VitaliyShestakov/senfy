@@ -1,11 +1,11 @@
-import 'package:cashify/app/cashify_app.dart';
-import 'package:cashify/core/app_language.dart';
-import 'package:cashify/features/ledger/presentation/home/bloc/home_tab.dart';
-import 'package:cashify/l10n/generated/app_localizations_ru.dart';
-import 'package:cashify/shared/ui_kit/inputs/app_text_form_field.dart';
-import 'package:cashify/shared/ui_kit/navigation/bottom_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:senfy/app/senfy_app.dart';
+import 'package:senfy/core/app_language.dart';
+import 'package:senfy/features/ledger/presentation/home/bloc/home_tab.dart';
+import 'package:senfy/l10n/generated/app_localizations_ru.dart';
+import 'package:senfy/shared/ui_kit/inputs/app_text_form_field.dart';
+import 'package:senfy/shared/ui_kit/navigation/bottom_navigation_bar.dart';
 
 import 'support/fixture.dart';
 
@@ -20,7 +20,7 @@ void main() {
       final strings = AppLocalizationsRu();
       final fixture = TestFixture();
       await fixture.setup(language: AppLanguage.russian);
-      await tester.pumpWidget(CashifyApp(dependencies: fixture.dependencies));
+      await tester.pumpWidget(SenfyApp(dependencies: fixture.dependencies));
       await tester.pumpAndSettle();
       expect(find.text('Продолжить бесплатно'), findsOneWidget);
       await tester.tap(find.text('Продолжить бесплатно'));

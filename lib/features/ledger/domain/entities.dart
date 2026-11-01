@@ -1,9 +1,9 @@
-import 'package:cashify/core/calendar.dart';
-import 'package:cashify/core/category_metadata.dart';
-import 'package:cashify/core/entry_type.dart';
-import 'package:cashify/core/failures.dart';
-import 'package:cashify/core/money.dart';
-import 'package:cashify/features/settings/domain/app_settings.dart';
+import 'package:senfy/core/calendar.dart';
+import 'package:senfy/core/category_metadata.dart';
+import 'package:senfy/core/entry_type.dart';
+import 'package:senfy/core/failures.dart';
+import 'package:senfy/core/money.dart';
+import 'package:senfy/features/settings/domain/app_settings.dart';
 
 class Category {
   const Category({

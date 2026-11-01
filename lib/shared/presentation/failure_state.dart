@@ -1,4 +1,4 @@
-import 'package:cashify/core/failures.dart';
+import 'package:senfy/core/failures.dart';
 
 /// Lets diagnostics observe handled failures without knowing feature states.
 abstract interface class AppFailureState {

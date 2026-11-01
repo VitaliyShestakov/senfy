@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cashify/features/subscription/domain/subscription.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 class DemoSubscriptionRepository implements SubscriptionRepository {
   DemoSubscriptionRepository({PremiumStatus initialStatus = .free})

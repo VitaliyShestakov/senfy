@@ -1,14 +1,14 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/presentation/shared/category_visuals.dart';
-import 'package:cashify/features/ledger/presentation/shared/ledger_widgets.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/components/selection_grid_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_empty_state.dart';
-import 'package:cashify/shared/ui_kit/inputs/app_text_field.dart';
-import 'package:cashify/shared/ui_kit/layout/sheet_header.dart';
-import 'package:cashify/shared/ui_kit/selection/selection_grid_tile.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/presentation/shared/category_visuals.dart';
+import 'package:senfy/features/ledger/presentation/shared/ledger_widgets.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/components/selection_grid_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_empty_state.dart';
+import 'package:senfy/shared/ui_kit/inputs/app_text_field.dart';
+import 'package:senfy/shared/ui_kit/layout/sheet_header.dart';
+import 'package:senfy/shared/ui_kit/selection/selection_grid_tile.dart';
 
 /// Shared category selection with search; callers apply the returned ID.
 class CategorySelectionSheet extends StatefulWidget {

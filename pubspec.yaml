@@ -1,4 +1,4 @@
-name: cashify
+name: senfy
 description: Offline income and expense tracker with local-first financial insights.
 publish_to: "none"
 version: 1.0.0+1

@@ -1,11 +1,11 @@
-import 'package:cashify/shared/ui_kit/navigation/bottom_navigation_style.dart';
-import 'package:cashify/shared/ui_kit/navigation/classic_bottom_navigation_bar.dart';
-import 'package:cashify/shared/ui_kit/navigation/liquid_glass_bottom_navigation_bar.dart';
-import 'package:cashify/shared/ui_kit/navigation/navigation_item.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/ui_kit/navigation/bottom_navigation_style.dart';
+import 'package:senfy/shared/ui_kit/navigation/classic_bottom_navigation_bar.dart';
+import 'package:senfy/shared/ui_kit/navigation/liquid_glass_bottom_navigation_bar.dart';
+import 'package:senfy/shared/ui_kit/navigation/navigation_item.dart';
 
-export 'package:cashify/shared/ui_kit/navigation/bottom_navigation_style.dart';
-export 'package:cashify/shared/ui_kit/navigation/navigation_item.dart';
+export 'package:senfy/shared/ui_kit/navigation/bottom_navigation_style.dart';
+export 'package:senfy/shared/ui_kit/navigation/navigation_item.dart';
 
 /// An even number of destinations with a separate action in the center.
 class AppBottomNavigationBar<T extends Enum> extends StatelessWidget {

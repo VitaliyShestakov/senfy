@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:cashify/core/failures.dart';
-import 'package:cashify/features/subscription/data/revenue_cat_configuration.dart';
-import 'package:cashify/features/subscription/data/revenue_cat_errors.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart'
     hide SubscriptionOption;
+import 'package:senfy/core/failures.dart';
+import 'package:senfy/features/subscription/data/revenue_cat_configuration.dart';
+import 'package:senfy/features/subscription/data/revenue_cat_errors.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 class RevenueCatSubscriptionRepository implements SubscriptionRepository {
   RevenueCatSubscriptionRepository(this.configuration)
@@ -15,7 +15,7 @@ class RevenueCatSubscriptionRepository implements SubscriptionRepository {
         environment: configuration.environment,
       );
 
-  static const entitlementId = 'create_an_app_called_cashify_premium';
+  static const entitlementId = 'senfy_premium';
   static const _knownProducts = <String, SubscriptionPlan>{
     'yearly': .annual,
     'monthly': .monthly,

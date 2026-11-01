@@ -1,6 +1,6 @@
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/feedback/ui_notice.dart';
 import 'package:flutter/widgets.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/feedback/ui_notice.dart';
 
 String noticeText(BuildContext context, UiNotice notice) => switch (notice) {
   .categoryArchived => context.l10n.categoryArchivedResult,

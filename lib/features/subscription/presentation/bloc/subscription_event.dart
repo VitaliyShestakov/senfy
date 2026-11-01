@@ -1,7 +1,7 @@
-import 'package:cashify/core/app_language.dart';
-import 'package:cashify/core/failures.dart';
-import 'package:cashify/features/subscription/domain/premium_preview.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
+import 'package:senfy/core/app_language.dart';
+import 'package:senfy/core/failures.dart';
+import 'package:senfy/features/subscription/domain/premium_preview.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 sealed class SubscriptionEvent {
   const SubscriptionEvent();

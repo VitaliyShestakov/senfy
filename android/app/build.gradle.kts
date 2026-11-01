@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.company.cashify"
+    namespace = "com.company.senfy"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -17,7 +17,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.company.cashify"
+        applicationId = "com.company.senfy"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

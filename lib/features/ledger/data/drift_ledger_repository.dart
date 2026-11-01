@@ -1,21 +1,21 @@
 import 'dart:convert';
 
-import 'package:cashify/features/ledger/data/backup_codec.dart';
-import 'package:cashify/features/ledger/data/category_seeds.dart';
-import 'package:cashify/features/ledger/data/database.dart';
-import 'package:cashify/features/ledger/data/dtos.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/ledger/domain/ledger_rules.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:drift/drift.dart' show OrderingTerm, RowIdExtension;
+import 'package:senfy/features/ledger/data/backup_codec.dart';
+import 'package:senfy/features/ledger/data/category_seeds.dart';
+import 'package:senfy/features/ledger/data/database.dart';
+import 'package:senfy/features/ledger/data/dtos.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/ledger/domain/ledger_rules.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 class DriftLedgerRepository implements LedgerRepository {
   DriftLedgerRepository(this.database, this.access);
 
   static const _settingsRowId = 'settings';
 
-  final CashifyDatabase database;
+  final SenfyDatabase database;
   final PremiumAccessPolicy access;
 
   @override

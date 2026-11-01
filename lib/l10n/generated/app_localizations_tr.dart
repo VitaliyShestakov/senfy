@@ -62,7 +62,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backupStorageIosTitle => 'iOS’ta';
 
   @override
-  String get backupStorageIphoneLocation => 'Dosyalar → iPhone’umda → Cashify';
+  String get backupStorageIphoneLocation => 'Dosyalar → iPhone’umda → Senfy';
 
   @override
   String get backupStorageAndroidTitle => 'Android’de';
@@ -76,7 +76,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupStorageRemovalHint =>
-      'iPhone’da Cashify’ı silmek uygulama klasöründeki yedekleri de siler\n\nUygulamayı silmeden önce Dosyalar’ı açıp yedeğinizi iCloud Drive’a veya Cashify dışındaki başka bir klasöre taşıyın';
+      'iPhone’da Senfy’ı silmek uygulama klasöründeki yedekleri de siler\n\nUygulamayı silmeden önce Dosyalar’ı açıp yedeğinizi iCloud Drive’a veya Senfy dışındaki başka bir klasöre taşıyın';
 
   @override
   String settingsAppVersion(String version) {
@@ -94,12 +94,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get restoreBackup => 'Verileri geri yükle';
 
   @override
-  String get replaceDataFromACashifyFile =>
-      'Cashify dosyasındaki verileri değiştirin';
+  String get replaceDataFromASenfyFile =>
+      'Senfy dosyasındaki verileri değiştirin';
 
   @override
   String get onIphoneSavedBackupsAreInFiles =>
-      'iPhone\'da, kaydedilen yedeklemeler Dosyalar → iPhone\'umda → Cashify konumundadır. Uygulamayı silmeden önce bunları başka bir yere kopyalayın. Android\'de kaydederken bir hedef seçin';
+      'iPhone\'da, kaydedilen yedeklemeler Dosyalar → iPhone\'umda → Senfy konumundadır. Uygulamayı silmeden önce bunları başka bir yere kopyalayın. Android\'de kaydederken bir hedef seçin';
 
   @override
   String get subscription => 'Abonelik';
@@ -664,7 +664,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noRegistrationRequired => 'Kayıt gerekmez';
 
   @override
-  String get appName => 'Cashify';
+  String get appName => 'Senfy';
 
   @override
   String get continueFree => 'Ücretsiz devam edin';
@@ -832,7 +832,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get continueAction => 'Devam et';
 
   @override
-  String get cashifyPremium => 'Cashify Premium';
+  String get senfyPremium => 'Senfy Premium';
 
   @override
   String get couldNotOpenYourData => 'Verileriniz açılamadı';
@@ -1093,7 +1093,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get discoverySettingsMessage =>
-      'Cashify’ı kendinize göre ayarlayın ve verilerinizi yedekleyin';
+      'Senfy’ı kendinize göre ayarlayın ve verilerinizi yedekleyin';
 
   @override
   String get discoveryNext => 'İleri';

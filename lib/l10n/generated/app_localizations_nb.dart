@@ -62,7 +62,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get backupStorageIosTitle => 'På iOS';
 
   @override
-  String get backupStorageIphoneLocation => 'Filer → På iPhone → Cashify';
+  String get backupStorageIphoneLocation => 'Filer → På iPhone → Senfy';
 
   @override
   String get backupStorageAndroidTitle => 'På Android';
@@ -76,7 +76,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get backupStorageRemovalHint =>
-      'På iPhone slettes også sikkerhetskopiene i appens mappe når du sletter Cashify\n\nFør du sletter appen, åpne Filer og flytt sikkerhetskopien til iCloud Drive eller en annen mappe utenfor Cashify';
+      'På iPhone slettes også sikkerhetskopiene i appens mappe når du sletter Senfy\n\nFør du sletter appen, åpne Filer og flytt sikkerhetskopien til iCloud Drive eller en annen mappe utenfor Senfy';
 
   @override
   String settingsAppVersion(String version) {
@@ -93,11 +93,11 @@ class AppLocalizationsNb extends AppLocalizations {
   String get restoreBackup => 'Gjenopprett data';
 
   @override
-  String get replaceDataFromACashifyFile => 'Erstatt data fra en Cashify-fil';
+  String get replaceDataFromASenfyFile => 'Erstatt data fra en Senfy-fil';
 
   @override
   String get onIphoneSavedBackupsAreInFiles =>
-      'På iPhone er lagrede sikkerhetskopier i Filer → På min iPhone → Cashify. Kopier dem et annet sted før du sletter appen. På Android velger du en destinasjon når du lagrer';
+      'På iPhone er lagrede sikkerhetskopier i Filer → På min iPhone → Senfy. Kopier dem et annet sted før du sletter appen. På Android velger du en destinasjon når du lagrer';
 
   @override
   String get subscription => 'Abonnement';
@@ -662,7 +662,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get noRegistrationRequired => 'Ingen registrering nødvendig';
 
   @override
-  String get appName => 'Cashify';
+  String get appName => 'Senfy';
 
   @override
   String get continueFree => 'Fortsett gratis';
@@ -830,7 +830,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get continueAction => 'Fortsett';
 
   @override
-  String get cashifyPremium => 'Cashify Premium';
+  String get senfyPremium => 'Senfy Premium';
 
   @override
   String get couldNotOpenYourData => 'Kunne ikke åpne dataene dine';
@@ -1092,7 +1092,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get discoverySettingsMessage =>
-      'Tilpass Cashify og sikkerhetskopier dataene dine';
+      'Tilpass Senfy og sikkerhetskopier dataene dine';
 
   @override
   String get discoveryNext => 'Neste';

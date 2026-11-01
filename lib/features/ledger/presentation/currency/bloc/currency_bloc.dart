@@ -1,14 +1,14 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/ledger/domain/use_cases.dart';
-import 'package:cashify/features/ledger/presentation/currency/bloc/currency_event.dart';
-import 'package:cashify/features/ledger/presentation/currency/bloc/currency_state.dart';
-import 'package:cashify/features/ledger/presentation/currency/currency_effect.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/ledger/domain/use_cases.dart';
+import 'package:senfy/features/ledger/presentation/currency/bloc/currency_event.dart';
+import 'package:senfy/features/ledger/presentation/currency/bloc/currency_state.dart';
+import 'package:senfy/features/ledger/presentation/currency/currency_effect.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
 
-export 'package:cashify/features/ledger/presentation/currency/bloc/currency_event.dart';
-export 'package:cashify/features/ledger/presentation/currency/bloc/currency_state.dart';
+export 'package:senfy/features/ledger/presentation/currency/bloc/currency_event.dart';
+export 'package:senfy/features/ledger/presentation/currency/bloc/currency_state.dart';
 
 final class CurrencyBloc extends Bloc<CurrencyEvent, CurrencyState> {
   CurrencyBloc({

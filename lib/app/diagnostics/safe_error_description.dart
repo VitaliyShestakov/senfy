@@ -1,5 +1,5 @@
-import 'package:cashify/core/failures.dart';
 import 'package:flutter/services.dart';
+import 'package:senfy/core/failures.dart';
 
 /// Raw storage/plugin messages can contain financial data or credentials.
 String safeErrorDescription(Object error) => switch (error) {

@@ -1,17 +1,17 @@
-import 'package:cashify/core/amount_input.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/ledger/presentation/budgets/bloc/budget_event.dart';
-import 'package:cashify/features/ledger/presentation/budgets/bloc/budget_state.dart';
-import 'package:cashify/features/ledger/presentation/budgets/budget_effect.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/features/subscription/presentation/effects/subscription_effect.dart';
-import 'package:cashify/shared/formatting/formatters.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/core/amount_input.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/ledger/presentation/budgets/bloc/budget_event.dart';
+import 'package:senfy/features/ledger/presentation/budgets/bloc/budget_state.dart';
+import 'package:senfy/features/ledger/presentation/budgets/budget_effect.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/features/subscription/presentation/effects/subscription_effect.dart';
+import 'package:senfy/shared/formatting/formatters.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
 
-export 'package:cashify/features/ledger/presentation/budgets/bloc/budget_event.dart';
-export 'package:cashify/features/ledger/presentation/budgets/bloc/budget_state.dart';
+export 'package:senfy/features/ledger/presentation/budgets/bloc/budget_event.dart';
+export 'package:senfy/features/ledger/presentation/budgets/bloc/budget_state.dart';
 
 final class BudgetBloc extends Bloc<BudgetEvent, BudgetState> {
   BudgetBloc({

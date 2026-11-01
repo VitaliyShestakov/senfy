@@ -1,14 +1,14 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/ledger_repository.dart';
-import 'package:cashify/features/ledger/presentation/categories/bloc/categories_event.dart';
-import 'package:cashify/features/ledger/presentation/categories/bloc/categories_state.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/features/subscription/presentation/effects/subscription_effect.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/ledger_repository.dart';
+import 'package:senfy/features/ledger/presentation/categories/bloc/categories_event.dart';
+import 'package:senfy/features/ledger/presentation/categories/bloc/categories_state.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/features/subscription/presentation/effects/subscription_effect.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
 
-export 'package:cashify/features/ledger/presentation/categories/bloc/categories_event.dart';
-export 'package:cashify/features/ledger/presentation/categories/bloc/categories_state.dart';
+export 'package:senfy/features/ledger/presentation/categories/bloc/categories_event.dart';
+export 'package:senfy/features/ledger/presentation/categories/bloc/categories_state.dart';
 
 final class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
   CategoriesBloc({

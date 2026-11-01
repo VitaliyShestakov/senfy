@@ -1,19 +1,19 @@
-import 'package:cashify/app/app_bloc.dart';
-import 'package:cashify/core/app_language.dart';
-import 'package:cashify/core/failures.dart';
-import 'package:cashify/features/settings/presentation/legal/legal_document_links.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/features/subscription/presentation/bloc/subscription_bloc.dart';
-import 'package:cashify/features/subscription/presentation/subscription/subscription_screen.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/feedback/friendly_error.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_primary_button.dart';
-import 'package:cashify/shared/ui_kit/buttons/app_text_button.dart';
-import 'package:cashify/shared/ui_kit/feedback/app_empty_state.dart';
-import 'package:cashify/shared/ui_kit/layout/app_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/app/app_bloc.dart';
+import 'package:senfy/core/app_language.dart';
+import 'package:senfy/core/failures.dart';
+import 'package:senfy/features/settings/presentation/legal/legal_document_links.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/features/subscription/presentation/bloc/subscription_bloc.dart';
+import 'package:senfy/features/subscription/presentation/subscription/subscription_screen.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/feedback/friendly_error.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_primary_button.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_text_button.dart';
+import 'package:senfy/shared/ui_kit/feedback/app_empty_state.dart';
+import 'package:senfy/shared/ui_kit/layout/app_card.dart';
 
 Future<void> showPremium(BuildContext context, {PremiumFeature? feature}) {
   if (context.read<SubscriptionBloc>().state.isPremium) {
@@ -282,7 +282,7 @@ class _PaywallContent extends StatelessWidget {
         child: SingleChildScrollView(
           padding: AppSpacing.page,
           child: AppEmptyState(
-            title: context.l10n.cashifyPremium,
+            title: context.l10n.senfyPremium,
             message: state.error == null
                 ? context.l10n.subscriptionUnavailable
                 : friendlyError(context, state.error!),

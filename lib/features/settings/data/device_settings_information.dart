@@ -1,8 +1,8 @@
-import 'package:cashify/app/config/legal_configuration.dart';
-import 'package:cashify/core/diagnostics/app_logger.dart';
-import 'package:cashify/features/settings/domain/settings_information.dart';
 import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:senfy/app/config/legal_configuration.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
+import 'package:senfy/features/settings/domain/settings_information.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class DeviceSettingsInformation implements SettingsInformation {

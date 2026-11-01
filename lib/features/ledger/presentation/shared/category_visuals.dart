@@ -1,6 +1,6 @@
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/l10n/generated/app_localizations.dart';
 
 const categoryIcons = <CategoryIcon, IconData>{
   .groceries: Icons.shopping_basket_outlined,

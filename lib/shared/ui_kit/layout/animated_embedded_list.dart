@@ -1,6 +1,6 @@
-import 'package:cashify/shared/theme/components/list_motion_tokens.dart';
-import 'package:cashify/shared/ui_kit/layout/list_item_transition.dart';
 import 'package:flutter/widgets.dart';
+import 'package:senfy/shared/theme/components/list_motion_tokens.dart';
+import 'package:senfy/shared/ui_kit/layout/list_item_transition.dart';
 
 /// Animates changes to an existing list, never its initial presentation.
 class AppAnimatedEmbeddedList<T, K extends Object> extends StatefulWidget {

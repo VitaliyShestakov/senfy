@@ -1,21 +1,21 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:cashify/features/ledger/data/backup_codec.dart';
-import 'package:cashify/features/ledger/data/database.dart';
-import 'package:cashify/features/ledger/data/drift_ledger_repository.dart';
-import 'package:cashify/features/ledger/domain/backup_repository.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/domain/use_cases.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:senfy/features/ledger/data/backup_codec.dart';
+import 'package:senfy/features/ledger/data/database.dart';
+import 'package:senfy/features/ledger/data/drift_ledger_repository.dart';
+import 'package:senfy/features/ledger/domain/backup_repository.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/domain/use_cases.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 void main() {
   // These tests deliberately open independent in-memory/file databases.
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
-  late CashifyDatabase database;
+  late SenfyDatabase database;
   late DriftLedgerRepository repository;
   var status = PremiumStatus.free;
   const expense = Transaction(
@@ -33,7 +33,7 @@ void main() {
   );
   setUp(() async {
     status = PremiumStatus.free;
-    database = CashifyDatabase.forTesting(NativeDatabase.memory());
+    database = SenfyDatabase.forTesting(NativeDatabase.memory());
     repository = DriftLedgerRepository(
       database,
       PremiumAccessPolicy(() => status),
@@ -62,9 +62,9 @@ void main() {
     await subscription.cancel();
   });
   test('data survives database reopen', () async {
-    final directory = await Directory.systemTemp.createTemp('cashify_test_');
+    final directory = await Directory.systemTemp.createTemp('senfy_test_');
     final file = File('${directory.path}/ledger.sqlite');
-    final firstDb = CashifyDatabase.forTesting(NativeDatabase(file));
+    final firstDb = SenfyDatabase.forTesting(NativeDatabase(file));
     final first = DriftLedgerRepository(
       firstDb,
       PremiumAccessPolicy(() => status),
@@ -72,7 +72,7 @@ void main() {
     await first.initialize(AppLanguage.russian);
     await first.saveEntry(expense);
     await firstDb.close();
-    final secondDb = CashifyDatabase.forTesting(NativeDatabase(file));
+    final secondDb = SenfyDatabase.forTesting(NativeDatabase(file));
     final second = DriftLedgerRepository(
       secondDb,
       PremiumAccessPolicy(() => status),

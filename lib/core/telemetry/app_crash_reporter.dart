@@ -1,4 +1,4 @@
-import 'package:cashify/core/diagnostics/app_logger.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
 
 abstract interface class AppCrashReporter {
   void recordError(

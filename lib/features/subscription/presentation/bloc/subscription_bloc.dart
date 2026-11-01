@@ -1,17 +1,17 @@
 import 'dart:async';
 
-import 'package:cashify/core/failures.dart';
-import 'package:cashify/features/subscription/domain/premium_preview.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
-import 'package:cashify/features/subscription/presentation/bloc/subscription_event.dart';
-import 'package:cashify/features/subscription/presentation/bloc/subscription_state.dart';
-import 'package:cashify/features/subscription/presentation/effects/subscription_effect.dart';
-import 'package:cashify/features/subscription/presentation/platform/subscription_ui.dart';
-import 'package:cashify/shared/presentation/effects/presentation_effect.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:senfy/core/failures.dart';
+import 'package:senfy/features/subscription/domain/premium_preview.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
+import 'package:senfy/features/subscription/presentation/bloc/subscription_event.dart';
+import 'package:senfy/features/subscription/presentation/bloc/subscription_state.dart';
+import 'package:senfy/features/subscription/presentation/effects/subscription_effect.dart';
+import 'package:senfy/features/subscription/presentation/platform/subscription_ui.dart';
+import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
 
-export 'package:cashify/features/subscription/presentation/bloc/subscription_event.dart';
-export 'package:cashify/features/subscription/presentation/bloc/subscription_state.dart';
+export 'package:senfy/features/subscription/presentation/bloc/subscription_event.dart';
+export 'package:senfy/features/subscription/presentation/bloc/subscription_state.dart';
 
 final class SubscriptionBloc
     extends Bloc<SubscriptionEvent, SubscriptionState> {

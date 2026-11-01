@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:cashify/shared/theme/components/glass_navigation_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:g1455/g1455.dart';
+import 'package:senfy/shared/theme/components/glass_navigation_tokens.dart';
 
 /// A lifted lens over the bar's existing labels, without a second label copy.
 class NavigationGlassDrop extends StatefulWidget {

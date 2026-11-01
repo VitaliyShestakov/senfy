@@ -1,7 +1,7 @@
-import 'package:cashify/shared/theme/components/amount_keypad_tokens.dart';
-import 'package:cashify/shared/theme/components/sheet_header_tokens.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/shared/theme/components/amount_keypad_tokens.dart';
+import 'package:senfy/shared/theme/components/sheet_header_tokens.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 abstract final class AppEntryEditorTokens {
   static const noteMaxLength = 500;

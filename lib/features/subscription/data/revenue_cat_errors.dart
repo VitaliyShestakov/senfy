@@ -1,7 +1,7 @@
-import 'package:cashify/core/failures.dart';
-import 'package:cashify/features/subscription/domain/subscription.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:senfy/core/failures.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 DomainFailure revenueCatFailure(Object error) {
   if (error is DomainFailure) {

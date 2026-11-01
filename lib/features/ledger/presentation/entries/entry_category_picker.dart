@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:cashify/features/ledger/domain/ledger.dart';
-import 'package:cashify/features/ledger/presentation/entries/theme/entry_category_picker_tokens.dart';
-import 'package:cashify/features/ledger/presentation/shared/category_visuals.dart';
-import 'package:cashify/shared/extensions/build_context_extensions.dart';
-import 'package:cashify/shared/theme/foundations/app_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/presentation/entries/theme/entry_category_picker_tokens.dart';
+import 'package:senfy/features/ledger/presentation/shared/category_visuals.dart';
+import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 class EntryCategoryPicker extends StatefulWidget {
   const EntryCategoryPicker({

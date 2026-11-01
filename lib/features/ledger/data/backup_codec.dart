@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:cashify/features/ledger/data/dtos.dart';
-import 'package:cashify/features/ledger/domain/ledger.dart';
+import 'package:senfy/features/ledger/data/dtos.dart';
+import 'package:senfy/features/ledger/domain/ledger.dart';
 
 class BackupCodec {
   static Map<String, Object?> toJson(Ledger value) => {

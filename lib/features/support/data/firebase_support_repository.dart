@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:cashify/core/diagnostics/app_logger.dart';
-import 'package:cashify/features/support/domain/support_repository.dart';
 import 'package:characters/characters.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
+import 'package:senfy/features/support/domain/support_repository.dart';
 
 class FirebaseSupportRepository implements SupportRepository {
   FirebaseSupportRepository({

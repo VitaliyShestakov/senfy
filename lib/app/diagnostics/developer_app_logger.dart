@@ -1,8 +1,8 @@
 import 'dart:developer' as developer;
 
-import 'package:cashify/app/diagnostics/safe_error_description.dart';
-import 'package:cashify/core/diagnostics/app_logger.dart';
 import 'package:flutter/foundation.dart';
+import 'package:senfy/app/diagnostics/safe_error_description.dart';
+import 'package:senfy/core/diagnostics/app_logger.dart';
 
 /// Local diagnostics only. Events, states and raw exception payloads are never
 /// serialized: storage/plugin exceptions can contain financial data or keys.
