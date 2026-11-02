@@ -154,7 +154,7 @@
   "@developmentTools": {
     "description": "Heading for controls visible only in debug builds."
   },
-  "testPremiumAccess": "Testen Sie den Premium-Zugriff auf",
+  "testPremiumAccess": "Premium-Zugang testen",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
@@ -816,7 +816,7 @@
   "@demoOnlyNoPaymentWasMadeAnd": {
     "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
   },
-  "previewSubscription": "Vorschau-Abonnement",
+  "previewSubscription": "Abonnementvorschau",
   "@previewSubscription": {
     "description": "Premium offer label: Preview subscription."
   },
@@ -1130,7 +1130,7 @@
   "@subscriptionUnknown": {
     "description": "Status before customer information can be retrieved, without claiming the user is Free."
   },
-  "subscriptionNetwork": "Es konnte keine Verbindung zum Abonnementdienst hergestellt werden – überprüfen Sie Ihre Verbindung und versuchen Sie es erneut mit",
+  "subscriptionNetwork": "Keine Verbindung zum Abonnementdienst — prüfen Sie Ihre Verbindung und versuchen Sie es erneut",
   "@subscriptionNetwork": {
     "description": "Subscription network failure with a retry suggestion."
   },
@@ -1138,15 +1138,15 @@
   "@subscriptionConfiguration": {
     "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
   },
-  "subscriptionUnavailable": "Abonnementpläne sind nicht verfügbar – bitte versuchen Sie es später noch einmal",
+  "subscriptionUnavailable": "Abonnements sind nicht verfügbar — versuchen Sie es später erneut",
   "@subscriptionUnavailable": {
     "description": "Current offering or selected product is unavailable."
   },
-  "subscriptionNotAllowed": "Der Shop konnte den Kauf nicht abschließen – überprüfen Sie Ihr Konto und Ihre Zahlungseinstellungen",
+  "subscriptionNotAllowed": "Der Store konnte den Kauf nicht abschließen — prüfen Sie Ihr Konto und Ihre Zahlungseinstellungen",
   "@subscriptionNotAllowed": {
     "description": "Store or purchase permission error."
   },
-  "subscriptionUnsupported": "-Abonnements sind in den iOS- und Android-Apps verfügbar",
+  "subscriptionUnsupported": "Abonnements sind in den iOS- und Android-Apps verfügbar",
   "@subscriptionUnsupported": {
     "description": "Billing operations are unsupported on the current platform."
   },
@@ -1154,19 +1154,19 @@
   "@subscriptionBusy": {
     "description": "Repeated billing operation was blocked."
   },
-  "subscriptionError": "Die Abonnementaktion konnte nicht abgeschlossen werden. Bitte versuchen Sie es noch einmal mit",
+  "subscriptionError": "Die Aktion konnte nicht abgeschlossen werden — versuchen Sie es erneut",
   "@subscriptionError": {
     "description": "Fallback subscription error without exposing technical SDK messages."
   },
-  "subscriptionPurchased": "Premium Zugriff aktiviert",
+  "subscriptionPurchased": "Premium-Zugang aktiviert",
   "@subscriptionPurchased": {
     "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
   },
-  "subscriptionPurchaseThankYou": "Vielen Dank für dein Abonnement!\nBei Anmerkungen zur App oder Verbesserungsvorschlägen kannst du dich jederzeit an den Support wenden",
+  "subscriptionPurchaseThankYou": "Vielen Dank für Ihr Abonnement!\nBei Anmerkungen zur App oder Verbesserungsvorschlägen können Sie sich jederzeit an den Support wenden",
   "@subscriptionPurchaseThankYou": {
     "description": "Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation."
   },
-  "subscriptionRestored": "Premium Zugriff wiederhergestellt",
+  "subscriptionRestored": "Premium-Zugang wiederhergestellt",
   "@subscriptionRestored": {
     "description": "Restore completed with an active Premium entitlement."
   },
@@ -1178,15 +1178,15 @@
   "@subscriptionPending": {
     "description": "Purchase is pending and access has not been granted."
   },
-  "subscriptionEntitlementMissing": "Der Kauf wurde abgeschlossen, aber der Premium-Zugriff ist nicht verfügbar – versuchen Sie, die Einkäufe wiederherzustellen",
+  "subscriptionEntitlementMissing": "Der Kauf wurde abgeschlossen, aber der Premium-Zugang ist nicht verfügbar — versuchen Sie, die Käufe wiederherzustellen",
   "@subscriptionEntitlementMissing": {
     "description": "Store transaction completed without granting the required entitlement."
   },
-  "subscriptionRestoreDescription": "Wiederherstellen des Zugriffs von früheren Einkäufen",
+  "subscriptionRestoreDescription": "Zugang aus früheren Käufen wiederherstellen",
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionRenewsOn": "Erneuert auf {date}",
+  "subscriptionRenewsOn": "Verlängerung am {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
     "placeholders": {
@@ -1620,7 +1620,7 @@
   "@legalDocumentPendingBody": {
     "description": "Explains that the legal document is a testing placeholder and will be published before release."
   },
-  "subscriptionBillingDisclosure": "Das Abonnement verlängert sich automatisch, bis du es in den Store-Einstellungen kündigst. Das Löschen der App kündigt das Abonnement nicht",
+  "subscriptionBillingDisclosure": "Das Abonnement verlängert sich automatisch, bis Sie es in den Store-Einstellungen kündigen. Das Löschen der App kündigt das Abonnement nicht",
   "@subscriptionBillingDisclosure": {
     "description": "Paywall disclosure explaining automatic renewal, cancellation in the store and that uninstalling does not cancel a subscription."
   },

@@ -124,13 +124,13 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get thereIsNoStoreSubscriptionToManage =>
-      'У демонстраційному режимі немає підписки на магазин';
+      'У демонстраційному режимі немає магазинної підписки для керування';
 
   @override
   String get developmentTools => 'Засоби розробки';
 
   @override
-  String get testPremiumAccess => 'Перевірити доступ Premium до';
+  String get testPremiumAccess => 'Тестовий доступ до Premium';
 
   @override
   String get onlyVisibleInDebugBuildsDoesNot =>
@@ -649,7 +649,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Лише демо. Жодного платежу не було здійснено, і жодна підписка не була активована';
 
   @override
-  String get previewSubscription => 'Попередня підписка';
+  String get previewSubscription => 'Переглянути підписку';
 
   @override
   String get demoModeStoreRestorationIsNotConnected =>
@@ -906,15 +906,15 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get subscriptionNetwork =>
-      'Не вдалося підключитися до служби передплати — перевірте підключення та повторіть спробу';
+      'Не вдалося підключитися до сервісу підписок — перевірте з’єднання та повторіть спробу';
 
   @override
   String get subscriptionConfiguration =>
-      'Покупки не налаштовано для цієї версії програми';
+      'Покупки не налаштовано для цієї версії застосунку';
 
   @override
   String get subscriptionUnavailable =>
-      'Плани передплати недоступні — спробуйте пізніше';
+      'Тарифи підписки недоступні — спробуйте пізніше';
 
   @override
   String get subscriptionNotAllowed =>
@@ -922,24 +922,24 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get subscriptionUnsupported =>
-      'Підписки на доступні в додатках для iOS і Android';
+      'Підписки доступні в застосунках для iOS і Android';
 
   @override
   String get subscriptionBusy => 'Операція підписки вже виконується';
 
   @override
   String get subscriptionError =>
-      'Не вдалося завершити дію підписки — повторіть спробу';
+      'Не вдалося виконати дію з підпискою — повторіть спробу';
 
   @override
-  String get subscriptionPurchased => 'Premium активований доступ';
+  String get subscriptionPurchased => 'Доступ до Premium активовано';
 
   @override
   String get subscriptionPurchaseThankYou =>
       'Дякуємо за оформлення підписки!\nЯкщо у вас з’являться зауваження щодо застосунку або ідеї для покращення, ви завжди можете написати до служби підтримки';
 
   @override
-  String get subscriptionRestored => 'Premium доступ відновлено';
+  String get subscriptionRestored => 'Доступ до Premium відновлено';
 
   @override
   String get subscriptionNothingToRestore =>
@@ -951,7 +951,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get subscriptionEntitlementMissing =>
-      'Покупку завершено, але доступ до Premium недоступний — спробуйте відновити покупки';
+      'Покупку завершено, але доступ до Premium не надано — спробуйте відновити покупки';
 
   @override
   String get subscriptionRestoreDescription =>
@@ -959,7 +959,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String subscriptionRenewsOn(String date) {
-    return 'Оновлюється на $date';
+    return 'Поновлення $date';
   }
 
   @override
@@ -968,7 +968,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get weekly => 'Щотижневик';
+  String get weekly => 'Щотижня';
 
   @override
   String get languageEnglish => 'English';

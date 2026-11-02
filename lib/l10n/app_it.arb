@@ -142,11 +142,11 @@
   "@manageSubscription": {
     "description": "Settings label: Manage subscription."
   },
-  "noActiveStoreSubscription": "Nessun abbonamento al negozio attivo",
+  "noActiveStoreSubscription": "Nessun abbonamento attivo nello store",
   "@noActiveStoreSubscription": {
     "description": "Supporting text when no actual store subscription exists."
   },
-  "thereIsNoStoreSubscriptionToManage": "Non è presente alcun abbonamento al negozio da gestire in modalità demo",
+  "thereIsNoStoreSubscriptionToManage": "In modalità demo non ci sono abbonamenti dello store da gestire",
   "@thereIsNoStoreSubscriptionToManage": {
     "description": "Feedback when subscription management is selected in demo mode."
   },
@@ -154,7 +154,7 @@
   "@developmentTools": {
     "description": "Heading for controls visible only in debug builds."
   },
-  "testPremiumAccess": "Testare l'accesso Premium a",
+  "testPremiumAccess": "Accesso Premium di prova",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
@@ -816,7 +816,7 @@
   "@demoOnlyNoPaymentWasMadeAnd": {
     "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
   },
-  "previewSubscription": "Abbonamento anteprima",
+  "previewSubscription": "Anteprima dell’abbonamento",
   "@previewSubscription": {
     "description": "Premium offer label: Preview subscription."
   },
@@ -1150,15 +1150,15 @@
   "@subscriptionUnsupported": {
     "description": "Billing operations are unsupported on the current platform."
   },
-  "subscriptionBusy": "Un'operazione di sottoscrizione è già in corso",
+  "subscriptionBusy": "Un’operazione relativa all’abbonamento è già in corso",
   "@subscriptionBusy": {
     "description": "Repeated billing operation was blocked."
   },
-  "subscriptionError": "Impossibile completare l'azione di iscrizione: riprova",
+  "subscriptionError": "Impossibile completare l’operazione relativa all’abbonamento — riprova",
   "@subscriptionError": {
     "description": "Fallback subscription error without exposing technical SDK messages."
   },
-  "subscriptionPurchased": "Premium accesso attivato",
+  "subscriptionPurchased": "Accesso Premium attivato",
   "@subscriptionPurchased": {
     "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
   },
@@ -1166,7 +1166,7 @@
   "@subscriptionPurchaseThankYou": {
     "description": "Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation."
   },
-  "subscriptionRestored": "Premium accesso ripristinato",
+  "subscriptionRestored": "Accesso Premium ripristinato",
   "@subscriptionRestored": {
     "description": "Restore completed with an active Premium entitlement."
   },
@@ -1186,7 +1186,7 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionRenewsOn": "Si rinnova su {date}",
+  "subscriptionRenewsOn": "Rinnovo il {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
     "placeholders": {

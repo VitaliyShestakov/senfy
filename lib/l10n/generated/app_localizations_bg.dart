@@ -120,17 +120,17 @@ class AppLocalizationsBg extends AppLocalizations {
   String get manageSubscription => 'Управление на абонамент';
 
   @override
-  String get noActiveStoreSubscription => 'Няма активен абонамент за магазин';
+  String get noActiveStoreSubscription => 'Няма активен абонамент в магазина';
 
   @override
   String get thereIsNoStoreSubscriptionToManage =>
-      'Няма абонамент за магазин за управление в демо режим';
+      'В демо режим няма абонамент в магазина за управление';
 
   @override
   String get developmentTools => 'Инструменти за разработка';
 
   @override
-  String get testPremiumAccess => 'Тествайте Premium достъп';
+  String get testPremiumAccess => 'Тестов достъп до Premium';
 
   @override
   String get onlyVisibleInDebugBuildsDoesNot =>
@@ -630,7 +630,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get monthlyCategoryBudgets => 'Месечни бюджети за категории';
 
   @override
-  String get yearly => 'Годишно';
+  String get yearly => 'Годишен';
 
   @override
   String get monthly => 'Месечен';
@@ -900,7 +900,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get subscriptionNetwork =>
-      'Не може да се свърже с абонаментната услуга — проверете връзката си и опитайте отново';
+      'Неуспешно свързване с услугата за абонаменти — проверете връзката си и опитайте отново';
 
   @override
   String get subscriptionConfiguration =>
@@ -923,17 +923,17 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get subscriptionError =>
-      'Не можа да завърши действието за абониране — моля, опитайте отново';
+      'Действието с абонамента не можа да бъде завършено — опитайте отново';
 
   @override
-  String get subscriptionPurchased => 'Premium активиран достъп';
+  String get subscriptionPurchased => 'Достъпът до Premium е активиран';
 
   @override
   String get subscriptionPurchaseThankYou =>
       'Благодарим ви, че се абонирахте!\nВинаги можете да пишете на екипа за поддръжка със забележки за приложението или идеи за подобрения';
 
   @override
-  String get subscriptionRestored => 'Premium достъпът е възстановен';
+  String get subscriptionRestored => 'Достъпът до Premium е възстановен';
 
   @override
   String get subscriptionNothingToRestore =>
@@ -953,7 +953,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String subscriptionRenewsOn(String date) {
-    return 'Подновява на $date';
+    return 'Подновяване на $date';
   }
 
   @override

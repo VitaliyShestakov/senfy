@@ -933,14 +933,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie można ukończyć akcji subskrypcji — spróbuj ponownie';
 
   @override
-  String get subscriptionPurchased => 'Premium aktywowano dostęp';
+  String get subscriptionPurchased => 'Aktywowano dostęp Premium';
 
   @override
   String get subscriptionPurchaseThankYou =>
       'Dziękujemy za subskrypcję!\nZawsze możesz napisać do pomocy technicznej z uwagami dotyczącymi aplikacji lub pomysłami na ulepszenia';
 
   @override
-  String get subscriptionRestored => 'Premium przywrócono dostęp';
+  String get subscriptionRestored => 'Przywrócono dostęp Premium';
 
   @override
   String get subscriptionNothingToRestore =>
@@ -948,11 +948,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get subscriptionPending =>
-      'Płatność oczekuje na zatwierdzenie — Premium zostanie aktywowana po potwierdzeniu';
+      'Płatność oczekuje na zatwierdzenie — dostęp Premium zostanie aktywowany po potwierdzeniu';
 
   @override
   String get subscriptionEntitlementMissing =>
-      'Zakup zakończony, ale dostęp do Premium nie jest dostępny — spróbuj przywrócić zakupy';
+      'Zakup został zakończony, ale dostęp Premium nie został przyznany — spróbuj przywrócić zakupy';
 
   @override
   String get subscriptionRestoreDescription =>
@@ -960,7 +960,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String subscriptionRenewsOn(String date) {
-    return 'Odnawia się w przypadku $date';
+    return 'Odnowienie: $date';
   }
 
   @override
@@ -969,7 +969,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get weekly => 'Cotygodniowe';
+  String get weekly => 'Co tydzień';
 
   @override
   String get languageEnglish => 'English';

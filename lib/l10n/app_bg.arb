@@ -142,11 +142,11 @@
   "@manageSubscription": {
     "description": "Settings label: Manage subscription."
   },
-  "noActiveStoreSubscription": "Няма активен абонамент за магазин",
+  "noActiveStoreSubscription": "Няма активен абонамент в магазина",
   "@noActiveStoreSubscription": {
     "description": "Supporting text when no actual store subscription exists."
   },
-  "thereIsNoStoreSubscriptionToManage": "Няма абонамент за магазин за управление в демо режим",
+  "thereIsNoStoreSubscriptionToManage": "В демо режим няма абонамент в магазина за управление",
   "@thereIsNoStoreSubscriptionToManage": {
     "description": "Feedback when subscription management is selected in demo mode."
   },
@@ -154,7 +154,7 @@
   "@developmentTools": {
     "description": "Heading for controls visible only in debug builds."
   },
-  "testPremiumAccess": "Тествайте Premium достъп",
+  "testPremiumAccess": "Тестов достъп до Premium",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
@@ -796,7 +796,7 @@
   "@monthlyCategoryBudgets": {
     "description": "Premium offer label: Monthly category budgets."
   },
-  "yearly": "Годишно",
+  "yearly": "Годишен",
   "@yearly": {
     "description": "Label of the annual subscription plan."
   },
@@ -1130,7 +1130,7 @@
   "@subscriptionUnknown": {
     "description": "Status before customer information can be retrieved, without claiming the user is Free."
   },
-  "subscriptionNetwork": "Не може да се свърже с абонаментната услуга — проверете връзката си и опитайте отново",
+  "subscriptionNetwork": "Неуспешно свързване с услугата за абонаменти — проверете връзката си и опитайте отново",
   "@subscriptionNetwork": {
     "description": "Subscription network failure with a retry suggestion."
   },
@@ -1154,11 +1154,11 @@
   "@subscriptionBusy": {
     "description": "Repeated billing operation was blocked."
   },
-  "subscriptionError": "Не можа да завърши действието за абониране — моля, опитайте отново",
+  "subscriptionError": "Действието с абонамента не можа да бъде завършено — опитайте отново",
   "@subscriptionError": {
     "description": "Fallback subscription error without exposing technical SDK messages."
   },
-  "subscriptionPurchased": "Premium активиран достъп",
+  "subscriptionPurchased": "Достъпът до Premium е активиран",
   "@subscriptionPurchased": {
     "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
   },
@@ -1166,7 +1166,7 @@
   "@subscriptionPurchaseThankYou": {
     "description": "Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation."
   },
-  "subscriptionRestored": "Premium достъпът е възстановен",
+  "subscriptionRestored": "Достъпът до Premium е възстановен",
   "@subscriptionRestored": {
     "description": "Restore completed with an active Premium entitlement."
   },
@@ -1186,7 +1186,7 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionRenewsOn": "Подновява на {date}",
+  "subscriptionRenewsOn": "Подновяване на {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
     "placeholders": {

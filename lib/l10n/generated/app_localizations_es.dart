@@ -122,17 +122,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get manageSubscription => 'Administrar suscripción';
 
   @override
-  String get noActiveStoreSubscription => 'Sin suscripción a tienda activa';
+  String get noActiveStoreSubscription =>
+      'No hay ninguna suscripción activa en la tienda';
 
   @override
   String get thereIsNoStoreSubscriptionToManage =>
-      'No hay suscripción de tienda para administrar en modo demo';
+      'En el modo de demostración no hay ninguna suscripción de la tienda que gestionar';
 
   @override
   String get developmentTools => 'Herramientas de desarrollo';
 
   @override
-  String get testPremiumAccess => 'Prueba Premium acceso';
+  String get testPremiumAccess => 'Acceso Premium de prueba';
 
   @override
   String get onlyVisibleInDebugBuildsDoesNot =>
@@ -904,7 +905,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get subscriptionNetwork =>
-      'No se pudo conectar al servicio de suscripción: verifique su conexión y vuelva a intentarlo';
+      'No se pudo conectar con el servicio de suscripciones — comprueba tu conexión e inténtalo de nuevo';
 
   @override
   String get subscriptionConfiguration =>
@@ -912,11 +913,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get subscriptionUnavailable =>
-      'Los planes de suscripción no están disponibles; inténtelo de nuevo más tarde';
+      'Los planes de suscripción no están disponibles — inténtalo de nuevo más tarde';
 
   @override
   String get subscriptionNotAllowed =>
-      'La tienda no pudo completar la compra: verifique su cuenta y configuración de pago';
+      'La tienda no pudo completar la compra — comprueba tu cuenta y los ajustes de pago';
 
   @override
   String get subscriptionUnsupported =>
@@ -927,17 +928,17 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get subscriptionError =>
-      'No se pudo completar la acción de suscripción; vuelva a intentarlo';
+      'No se pudo completar la operación de suscripción — inténtalo de nuevo';
 
   @override
-  String get subscriptionPurchased => 'Premium acceso activado';
+  String get subscriptionPurchased => 'Acceso Premium activado';
 
   @override
   String get subscriptionPurchaseThankYou =>
       '¡Gracias por suscribirte!\nSiempre puedes contactar con soporte para compartir comentarios sobre la aplicación o ideas para mejorarla';
 
   @override
-  String get subscriptionRestored => 'Premium acceso restaurado';
+  String get subscriptionRestored => 'Acceso Premium restaurado';
 
   @override
   String get subscriptionNothingToRestore =>
@@ -949,15 +950,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get subscriptionEntitlementMissing =>
-      'La compra se completó, pero el acceso a Premium no está disponible; intente restaurar las compras';
+      'La compra se completó, pero el acceso a Premium no está disponible — intenta restaurar las compras';
 
   @override
   String get subscriptionRestoreDescription =>
-      'Restaurar acceso desde compras anteriores';
+      'Restaurar el acceso de compras anteriores';
 
   @override
   String subscriptionRenewsOn(String date) {
-    return 'Renueva en $date';
+    return 'Se renueva el $date';
   }
 
   @override

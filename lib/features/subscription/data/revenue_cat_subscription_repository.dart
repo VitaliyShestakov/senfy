@@ -17,9 +17,8 @@ class RevenueCatSubscriptionRepository implements SubscriptionRepository {
 
   static const entitlementId = 'senfy_premium';
   static const _knownProducts = <String, SubscriptionPlan>{
-    'yearly': .annual,
-    'monthly': .monthly,
-    'weekly': .weekly,
+    'senfy_weekly_premium': .weekly,
+    'Weekly': .weekly,
   };
 
   final RevenueCatConfiguration configuration;

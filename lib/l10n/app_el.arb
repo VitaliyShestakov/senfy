@@ -154,7 +154,7 @@
   "@developmentTools": {
     "description": "Heading for controls visible only in debug builds."
   },
-  "testPremiumAccess": "Δοκιμή Premium πρόσβαση",
+  "testPremiumAccess": "Δοκιμαστική πρόσβαση Premium",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
@@ -796,11 +796,11 @@
   "@monthlyCategoryBudgets": {
     "description": "Premium offer label: Monthly category budgets."
   },
-  "yearly": "Ετήσιο",
+  "yearly": "Ετήσια",
   "@yearly": {
     "description": "Label of the annual subscription plan."
   },
-  "monthly": "Μηνιαίο",
+  "monthly": "Μηνιαία",
   "@monthly": {
     "description": "Label of the monthly subscription plan."
   },
@@ -1130,7 +1130,7 @@
   "@subscriptionUnknown": {
     "description": "Status before customer information can be retrieved, without claiming the user is Free."
   },
-  "subscriptionNetwork": "Δεν ήταν δυνατή η σύνδεση στη συνδρομητική υπηρεσία — ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά το",
+  "subscriptionNetwork": "Δεν ήταν δυνατή η σύνδεση στην υπηρεσία συνδρομών — ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά",
   "@subscriptionNetwork": {
     "description": "Subscription network failure with a retry suggestion."
   },
@@ -1154,7 +1154,7 @@
   "@subscriptionBusy": {
     "description": "Repeated billing operation was blocked."
   },
-  "subscriptionError": "Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας συνδρομής — δοκιμάστε ξανά το",
+  "subscriptionError": "Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας συνδρομής — δοκιμάστε ξανά",
   "@subscriptionError": {
     "description": "Fallback subscription error without exposing technical SDK messages."
   },
@@ -1174,7 +1174,7 @@
   "@subscriptionNothingToRestore": {
     "description": "Restore completed but did not grant the Premium entitlement."
   },
-  "subscriptionPending": "Η πληρωμή εκκρεμεί έγκριση — Το Premium θα ενεργοποιηθεί μετά την επιβεβαίωση",
+  "subscriptionPending": "Η πληρωμή εκκρεμεί έγκριση — η πρόσβαση Premium θα ενεργοποιηθεί μετά την επιβεβαίωση",
   "@subscriptionPending": {
     "description": "Purchase is pending and access has not been granted."
   },
@@ -1186,7 +1186,7 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionRenewsOn": "Το Ανανεώνει στο {date}",
+  "subscriptionRenewsOn": "Ανανέωση στις {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
     "placeholders": {

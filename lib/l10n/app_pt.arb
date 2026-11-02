@@ -142,7 +142,7 @@
   "@manageSubscription": {
     "description": "Settings label: Manage subscription."
   },
-  "noActiveStoreSubscription": "Nenhuma assinatura de loja ativa",
+  "noActiveStoreSubscription": "Nenhuma assinatura ativa na loja",
   "@noActiveStoreSubscription": {
     "description": "Supporting text when no actual store subscription exists."
   },
@@ -154,7 +154,7 @@
   "@developmentTools": {
     "description": "Heading for controls visible only in debug builds."
   },
-  "testPremiumAccess": "Teste Premium acesso",
+  "testPremiumAccess": "Acesso Premium de teste",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
@@ -364,11 +364,11 @@
   "@premiumCategoriesShortTitle": {
     "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
   },
-  "analyticsPremiumTitle": "Mais controlo",
+  "analyticsPremiumTitle": "Mais controle",
   "@analyticsPremiumTitle": {
     "description": "Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line."
   },
-  "analyticsPremiumTitleAccent": "sobre as suas finanças",
+  "analyticsPremiumTitleAccent": "sobre suas finanças",
   "@analyticsPremiumTitleAccent": {
     "description": "Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent."
   },
@@ -1158,7 +1158,7 @@
   "@subscriptionError": {
     "description": "Fallback subscription error without exposing technical SDK messages."
   },
-  "subscriptionPurchased": "Premium acesso ativado",
+  "subscriptionPurchased": "Acesso Premium ativado",
   "@subscriptionPurchased": {
     "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
   },
@@ -1186,7 +1186,7 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionRenewsOn": "renova em {date}",
+  "subscriptionRenewsOn": "Renovação em {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
     "placeholders": {
@@ -1344,11 +1344,11 @@
   "@premiumAdFreeTitle": {
     "description": "Title of the Premium benefit that removes advertising."
   },
-  "premiumAdFreeDescription": "O Premium remove os anúncios de toda a aplicação",
+  "premiumAdFreeDescription": "O Premium remove os anúncios de todo o aplicativo",
   "@premiumAdFreeDescription": {
     "description": "Premium benefit explaining that ads are removed throughout the application while Premium is active."
   },
-  "addTransactionDiscoveryMessage": "Despesa ou receita? Registe em poucos toques",
+  "addTransactionDiscoveryMessage": "Despesa ou receita? Registre em poucos toques",
   "@addTransactionDiscoveryMessage": {
     "description": "Informational explanation of the central plus button in the navigation tour; advancing the tour never opens the transaction editor."
   },
@@ -1388,15 +1388,15 @@
   "@discoveryHistoryMessage": {
     "description": "Short explanation of transaction search and filters in the History tab during the tour."
   },
-  "discoveryAnalyticsMessage": "Acompanhe as despesas e planeie orçamentos com Premium",
+  "discoveryAnalyticsMessage": "Acompanhe seus gastos e planeje orçamentos com o Premium",
   "@discoveryAnalyticsMessage": {
     "description": "Short explanation of the Premium reports and budgets in the Analytics tab during the tour."
   },
-  "discoverySettingsMessage": "Personalize o Senfy e guarde uma cópia dos seus dados",
+  "discoverySettingsMessage": "Personalize o Senfy e salve uma cópia dos seus dados",
   "@discoverySettingsMessage": {
     "description": "Short explanation of preferences, categories and backups in the Settings tab during the tour."
   },
-  "discoveryNext": "Seguinte",
+  "discoveryNext": "Próximo",
   "@discoveryNext": {
     "description": "Button advancing to the next informational step without activating the highlighted navigation control."
   },
@@ -1404,7 +1404,7 @@
   "@discoveryBack": {
     "description": "Button returning to the previous informational step of the navigation tour."
   },
-  "discoverySkip": "Saltar",
+  "discoverySkip": "Pular",
   "@discoverySkip": {
     "description": "Button dismissing the entire navigation tour and recording its acknowledgement."
   },

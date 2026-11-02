@@ -34,3 +34,7 @@ class AppSubscriptionChanged extends AppEvent {
 
   final PremiumStatus status;
 }
+
+final class AppStartupSubscriptionUnavailable extends AppEvent {
+  const AppStartupSubscriptionUnavailable();
+}

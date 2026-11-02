@@ -122,17 +122,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get manageSubscription => 'Gérer l\'abonnement';
 
   @override
-  String get noActiveStoreSubscription => 'Aucun abonnement actif au magasin';
+  String get noActiveStoreSubscription =>
+      'Aucun abonnement actif dans la boutique';
 
   @override
   String get thereIsNoStoreSubscriptionToManage =>
-      'Il n\'y a pas d\'abonnement boutique à gérer en mode démo';
+      'En mode démo, aucun abonnement de la boutique n’est à gérer';
 
   @override
   String get developmentTools => 'Outils de développement';
 
   @override
-  String get testPremiumAccess => 'Test Premium accès';
+  String get testPremiumAccess => 'Accès Premium de test';
 
   @override
   String get onlyVisibleInDebugBuildsDoesNot =>
@@ -651,7 +652,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Démo uniquement. Aucun paiement n\'a été effectué et aucun abonnement n\'a été activé';
 
   @override
-  String get previewSubscription => 'Abonnement Aperçu';
+  String get previewSubscription => 'Aperçu de l’abonnement';
 
   @override
   String get demoModeStoreRestorationIsNotConnected =>
@@ -913,11 +914,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get subscriptionUnavailable =>
-      'Les plans d\'abonnement ne sont pas disponibles. Veuillez réessayer plus tard';
+      'Les offres d’abonnement sont indisponibles — réessayez plus tard';
 
   @override
   String get subscriptionNotAllowed =>
-      'Le magasin n\'a pas pu finaliser l\'achat — vérifiez votre compte et vos paramètres de paiement';
+      'La boutique n’a pas pu finaliser l’achat — vérifiez votre compte et vos réglages de paiement';
 
   @override
   String get subscriptionUnsupported =>
@@ -925,21 +926,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get subscriptionBusy =>
-      'Une opération de souscription est déjà en cours';
+      'Une opération liée à l’abonnement est déjà en cours';
 
   @override
   String get subscriptionError =>
-      'Impossible de finaliser l\'action d\'abonnement. Veuillez réessayer';
+      'Impossible de terminer cette opération — réessayez';
 
   @override
-  String get subscriptionPurchased => 'Premium accès activé';
+  String get subscriptionPurchased => 'Accès Premium activé';
 
   @override
   String get subscriptionPurchaseThankYou =>
       'Merci pour votre abonnement !\nVous pouvez toujours contacter notre assistance pour partager vos remarques sur l’application ou vos idées d’amélioration';
 
   @override
-  String get subscriptionRestored => 'Premium accès restauré';
+  String get subscriptionRestored => 'Accès Premium restauré';
 
   @override
   String get subscriptionNothingToRestore =>
@@ -955,11 +956,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get subscriptionRestoreDescription =>
-      'Restaurer l\'accès des achats précédents';
+      'Récupérer l’accès associé aux achats précédents';
 
   @override
   String subscriptionRenewsOn(String date) {
-    return 'renouvelle le $date';
+    return 'Renouvellement le $date';
   }
 
   @override

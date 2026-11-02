@@ -142,11 +142,11 @@
   "@manageSubscription": {
     "description": "Settings label: Manage subscription."
   },
-  "noActiveStoreSubscription": "Tiada langganan kedai aktif",
+  "noActiveStoreSubscription": "Tiada langganan gedung yang aktif",
   "@noActiveStoreSubscription": {
     "description": "Supporting text when no actual store subscription exists."
   },
-  "thereIsNoStoreSubscriptionToManage": "Tiada langganan kedai untuk diurus dalam mod demo",
+  "thereIsNoStoreSubscriptionToManage": "Tiada langganan gedung untuk diurus dalam mod demo",
   "@thereIsNoStoreSubscriptionToManage": {
     "description": "Feedback when subscription management is selected in demo mode."
   },
@@ -154,7 +154,7 @@
   "@developmentTools": {
     "description": "Heading for controls visible only in debug builds."
   },
-  "testPremiumAccess": "Uji Premium akses",
+  "testPremiumAccess": "Akses Premium percubaan",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
@@ -816,7 +816,7 @@
   "@demoOnlyNoPaymentWasMadeAnd": {
     "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
   },
-  "previewSubscription": "Langganan Pratonton",
+  "previewSubscription": "Pratonton langganan",
   "@previewSubscription": {
     "description": "Premium offer label: Preview subscription."
   },
@@ -1138,11 +1138,11 @@
   "@subscriptionConfiguration": {
     "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
   },
-  "subscriptionUnavailable": "Pelan Langganan tidak tersedia — sila cuba lagi kemudian",
+  "subscriptionUnavailable": "Pelan langganan tidak tersedia — sila cuba lagi kemudian",
   "@subscriptionUnavailable": {
     "description": "Current offering or selected product is unavailable."
   },
-  "subscriptionNotAllowed": "Kedai tidak dapat menyelesaikan pembelian — semak akaun dan tetapan pembayaran anda",
+  "subscriptionNotAllowed": "Gedung tidak dapat menyelesaikan pembelian — semak akaun dan tetapan pembayaran anda",
   "@subscriptionNotAllowed": {
     "description": "Store or purchase permission error."
   },

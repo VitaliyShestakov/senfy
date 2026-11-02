@@ -142,7 +142,7 @@
   "@manageSubscription": {
     "description": "Settings label: Manage subscription."
   },
-  "noActiveStoreSubscription": "Ingen aktivt butikkabonnement",
+  "noActiveStoreSubscription": "Ingen aktive butikkabonnementer",
   "@noActiveStoreSubscription": {
     "description": "Supporting text when no actual store subscription exists."
   },
@@ -154,7 +154,7 @@
   "@developmentTools": {
     "description": "Heading for controls visible only in debug builds."
   },
-  "testPremiumAccess": "Test Premium tilgang",
+  "testPremiumAccess": "Test Premium-tilgang",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
@@ -816,7 +816,7 @@
   "@demoOnlyNoPaymentWasMadeAnd": {
     "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
   },
-  "previewSubscription": "Forhåndsvisningsabonnement",
+  "previewSubscription": "Forhåndsvis abonnement",
   "@previewSubscription": {
     "description": "Premium offer label: Preview subscription."
   },
@@ -1146,7 +1146,7 @@
   "@subscriptionNotAllowed": {
     "description": "Store or purchase permission error."
   },
-  "subscriptionUnsupported": "-abonnementer er tilgjengelige i iOS- og Android-appene",
+  "subscriptionUnsupported": "Abonnementer er tilgjengelige i iOS- og Android-appene",
   "@subscriptionUnsupported": {
     "description": "Billing operations are unsupported on the current platform."
   },
@@ -1158,7 +1158,7 @@
   "@subscriptionError": {
     "description": "Fallback subscription error without exposing technical SDK messages."
   },
-  "subscriptionPurchased": "Premium tilgang aktivert",
+  "subscriptionPurchased": "Premium-tilgang aktivert",
   "@subscriptionPurchased": {
     "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
   },
@@ -1178,7 +1178,7 @@
   "@subscriptionPending": {
     "description": "Purchase is pending and access has not been granted."
   },
-  "subscriptionEntitlementMissing": "Kjøpet fullført, men Premium-tilgang er ikke tilgjengelig — prøv å gjenopprette kjøp",
+  "subscriptionEntitlementMissing": "Kjøpet er fullført, men Premium-tilgang er ikke tilgjengelig — prøv å gjenopprette kjøp",
   "@subscriptionEntitlementMissing": {
     "description": "Store transaction completed without granting the required entitlement."
   },
@@ -1186,7 +1186,7 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionRenewsOn": "fornyes på {date}",
+  "subscriptionRenewsOn": "Fornyes {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
     "placeholders": {

@@ -25,6 +25,7 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
     on<AppPaywallPresented>(_onPaywallPresented);
     on<AppPaywallDismissed>(_onPaywallDismissed);
     on<AppSubscriptionChanged>(_onSubscriptionChanged);
+    on<AppStartupSubscriptionUnavailable>(_onStartupSubscriptionUnavailable);
 
     _statusStream = subscriptions.watchStatus().listen(_subscriptionChanged);
   }
@@ -35,7 +36,6 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
   final AppLanguage initialLanguage;
   bool _starting = false;
   bool _paywallSeen = false;
-  bool _startupResolved = false;
   StreamSubscription<Ledger>? _ledgerStream;
   late final StreamSubscription<PremiumStatus> _statusStream;
 
@@ -44,7 +44,8 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
       return;
     }
     _starting = true;
-    emit(AppState(ledger: state.ledger));
+    emit(AppState(ledger: state.ledger, startupPaywall: state.startupPaywall));
+    unawaited(_refreshStartupSubscription());
 
     try {
       await _ledgerStream?.cancel();
@@ -89,20 +90,48 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
     }
   }
 
-  void _onLedgerChanged(AppLedgerChanged event, Emitter<AppState> emit) {
-    var phase = state.phase;
-    if (!event.ledger.settings.onboarded) {
-      phase = .onboarding;
-    } else if (phase == .loading || phase == .onboarding || phase == .failure) {
-      final canOffer =
-          subscriptions.status != .active && subscriptions.status != .unknown;
-      phase = !_startupResolved && !_paywallSeen && canOffer
-          ? .startupPaywall
-          : .home;
-      _startupResolved = true;
+  Future<void> _refreshStartupSubscription() async {
+    if (subscriptions.status != .unknown) {
+      return;
     }
+    try {
+      // The repository shares an in-flight refresh with SubscriptionBloc.
+      await subscriptions.refresh();
+    } catch (_) {
+      // A failed status check must not hold back local data or the tour.
+    }
+    if (!isClosed && subscriptions.status == .unknown) {
+      add(const AppStartupSubscriptionUnavailable());
+    }
+  }
 
-    emit(AppState(phase: phase, ledger: event.ledger));
+  AppState _resolveStartupPaywall(AppState current, PremiumStatus status) {
+    if (_paywallSeen || current.startupPaywall == .completed) {
+      return current.copyWith(phase: .home, startupPaywall: .completed);
+    }
+    return switch (status) {
+      .unknown => current.copyWith(phase: .home),
+      .active => current.copyWith(phase: .home, startupPaywall: .completed),
+      .free || .expired => current.copyWith(
+        phase: .startupPaywall,
+        startupPaywall: .showing,
+      ),
+    };
+  }
+
+  void _onLedgerChanged(AppLedgerChanged event, Emitter<AppState> emit) {
+    final current = state.copyWith(ledger: event.ledger, clearError: true);
+    if (!event.ledger.settings.onboarded) {
+      emit(current.copyWith(phase: .onboarding));
+      return;
+    }
+    if (state.phase == .loading ||
+        state.phase == .onboarding ||
+        state.phase == .failure) {
+      emit(_resolveStartupPaywall(current, subscriptions.status));
+      return;
+    }
+    emit(current);
   }
 
   void _onLoadFailed(AppLoadFailed event, Emitter<AppState> emit) {
@@ -125,7 +154,7 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
 
   void _onPaywallDismissed(AppPaywallDismissed event, Emitter<AppState> emit) {
     if (state.phase == .startupPaywall) {
-      emit(state.copyWith(phase: .home));
+      emit(state.copyWith(phase: .home, startupPaywall: .completed));
     }
   }
 
@@ -134,7 +163,18 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
     Emitter<AppState> emit,
   ) {
     if (event.status == .active && state.phase == .startupPaywall) {
-      emit(state.copyWith(phase: .home));
+      emit(state.copyWith(phase: .home, startupPaywall: .completed));
+    } else if (state.phase == .home && state.startupPaywall == .pending) {
+      emit(_resolveStartupPaywall(state, event.status));
+    }
+  }
+
+  void _onStartupSubscriptionUnavailable(
+    AppStartupSubscriptionUnavailable event,
+    Emitter<AppState> emit,
+  ) {
+    if (state.startupPaywall == .pending && subscriptions.status == .unknown) {
+      emit(state.copyWith(startupPaywall: .completed));
     }
   }
 

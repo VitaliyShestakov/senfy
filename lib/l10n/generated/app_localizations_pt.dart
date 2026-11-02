@@ -122,7 +122,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get manageSubscription => 'Gerenciar assinatura';
 
   @override
-  String get noActiveStoreSubscription => 'Nenhuma assinatura de loja ativa';
+  String get noActiveStoreSubscription => 'Nenhuma assinatura ativa na loja';
 
   @override
   String get thereIsNoStoreSubscriptionToManage =>
@@ -132,7 +132,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get developmentTools => 'Ferramentas de desenvolvimento';
 
   @override
-  String get testPremiumAccess => 'Teste Premium acesso';
+  String get testPremiumAccess => 'Acesso Premium de teste';
 
   @override
   String get onlyVisibleInDebugBuildsDoesNot =>
@@ -294,10 +294,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get premiumCategoriesShortTitle => 'Categorias ilimitadas';
 
   @override
-  String get analyticsPremiumTitle => 'Mais controlo';
+  String get analyticsPremiumTitle => 'Mais controle';
 
   @override
-  String get analyticsPremiumTitleAccent => 'sobre as suas finanças';
+  String get analyticsPremiumTitleAccent => 'sobre suas finanças';
 
   @override
   String get analyticsPremiumDescription =>
@@ -929,7 +929,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não foi possível concluir a ação de assinatura — tente novamente';
 
   @override
-  String get subscriptionPurchased => 'Premium acesso ativado';
+  String get subscriptionPurchased => 'Acesso Premium ativado';
 
   @override
   String get subscriptionPurchaseThankYou =>
@@ -956,7 +956,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String subscriptionRenewsOn(String date) {
-    return 'renova em $date';
+    return 'Renovação em $date';
   }
 
   @override
@@ -1069,11 +1069,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get premiumAdFreeDescription =>
-      'O Premium remove os anúncios de toda a aplicação';
+      'O Premium remove os anúncios de todo o aplicativo';
 
   @override
   String get addTransactionDiscoveryMessage =>
-      'Despesa ou receita? Registe em poucos toques';
+      'Despesa ou receita? Registre em poucos toques';
 
   @override
   String get onboardingQuickStartTitle => 'A primeira operação em 3 passos';
@@ -1102,20 +1102,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get discoveryAnalyticsMessage =>
-      'Acompanhe as despesas e planeie orçamentos com Premium';
+      'Acompanhe seus gastos e planeje orçamentos com o Premium';
 
   @override
   String get discoverySettingsMessage =>
-      'Personalize o Senfy e guarde uma cópia dos seus dados';
+      'Personalize o Senfy e salve uma cópia dos seus dados';
 
   @override
-  String get discoveryNext => 'Seguinte';
+  String get discoveryNext => 'Próximo';
 
   @override
   String get discoveryBack => 'Voltar';
 
   @override
-  String get discoverySkip => 'Saltar';
+  String get discoverySkip => 'Pular';
 
   @override
   String get discoveryDone => 'Concluir';

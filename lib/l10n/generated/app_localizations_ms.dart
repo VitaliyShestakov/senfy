@@ -120,17 +120,17 @@ class AppLocalizationsMs extends AppLocalizations {
   String get manageSubscription => 'Urus langganan';
 
   @override
-  String get noActiveStoreSubscription => 'Tiada langganan kedai aktif';
+  String get noActiveStoreSubscription => 'Tiada langganan gedung yang aktif';
 
   @override
   String get thereIsNoStoreSubscriptionToManage =>
-      'Tiada langganan kedai untuk diurus dalam mod demo';
+      'Tiada langganan gedung untuk diurus dalam mod demo';
 
   @override
   String get developmentTools => 'Alat pembangunan';
 
   @override
-  String get testPremiumAccess => 'Uji Premium akses';
+  String get testPremiumAccess => 'Akses Premium percubaan';
 
   @override
   String get onlyVisibleInDebugBuildsDoesNot =>
@@ -647,7 +647,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Demo sahaja. Tiada pembayaran dibuat dan tiada langganan diaktifkan';
 
   @override
-  String get previewSubscription => 'Langganan Pratonton';
+  String get previewSubscription => 'Pratonton langganan';
 
   @override
   String get demoModeStoreRestorationIsNotConnected =>
@@ -905,11 +905,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get subscriptionUnavailable =>
-      'Pelan Langganan tidak tersedia — sila cuba lagi kemudian';
+      'Pelan langganan tidak tersedia — sila cuba lagi kemudian';
 
   @override
   String get subscriptionNotAllowed =>
-      'Kedai tidak dapat menyelesaikan pembelian — semak akaun dan tetapan pembayaran anda';
+      'Gedung tidak dapat menyelesaikan pembelian — semak akaun dan tetapan pembayaran anda';
 
   @override
   String get subscriptionUnsupported =>

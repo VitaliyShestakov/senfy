@@ -944,7 +944,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get subscriptionPending =>
-      'Платёж ожидает подтверждения — Premium включится после подтверждения';
+      'Платёж ожидает подтверждения — после него Premium станет доступен';
 
   @override
   String get subscriptionEntitlementMissing =>

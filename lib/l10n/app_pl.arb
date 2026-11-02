@@ -1158,7 +1158,7 @@
   "@subscriptionError": {
     "description": "Fallback subscription error without exposing technical SDK messages."
   },
-  "subscriptionPurchased": "Premium aktywowano dostęp",
+  "subscriptionPurchased": "Aktywowano dostęp Premium",
   "@subscriptionPurchased": {
     "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
   },
@@ -1166,7 +1166,7 @@
   "@subscriptionPurchaseThankYou": {
     "description": "Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation."
   },
-  "subscriptionRestored": "Premium przywrócono dostęp",
+  "subscriptionRestored": "Przywrócono dostęp Premium",
   "@subscriptionRestored": {
     "description": "Restore completed with an active Premium entitlement."
   },
@@ -1174,11 +1174,11 @@
   "@subscriptionNothingToRestore": {
     "description": "Restore completed but did not grant the Premium entitlement."
   },
-  "subscriptionPending": "Płatność oczekuje na zatwierdzenie — Premium zostanie aktywowana po potwierdzeniu",
+  "subscriptionPending": "Płatność oczekuje na zatwierdzenie — dostęp Premium zostanie aktywowany po potwierdzeniu",
   "@subscriptionPending": {
     "description": "Purchase is pending and access has not been granted."
   },
-  "subscriptionEntitlementMissing": "Zakup zakończony, ale dostęp do Premium nie jest dostępny — spróbuj przywrócić zakupy",
+  "subscriptionEntitlementMissing": "Zakup został zakończony, ale dostęp Premium nie został przyznany — spróbuj przywrócić zakupy",
   "@subscriptionEntitlementMissing": {
     "description": "Store transaction completed without granting the required entitlement."
   },
@@ -1186,7 +1186,7 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionRenewsOn": "Odnawia się w przypadku {date}",
+  "subscriptionRenewsOn": "Odnowienie: {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
     "placeholders": {
@@ -1206,7 +1206,7 @@
       }
     }
   },
-  "weekly": "Cotygodniowe",
+  "weekly": "Co tydzień",
   "@weekly": {
     "description": "Label of the weekly subscription plan."
   },

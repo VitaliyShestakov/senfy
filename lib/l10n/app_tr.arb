@@ -1186,7 +1186,7 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionRenewsOn": ", {date} Yeniliyor",
+  "subscriptionRenewsOn": "Yenileme tarihi: {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
     "placeholders": {
@@ -1196,7 +1196,7 @@
       }
     }
   },
-  "subscriptionEndsOn": "{date} kadar erişim",
+  "subscriptionEndsOn": "Erişim bitiş tarihi: {date}",
   "@subscriptionEndsOn": {
     "description": "Access expiration date when automatic renewal is off, formatted for the current app locale.",
     "placeholders": {

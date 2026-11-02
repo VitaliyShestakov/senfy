@@ -948,12 +948,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String subscriptionRenewsOn(String date) {
-    return ', $date Yeniliyor';
+    return 'Yenileme tarihi: $date';
   }
 
   @override
   String subscriptionEndsOn(String date) {
-    return '$date kadar erişim';
+    return 'Erişim bitiş tarihi: $date';
   }
 
   @override

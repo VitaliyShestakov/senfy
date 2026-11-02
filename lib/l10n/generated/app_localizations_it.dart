@@ -122,17 +122,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get noActiveStoreSubscription =>
-      'Nessun abbonamento al negozio attivo';
+      'Nessun abbonamento attivo nello store';
 
   @override
   String get thereIsNoStoreSubscriptionToManage =>
-      'Non è presente alcun abbonamento al negozio da gestire in modalità demo';
+      'In modalità demo non ci sono abbonamenti dello store da gestire';
 
   @override
   String get developmentTools => 'Strumenti di sviluppo';
 
   @override
-  String get testPremiumAccess => 'Testare l\'accesso Premium a';
+  String get testPremiumAccess => 'Accesso Premium di prova';
 
   @override
   String get onlyVisibleInDebugBuildsDoesNot =>
@@ -648,7 +648,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Solo demo. Non è stato effettuato alcun pagamento e non è stato attivato alcun abbonamento';
 
   @override
-  String get previewSubscription => 'Abbonamento anteprima';
+  String get previewSubscription => 'Anteprima dell’abbonamento';
 
   @override
   String get demoModeStoreRestorationIsNotConnected =>
@@ -922,21 +922,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get subscriptionBusy =>
-      'Un\'operazione di sottoscrizione è già in corso';
+      'Un’operazione relativa all’abbonamento è già in corso';
 
   @override
   String get subscriptionError =>
-      'Impossibile completare l\'azione di iscrizione: riprova';
+      'Impossibile completare l’operazione relativa all’abbonamento — riprova';
 
   @override
-  String get subscriptionPurchased => 'Premium accesso attivato';
+  String get subscriptionPurchased => 'Accesso Premium attivato';
 
   @override
   String get subscriptionPurchaseThankYou =>
       'Grazie per il tuo abbonamento!\nPuoi sempre contattare l’assistenza per condividere commenti sull’app o idee per migliorarla';
 
   @override
-  String get subscriptionRestored => 'Premium accesso ripristinato';
+  String get subscriptionRestored => 'Accesso Premium ripristinato';
 
   @override
   String get subscriptionNothingToRestore =>
@@ -956,7 +956,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String subscriptionRenewsOn(String date) {
-    return 'Si rinnova su $date';
+    return 'Rinnovo il $date';
   }
 
   @override

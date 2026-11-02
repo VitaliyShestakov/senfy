@@ -1174,7 +1174,7 @@
   "@subscriptionNothingToRestore": {
     "description": "Restore completed but did not grant the Premium entitlement."
   },
-  "subscriptionPending": "Платёж ожидает подтверждения — Premium включится после подтверждения",
+  "subscriptionPending": "Платёж ожидает подтверждения — после него Premium станет доступен",
   "@subscriptionPending": {
     "description": "Purchase is pending and access has not been granted."
   },

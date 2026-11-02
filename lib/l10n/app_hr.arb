@@ -154,7 +154,7 @@
   "@developmentTools": {
     "description": "Heading for controls visible only in debug builds."
   },
-  "testPremiumAccess": "Test Premium pristup",
+  "testPremiumAccess": "Probni pristup Premiumu",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
@@ -1158,7 +1158,7 @@
   "@subscriptionError": {
     "description": "Fallback subscription error without exposing technical SDK messages."
   },
-  "subscriptionPurchased": "Premium pristup aktiviran",
+  "subscriptionPurchased": "Pristup Premiumu je aktiviran",
   "@subscriptionPurchased": {
     "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
   },
@@ -1166,7 +1166,7 @@
   "@subscriptionPurchaseThankYou": {
     "description": "Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation."
   },
-  "subscriptionRestored": "Premium pristup vraćen",
+  "subscriptionRestored": "Pristup Premiumu je vraćen",
   "@subscriptionRestored": {
     "description": "Restore completed with an active Premium entitlement."
   },
@@ -1186,7 +1186,7 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionRenewsOn": "Obnavlja se na {date}",
+  "subscriptionRenewsOn": "Obnova {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
     "placeholders": {
@@ -1206,7 +1206,7 @@
       }
     }
   },
-  "weekly": "Tjednik",
+  "weekly": "Tjedno",
   "@weekly": {
     "description": "Label of the weekly subscription plan."
   },

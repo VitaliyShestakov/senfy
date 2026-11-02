@@ -125,7 +125,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get developmentTools => '开发工具';
 
   @override
-  String get testPremiumAccess => '测试Premium接入';
+  String get testPremiumAccess => '测试 Premium 权限';
 
   @override
   String get onlyVisibleInDebugBuildsDoesNot => '仅在调试版本中可见。不模拟真实购买，也不包含在备份中';
@@ -847,7 +847,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get subscriptionNetwork => '无法连接到订阅服务 — 检查您的连接并重试';
 
   @override
-  String get subscriptionConfiguration => '未为此版本的应用程序 配置购买';
+  String get subscriptionConfiguration => '此版本的应用尚未配置购买功能';
 
   @override
   String get subscriptionUnavailable => '订阅计划不可用 - 请稍后重试';
@@ -856,7 +856,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get subscriptionNotAllowed => '商店无法完成购买 — 检查您的帐户和付款设置';
 
   @override
-  String get subscriptionUnsupported => '订阅可在 iOS 和 Android 应用程序 中使用';
+  String get subscriptionUnsupported => '订阅适用于 iOS 和 Android 应用';
 
   @override
   String get subscriptionBusy => '订阅操作已在进行中';
@@ -865,14 +865,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get subscriptionError => '无法完成订阅操作 — 请重试';
 
   @override
-  String get subscriptionPurchased => 'Premium 访问激活';
+  String get subscriptionPurchased => 'Premium 权限已激活';
 
   @override
   String get subscriptionPurchaseThankYou =>
       '感谢您订阅！\n如果您对应用有任何意见或改进建议，欢迎随时联系支持团队';
 
   @override
-  String get subscriptionRestored => 'Premium 访问恢复';
+  String get subscriptionRestored => 'Premium 权限已恢复';
 
   @override
   String get subscriptionNothingToRestore => '未发现有效的 Premium 购买';
@@ -881,19 +881,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get subscriptionPending => '付款正在等待批准 - Premium 将在确认后激活';
 
   @override
-  String get subscriptionEntitlementMissing => '购买已完成，但 Premium 访问不可用 — 尝试恢复购买';
+  String get subscriptionEntitlementMissing =>
+      '购买已完成，但 Premium 权限尚未生效 — 请尝试恢复购买';
 
   @override
-  String get subscriptionRestoreDescription => '恢复之前购买的访问权限';
+  String get subscriptionRestoreDescription => '恢复之前购买的权限';
 
   @override
   String subscriptionRenewsOn(String date) {
-    return '在 $date 上更新';
+    return '续订日期：$date';
   }
 
   @override
   String subscriptionEndsOn(String date) {
-    return '访问直至 $date';
+    return '访问权限有效期至 $date';
   }
 
   @override

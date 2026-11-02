@@ -133,7 +133,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get developmentTools => 'Entwicklungstools';
 
   @override
-  String get testPremiumAccess => 'Testen Sie den Premium-Zugriff auf';
+  String get testPremiumAccess => 'Premium-Zugang testen';
 
   @override
   String get onlyVisibleInDebugBuildsDoesNot =>
@@ -651,7 +651,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nur Demo. Es wurde keine Zahlung geleistet und kein Abonnement aktiviert';
 
   @override
-  String get previewSubscription => 'Vorschau-Abonnement';
+  String get previewSubscription => 'Abonnementvorschau';
 
   @override
   String get demoModeStoreRestorationIsNotConnected =>
@@ -904,7 +904,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subscriptionNetwork =>
-      'Es konnte keine Verbindung zum Abonnementdienst hergestellt werden – überprüfen Sie Ihre Verbindung und versuchen Sie es erneut mit';
+      'Keine Verbindung zum Abonnementdienst — prüfen Sie Ihre Verbindung und versuchen Sie es erneut';
 
   @override
   String get subscriptionConfiguration =>
@@ -912,15 +912,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subscriptionUnavailable =>
-      'Abonnementpläne sind nicht verfügbar – bitte versuchen Sie es später noch einmal';
+      'Abonnements sind nicht verfügbar — versuchen Sie es später erneut';
 
   @override
   String get subscriptionNotAllowed =>
-      'Der Shop konnte den Kauf nicht abschließen – überprüfen Sie Ihr Konto und Ihre Zahlungseinstellungen';
+      'Der Store konnte den Kauf nicht abschließen — prüfen Sie Ihr Konto und Ihre Zahlungseinstellungen';
 
   @override
   String get subscriptionUnsupported =>
-      '-Abonnements sind in den iOS- und Android-Apps verfügbar';
+      'Abonnements sind in den iOS- und Android-Apps verfügbar';
 
   @override
   String get subscriptionBusy =>
@@ -928,17 +928,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subscriptionError =>
-      'Die Abonnementaktion konnte nicht abgeschlossen werden. Bitte versuchen Sie es noch einmal mit';
+      'Die Aktion konnte nicht abgeschlossen werden — versuchen Sie es erneut';
 
   @override
-  String get subscriptionPurchased => 'Premium Zugriff aktiviert';
+  String get subscriptionPurchased => 'Premium-Zugang aktiviert';
 
   @override
   String get subscriptionPurchaseThankYou =>
-      'Vielen Dank für dein Abonnement!\nBei Anmerkungen zur App oder Verbesserungsvorschlägen kannst du dich jederzeit an den Support wenden';
+      'Vielen Dank für Ihr Abonnement!\nBei Anmerkungen zur App oder Verbesserungsvorschlägen können Sie sich jederzeit an den Support wenden';
 
   @override
-  String get subscriptionRestored => 'Premium Zugriff wiederhergestellt';
+  String get subscriptionRestored => 'Premium-Zugang wiederhergestellt';
 
   @override
   String get subscriptionNothingToRestore =>
@@ -950,15 +950,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subscriptionEntitlementMissing =>
-      'Der Kauf wurde abgeschlossen, aber der Premium-Zugriff ist nicht verfügbar – versuchen Sie, die Einkäufe wiederherzustellen';
+      'Der Kauf wurde abgeschlossen, aber der Premium-Zugang ist nicht verfügbar — versuchen Sie, die Käufe wiederherzustellen';
 
   @override
   String get subscriptionRestoreDescription =>
-      'Wiederherstellen des Zugriffs von früheren Einkäufen';
+      'Zugang aus früheren Käufen wiederherstellen';
 
   @override
   String subscriptionRenewsOn(String date) {
-    return 'Erneuert auf $date';
+    return 'Verlängerung am $date';
   }
 
   @override
@@ -1280,7 +1280,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subscriptionBillingDisclosure =>
-      'Das Abonnement verlängert sich automatisch, bis du es in den Store-Einstellungen kündigst. Das Löschen der App kündigt das Abonnement nicht';
+      'Das Abonnement verlängert sich automatisch, bis Sie es in den Store-Einstellungen kündigen. Das Löschen der App kündigt das Abonnement nicht';
 
   @override
   String get adsSectionTitle => 'Werbung';

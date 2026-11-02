@@ -142,11 +142,11 @@
   "@manageSubscription": {
     "description": "Settings label: Manage subscription."
   },
-  "noActiveStoreSubscription": "Sin suscripción a tienda activa",
+  "noActiveStoreSubscription": "No hay ninguna suscripción activa en la tienda",
   "@noActiveStoreSubscription": {
     "description": "Supporting text when no actual store subscription exists."
   },
-  "thereIsNoStoreSubscriptionToManage": "No hay suscripción de tienda para administrar en modo demo",
+  "thereIsNoStoreSubscriptionToManage": "En el modo de demostración no hay ninguna suscripción de la tienda que gestionar",
   "@thereIsNoStoreSubscriptionToManage": {
     "description": "Feedback when subscription management is selected in demo mode."
   },
@@ -154,7 +154,7 @@
   "@developmentTools": {
     "description": "Heading for controls visible only in debug builds."
   },
-  "testPremiumAccess": "Prueba Premium acceso",
+  "testPremiumAccess": "Acceso Premium de prueba",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
@@ -1130,7 +1130,7 @@
   "@subscriptionUnknown": {
     "description": "Status before customer information can be retrieved, without claiming the user is Free."
   },
-  "subscriptionNetwork": "No se pudo conectar al servicio de suscripción: verifique su conexión y vuelva a intentarlo",
+  "subscriptionNetwork": "No se pudo conectar con el servicio de suscripciones — comprueba tu conexión e inténtalo de nuevo",
   "@subscriptionNetwork": {
     "description": "Subscription network failure with a retry suggestion."
   },
@@ -1138,11 +1138,11 @@
   "@subscriptionConfiguration": {
     "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
   },
-  "subscriptionUnavailable": "Los planes de suscripción no están disponibles; inténtelo de nuevo más tarde",
+  "subscriptionUnavailable": "Los planes de suscripción no están disponibles — inténtalo de nuevo más tarde",
   "@subscriptionUnavailable": {
     "description": "Current offering or selected product is unavailable."
   },
-  "subscriptionNotAllowed": "La tienda no pudo completar la compra: verifique su cuenta y configuración de pago",
+  "subscriptionNotAllowed": "La tienda no pudo completar la compra — comprueba tu cuenta y los ajustes de pago",
   "@subscriptionNotAllowed": {
     "description": "Store or purchase permission error."
   },
@@ -1154,11 +1154,11 @@
   "@subscriptionBusy": {
     "description": "Repeated billing operation was blocked."
   },
-  "subscriptionError": "No se pudo completar la acción de suscripción; vuelva a intentarlo",
+  "subscriptionError": "No se pudo completar la operación de suscripción — inténtalo de nuevo",
   "@subscriptionError": {
     "description": "Fallback subscription error without exposing technical SDK messages."
   },
-  "subscriptionPurchased": "Premium acceso activado",
+  "subscriptionPurchased": "Acceso Premium activado",
   "@subscriptionPurchased": {
     "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
   },
@@ -1166,7 +1166,7 @@
   "@subscriptionPurchaseThankYou": {
     "description": "Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation."
   },
-  "subscriptionRestored": "Premium acceso restaurado",
+  "subscriptionRestored": "Acceso Premium restaurado",
   "@subscriptionRestored": {
     "description": "Restore completed with an active Premium entitlement."
   },
@@ -1178,15 +1178,15 @@
   "@subscriptionPending": {
     "description": "Purchase is pending and access has not been granted."
   },
-  "subscriptionEntitlementMissing": "La compra se completó, pero el acceso a Premium no está disponible; intente restaurar las compras",
+  "subscriptionEntitlementMissing": "La compra se completó, pero el acceso a Premium no está disponible — intenta restaurar las compras",
   "@subscriptionEntitlementMissing": {
     "description": "Store transaction completed without granting the required entitlement."
   },
-  "subscriptionRestoreDescription": "Restaurar acceso desde compras anteriores",
+  "subscriptionRestoreDescription": "Restaurar el acceso de compras anteriores",
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionRenewsOn": "Renueva en {date}",
+  "subscriptionRenewsOn": "Se renueva el {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
     "placeholders": {

@@ -201,6 +201,9 @@ class _HomeScreenState extends State<_HomeView> {
 
   @override
   Widget build(BuildContext context) {
+    final startupCompleted = context.select<AppBloc, bool>(
+      (bloc) => bloc.state.startupPaywall == .completed,
+    );
     return MultiBlocListener(
       listeners: [
         BlocListener<HomeBloc, HomeState>(
@@ -287,7 +290,8 @@ class _HomeScreenState extends State<_HomeView> {
               ),
             ],
             enabled:
-                state.discovery == .eligible || state.discovery == .presented,
+                startupCompleted &&
+                (state.discovery == .eligible || state.discovery == .presented),
             logger: widget.logger,
             onPresented: () => bloc.add(const HomeDiscoveryPresented()),
             onDismissed: () => bloc.add(const HomeDiscoveryDismissed()),

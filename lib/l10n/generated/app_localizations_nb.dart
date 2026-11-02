@@ -119,7 +119,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get manageSubscription => 'Administrer abonnement';
 
   @override
-  String get noActiveStoreSubscription => 'Ingen aktivt butikkabonnement';
+  String get noActiveStoreSubscription => 'Ingen aktive butikkabonnementer';
 
   @override
   String get thereIsNoStoreSubscriptionToManage =>
@@ -129,7 +129,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get developmentTools => 'Utviklingsverktøy';
 
   @override
-  String get testPremiumAccess => 'Test Premium tilgang';
+  String get testPremiumAccess => 'Test Premium-tilgang';
 
   @override
   String get onlyVisibleInDebugBuildsDoesNot =>
@@ -642,7 +642,7 @@ class AppLocalizationsNb extends AppLocalizations {
       'Kun demo . Ingen betaling ble utført og ingen abonnement ble aktivert';
 
   @override
-  String get previewSubscription => 'Forhåndsvisningsabonnement';
+  String get previewSubscription => 'Forhåndsvis abonnement';
 
   @override
   String get demoModeStoreRestorationIsNotConnected =>
@@ -909,7 +909,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get subscriptionUnsupported =>
-      '-abonnementer er tilgjengelige i iOS- og Android-appene';
+      'Abonnementer er tilgjengelige i iOS- og Android-appene';
 
   @override
   String get subscriptionBusy => 'En abonnementsoperasjon er allerede i gang';
@@ -919,7 +919,7 @@ class AppLocalizationsNb extends AppLocalizations {
       'Kunne ikke fullføre abonnementshandlingen — prøv på nytt';
 
   @override
-  String get subscriptionPurchased => 'Premium tilgang aktivert';
+  String get subscriptionPurchased => 'Premium-tilgang aktivert';
 
   @override
   String get subscriptionPurchaseThankYou =>
@@ -938,7 +938,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get subscriptionEntitlementMissing =>
-      'Kjøpet fullført, men Premium-tilgang er ikke tilgjengelig — prøv å gjenopprette kjøp';
+      'Kjøpet er fullført, men Premium-tilgang er ikke tilgjengelig — prøv å gjenopprette kjøp';
 
   @override
   String get subscriptionRestoreDescription =>
@@ -946,7 +946,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String subscriptionRenewsOn(String date) {
-    return 'fornyes på $date';
+    return 'Fornyes $date';
   }
 
   @override

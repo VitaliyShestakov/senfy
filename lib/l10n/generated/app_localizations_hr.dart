@@ -130,7 +130,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get developmentTools => 'Razvojni alati';
 
   @override
-  String get testPremiumAccess => 'Test Premium pristup';
+  String get testPremiumAccess => 'Probni pristup Premiumu';
 
   @override
   String get onlyVisibleInDebugBuildsDoesNot =>
@@ -927,14 +927,14 @@ class AppLocalizationsHr extends AppLocalizations {
       'Nije moguće dovršiti radnju pretplate — pokušajte ponovno';
 
   @override
-  String get subscriptionPurchased => 'Premium pristup aktiviran';
+  String get subscriptionPurchased => 'Pristup Premiumu je aktiviran';
 
   @override
   String get subscriptionPurchaseThankYou =>
       'Hvala na pretplati!\nUvijek se možete obratiti podršci s primjedbama o aplikaciji ili idejama za poboljšanja';
 
   @override
-  String get subscriptionRestored => 'Premium pristup vraćen';
+  String get subscriptionRestored => 'Pristup Premiumu je vraćen';
 
   @override
   String get subscriptionNothingToRestore =>
@@ -954,7 +954,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String subscriptionRenewsOn(String date) {
-    return 'Obnavlja se na $date';
+    return 'Obnova $date';
   }
 
   @override
@@ -963,7 +963,7 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get weekly => 'Tjednik';
+  String get weekly => 'Tjedno';
 
   @override
   String get languageEnglish => 'English';

@@ -146,7 +146,7 @@
   "@noActiveStoreSubscription": {
     "description": "Supporting text when no actual store subscription exists."
   },
-  "thereIsNoStoreSubscriptionToManage": "У демонстраційному режимі немає підписки на магазин",
+  "thereIsNoStoreSubscriptionToManage": "У демонстраційному режимі немає магазинної підписки для керування",
   "@thereIsNoStoreSubscriptionToManage": {
     "description": "Feedback when subscription management is selected in demo mode."
   },
@@ -154,7 +154,7 @@
   "@developmentTools": {
     "description": "Heading for controls visible only in debug builds."
   },
-  "testPremiumAccess": "Перевірити доступ Premium до",
+  "testPremiumAccess": "Тестовий доступ до Premium",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
@@ -816,7 +816,7 @@
   "@demoOnlyNoPaymentWasMadeAnd": {
     "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
   },
-  "previewSubscription": "Попередня підписка",
+  "previewSubscription": "Переглянути підписку",
   "@previewSubscription": {
     "description": "Premium offer label: Preview subscription."
   },
@@ -1130,15 +1130,15 @@
   "@subscriptionUnknown": {
     "description": "Status before customer information can be retrieved, without claiming the user is Free."
   },
-  "subscriptionNetwork": "Не вдалося підключитися до служби передплати — перевірте підключення та повторіть спробу",
+  "subscriptionNetwork": "Не вдалося підключитися до сервісу підписок — перевірте з’єднання та повторіть спробу",
   "@subscriptionNetwork": {
     "description": "Subscription network failure with a retry suggestion."
   },
-  "subscriptionConfiguration": "Покупки не налаштовано для цієї версії програми",
+  "subscriptionConfiguration": "Покупки не налаштовано для цієї версії застосунку",
   "@subscriptionConfiguration": {
     "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
   },
-  "subscriptionUnavailable": "Плани передплати недоступні — спробуйте пізніше",
+  "subscriptionUnavailable": "Тарифи підписки недоступні — спробуйте пізніше",
   "@subscriptionUnavailable": {
     "description": "Current offering or selected product is unavailable."
   },
@@ -1146,7 +1146,7 @@
   "@subscriptionNotAllowed": {
     "description": "Store or purchase permission error."
   },
-  "subscriptionUnsupported": "Підписки на доступні в додатках для iOS і Android",
+  "subscriptionUnsupported": "Підписки доступні в застосунках для iOS і Android",
   "@subscriptionUnsupported": {
     "description": "Billing operations are unsupported on the current platform."
   },
@@ -1154,11 +1154,11 @@
   "@subscriptionBusy": {
     "description": "Repeated billing operation was blocked."
   },
-  "subscriptionError": "Не вдалося завершити дію підписки — повторіть спробу",
+  "subscriptionError": "Не вдалося виконати дію з підпискою — повторіть спробу",
   "@subscriptionError": {
     "description": "Fallback subscription error without exposing technical SDK messages."
   },
-  "subscriptionPurchased": "Premium активований доступ",
+  "subscriptionPurchased": "Доступ до Premium активовано",
   "@subscriptionPurchased": {
     "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
   },
@@ -1166,7 +1166,7 @@
   "@subscriptionPurchaseThankYou": {
     "description": "Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation."
   },
-  "subscriptionRestored": "Premium доступ відновлено",
+  "subscriptionRestored": "Доступ до Premium відновлено",
   "@subscriptionRestored": {
     "description": "Restore completed with an active Premium entitlement."
   },
@@ -1178,7 +1178,7 @@
   "@subscriptionPending": {
     "description": "Purchase is pending and access has not been granted."
   },
-  "subscriptionEntitlementMissing": "Покупку завершено, але доступ до Premium недоступний — спробуйте відновити покупки",
+  "subscriptionEntitlementMissing": "Покупку завершено, але доступ до Premium не надано — спробуйте відновити покупки",
   "@subscriptionEntitlementMissing": {
     "description": "Store transaction completed without granting the required entitlement."
   },
@@ -1186,7 +1186,7 @@
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionRenewsOn": "Оновлюється на {date}",
+  "subscriptionRenewsOn": "Поновлення {date}",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
     "placeholders": {
@@ -1206,7 +1206,7 @@
       }
     }
   },
-  "weekly": "Щотижневик",
+  "weekly": "Щотижня",
   "@weekly": {
     "description": "Label of the weekly subscription plan."
   },

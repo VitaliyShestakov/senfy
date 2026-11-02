@@ -134,7 +134,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get developmentTools => 'Εργαλεία ανάπτυξης';
 
   @override
-  String get testPremiumAccess => 'Δοκιμή Premium πρόσβαση';
+  String get testPremiumAccess => 'Δοκιμαστική πρόσβαση Premium';
 
   @override
   String get onlyVisibleInDebugBuildsDoesNot =>
@@ -637,10 +637,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get monthlyCategoryBudgets => 'Μηνιαίοι προϋπολογισμοί κατηγορίας';
 
   @override
-  String get yearly => 'Ετήσιο';
+  String get yearly => 'Ετήσια';
 
   @override
-  String get monthly => 'Μηνιαίο';
+  String get monthly => 'Μηνιαία';
 
   @override
   String get demo => 'Επίδειξη';
@@ -911,7 +911,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get subscriptionNetwork =>
-      'Δεν ήταν δυνατή η σύνδεση στη συνδρομητική υπηρεσία — ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά το';
+      'Δεν ήταν δυνατή η σύνδεση στην υπηρεσία συνδρομών — ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά';
 
   @override
   String get subscriptionConfiguration =>
@@ -935,7 +935,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get subscriptionError =>
-      'Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας συνδρομής — δοκιμάστε ξανά το';
+      'Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας συνδρομής — δοκιμάστε ξανά';
 
   @override
   String get subscriptionPurchased => 'Η πρόσβαση Premium ενεργοποιήθηκε';
@@ -952,7 +952,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get subscriptionPending =>
-      'Η πληρωμή εκκρεμεί έγκριση — Το Premium θα ενεργοποιηθεί μετά την επιβεβαίωση';
+      'Η πληρωμή εκκρεμεί έγκριση — η πρόσβαση Premium θα ενεργοποιηθεί μετά την επιβεβαίωση';
 
   @override
   String get subscriptionEntitlementMissing =>
@@ -964,7 +964,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String subscriptionRenewsOn(String date) {
-    return 'Το Ανανεώνει στο $date';
+    return 'Ανανέωση στις $date';
   }
 
   @override
