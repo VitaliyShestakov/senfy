@@ -17,6 +17,8 @@ import 'package:senfy/features/ledger/domain/backup_repository.dart';
 import 'package:senfy/features/ledger/domain/ledger_repository.dart';
 import 'package:senfy/features/ledger/domain/use_cases.dart';
 import 'package:senfy/features/settings/data/device_settings_information.dart';
+import 'package:senfy/features/settings/data/platform_native_app_appearance.dart';
+import 'package:senfy/features/settings/domain/native_app_appearance.dart';
 import 'package:senfy/features/settings/domain/settings_information.dart';
 import 'package:senfy/features/subscription/data/preview_subscription_repository.dart';
 import 'package:senfy/features/subscription/data/revenue_cat_subscription_repository.dart';
@@ -41,6 +43,7 @@ class AppDependencies {
     this.premiumPreview,
     this.advertising = const DisabledInterstitialAdvertising(),
     this.settingsInformation = const UnavailableSettingsInformation(),
+    this.nativeAppearance = const NoopNativeAppAppearance(),
     this.support = const UnavailableSupportRepository(),
   });
 
@@ -71,7 +74,10 @@ class AppDependencies {
       ),
       backups: const FileBackupRepository(BackupFiles()),
       subscriptions: subscriptions,
-      subscriptionUi: RevenueCatSubscriptionUi(storeSubscriptions),
+      subscriptionUi: RevenueCatSubscriptionUi(
+        storeSubscriptions,
+        logger: logger,
+      ),
       premiumPreview: preview,
       launchPreferences: preferences,
       discoveryPreferences: preferences,
@@ -80,6 +86,7 @@ class AppDependencies {
         legal: configuration.legal,
         logger: logger,
       ),
+      nativeAppearance: PlatformNativeAppAppearance(logger: logger),
       support: FirebaseSupportRepository(
         initializeFirebase: initializeFirebase ?? () async {},
         logger: logger,
@@ -108,6 +115,7 @@ class AppDependencies {
   final AppLogger logger;
   final InterstitialAdvertising advertising;
   final SettingsInformation settingsInformation;
+  final NativeAppAppearance nativeAppearance;
   final SupportRepository support;
 
   PremiumAccessPolicy get access =>

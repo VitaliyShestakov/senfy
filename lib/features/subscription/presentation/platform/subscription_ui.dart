@@ -12,6 +12,7 @@ abstract interface class SubscriptionUi {
   /// Application screen sections must use Widget classes instead of helpers.
   Widget paywall({
     required String offeringId,
+    required VoidCallback onReady,
     required VoidCallback onStarted,
     required ValueChanged<SubscriptionActionResult> onFinished,
     required ValueChanged<DomainFailure> onFailure,
@@ -28,6 +29,7 @@ class UnavailableSubscriptionUi implements SubscriptionUi {
   @override
   Widget paywall({
     required String offeringId,
+    required VoidCallback onReady,
     required VoidCallback onStarted,
     required ValueChanged<SubscriptionActionResult> onFinished,
     required ValueChanged<DomainFailure> onFailure,

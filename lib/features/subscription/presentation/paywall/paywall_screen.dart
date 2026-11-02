@@ -1,9 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:senfy/app/app_bloc.dart';
 import 'package:senfy/core/app_language.dart';
 import 'package:senfy/core/failures.dart';
-import 'package:senfy/features/settings/presentation/legal/legal_document_links.dart';
 import 'package:senfy/features/subscription/domain/subscription.dart';
 import 'package:senfy/features/subscription/presentation/bloc/subscription_bloc.dart';
 import 'package:senfy/features/subscription/presentation/subscription/subscription_screen.dart';
@@ -13,7 +14,6 @@ import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 import 'package:senfy/shared/ui_kit/buttons/app_primary_button.dart';
 import 'package:senfy/shared/ui_kit/buttons/app_text_button.dart';
 import 'package:senfy/shared/ui_kit/feedback/app_empty_state.dart';
-import 'package:senfy/shared/ui_kit/layout/app_card.dart';
 
 Future<void> showPremium(BuildContext context, {PremiumFeature? feature}) {
   if (context.read<SubscriptionBloc>().state.isPremium) {
@@ -39,17 +39,29 @@ class PaywallScreen extends StatefulWidget {
   State<PaywallScreen> createState() => _PaywallScreenState();
 }
 
-class _PaywallScreenState extends State<PaywallScreen> {
+class _PaywallScreenState extends State<PaywallScreen>
+    with SingleTickerProviderStateMixin {
   bool _dismissed = false;
   bool _purchasing = false;
+  _PaywallClosePhase _closePhase = .loading;
   AppLanguage? _language;
+  Timer? _closeDelayTimer;
+  int _presentationGeneration = 0;
 
   late final SubscriptionBloc bloc;
+  late final AnimationController _closeCountdown;
+
+  bool get _canDismiss => _closePhase == .available || bloc.state.error != null;
 
   @override
   void initState() {
     super.initState();
     bloc = context.read<SubscriptionBloc>();
+    _closeCountdown = AnimationController(
+      vsync: this,
+      duration: _PaywallTokens.closeDelay,
+      animationBehavior: .preserve,
+    );
     if (widget.startup) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
@@ -71,6 +83,8 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
   @override
   void dispose() {
+    _closeDelayTimer?.cancel();
+    _closeCountdown.dispose();
     if (_purchasing && !bloc.isClosed) {
       // Closing the view does not cancel the store transaction. Customer info
       // continues to update through the repository's app-wide listener.
@@ -103,85 +117,98 @@ class _PaywallScreenState extends State<PaywallScreen> {
   Widget build(BuildContext context) =>
       BlocConsumer<SubscriptionBloc, SubscriptionState>(
         listenWhen: (previous, current) =>
-            !previous.isPremium && current.isPremium,
-        listener: (context, state) => dismiss(),
+            (!previous.isPremium && current.isPremium) ||
+            (!previous.loadingOffering && current.loadingOffering) ||
+            (previous.error != current.error && current.error != null),
+        listener: _onSubscriptionChanged,
         builder: (context, state) => PopScope(
-          canPop: !widget.startup,
+          canPop: !widget.startup && _canDismiss,
           onPopInvokedWithResult: (didPop, result) {
-            if (!didPop && widget.startup) {
-              dismiss();
+            if (!didPop) {
+              _onCloseRequested();
             }
           },
           child: Scaffold(
-            body: SafeArea(
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const .symmetric(
-                      horizontal: AppSpacing.lg,
-                      vertical: AppSpacing.sm,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Align(
-                            alignment: .centerLeft,
-                            child: AppTextButton(
-                              onPressed: dismiss,
-                              child: Text(context.l10n.continueFree),
-                            ),
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: context.l10n.close,
-                          onPressed: dismiss,
-                          icon: const Icon(Icons.close),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (state.details.environment == .testStore)
-                    Padding(
-                      padding: const .symmetric(horizontal: AppSpacing.lg),
-                      child: AppCard(
-                        child: Text(context.l10n.subscriptionTestMode),
+            body: Stack(
+              fit: .expand,
+              children: [
+                _PaywallContent(
+                  key: ValueKey(_presentationGeneration),
+                  state: state,
+                  onReady: _onPaywallReady,
+                  onStarted: _onPurchaseStarted,
+                  onFinished: _onPurchaseFinished,
+                  onFailure: _onPurchaseFailure,
+                  onDismiss: _onSdkDismiss,
+                ),
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  child: SafeArea(
+                    left: false,
+                    bottom: false,
+                    child: Padding(
+                      padding: const .all(AppSpacing.sm),
+                      child: _PaywallCloseButton(
+                        countdown: _closeCountdown,
+                        phase: _closePhase,
+                        enabled: _canDismiss,
+                        onPressed: _onCloseRequested,
                       ),
                     ),
-                  const Padding(
-                    padding: .symmetric(
-                      horizontal: AppSpacing.lg,
-                      vertical: AppSpacing.md,
-                    ),
-                    child: _PremiumBenefits(),
                   ),
-                  Expanded(
-                    child: _PaywallContent(
-                      state: state,
-                      onStarted: _onPurchaseStarted,
-                      onFinished: _onPurchaseFinished,
-                      onFailure: _onPurchaseFailure,
-                      onDismiss: _onSdkDismiss,
-                    ),
-                  ),
-                  Padding(
-                    padding: const .symmetric(horizontal: AppSpacing.lg),
-                    child: Text(
-                      context.l10n.subscriptionBillingDisclosure,
-                      textAlign: .center,
-                      style: context.textTheme.bodySmall,
-                    ),
-                  ),
-                  AppLegalDocumentLinks(
-                    enabled: !state.busy,
-                    onRestore: () =>
-                        bloc.add(const SubscriptionRestoreRequested()),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
       );
+
+  void _onCloseDelayElapsed() {
+    _closeDelayTimer = null;
+    if (mounted && _closePhase == .countdown) {
+      setState(() => _closePhase = .available);
+    }
+  }
+
+  void _onSubscriptionChanged(BuildContext context, SubscriptionState state) {
+    if (state.isPremium) {
+      dismiss();
+      return;
+    }
+
+    _closeDelayTimer?.cancel();
+    _closeDelayTimer = null;
+    _closeCountdown.reset();
+    setState(() {
+      _closePhase = .loading;
+      // A cached offering may be the same object after a retry. Recreate the
+      // native view so its new observer receives a new impression as well.
+      _presentationGeneration += 1;
+    });
+  }
+
+  void _onPaywallReady() {
+    if (!mounted ||
+        _dismissed ||
+        _closePhase != .loading ||
+        bloc.state.loadingOffering ||
+        bloc.state.error != null) {
+      return;
+    }
+
+    setState(() => _closePhase = .countdown);
+    // Availability follows elapsed time even if native presentation pauses
+    // Flutter animation tickers. The controller only draws the progress ring.
+    _closeDelayTimer = Timer(_PaywallTokens.closeDelay, _onCloseDelayElapsed);
+    _closeCountdown.forward(from: 0);
+  }
+
+  void _onCloseRequested() {
+    if (_canDismiss) {
+      dismiss();
+    }
+  }
 
   void _onPurchaseStarted() {
     if (mounted) {
@@ -213,49 +240,63 @@ class _PaywallScreenState extends State<PaywallScreen> {
   }
 }
 
-class _PremiumBenefits extends StatelessWidget {
-  const _PremiumBenefits();
+class _PaywallCloseButton extends StatelessWidget {
+  const _PaywallCloseButton({
+    required this.countdown,
+    required this.phase,
+    required this.enabled,
+    required this.onPressed,
+  });
+
+  final Animation<double> countdown;
+  final _PaywallClosePhase phase;
+  final bool enabled;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final benefits = <({IconData icon, String text})>[
-      (icon: Icons.block_rounded, text: context.l10n.premiumAdFreeDescription),
-      (
-        icon: Icons.category_outlined,
-        text: context.l10n.premiumUnlimitedCategoriesTitle,
+    final color = context.colorScheme.onSurface.withValues(
+      alpha: _PaywallTokens.closeOpacity,
+    );
+    return IconButton(
+      tooltip: context.l10n.close,
+      onPressed: enabled ? onPressed : null,
+      color: color,
+      disabledColor: color,
+      constraints: const BoxConstraints.tightFor(
+        width: kMinInteractiveDimension,
+        height: kMinInteractiveDimension,
       ),
-    ];
-    return Column(
-      crossAxisAlignment: .stretch,
-      children: List<Widget>.generate(benefits.length, (index) {
-        final benefit = benefits[index];
-        return Padding(
-          padding: .only(
-            bottom: index == benefits.length - 1 ? 0 : AppSpacing.sm,
-          ),
-          child: Row(
-            crossAxisAlignment: .start,
-            children: [
-              Icon(
-                benefit.icon,
-                color: context.colors.premium,
-                size: AppSizes.icon,
+      icon: enabled
+          ? const Icon(Icons.close, size: AppSizes.icon)
+          : SizedBox.square(
+              dimension: AppSizes.icon,
+              child: AnimatedBuilder(
+                animation: countdown,
+                builder: (context, child) => CircularProgressIndicator(
+                  value: phase == .loading ? null : 1 - countdown.value,
+                  strokeWidth: _PaywallTokens.countdownStrokeWidth,
+                  color: color,
+                ),
               ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Text(benefit.text, style: context.textTheme.bodySmall),
-              ),
-            ],
-          ),
-        );
-      }, growable: false),
+            ),
     );
   }
 }
 
+abstract final class _PaywallTokens {
+  static const closeDelay = Duration(seconds: 5);
+  static const countdownStrokeWidth = 2.0;
+  static const closeOpacity = .45;
+}
+
+enum _PaywallClosePhase { loading, countdown, available }
+
 class _PaywallContent extends StatelessWidget {
   const _PaywallContent({
+    super.key,
     required this.state,
+    required this.onReady,
     required this.onStarted,
     required this.onFinished,
     required this.onFailure,
@@ -263,6 +304,7 @@ class _PaywallContent extends StatelessWidget {
   });
 
   final SubscriptionState state;
+  final VoidCallback onReady;
   final VoidCallback onStarted;
 
   final ValueChanged<SubscriptionActionResult> onFinished;
@@ -310,6 +352,7 @@ class _PaywallContent extends StatelessWidget {
     }
     return bloc.ui.paywall(
       offeringId: offering.identifier,
+      onReady: onReady,
       onStarted: onStarted,
       onFinished: onFinished,
       onFailure: onFailure,

@@ -29,7 +29,8 @@
   и `REVENUECAT_TEST_API_KEY`. Это тестовые покупки без реальных списаний
 - Prod использует `REVENUECAT_ENVIRONMENT=store` и платформенные
   `REVENUECAT_IOS_API_KEY` / `REVENUECAT_ANDROID_API_KEY`
-- `PRIVACY_POLICY_URL` и `TERMS_OF_USE_URL` задают ссылки на документы
+- `PRIVACY_POLICY_URL` и `TERMS_OF_USE_URL` переопределяют ссылки на документы;
+  пустые значения используют ссылки Senfy на Google Sites
 - `FIREBASE_ANALYTICS_ENABLED` и `FIREBASE_CRASHLYTICS_ENABLED` управляют
   телеметрией, `ADMOB_ENABLED` — рекламой
 - `FIREBASE_APP_CHECK_ENABLED` пока выключен. При выключенном клиентском
@@ -44,6 +45,16 @@ Premium использует entitlement `senfy_premium`. Такой же иде
 Цены и paywall загружаются из RevenueCat. Premium открывает бюджеты,
 расширенные сравнения, неограниченные свои категории и отключает рекламу
 Реальные платежи требуют настройки продуктов App Store / Google Play
+
+Тема приложения передаётся нативным экранам, включая RevenueCat paywall
+Цвета и изображения для Dark mode задаются в редакторе RevenueCat отдельно
+Пятисекундный отсчёт закрытия начинается по нативному `paywall_impression`
+Во время загрузки и отсчёта выход недоступен; при ошибках — доступен сразу
+Нативный наблюдатель подтверждает подписку до создания paywall; ожидание показа
+ограничено 20 секундами, затем доступны повторная загрузка и выход
+Окончание отсчёта не зависит от кадров анимации Flutter
+Мост событий использует hybrid-common 20.0.0 из Flutter SDK RevenueCat 11.0.0;
+при обновлении SDK согласуйте его версию с зависимостью Android
 
 Обращения поддержки сохраняются в Firestore `supportRequests`, ограничение
 отправки — в `supportSendLimits`. Нужны база `(default)`, Anonymous Auth
@@ -60,6 +71,13 @@ Premium использует entitlement `senfy_premium`. Такой же иде
 Исходник знака — `assets/brand/icon.svg`, экспорт PNG — `tool/render_brand.swift`
 Параметры платформенных иконок — `flutter_launcher_icons.yaml`,
 заставки — `flutter_native_splash.yaml`
+
+## Сайт
+
+Правовые документы открываются внутри приложения во встроенном WebView:
+
+- [Privacy Policy](https://sites.google.com/view/senfy/privacy-policy)
+- [Terms of Use](https://sites.google.com/view/senfy/terms-conditions)
 
 ## Проверка
 

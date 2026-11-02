@@ -1,10 +1,23 @@
-/// Public document URLs; empty values keep the explicit preparation screens.
+/// Public document URLs; empty overrides use the published Senfy documents.
 class LegalConfiguration {
   const LegalConfiguration({
-    this.privacyPolicyUrl = '',
-    this.termsOfUseUrl = '',
+    this._privacyPolicyUrl = defaultPrivacyPolicyUrl,
+    this._termsOfUseUrl = defaultTermsOfUseUrl,
   });
 
-  final String privacyPolicyUrl;
-  final String termsOfUseUrl;
+  static const defaultPrivacyPolicyUrl =
+      'https://sites.google.com/view/senfy/privacy-policy';
+  static const defaultTermsOfUseUrl =
+      'https://sites.google.com/view/senfy/terms-conditions';
+
+  final String _privacyPolicyUrl;
+  final String _termsOfUseUrl;
+
+  String get privacyPolicyUrl => _privacyPolicyUrl.trim().isEmpty
+      ? defaultPrivacyPolicyUrl
+      : _privacyPolicyUrl.trim();
+
+  String get termsOfUseUrl => _termsOfUseUrl.trim().isEmpty
+      ? defaultTermsOfUseUrl
+      : _termsOfUseUrl.trim();
 }

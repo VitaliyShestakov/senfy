@@ -68,7 +68,15 @@ class DeviceSettingsInformation implements SettingsInformation {
       return false;
     }
     try {
-      return await launchUrl(uri, mode: .externalApplication);
+      final mode = switch (link) {
+        .privacyPolicy || .termsOfUse => LaunchMode.inAppWebView,
+        .storeSubscriptions => LaunchMode.externalApplication,
+      };
+      if (mode == .inAppWebView && !await supportsLaunchMode(mode)) {
+        return false;
+      }
+
+      return await launchUrl(uri, mode: mode);
     } catch (error, stackTrace) {
       logger.log(
         .warning,

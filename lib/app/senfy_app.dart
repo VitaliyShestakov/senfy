@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:senfy/app/app_bloc.dart';
@@ -11,6 +13,8 @@ import 'package:senfy/features/ledger/domain/ledger_repository.dart';
 import 'package:senfy/features/ledger/domain/use_cases.dart';
 import 'package:senfy/features/ledger/presentation/home/home_screen.dart';
 import 'package:senfy/features/onboarding/presentation/welcome_screen.dart';
+import 'package:senfy/features/settings/domain/app_settings.dart';
+import 'package:senfy/features/settings/domain/native_app_appearance.dart';
 import 'package:senfy/features/settings/domain/settings_information.dart';
 import 'package:senfy/features/subscription/domain/subscription.dart';
 import 'package:senfy/features/subscription/presentation/bloc/subscription_bloc.dart';
@@ -85,6 +89,7 @@ class SenfyApp extends StatelessWidget {
         initialLanguage: initialLanguage,
         onReady: onReady,
         logger: dependencies.logger,
+        nativeAppearance: dependencies.nativeAppearance,
       ),
     ),
   );
@@ -94,11 +99,13 @@ class _AppView extends StatefulWidget {
   const _AppView({
     required this.initialLanguage,
     required this.logger,
+    required this.nativeAppearance,
     this.onReady,
   });
 
   final AppLanguage initialLanguage;
   final AppLogger logger;
+  final NativeAppAppearance nativeAppearance;
   final VoidCallback? onReady;
 
   @override
@@ -109,16 +116,27 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
   final GlobalKey<NavigatorState> navigator = .new();
   final GlobalKey<ScaffoldMessengerState> messenger = .new();
   bool _startupFrameScheduled = false;
+  AppThemePreference? _nativeTheme;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _synchronizeNativeAppearance(context.read<AppBloc>().state);
+  }
+
+  @override
+  void didUpdateWidget(_AppView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.nativeAppearance != widget.nativeAppearance) {
+      _synchronizeNativeAppearance(context.read<AppBloc>().state, force: true);
+    }
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == .resumed) {
+      _synchronizeNativeAppearance(context.read<AppBloc>().state, force: true);
       context.read<SubscriptionBloc>().add(
         const SubscriptionRefreshRequested(),
       );
@@ -131,7 +149,20 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  void _onStartupResolved(BuildContext context, AppState state) {
+  void _synchronizeNativeAppearance(AppState state, {bool force = false}) {
+    final preference =
+        state.ledger?.settings.theme ?? AppThemePreference.system;
+    if (!force && _nativeTheme == preference) {
+      return;
+    }
+
+    _nativeTheme = preference;
+    unawaited(widget.nativeAppearance.setTheme(preference));
+  }
+
+  void _onAppStateChanged(BuildContext context, AppState state) {
+    _synchronizeNativeAppearance(state);
+
     if (_startupFrameScheduled || widget.onReady == null) {
       return;
     }
@@ -190,7 +221,7 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
     },
     child: BlocConsumer<AppBloc, AppState>(
       listenWhen: (previous, current) => current.phase != .loading,
-      listener: _onStartupResolved,
+      listener: _onAppStateChanged,
       builder: (context, state) {
         final settings = state.ledger?.settings;
         return MaterialApp(

@@ -11,7 +11,7 @@
 - Do not end user-visible localized labels, hints, validation errors, notifications or standalone display lines with a full stop. Preserve meaningful punctuation within sentences, questions, abbreviations, numbers and URLs. This applies to both Russian and English; ARB metadata descriptions are not user-visible copy.
 - The app is not released. Do not add migrations or compatibility code for previous app names. Use `senfy.sqlite` directly and preserve its schema and version-1 financial backup format. Startup presentation preferences never enter financial backups.
 - Keep documentation in this file and a concise README.md. Do not add reports, progress logs or separate setup/checklist Markdown files unless explicitly requested.
-- The startup paywall is shown once; continuing for free is available immediately. Never add artificial launch delays.
+- The startup paywall is shown once. Display the RevenueCat paywall with only a Flutter close overlay: start its five-second circular countdown when the SDK reports the paywall impression, then show the close button. Dismissal is disabled while loading and during the countdown; failures allow immediate dismissal. Missing readiness confirmation must become a retryable error rather than an endless lock. Never add artificial launch delays before displaying the app.
 
 ## Code layout
 

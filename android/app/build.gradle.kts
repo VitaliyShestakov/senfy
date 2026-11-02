@@ -18,6 +18,8 @@ android {
 
     defaultConfig {
         applicationId = "com.company.senfy"
+        missingDimensionStrategy("apis", "defaults")
+        missingDimensionStrategy("billingclient", "bc8")
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -47,4 +49,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    implementation("com.revenuecat.purchases:purchases-hybrid-common:20.0.0")
 }
