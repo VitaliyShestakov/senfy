@@ -50,7 +50,3 @@ kotlin {
 flutter {
     source = "../.."
 }
-
-dependencies {
-    implementation("com.revenuecat.purchases:purchases-hybrid-common:20.0.0")
-}

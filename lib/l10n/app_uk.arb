@@ -1162,6 +1162,10 @@
   "@subscriptionPurchased": {
     "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
   },
+  "subscriptionPurchaseThankYou": "Дякуємо за оформлення підписки!\nЯкщо у вас з’являться зауваження щодо застосунку або ідеї для покращення, ви завжди можете написати до служби підтримки",
+  "@subscriptionPurchaseThankYou": {
+    "description": "Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation."
+  },
   "subscriptionRestored": "Premium доступ відновлено",
   "@subscriptionRestored": {
     "description": "Restore completed with an active Premium entitlement."

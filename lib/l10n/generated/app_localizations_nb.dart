@@ -922,6 +922,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get subscriptionPurchased => 'Premium tilgang aktivert';
 
   @override
+  String get subscriptionPurchaseThankYou =>
+      'Takk for at du abonnerer!\nDu kan alltid kontakte brukerstøtte med tilbakemeldinger om appen eller forslag til forbedringer';
+
+  @override
   String get subscriptionRestored => 'Premium-tilgang gjenopprettet';
 
   @override

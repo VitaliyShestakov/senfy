@@ -3,24 +3,24 @@ import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 abstract final class AppFeatureDiscoveryTokens {
-  static const labelWidth = 320.0;
-  static const EdgeInsets cardPadding = .fromLTRB(
-    AppSpacing.xl,
-    AppSpacing.sm,
-    AppSpacing.xl,
-    AppSpacing.xl,
+  static const labelWidth = 360.0;
+  static const EdgeInsets cardPadding = .symmetric(
+    horizontal: AppSpacing.lg,
+    vertical: AppSpacing.md,
   );
+  static const cardElevation = 8.0;
+  static const progressHeight = 4.0;
   static const actionHeight = 48.0;
   static const actionIconSize = 20.0;
-  static const arrowInset = AppSpacing.xxl;
   static const targetPadding = 8.0;
-  static const arrowLength = 32.0;
-  static const arrowGap = 10.0;
-  static const arrowHead = 7.0;
-  static const labelGap = arrowLength + arrowGap + 10.0;
+  static const pointerLength = AppSpacing.xxl;
+  static const pointerGap = AppSpacing.sm;
+  static const pointerInset = AppSpacing.xxl;
+  static const pointerHead = 5.0;
+  static const labelGap = pointerLength + pointerGap * 2;
   static const strokeWidth = 2.0;
-  static const pointerColor = Colors.white;
-  static const scrim = Color(0x99000000);
+  static const highlightColor = Colors.white;
+  static const scrim = Color(0x80000000);
   static const highContrastScrim = Color(0xCC000000);
 
   static TextStyle metaStyleFor(BuildContext context) =>
@@ -34,8 +34,8 @@ abstract final class AppFeatureDiscoveryTokens {
 
   static TextStyle titleStyleFor(BuildContext context) =>
       (context.textTheme.titleLarge ?? const TextStyle()).copyWith(
-        fontSize: 21,
-        height: 1.25,
+        fontSize: 22,
+        height: 1.2,
         fontWeight: .w700,
         letterSpacing: -.3,
       );
@@ -44,8 +44,8 @@ abstract final class AppFeatureDiscoveryTokens {
       (context.textTheme.bodyMedium ?? const TextStyle()).copyWith(
         fontSize: 15,
         height: 1.4,
-        fontWeight: .w500,
-        color: context.colorScheme.onSurface,
+        fontWeight: .w400,
+        color: context.colorScheme.onSurfaceVariant,
       );
 
   static ButtonStyle skipStyleFor(BuildContext context) => TextButton.styleFrom(
@@ -65,57 +65,40 @@ abstract final class AppFeatureDiscoveryTokens {
 
   static TextStyle actionLabelFor(BuildContext context) =>
       (context.textTheme.labelLarge ?? const TextStyle()).copyWith(
-        fontSize: 14,
+        fontSize: 15,
         height: 1.3,
         fontWeight: .w600,
         letterSpacing: 0,
-        color: context.colorScheme.onSurface,
+        color: context.colorScheme.onPrimary,
       );
 
   static ButtonStyle nextStyleFor(BuildContext context) =>
-      OutlinedButton.styleFrom(
+      FilledButton.styleFrom(
         minimumSize: const Size(0, actionHeight),
         padding: const .all(AppSpacing.md),
-        backgroundColor: AppColors.transparent,
-        foregroundColor: context.colorScheme.onSurface,
-        side: BorderSide(
-          color: context.colorScheme.primary.withValues(
-            alpha: MediaQuery.highContrastOf(context) ? .85 : .5,
-          ),
-          width: MediaQuery.highContrastOf(context) ? 2 : 1.2,
-        ),
+        backgroundColor: context.colorScheme.primary,
+        foregroundColor: context.colorScheme.onPrimary,
         shape: RoundedRectangleBorder(
           borderRadius: .circular(AppRadii.control),
         ),
         splashFactory: NoSplash.splashFactory,
-        overlayColor: context.colorScheme.primary.withValues(alpha: .06),
+        overlayColor: context.colorScheme.onPrimary.withValues(alpha: .08),
         textStyle: actionLabelFor(context),
       );
 
   static ButtonStyle backStyleFor(BuildContext context) =>
       OutlinedButton.styleFrom(
         minimumSize: const Size(0, actionHeight),
-        padding: const .symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.md,
-        ),
+        padding: const .all(AppSpacing.md),
         foregroundColor: context.colorScheme.onSurfaceVariant,
         backgroundColor: AppColors.transparent,
-        side: BorderSide(
-          color: context.colorScheme.onSurfaceVariant.withValues(
-            alpha: MediaQuery.highContrastOf(context) ? .8 : .35,
-          ),
-        ),
+        side: BorderSide(color: context.colorScheme.outlineVariant),
         shape: RoundedRectangleBorder(
           borderRadius: .circular(AppRadii.control),
         ),
         splashFactory: NoSplash.splashFactory,
         overlayColor: context.colorScheme.onSurface.withValues(alpha: .06),
-        textStyle: context.textTheme.labelLarge?.copyWith(
-          fontSize: 14,
-          height: 1.3,
-          fontWeight: .w500,
-          letterSpacing: 0,
-        ),
+        textStyle: actionLabelFor(context)
+            .copyWith(color: context.colorScheme.onSurfaceVariant),
       );
 }

@@ -17,19 +17,18 @@ class AppPremiumBadge extends StatelessWidget {
     final hint = isActive
         ? context.l10n.premiumActive
         : context.l10n.explorePremium;
-    return Tooltip(
-      message: hint,
-      excludeFromSemantics: true,
-      child: AppPremiumGlassButton(
-        variant: .badge,
-        label: isActive
-            ? context.l10n.proBadgeLabel
-            : context.l10n.premiumBadgeLabel,
-        semanticLabel: hint,
-        icon: Icons.diamond_outlined,
-        trailingIcon: null,
-        onPressed: onPressed,
-      ),
+    final badge = AppPremiumGlassButton(
+      variant: .badge,
+      label: isActive
+          ? context.l10n.proBadgeLabel
+          : context.l10n.premiumBadgeLabel,
+      semanticLabel: hint,
+      icon: Icons.diamond_outlined,
+      trailingIcon: null,
+      onPressed: isActive ? null : onPressed,
     );
+    return isActive
+        ? badge
+        : Tooltip(message: hint, excludeFromSemantics: true, child: badge);
   }
 }

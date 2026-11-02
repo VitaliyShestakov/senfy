@@ -930,6 +930,10 @@ class AppLocalizationsHr extends AppLocalizations {
   String get subscriptionPurchased => 'Premium pristup aktiviran';
 
   @override
+  String get subscriptionPurchaseThankYou =>
+      'Hvala na pretplati!\nUvijek se možete obratiti podršci s primjedbama o aplikaciji ili idejama za poboljšanja';
+
+  @override
   String get subscriptionRestored => 'Premium pristup vraćen';
 
   @override

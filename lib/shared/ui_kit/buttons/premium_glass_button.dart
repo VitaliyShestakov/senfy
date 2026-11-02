@@ -8,7 +8,7 @@ import 'package:senfy/shared/ui_kit/feedback/premium_spark.dart';
 export 'package:senfy/shared/theme/components/premium_glass_tokens.dart'
     show PremiumGlassVariant;
 
-/// A themed Premium surface with gold accents.
+/// A themed Premium surface with gold accents, static when no action is given.
 class AppPremiumGlassButton extends StatefulWidget {
   const AppPremiumGlassButton({
     super.key,
@@ -22,7 +22,7 @@ class AppPremiumGlassButton extends StatefulWidget {
   });
 
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final PremiumGlassVariant variant;
   final String? subtitle;
   final String? semanticLabel;
@@ -35,6 +35,14 @@ class AppPremiumGlassButton extends StatefulWidget {
 
 class _AppPremiumGlassButtonState extends State<AppPremiumGlassButton> {
   bool _pressed = false;
+
+  @override
+  void didUpdateWidget(AppPremiumGlassButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.onPressed == null) {
+      _pressed = false;
+    }
+  }
 
   void _setPressed(bool value) {
     if (_pressed != value) {
@@ -80,34 +88,61 @@ class _AppPremiumGlassButtonState extends State<AppPremiumGlassButton> {
     final semanticLabel =
         widget.semanticLabel ??
         (subtitle == null ? widget.label : '${widget.label} · $subtitle');
-    final button = highContrast
-        ? Semantics(
-            button: true,
-            label: semanticLabel,
-            onTap: widget.onPressed,
-            child: ExcludeSemantics(
-              child: Material(
-                color: AppColors.transparent,
-                borderRadius: radius,
-                clipBehavior: .antiAlias,
-                child: InkWell(
-                  onTap: widget.onPressed,
-                  excludeFromSemantics: true,
+    final onPressed = widget.onPressed;
+    final Widget button;
+    if (onPressed == null) {
+      button = Semantics(
+        label: semanticLabel,
+        child: ExcludeSemantics(
+          child: highContrast
+              ? content
+              : GlassSurface(
+                  borderRadius: radius,
+                  finish: AppPremiumGlassTokens.finishFor(context, variant),
                   child: content,
                 ),
+        ),
+      );
+    } else {
+      button = highContrast
+          ? Semantics(
+              button: true,
+              label: semanticLabel,
+              onTap: onPressed,
+              child: ExcludeSemantics(
+                child: Material(
+                  color: AppColors.transparent,
+                  borderRadius: radius,
+                  clipBehavior: .antiAlias,
+                  child: InkWell(
+                    onTap: onPressed,
+                    excludeFromSemantics: true,
+                    child: content,
+                  ),
+                ),
               ),
-            ),
-          )
-        : GlassButton(
-            onPressed: widget.onPressed,
-            semanticLabel: semanticLabel,
-            borderRadius: radius,
-            finish: AppPremiumGlassTokens.finishFor(context, variant),
-            pressedOverlay: AppPremiumGlassTokens.pressedOverlayFor(context),
-            padding: .zero,
-            minSize: Size(0, AppPremiumGlassTokens.heightFor(variant)),
-            child: content,
-          );
+            )
+          : GlassButton(
+              onPressed: onPressed,
+              semanticLabel: semanticLabel,
+              borderRadius: radius,
+              finish: AppPremiumGlassTokens.finishFor(context, variant),
+              pressedOverlay: AppPremiumGlassTokens.pressedOverlayFor(context),
+              padding: .zero,
+              minSize: Size(0, AppPremiumGlassTokens.heightFor(variant)),
+              child: content,
+            );
+    }
+    final surface = DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: AppPremiumGlassTokens.shadowsFor(context),
+      ),
+      child: button,
+    );
+    if (onPressed == null) {
+      return surface;
+    }
     return Listener(
       onPointerDown: (_) => _setPressed(true),
       onPointerUp: (_) => _setPressed(false),
@@ -120,13 +155,7 @@ class _AppPremiumGlassButtonState extends State<AppPremiumGlassButton> {
             ? Duration.zero
             : AppPremiumGlassTokens.pressDuration,
         curve: Curves.easeOutCubic,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            boxShadow: AppPremiumGlassTokens.shadowsFor(context),
-          ),
-          child: button,
-        ),
+        child: surface,
       ),
     );
   }

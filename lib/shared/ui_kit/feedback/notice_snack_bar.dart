@@ -15,6 +15,7 @@ void showAppNoticeSnackBar(
   String? title,
   IconData? icon,
   Color? accentColor,
+  Duration duration = AppNoticeSnackBarTokens.duration,
 }) {
   final messenger = ScaffoldMessenger.of(context);
   // Discard stale confirmations and start the latest entrance immediately.
@@ -31,7 +32,7 @@ void showAppNoticeSnackBar(
       ),
       margin: AppNoticeSnackBarTokens.margin,
       padding: .zero,
-      duration: AppNoticeSnackBarTokens.duration,
+      duration: duration,
       persist: false,
       content: _NoticeContent(
         message: message,

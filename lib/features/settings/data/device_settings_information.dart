@@ -76,7 +76,16 @@ class DeviceSettingsInformation implements SettingsInformation {
         return false;
       }
 
-      return await launchUrl(uri, mode: mode);
+      final opened = await launchUrl(uri, mode: mode);
+      if (!opened &&
+          mode == .inAppWebView &&
+          !kIsWeb &&
+          defaultTargetPlatform == .iOS) {
+        // On iOS, false means Safari was dismissed before the initial load.
+        // The document was presented; actual launch and load failures throw.
+        return true;
+      }
+      return opened;
     } catch (error, stackTrace) {
       logger.log(
         .warning,

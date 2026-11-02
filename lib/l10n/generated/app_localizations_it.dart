@@ -932,6 +932,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get subscriptionPurchased => 'Premium accesso attivato';
 
   @override
+  String get subscriptionPurchaseThankYou =>
+      'Grazie per il tuo abbonamento!\nPuoi sempre contattare l’assistenza per condividere commenti sull’app o idee per migliorarla';
+
+  @override
   String get subscriptionRestored => 'Premium accesso ripristinato';
 
   @override

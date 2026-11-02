@@ -941,6 +941,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get subscriptionPurchased => 'Η πρόσβαση Premium ενεργοποιήθηκε';
 
   @override
+  String get subscriptionPurchaseThankYou =>
+      'Ευχαριστούμε για τη συνδρομή σας!\nΜπορείτε πάντα να επικοινωνείτε με την υποστήριξη για σχόλια σχετικά με την εφαρμογή ή ιδέες για βελτιώσεις';
+
+  @override
   String get subscriptionRestored => 'Η πρόσβαση Premium αποκαταστάθηκε';
 
   @override

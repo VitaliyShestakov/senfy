@@ -6,6 +6,7 @@ import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 abstract final class AppNoticeSnackBarTokens {
   static const duration = Duration(milliseconds: 2500);
+  static const extendedDuration = Duration(seconds: 10);
   static const leadingSize = 36.0;
   static const iconSize = 20.0;
   static const radius = AppRadii.control;

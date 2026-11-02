@@ -30,6 +30,7 @@ import 'package:senfy/shared/formatting/formatters.dart';
 import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
 import 'package:senfy/shared/theme/components/brand_mark_tokens.dart';
 import 'package:senfy/shared/theme/components/chart_tokens.dart';
+import 'package:senfy/shared/theme/components/notice_snack_bar_tokens.dart';
 import 'package:senfy/shared/theme/components/outlined_action_tokens.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 import 'package:senfy/shared/theme/foundations/app_typography.dart';
@@ -103,6 +104,7 @@ class _HomeScreenState extends State<_HomeView> {
   final GlobalKey<State<StatefulWidget>> _historyKey = .new();
   final GlobalKey<State<StatefulWidget>> _analyticsKey = .new();
   final GlobalKey<State<StatefulWidget>> _settingsKey = .new();
+  int? _shownPurchaseEffectId;
 
   HomeBloc get bloc => context.read<HomeBloc>();
 
@@ -127,6 +129,37 @@ class _HomeScreenState extends State<_HomeView> {
   void drill(String category) {
     search.clear();
     bloc.add(HomeCategoryDrilledDown(category));
+  }
+
+  void _showPendingPurchaseFeedback() {
+    final subscriptions = context.read<SubscriptionBloc>();
+    final effect = subscriptions.state.effect;
+    if (bloc.state.discovery != .completed ||
+        effect is! SubscriptionFeedbackEffect ||
+        effect.result != .purchased ||
+        effect.id == _shownPurchaseEffectId) {
+      return;
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted ||
+          bloc.state.discovery != .completed ||
+          subscriptions.state.effect?.id != effect.id ||
+          effect.id == _shownPurchaseEffectId) {
+        return;
+      }
+
+      _shownPurchaseEffectId = effect.id;
+      subscriptions.add(SubscriptionEffectHandled(effect.id));
+      showAppNoticeSnackBar(
+        context,
+        context.l10n.subscriptionPurchaseThankYou,
+        title: context.l10n.subscriptionPurchased,
+        icon: Icons.favorite_rounded,
+        duration: AppNoticeSnackBarTokens.extendedDuration,
+      );
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   void _onAnalyticsEffect(BuildContext context, AnalyticsState state) {
@@ -170,6 +203,12 @@ class _HomeScreenState extends State<_HomeView> {
   Widget build(BuildContext context) {
     return MultiBlocListener(
       listeners: [
+        BlocListener<HomeBloc, HomeState>(
+          listenWhen: (previous, current) =>
+              previous.discovery != current.discovery &&
+              current.discovery == .completed,
+          listener: (context, state) => _showPendingPurchaseFeedback(),
+        ),
         BlocListener<AppBloc, AppState>(
           listenWhen: (previous, current) =>
               current.ledger != null && previous.ledger != current.ledger,
@@ -179,6 +218,12 @@ class _HomeScreenState extends State<_HomeView> {
               AnalyticsLedgerUpdated(state.ledger!),
             );
           },
+        ),
+        BlocListener<SubscriptionBloc, SubscriptionState>(
+          listenWhen: (previous, current) =>
+              previous.effect?.id != current.effect?.id &&
+              current.effect is SubscriptionFeedbackEffect,
+          listener: (context, state) => _showPendingPurchaseFeedback(),
         ),
         BlocListener<SubscriptionBloc, SubscriptionState>(
           listenWhen: (previous, current) => previous.status != current.status,

@@ -926,6 +926,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get subscriptionPurchased => 'Akses Premium diaktifkan';
 
   @override
+  String get subscriptionPurchaseThankYou =>
+      'Terima kasih kerana melanggan!\nAnda sentiasa boleh menghubungi sokongan untuk berkongsi maklum balas tentang aplikasi atau idea penambahbaikan';
+
+  @override
   String get subscriptionRestored => 'Akses Premium dipulihkan';
 
   @override

@@ -935,6 +935,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get subscriptionPurchased => 'Premium активований доступ';
 
   @override
+  String get subscriptionPurchaseThankYou =>
+      'Дякуємо за оформлення підписки!\nЯкщо у вас з’являться зауваження щодо застосунку або ідеї для покращення, ви завжди можете написати до служби підтримки';
+
+  @override
   String get subscriptionRestored => 'Premium доступ відновлено';
 
   @override

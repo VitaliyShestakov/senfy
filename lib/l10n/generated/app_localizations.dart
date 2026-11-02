@@ -1740,6 +1740,12 @@ abstract class AppLocalizations {
   /// **'Premium access activated'**
   String get subscriptionPurchased;
 
+  /// Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for subscribing!\nYou can always contact support with feedback about the app or ideas for improvements'**
+  String get subscriptionPurchaseThankYou;
+
   /// Restore completed with an active Premium entitlement.
   ///
   /// In en, this message translates to:

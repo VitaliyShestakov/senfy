@@ -43,25 +43,28 @@ class _PaywallScreenState extends State<PaywallScreen>
     with SingleTickerProviderStateMixin {
   bool _dismissed = false;
   bool _purchasing = false;
-  _PaywallClosePhase _closePhase = .loading;
   AppLanguage? _language;
-  Timer? _closeDelayTimer;
-  int _presentationGeneration = 0;
+  final _closeElapsed = Stopwatch();
 
   late final SubscriptionBloc bloc;
+  late final Timer _closeDelayTimer;
   late final AnimationController _closeCountdown;
 
-  bool get _canDismiss => _closePhase == .available || bloc.state.error != null;
+  bool get _canDismiss =>
+      _closeElapsed.elapsed >= _PaywallTokens.closeDelay ||
+      bloc.state.error != null;
 
   @override
   void initState() {
     super.initState();
     bloc = context.read<SubscriptionBloc>();
+    _closeElapsed.start();
+    _closeDelayTimer = Timer(_PaywallTokens.closeDelay, _onCloseDelayElapsed);
     _closeCountdown = AnimationController(
       vsync: this,
       duration: _PaywallTokens.closeDelay,
       animationBehavior: .preserve,
-    );
+    )..forward();
     if (widget.startup) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
@@ -83,7 +86,8 @@ class _PaywallScreenState extends State<PaywallScreen>
 
   @override
   void dispose() {
-    _closeDelayTimer?.cancel();
+    _closeDelayTimer.cancel();
+    _closeElapsed.stop();
     _closeCountdown.dispose();
     if (_purchasing && !bloc.isClosed) {
       // Closing the view does not cancel the store transaction. Customer info
@@ -117,9 +121,7 @@ class _PaywallScreenState extends State<PaywallScreen>
   Widget build(BuildContext context) =>
       BlocConsumer<SubscriptionBloc, SubscriptionState>(
         listenWhen: (previous, current) =>
-            (!previous.isPremium && current.isPremium) ||
-            (!previous.loadingOffering && current.loadingOffering) ||
-            (previous.error != current.error && current.error != null),
+            !previous.isPremium && current.isPremium,
         listener: _onSubscriptionChanged,
         builder: (context, state) => PopScope(
           canPop: !widget.startup && _canDismiss,
@@ -133,9 +135,7 @@ class _PaywallScreenState extends State<PaywallScreen>
               fit: .expand,
               children: [
                 _PaywallContent(
-                  key: ValueKey(_presentationGeneration),
                   state: state,
-                  onReady: _onPaywallReady,
                   onStarted: _onPurchaseStarted,
                   onFinished: _onPurchaseFinished,
                   onFailure: _onPurchaseFailure,
@@ -151,7 +151,6 @@ class _PaywallScreenState extends State<PaywallScreen>
                       padding: const .all(AppSpacing.sm),
                       child: _PaywallCloseButton(
                         countdown: _closeCountdown,
-                        phase: _closePhase,
                         enabled: _canDismiss,
                         onPressed: _onCloseRequested,
                       ),
@@ -165,43 +164,16 @@ class _PaywallScreenState extends State<PaywallScreen>
       );
 
   void _onCloseDelayElapsed() {
-    _closeDelayTimer = null;
-    if (mounted && _closePhase == .countdown) {
-      setState(() => _closePhase = .available);
+    // Unlock independently of animation frames or native paywall readiness.
+    if (mounted) {
+      setState(() {});
     }
   }
 
   void _onSubscriptionChanged(BuildContext context, SubscriptionState state) {
     if (state.isPremium) {
       dismiss();
-      return;
     }
-
-    _closeDelayTimer?.cancel();
-    _closeDelayTimer = null;
-    _closeCountdown.reset();
-    setState(() {
-      _closePhase = .loading;
-      // A cached offering may be the same object after a retry. Recreate the
-      // native view so its new observer receives a new impression as well.
-      _presentationGeneration += 1;
-    });
-  }
-
-  void _onPaywallReady() {
-    if (!mounted ||
-        _dismissed ||
-        _closePhase != .loading ||
-        bloc.state.loadingOffering ||
-        bloc.state.error != null) {
-      return;
-    }
-
-    setState(() => _closePhase = .countdown);
-    // Availability follows elapsed time even if native presentation pauses
-    // Flutter animation tickers. The controller only draws the progress ring.
-    _closeDelayTimer = Timer(_PaywallTokens.closeDelay, _onCloseDelayElapsed);
-    _closeCountdown.forward(from: 0);
   }
 
   void _onCloseRequested() {
@@ -243,13 +215,11 @@ class _PaywallScreenState extends State<PaywallScreen>
 class _PaywallCloseButton extends StatelessWidget {
   const _PaywallCloseButton({
     required this.countdown,
-    required this.phase,
     required this.enabled,
     required this.onPressed,
   });
 
   final Animation<double> countdown;
-  final _PaywallClosePhase phase;
   final bool enabled;
   final VoidCallback onPressed;
 
@@ -267,19 +237,21 @@ class _PaywallCloseButton extends StatelessWidget {
         width: kMinInteractiveDimension,
         height: kMinInteractiveDimension,
       ),
-      icon: enabled
-          ? const Icon(Icons.close, size: AppSizes.icon)
-          : SizedBox.square(
-              dimension: AppSizes.icon,
-              child: AnimatedBuilder(
-                animation: countdown,
-                builder: (context, child) => CircularProgressIndicator(
-                  value: phase == .loading ? null : 1 - countdown.value,
-                  strokeWidth: _PaywallTokens.countdownStrokeWidth,
-                  color: color,
+      icon: RepaintBoundary(
+        child: enabled
+            ? const Icon(Icons.close, size: AppSizes.icon)
+            : SizedBox.square(
+                dimension: AppSizes.icon,
+                child: AnimatedBuilder(
+                  animation: countdown,
+                  builder: (context, child) => CircularProgressIndicator(
+                    value: 1 - countdown.value,
+                    strokeWidth: _PaywallTokens.countdownStrokeWidth,
+                    color: color,
+                  ),
                 ),
               ),
-            ),
+      ),
     );
   }
 }
@@ -287,16 +259,12 @@ class _PaywallCloseButton extends StatelessWidget {
 abstract final class _PaywallTokens {
   static const closeDelay = Duration(seconds: 5);
   static const countdownStrokeWidth = 2.0;
-  static const closeOpacity = .45;
+  static const closeOpacity = .25;
 }
-
-enum _PaywallClosePhase { loading, countdown, available }
 
 class _PaywallContent extends StatelessWidget {
   const _PaywallContent({
-    super.key,
     required this.state,
-    required this.onReady,
     required this.onStarted,
     required this.onFinished,
     required this.onFailure,
@@ -304,7 +272,6 @@ class _PaywallContent extends StatelessWidget {
   });
 
   final SubscriptionState state;
-  final VoidCallback onReady;
   final VoidCallback onStarted;
 
   final ValueChanged<SubscriptionActionResult> onFinished;
@@ -315,10 +282,10 @@ class _PaywallContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bloc = context.read<SubscriptionBloc>();
-    if (state.loadingOffering) {
+    final offering = state.offering;
+    if (state.loadingOffering || (offering == null && state.error == null)) {
       return const Center(child: CircularProgressIndicator());
     }
-    final offering = state.offering;
     if (state.error != null || offering == null) {
       return Center(
         child: SingleChildScrollView(
@@ -352,7 +319,6 @@ class _PaywallContent extends StatelessWidget {
     }
     return bloc.ui.paywall(
       offeringId: offering.identifier,
-      onReady: onReady,
       onStarted: onStarted,
       onFinished: onFinished,
       onFailure: onFailure,

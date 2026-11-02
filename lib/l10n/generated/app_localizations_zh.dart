@@ -868,6 +868,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get subscriptionPurchased => 'Premium 访问激活';
 
   @override
+  String get subscriptionPurchaseThankYou =>
+      '感谢您订阅！\n如果您对应用有任何意见或改进建议，欢迎随时联系支持团队';
+
+  @override
   String get subscriptionRestored => 'Premium 访问恢复';
 
   @override

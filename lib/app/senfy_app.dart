@@ -186,6 +186,10 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
       if (effect == null) {
         return;
       }
+      if (effect is SubscriptionFeedbackEffect && effect.result == .purchased) {
+        // Home consumes purchase feedback after feature discovery finishes.
+        return;
+      }
       context.read<SubscriptionBloc>().add(
         SubscriptionEffectHandled(effect.id),
       );
@@ -195,24 +199,28 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
       }
       final text = switch (effect) {
         SubscriptionFeedbackEffect(:final result) => switch (result) {
-          .purchased => target.l10n.subscriptionPurchased,
           .restored => target.l10n.subscriptionRestored,
           .nothingToRestore => target.l10n.subscriptionNothingToRestore,
           .pending => target.l10n.subscriptionPending,
           .entitlementMissing => target.l10n.subscriptionEntitlementMissing,
-          .cancelled => null,
+          .purchased || .cancelled => null,
         },
         FailureEffect(:final failure) => friendlyError(target, failure),
         _ => null,
       };
       if (text != null) {
-        final nothingToRestore =
-            effect is SubscriptionFeedbackEffect &&
-            effect.result == .nothingToRestore;
+        final feedback = effect is SubscriptionFeedbackEffect
+            ? effect.result
+            : null;
+        final nothingToRestore = feedback == .nothingToRestore;
         showAppNoticeSnackBar(
           target,
           text,
-          icon: nothingToRestore ? Icons.search_off_rounded : null,
+          icon: switch (feedback) {
+            .restored => Icons.check_circle_rounded,
+            .nothingToRestore => Icons.search_off_rounded,
+            _ => effect is FailureEffect ? Icons.error_outline_rounded : null,
+          },
           accentColor: nothingToRestore
               ? target.colorScheme.onSurfaceVariant
               : null,

@@ -74,10 +74,7 @@ class AppDependencies {
       ),
       backups: const FileBackupRepository(BackupFiles()),
       subscriptions: subscriptions,
-      subscriptionUi: RevenueCatSubscriptionUi(
-        storeSubscriptions,
-        logger: logger,
-      ),
+      subscriptionUi: RevenueCatSubscriptionUi(storeSubscriptions),
       premiumPreview: preview,
       launchPreferences: preferences,
       discoveryPreferences: preferences,

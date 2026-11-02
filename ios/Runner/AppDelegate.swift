@@ -1,7 +1,6 @@
 import FirebaseAppCheck
 import FirebaseCore
 import Flutter
-import PurchasesHybridCommon
 import UIKit
 
 @main
@@ -17,12 +16,6 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-
-    let paywallLifecycle = FlutterEventChannel(
-      name: "senfy/paywall_lifecycle",
-      binaryMessenger: engineBridge.applicationRegistrar.messenger()
-    )
-    paywallLifecycle.setStreamHandler(PaywallLifecycleStreamHandler())
 
     let channel = FlutterMethodChannel(
       name: "senfy/firebase_app_check",
@@ -71,53 +64,6 @@ import UIKit
         window.overrideUserInterfaceStyle = preferredAppearance
       }
     }
-  }
-}
-
-private final class PaywallLifecycleStreamHandler: NSObject, FlutterStreamHandler {
-  private var generation = 0
-  private var observing = false
-
-  func onListen(
-    withArguments arguments: Any?,
-    eventSink events: @escaping FlutterEventSink
-  ) -> FlutterError? {
-    guard let offeringId = arguments as? String else {
-      return FlutterError(code: "invalid_offering", message: "Invalid offering", details: nil)
-    }
-
-    generation += 1
-    let currentGeneration = generation
-    let startedAt = Int64(Date().timeIntervalSince1970 * 1000)
-    var notified = false
-    observing = true
-    // RevenueCat's hybrid layer dispatches this callback on the main queue.
-    CommonFunctionality.setTrackedEventListener { [weak self] event in
-      guard let self,
-            self.generation == currentGeneration,
-            !notified,
-            event["type"] as? String == "paywall_impression",
-            event["offering_id"] as? String == offeringId,
-            let timestamp = event["timestamp"] as? NSNumber,
-            timestamp.int64Value >= startedAt else {
-        return
-      }
-
-      notified = true
-      events(true)
-    }
-    // Acknowledge observer registration before Flutter creates the SDK view.
-    events(false)
-    return nil
-  }
-
-  func onCancel(withArguments arguments: Any?) -> FlutterError? {
-    generation += 1
-    if observing {
-      observing = false
-      CommonFunctionality.setTrackedEventListener { _ in }
-    }
-    return nil
   }
 }
 

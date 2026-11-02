@@ -924,6 +924,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subscriptionPurchased => 'Premium erişim etkinleştirildi';
 
   @override
+  String get subscriptionPurchaseThankYou =>
+      'Abone olduğunuz için teşekkürler!\nUygulamayla ilgili geri bildirimlerinizi veya iyileştirme fikirlerinizi paylaşmak için her zaman destek ekibine yazabilirsiniz';
+
+  @override
   String get subscriptionRestored => 'Premium erişim geri yüklendi';
 
   @override

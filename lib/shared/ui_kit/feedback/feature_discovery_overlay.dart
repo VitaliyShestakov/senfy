@@ -6,6 +6,7 @@ import 'package:senfy/core/diagnostics/app_logger.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/theme/components/feature_discovery_tokens.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
+import 'package:senfy/shared/ui_kit/buttons/app_primary_button.dart';
 import 'package:senfy/shared/ui_kit/buttons/app_secondary_button.dart';
 import 'package:senfy/shared/ui_kit/buttons/app_text_button.dart';
 
@@ -397,16 +398,16 @@ class _FeatureDiscoveryOverlay extends StatelessWidget {
                   0.0,
                   cardBottom - padding.top - AppSpacing.lg,
                 );
-                final arrowInset = math.min(
-                  AppFeatureDiscoveryTokens.arrowInset,
+                final pointerInset = math.min(
+                  AppFeatureDiscoveryTokens.pointerInset,
                   width / 2,
                 );
-                final arrowStart = Offset(
+                final pointerStart = Offset(
                   highlight.center.dx.clamp(
-                    left + arrowInset,
-                    left + width - arrowInset,
+                    left + pointerInset,
+                    left + width - pointerInset,
                   ),
-                  cardBottom + AppFeatureDiscoveryTokens.arrowGap,
+                  cardBottom + AppFeatureDiscoveryTokens.pointerGap,
                 );
                 return Stack(
                   children: [
@@ -414,7 +415,7 @@ class _FeatureDiscoveryOverlay extends StatelessWidget {
                       child: CustomPaint(
                         painter: _DiscoveryPainter(
                           highlight,
-                          arrowStart,
+                          pointerStart,
                           MediaQuery.highContrastOf(context)
                               ? AppFeatureDiscoveryTokens.highContrastScrim
                               : AppFeatureDiscoveryTokens.scrim,
@@ -427,27 +428,15 @@ class _FeatureDiscoveryOverlay extends StatelessWidget {
                       width: width,
                       child: ConstrainedBox(
                         constraints: BoxConstraints(maxHeight: maxHeight),
-                        child: SingleChildScrollView(
-                          child: Semantics(
-                            container: true,
-                            explicitChildNodes: true,
-                            liveRegion: true,
-                            child: Material(
-                              color: context.colorScheme.surface,
-                              borderRadius: .circular(AppRadii.card),
-                              child: Padding(
-                                padding: AppFeatureDiscoveryTokens.cardPadding,
-                                child: _DiscoveryCard(
-                                  title: title,
-                                  message: message,
-                                  stepIndex: stepIndex,
-                                  stepCount: stepCount,
-                                  onNext: onNext,
-                                  onBack: onBack,
-                                  onDismiss: onDismiss,
-                                ),
-                              ),
-                            ),
+                        child: _DiscoveryDialog(
+                          child: _DiscoveryCard(
+                            title: title,
+                            message: message,
+                            stepIndex: stepIndex,
+                            stepCount: stepCount,
+                            onNext: onNext,
+                            onBack: onBack,
+                            onDismiss: onDismiss,
                           ),
                         ),
                       ),
@@ -463,41 +452,37 @@ class _FeatureDiscoveryOverlay extends StatelessWidget {
   }
 }
 
-class _DiscoveryNextButton extends StatelessWidget {
-  const _DiscoveryNextButton({
-    required this.onPressed,
-    required this.label,
-    required this.isLastStep,
-  });
+class _DiscoveryDialog extends StatelessWidget {
+  const _DiscoveryDialog({required this.child});
 
-  final VoidCallback onPressed;
-  final String label;
-  final bool isLastStep;
+  final Widget child;
 
   @override
-  Widget build(BuildContext context) => AppSecondaryButton(
-    onPressed: onPressed,
-    style: AppFeatureDiscoveryTokens.nextStyleFor(context),
-    child: Row(
-      mainAxisAlignment: .center,
-      children: [
-        Flexible(child: Text(label, textAlign: .center)),
-        const SizedBox(width: AppSpacing.sm),
-        Icon(
-          isLastStep ? Icons.check_rounded : Icons.arrow_forward_rounded,
-          size: AppFeatureDiscoveryTokens.actionIconSize,
-          color: context.colorScheme.primary,
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    explicitChildNodes: true,
+    liveRegion: true,
+    child: Material(
+      color: context.colorScheme.surface,
+      borderRadius: .circular(AppRadii.card),
+      clipBehavior: .antiAlias,
+      elevation: AppFeatureDiscoveryTokens.cardElevation,
+      shadowColor: context.colorScheme.shadow,
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: AppFeatureDiscoveryTokens.cardPadding,
+          child: child,
         ),
-      ],
+      ),
     ),
   );
 }
 
 class _DiscoveryPainter extends CustomPainter {
-  const _DiscoveryPainter(this.target, this.arrowStart, this.scrimColor);
+  const _DiscoveryPainter(this.target, this.pointerStart, this.scrimColor);
 
   final Rect target;
-  final Offset arrowStart;
+  final Offset pointerStart;
   final Color scrimColor;
 
   @override
@@ -512,38 +497,69 @@ class _DiscoveryPainter extends CustomPainter {
       ..addRRect(outline);
     canvas.drawPath(mask, Paint()..color = scrimColor);
 
-    final pointer = Paint()
-      ..color = AppFeatureDiscoveryTokens.pointerColor
+    final outlinePaint = Paint()
+      ..color = AppFeatureDiscoveryTokens.highlightColor
       ..strokeWidth = AppFeatureDiscoveryTokens.strokeWidth
       ..strokeCap = .round
       ..strokeJoin = .round
       ..style = .stroke;
-    canvas.drawRRect(outline, pointer);
+    canvas.drawRRect(outline, outlinePaint);
 
-    final x = target.center.dx;
-    final tip = target.top - AppFeatureDiscoveryTokens.arrowGap;
-    final head = AppFeatureDiscoveryTokens.arrowHead;
-    final arrow = Path()
-      ..moveTo(arrowStart.dx, arrowStart.dy)
-      ..cubicTo(
-        arrowStart.dx,
-        (arrowStart.dy + tip) / 2,
-        x,
-        (arrowStart.dy + tip) / 2,
-        x,
-        tip,
-      )
-      ..moveTo(x - head, tip - head)
-      ..lineTo(x, tip)
-      ..lineTo(x + head, tip - head);
-    canvas.drawPath(arrow, pointer);
+    final tip = Offset(
+      target.center.dx,
+      target.top - AppFeatureDiscoveryTokens.pointerGap,
+    );
+    final middleY = (pointerStart.dy + tip.dy) / 2;
+    final head = AppFeatureDiscoveryTokens.pointerHead;
+    final pointer = Path()
+      ..moveTo(pointerStart.dx, pointerStart.dy)
+      ..cubicTo(pointerStart.dx, middleY, tip.dx, middleY, tip.dx, tip.dy)
+      ..moveTo(tip.dx - head, tip.dy - head)
+      ..lineTo(tip.dx, tip.dy)
+      ..lineTo(tip.dx + head, tip.dy - head);
+    canvas.drawPath(pointer, outlinePaint);
   }
 
   @override
   bool shouldRepaint(_DiscoveryPainter oldDelegate) =>
       oldDelegate.target != target ||
-      oldDelegate.arrowStart != arrowStart ||
+      oldDelegate.pointerStart != pointerStart ||
       oldDelegate.scrimColor != scrimColor;
+}
+
+class _DiscoveryProgress extends StatelessWidget {
+  const _DiscoveryProgress({required this.stepIndex, required this.stepCount});
+
+  final int stepIndex;
+  final int stepCount;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: SizedBox(
+      height: AppFeatureDiscoveryTokens.progressHeight,
+      child: Row(
+        children: List<Widget>.generate(
+          stepCount,
+          (index) => Expanded(
+            child: Padding(
+              padding: EdgeInsetsDirectional.only(
+                end: index == stepCount - 1 ? 0 : AppSpacing.sm,
+              ),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: index <= stepIndex
+                      ? context.colorScheme.primary
+                      : context.colorScheme.surfaceContainerHighest,
+                  borderRadius: .circular(AppRadii.badge),
+                ),
+                child: const SizedBox.expand(),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _DiscoveryCard extends StatelessWidget {
@@ -559,13 +575,10 @@ class _DiscoveryCard extends StatelessWidget {
 
   final String title;
   final String message;
-
   final int stepIndex;
   final int stepCount;
-
   final VoidCallback onNext;
   final VoidCallback onBack;
-
   final VoidCallback onDismiss;
 
   @override
@@ -573,27 +586,72 @@ class _DiscoveryCard extends StatelessWidget {
     mainAxisSize: .min,
     crossAxisAlignment: .stretch,
     children: [
-      Row(
-        children: [
-          Expanded(
-            child: Text(
-              context.l10n.discoveryStepProgress(stepIndex + 1, stepCount),
-              style: AppFeatureDiscoveryTokens.metaStyleFor(context),
-            ),
-          ),
-          const SizedBox(width: AppSpacing.md),
-          Flexible(
-            child: Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: AppTextButton(
-                onPressed: onDismiss,
-                style: AppFeatureDiscoveryTokens.skipStyleFor(context),
-                child: Text(context.l10n.discoverySkip, textAlign: .center),
-              ),
-            ),
-          ),
-        ],
+      _DiscoveryProgress(stepIndex: stepIndex, stepCount: stepCount),
+      const SizedBox(height: AppSpacing.xs),
+      _DiscoveryHeader(
+        stepIndex: stepIndex,
+        stepCount: stepCount,
+        onDismiss: onDismiss,
       ),
+      const SizedBox(height: AppSpacing.xs),
+      _DiscoveryDescription(title: title, message: message),
+      const SizedBox(height: AppSpacing.md),
+      _DiscoveryActions(
+        stepIndex: stepIndex,
+        stepCount: stepCount,
+        onNext: onNext,
+        onBack: onBack,
+      ),
+    ],
+  );
+}
+
+class _DiscoveryHeader extends StatelessWidget {
+  const _DiscoveryHeader({
+    required this.stepIndex,
+    required this.stepCount,
+    required this.onDismiss,
+  });
+
+  final int stepIndex;
+  final int stepCount;
+  final VoidCallback onDismiss;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(
+        child: Text(
+          context.l10n.discoveryStepProgress(stepIndex + 1, stepCount),
+          style: AppFeatureDiscoveryTokens.metaStyleFor(context),
+        ),
+      ),
+      const SizedBox(width: AppSpacing.md),
+      Flexible(
+        child: Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: AppTextButton(
+            onPressed: onDismiss,
+            style: AppFeatureDiscoveryTokens.skipStyleFor(context),
+            child: Text(context.l10n.discoverySkip, textAlign: .center),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+class _DiscoveryDescription extends StatelessWidget {
+  const _DiscoveryDescription({required this.title, required this.message});
+
+  final String title;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: .min,
+    crossAxisAlignment: .stretch,
+    children: [
       Semantics(
         header: true,
         child: Text(
@@ -603,41 +661,82 @@ class _DiscoveryCard extends StatelessWidget {
       ),
       const SizedBox(height: AppSpacing.sm),
       Text(message, style: AppFeatureDiscoveryTokens.bodyStyleFor(context)),
-      const SizedBox(height: AppSpacing.xl),
-      IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: .stretch,
-          children: [
-            Expanded(
-              child: GestureDetector(
-                // Keep taps on the disabled button from advancing the overlay.
-                excludeFromSemantics: true,
-                behavior: .opaque,
-                onTap: stepIndex == 0 ? () {} : null,
-                child: AppSecondaryButton.icon(
-                  onPressed: stepIndex > 0 ? onBack : null,
-                  style: AppFeatureDiscoveryTokens.backStyleFor(context),
-                  icon: const Icon(
-                    Icons.arrow_back_rounded,
-                    size: AppFeatureDiscoveryTokens.actionIconSize,
-                  ),
-                  label: Text(context.l10n.discoveryBack, textAlign: .center),
-                ),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: _DiscoveryNextButton(
-                onPressed: onNext,
-                label: stepIndex == stepCount - 1
-                    ? context.l10n.discoveryDone
-                    : context.l10n.discoveryNext,
-                isLastStep: stepIndex == stepCount - 1,
-              ),
-            ),
-          ],
+    ],
+  );
+}
+
+class _DiscoveryActions extends StatelessWidget {
+  const _DiscoveryActions({
+    required this.stepIndex,
+    required this.stepCount,
+    required this.onNext,
+    required this.onBack,
+  });
+
+  final int stepIndex;
+  final int stepCount;
+  final VoidCallback onNext;
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      if (stepIndex > 0) ...[
+        Expanded(
+          flex: 2,
+          child: _DiscoveryActionButton(action: .back, onPressed: onBack),
+        ),
+        const SizedBox(width: AppSpacing.sm),
+      ],
+      Expanded(
+        flex: 3,
+        child: _DiscoveryActionButton(
+          action: stepIndex == stepCount - 1 ? .done : .next,
+          onPressed: onNext,
         ),
       ),
     ],
   );
+}
+
+enum _DiscoveryAction { back, next, done }
+
+class _DiscoveryActionButton extends StatelessWidget {
+  const _DiscoveryActionButton({required this.action, required this.onPressed});
+
+  final _DiscoveryAction action;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = switch (action) {
+      .back => context.l10n.discoveryBack,
+      .next => context.l10n.discoveryNext,
+      .done => context.l10n.discoveryDone,
+    };
+    final icon = Icon(switch (action) {
+      .back => Icons.chevron_left_rounded,
+      .next => Icons.chevron_right_rounded,
+      .done => Icons.check_rounded,
+    }, size: AppFeatureDiscoveryTokens.actionIconSize);
+    final content = Row(
+      mainAxisAlignment: .center,
+      children: [
+        if (action == .back) ...[icon, const SizedBox(width: AppSpacing.xs)],
+        Flexible(child: Text(label, textAlign: .center)),
+        if (action != .back) ...[const SizedBox(width: AppSpacing.xs), icon],
+      ],
+    );
+    return action == .back
+        ? AppSecondaryButton(
+            onPressed: onPressed,
+            style: AppFeatureDiscoveryTokens.backStyleFor(context),
+            child: content,
+          )
+        : AppPrimaryButton(
+            onPressed: onPressed,
+            style: AppFeatureDiscoveryTokens.nextStyleFor(context),
+            child: content,
+          );
+  }
 }

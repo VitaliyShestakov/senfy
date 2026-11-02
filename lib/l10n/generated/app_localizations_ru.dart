@@ -932,6 +932,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subscriptionPurchased => 'Доступ к Premium активирован';
 
   @override
+  String get subscriptionPurchaseThankYou =>
+      'Спасибо за оформление подписки!\nЕсли у вас появятся замечания по приложению или идеи для улучшений, вы всегда можете написать в поддержку';
+
+  @override
   String get subscriptionRestored => 'Доступ к Premium восстановлен';
 
   @override

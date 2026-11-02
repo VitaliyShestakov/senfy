@@ -929,6 +929,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get subscriptionPurchased => 'Premium активиран достъп';
 
   @override
+  String get subscriptionPurchaseThankYou =>
+      'Благодарим ви, че се абонирахте!\nВинаги можете да пишете на екипа за поддръжка със забележки за приложението или идеи за подобрения';
+
+  @override
   String get subscriptionRestored => 'Premium достъпът е възстановен';
 
   @override
