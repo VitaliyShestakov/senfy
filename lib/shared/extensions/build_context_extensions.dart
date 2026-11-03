@@ -16,10 +16,10 @@ extension AppBuildContext on BuildContext {
 
   Locale get locale => Localizations.localeOf(this);
 
-  String get localeName => locale.toString();
+  String get localeName => appLanguage.formattingLocale;
 
   AppLanguage get appLanguage =>
-      AppLanguage.fromSystemCode(locale.languageCode);
+      AppLanguage.fromSystemCode(locale.toLanguageTag());
 
   bool get isDark => theme.brightness == .dark;
 

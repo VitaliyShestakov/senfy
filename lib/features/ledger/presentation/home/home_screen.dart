@@ -331,7 +331,7 @@ class _HomeScreenState extends State<_HomeView> {
                               Expanded(
                                 child: FittedBox(
                                   fit: .scaleDown,
-                                  alignment: Alignment.centerLeft,
+                                  alignment: AlignmentDirectional.centerStart,
                                   child: Text(
                                     context.l10n.appName,
                                     style: const TextStyle(

@@ -1214,10 +1214,6 @@
   "@languageEnglish": {
     "description": "Native name of English in the language selector; keep this autonym in every locale."
   },
-  "languageBulgarian": "Български",
-  "@languageBulgarian": {
-    "description": "Native name of Bulgarian in the language selector; keep this autonym in every locale."
-  },
   "languageCroatian": "Hrvatski",
   "@languageCroatian": {
     "description": "Native name of Croatian in the language selector; keep this autonym in every locale."
@@ -1742,5 +1738,77 @@
         "description": "Localized local time at which the ten-minute cooldown ends"
       }
     }
+  },
+  "languageJapanese": "日本語",
+  "@languageJapanese": {
+    "description": "Native name of the Japanese interface language in the language picker."
+  },
+  "languageKorean": "한국어",
+  "@languageKorean": {
+    "description": "Native name of the Korean interface language in the language picker."
+  },
+  "languageTraditionalChinese": "繁體中文",
+  "@languageTraditionalChinese": {
+    "description": "Native name of the TraditionalChinese interface language in the language picker."
+  },
+  "languageDutch": "Nederlands",
+  "@languageDutch": {
+    "description": "Native name of the Dutch interface language in the language picker."
+  },
+  "languageSwedish": "Svenska",
+  "@languageSwedish": {
+    "description": "Native name of the Swedish interface language in the language picker."
+  },
+  "languageDanish": "Dansk",
+  "@languageDanish": {
+    "description": "Native name of the Danish interface language in the language picker."
+  },
+  "languageCzech": "Čeština",
+  "@languageCzech": {
+    "description": "Native name of the Czech interface language in the language picker."
+  },
+  "languageRomanian": "Română",
+  "@languageRomanian": {
+    "description": "Native name of the Romanian interface language in the language picker."
+  },
+  "languageIndonesian": "Bahasa Indonesia",
+  "@languageIndonesian": {
+    "description": "Native name of the Indonesian interface language in the language picker."
+  },
+  "languageVietnamese": "Tiếng Việt",
+  "@languageVietnamese": {
+    "description": "Native name of the Vietnamese interface language in the language picker."
+  },
+  "languageThai": "ไทย",
+  "@languageThai": {
+    "description": "Native name of the Thai interface language in the language picker."
+  },
+  "languageHindi": "हिन्दी",
+  "@languageHindi": {
+    "description": "Native name of the Hindi interface language in the language picker."
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Native name of the Arabic interface language in the language picker."
+  },
+  "languageHebrew": "עברית",
+  "@languageHebrew": {
+    "description": "Native name of the Hebrew interface language in the language picker."
+  },
+  "languageHungarian": "Magyar",
+  "@languageHungarian": {
+    "description": "Native name of the Hungarian interface language in the language picker."
+  },
+  "languageFinnish": "Suomi",
+  "@languageFinnish": {
+    "description": "Native name of the Finnish interface language in the language picker."
+  },
+  "languageSlovak": "Slovenčina",
+  "@languageSlovak": {
+    "description": "Native name of the Slovak interface language in the language picker."
+  },
+  "languageSlovenian": "Slovenščina",
+  "@languageSlovenian": {
+    "description": "Native name of the Slovenian interface language in the language picker."
   }
 }

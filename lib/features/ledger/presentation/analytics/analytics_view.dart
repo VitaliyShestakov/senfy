@@ -865,7 +865,7 @@ class _BudgetCard extends StatelessWidget {
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Align(
-                      alignment: .centerRight,
+                      alignment: AlignmentDirectional.centerEnd,
                       child: DecoratedBox(
                         decoration: AppAnalyticsTokens.changeSurfaceFor(color),
                         child: Padding(
@@ -1189,7 +1189,7 @@ class _BudgetsSection extends StatelessWidget {
           context.l10n.categoryBudgets,
           style: AppTypography.compactSectionTitleFor(context),
           trailing: Padding(
-            padding: const .only(left: AppSpacing.md),
+            padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
             child: Tooltip(
               message: context.l10n.addBudget,
               child: AppSecondaryButton(
@@ -1237,7 +1237,7 @@ class _BudgetsSection extends StatelessWidget {
           ),
         const SizedBox(height: AppSpacing.sm),
         Align(
-          alignment: .centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: AppTextButton.icon(
             onPressed: state.busy
                 ? null

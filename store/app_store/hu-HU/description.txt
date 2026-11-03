@@ -1,0 +1,41 @@
+A Senfy segít követni a kiadásokat és bevételeket, átlátni a háztartási pénzügyeket és havi költségkereteket tervezni Premiummal. Rögzíts egy vásárlást néhány koppintással, és nézd meg, mire megy el a pénzed. Kezdd regisztráció és bankkapcsolat nélkül
+
+GYORS PÉNZÜGYI NAPLÓ A MINDENNAPOKRA
+Add meg az összeget, válassz kategóriát és dátumot, és írj jegyzetet, ha szükséges. Jegyezd fel az élelmiszert, utazást, kávét, lakhatást, fizetést és egyéb bevételeket. A készpénzes és kártyás költést kézzel rögzíted, így te döntöd el, mely tranzakciók kerülnek a saját nyilvántartásodba
+
+LÁSD ÁT, HOGYAN KÖLTESZ
+Mennyi bevételed volt ebben a hónapban? Melyik kategóriára ment el a legtöbb? Az áttekintés megmutatja a kiválasztott időszak rögzített bevételeit, kiadásait és a költés megoszlását. A grafikonon a nagy vásárlások mellett a kisebb, összeadódó mindennapi költségeket is észreveheted
+
+ELŐZMÉNYEK, KERESÉS ÉS SZŰRŐK
+Minden bejegyzésed egy helyen érhető el. Keress a jegyzetekben, szűrj bevételre vagy kiadásra, válassz kategóriákat és időszakot. Találj meg egy korábbi vásárlást, ellenőrizd a dátumot vagy tekintsd át az előző hónapot. A hibás tranzakciókat szerkesztheted és törölheted
+
+KATEGÓRIÁK A SAJÁT ÉLETEDHEZ
+Használd a kész kategóriákat, vagy hozz létre sajátokat névvel, ikonnal és színnel. Különítsd el a napi bevásárlást a nagyobb kiadásoktól, illetve a fizetést más bevételektől. Az ingyenes változat legfeljebb három aktív saját kategóriát ad. Az archivált kategóriák megmaradnak a kimutatásokban. A Premium feloldja a saját kategóriák számának korlátját
+
+KÖVETÉS INTERNET NÉLKÜL IS
+Nem kell fiókot létrehoznod vagy hozzáférést adnod a bankodhoz. Az alapvető pénzügyi nyilvántartás offline is működik, a pénzügyi adatok az eszközödön tárolódnak. Rögzíts egy kiadást útközben, vagy nézd át otthon a napodat. A szétszórt pénzügyi jegyzetekből visszakereshető előzmények lesznek
+
+BIZTONSÁGI MÁSOLAT A NYILVÁNTARTÁSRÓL
+Mentsd a pénzügyi adatokat egy fájlba, és állítsd vissza őket biztonsági másolatból. Őrizz külön másolatot a változtatások előtt, vagy használd a fájlt a bejegyzések átvitelére. Az exportálás és visszaállítás a beállításokban érhető el. A Senfy törlése előtt helyezd át a másolatot az alkalmazás saját mappáján kívülre
+
+PÉNZNEM ÉS MEGJELENÉS
+51 pénznem közül választhatsz, például HUF, EUR, USD, GBP és CHF. A nyilvántartás egy kiválasztott pénznemet használ. Váltáskor te adod meg az árfolyamot, majd jóváhagyás előtt átnézed az átszámított összegeket. Az átváltás előtt biztonsági másolatot kell mentened. Világos vagy sötét témát és 33 kezelőfelületi nyelv egyikét választhatod
+
+TÖBB LEHETŐSÉG PREMIUMMAL
+• Állíts be havi kiadási limiteket kategóriánként
+• Nézd meg a felhasznált és fennmaradó keretet
+• Hasonlítsd össze a hónapok és évek bevételeit és kiadásait
+• Vizsgáld az éves trendeket és a kategóriák változásait
+• Hozz létre korlátlan saját kategóriát
+• Használd az alkalmazást reklámok nélkül
+
+A bevételek és kiadások alapkövetése ingyenes. A Premium kategóriakereteket, részletesebb összehasonlításokat, korlátlan saját kategóriát és reklámmentességet ad. Visszajelzéssel vagy fejlesztési ötlettel közvetlenül az alkalmazásból írhatsz az ügyfélszolgálatnak
+
+A TELJES KÉPTŐL A RÉSZLETEKIG
+Nézd meg külön az étel, lakhatás és utazás költségeit, majd keresd vissza a számok mögötti bejegyzéseket a saját előzményeidben
+
+ELŐFIZETÉSI TUDNIVALÓK
+A Premium automatikusan megújuló heti előfizetés. Az ár és az esetleges próbaidőszak feltételei vásárlás előtt láthatók. A díjat az Apple-fiókodra terheljük. Az előfizetés az Apple előfizetési beállításaiban kezelhető és mondható le. A megújulást legalább 24 órával az aktuális időszak vége előtt kapcsold ki. Az esetleges próba után fizetős előfizetés indul. Az alkalmazás törlése nem mondja le az előfizetést
+
+Adatvédelmi irányelvek: https://sites.google.com/view/senfy/privacy-policy
+Felhasználási feltételek: https://sites.google.com/view/senfy/terms-conditions

@@ -1,0 +1,37 @@
+Senfy je přehledný deník příjmů a výdajů pro každodenní správu osobních financí. Zapište nákup několika klepnutími, zjistěte, kam vaše peníze směřují, a plánujte měsíční rozpočet s Premium. Začněte bez registrace a bez připojení bankovního účtu
+
+RYCHLÉ ZAPISOVÁNÍ
+Zadejte částku, vyberte kategorii a datum a podle potřeby připojte poznámku. Zaznamenejte potraviny, dopravu, kávu, nákupy pro domácnost i mzdu nebo jiné příjmy. Platby kartou i hotovost zadáváte ručně. Sami rozhodujete, které transakce ve vašem finančním deníku budou
+
+PŘEHLED O TOM, ZA CO UTRÁCÍTE
+Sledujte zaznamenané příjmy, výdaje a jejich rozdíl za vybrané období. Graf výdajů podle kategorií ukáže větší nákupy i drobné útraty, které se během měsíce nasčítají. Vraťte se k záznamům a lépe porozumějte svým každodenním návykům
+
+HISTORIE, HLEDÁNÍ A FILTRY
+Všechny zaznamenané transakce najdete v historii. Hledejte podle poznámky, přepínejte období, filtrujte příjmy či výdaje a vyberte kategorie. Snadno si dohledáte dřívější nákup nebo zkontrolujete, kdy vznikl konkrétní výdaj. Chybný záznam můžete upravit nebo smazat; přehled se přepočítá podle aktuálních dat
+
+VLASTNÍ KATEGORIE
+Používejte přednastavené kategorie nebo si vytvořte vlastní názvy, ikony a barvy. Oddělte běžné nákupy od ostatních výdajů a mzdu od dalších příjmů. Bezplatná verze umožňuje tři aktivní vlastní kategorie, společně pro příjmy a výdaje. Archivované kategorie zůstávají v historii a přehledech a do tohoto limitu se nepočítají
+
+ZÁZNAMY I BEZ INTERNETU
+Pro základní evidenci nepotřebujete připojení k internetu ani bankovní přihlašovací údaje. Finanční záznamy jsou uložené ve vašem zařízení. Přidejte výdaj doma, na cestě nebo po nákupu, kdy se vám to hodí. Senfy pracuje s tím, co sami zaznamenáte; nejde o automatický import z banky
+
+ZÁLOHA POD VAŠÍ KONTROLOU
+Uložte finanční data do souboru a později je obnovte ze zálohy. Export i obnova jsou dostupné v nastavení. Před větší změnou si můžete zachovat samostatnou kopii záznamů. Pokud chcete zálohu uchovat po smazání aplikace, přesuňte ji mimo její vlastní složku
+
+MĚNA, JAZYK A VZHLED
+Vyberte jednu z 51 měn včetně CZK, EUR, USD, PLN a GBP. Evidence se vede v jedné vybrané měně. Při změně zadáte kurz ručně, zkontrolujete náhled přepočtu a před potvrzením uložíte povinnou zálohu. Nejde o automatické historické kurzy. K dispozici je 33 jazyků a světlý i tmavý vzhled
+
+VÍCE MOŽNOSTÍ S PREMIUM
+• Měsíční rozpočty pro jednotlivé kategorie a limity výdajů
+• Přehled vyčerpané a zbývající části rozpočtu
+• Porovnání příjmů a výdajů mezi měsíci a roky
+• Roční trendy a změny podle kategorií
+• Neomezené vlastní kategorie a aplikace bez reklam
+
+Základní evidence příjmů a výdajů je zdarma. Premium přidává rozpočty, rozšířená porovnání, neomezené vlastní kategorie a odstranění reklam. Začněte jedním dnešním výdajem a postupně si vytvořte přehled, ke kterému se můžete vracet. Připomínky a nápady na vylepšení nám pošlete přes podporu v aplikaci
+
+PŘEDPLATNÉ
+Premium je týdenní automaticky obnovované předplatné. Cena a podmínky případného zkušebního období se zobrazí před nákupem. Platba probíhá přes Google Play. Předplatné spravujete a rušíte v nastavení předplatných Google Play. Obnovování vypněte alespoň 24 hodin před koncem období. Po případné zkušební době začne placené předplatné. Smazání aplikace předplatné neruší
+
+Soukromí: https://sites.google.com/view/senfy/privacy-policy
+Podmínky: https://sites.google.com/view/senfy/terms-conditions

@@ -1,0 +1,43 @@
+Senfy to dziennik wydatków i dochodów, który pomaga uporządkować budżet domowy. Zapisuj zakupy, sprawdzaj, na co wydajesz pieniądze, i podejmuj decyzje na podstawie własnych danych. Zacznij bez rejestracji i bez podłączania konta bankowego
+
+SZYBKIE ZAPISYWANIE WYDATKÓW
+Podaj kwotę, wybierz kategorię i datę, a w razie potrzeby dodaj notatkę. Zapisuj zakupy spożywcze, transport, kawę, wydatki na dom, wynagrodzenie i inne dochody. Płatności gotówką i kartą wprowadzasz ręcznie, więc samodzielnie decydujesz, które transakcje znajdą się w Twoim dzienniku finansowym
+
+ZOBACZ, NA CO WYDAJESZ
+Ile pieniędzy wpłynęło w tym miesiącu? Które kategorie pochłonęły najwięcej? Co zostało po zakupach? Ekran podsumowania pokazuje dochody, wydatki i podział kosztów w wybranym okresie. Czytelny wykres pomaga dostrzec główne wydatki oraz drobne codzienne zakupy, które razem tworzą istotną kwotę
+
+HISTORIA, WYSZUKIWANIE I FILTRY
+Wszystkie zapisane transakcje znajdziesz w jednej historii. Szukaj po notatce, filtruj dochody lub wydatki, wybieraj kategorie i zmieniaj okres. Znajdź konkretny zakup, sprawdź jego datę albo przejrzyj poprzedni miesiąc. Pomyłkę we wpisie możesz poprawić, edytując transakcję
+
+KATEGORIE DOPASOWANE DO CIEBIE
+Korzystaj z gotowych kategorii lub twórz własne, wybierając nazwę, ikonę i kolor. Oddziel zakupy codzienne od większych wydatków, a wypłatę od pozostałych wpływów. W wersji bezpłatnej możesz dodać do trzech własnych kategorii. Premium znosi ten limit i pozwala dokładniej uporządkować zapisy
+
+FINANSE TAKŻE BEZ INTERNETU
+Nie musisz tworzyć konta ani udostępniać dostępu do aplikacji bankowej. Podstawowe zapisywanie działa offline, a dane finansowe są przechowywane na urządzeniu. Dodaj wydatek w domu, w drodze lub po zakupach. Zastąp rozproszone notatki historią, do której możesz wrócić, gdy potrzebujesz sprawdzić swoje wydatki
+
+KOPIA ZAPASOWA I PRZYWRACANIE
+Zapisuj dane finansowe w pliku i przywracaj je z kopii zapasowej. Zachowaj osobną kopię przed zmianami lub wykorzystaj ją do przeniesienia swoich zapisów. Eksport i przywracanie są dostępne w ustawieniach. Aby zachować plik po usunięciu aplikacji, przenieś go poza jej folder
+
+WALUTA, JĘZYK I WYGLĄD
+Do wyboru 51 walut, w tym PLN, EUR, USD, GBP, NOK i UAH. Zapisy prowadzisz w jednej wybranej walucie. Aby ją zmienić, samodzielnie podaj kurs i sprawdź podgląd przeliczonych kwot przed zatwierdzeniem. Wybierz też jasny lub ciemny motyw oraz jeden z 33 języków
+
+WIĘCEJ MOŻLIWOŚCI Z PREMIUM
+• Ustalaj miesięczne limity wydatków według kategorii
+• Sprawdzaj wykorzystaną i pozostałą część budżetu
+• Porównuj dochody i wydatki między miesiącami oraz latami
+• Analizuj roczne trendy i zmiany w poszczególnych kategoriach
+• Twórz własne kategorie bez ograniczenia ich liczby
+• Korzystaj z aplikacji bez reklam
+
+Podstawowa ewidencja dochodów i wydatków jest bezpłatna. Premium dodaje budżety kategorii, rozszerzone porównania, nieograniczoną liczbę własnych kategorii i usunięcie reklam
+
+ZACZNIJ OD JEDNEGO ZAKUPU
+Zapisz dzisiejszy wydatek, a następnie dochody. Wracaj do historii i podsumowania, aby lepiej zrozumieć swoje nawyki i zauważyć możliwości oszczędzania. Regularne wpisy pomagają zrozumieć domowy budżet
+
+Masz uwagi do aplikacji lub pomysł na usprawnienie codziennych wpisów? Napisz do pomocy technicznej w naszej aplikacji i powiedz, co ułatwiłoby Ci prowadzenie domowego budżetu
+
+SUBSKRYPCJA
+Premium to tygodniowa subskrypcja odnawiana automatycznie. Cena i warunki ewentualnego okresu próbnego są widoczne przed zakupem. Płatność odbywa się przez konto Google Play. Możesz zarządzać subskrypcją lub anulować ją w ustawieniach subskrypcji Google Play. Wyłącz odnawianie co najmniej 24 godziny przed końcem bieżącego okresu. Po ewentualnym okresie próbnym rozpoczyna się płatna subskrypcja. Usunięcie aplikacji nie anuluje subskrypcji
+
+Prywatność: https://sites.google.com/view/senfy/privacy-policy
+Warunki użytkowania: https://sites.google.com/view/senfy/terms-conditions

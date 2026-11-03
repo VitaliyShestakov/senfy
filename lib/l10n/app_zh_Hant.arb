@@ -1,0 +1,1814 @@
+{
+  "@@locale": "zh_Hant",
+  "developmentAccessIsActive": "開發訪問權限已激活",
+  "@developmentAccessIsActive": {
+    "description": "Premium card status when debug-only Premium access is enabled."
+  },
+  "moreInsightIntoYourEveryday": "掌握收支 · 無廣告",
+  "@moreInsightIntoYourEveryday": {
+    "description": "Premium settings card summary highlighting detailed analytics and an ad-free application."
+  },
+  "preferences": "偏好設定",
+  "@preferences": {
+    "description": "Settings section heading for language, appearance, currency and categories."
+  },
+  "language": "語言",
+  "@language": {
+    "description": "Settings row or form label for the interface language."
+  },
+  "appearance": "外觀",
+  "@appearance": {
+    "description": "Settings label: Appearance."
+  },
+  "light": "淺色",
+  "@light": {
+    "description": "Label of the light appearance preference."
+  },
+  "dark": "深色",
+  "@dark": {
+    "description": "Label of the dark appearance preference."
+  },
+  "system": "跟隨系統",
+  "@system": {
+    "description": "Appearance preference that follows the device theme."
+  },
+  "currency": "幣別",
+  "@currency": {
+    "description": "Settings row label for the single accounting currency."
+  },
+  "categories": "分類",
+  "@categories": {
+    "description": "Title of the screen for managing transaction categories."
+  },
+  "personalizeYourTracker": "個性化您的智能設備",
+  "@personalizeYourTracker": {
+    "description": "Supporting text for the category management row in settings."
+  },
+  "yourData": "您的資料",
+  "@yourData": {
+    "description": "Settings section heading for backup and restore actions."
+  },
+  "backupCopyLabel": "備份",
+  "@backupCopyLabel": {
+    "description": "Small label above the save-copy action in a settings preference card."
+  },
+  "backupRestoreLabel": "恢復",
+  "@backupRestoreLabel": {
+    "description": "Small label above the restore-data action in a settings preference card."
+  },
+  "backupStorageWarning": "刪除應用程式前，請將備份轉移到其他位置",
+  "@backupStorageWarning": {
+    "description": "Reminder to move exported backups elsewhere before uninstalling the app."
+  },
+  "backupStorageHelpTitle": "備份儲存在哪裡？",
+  "@backupStorageHelpTitle": {
+    "description": "Link and sheet title for information about where local backups are saved."
+  },
+  "backupStorageIosTitle": "在 iOS 上",
+  "@backupStorageIosTitle": {
+    "description": "Heading for where financial backup files are saved on iOS."
+  },
+  "backupStorageIphoneLocation": "檔案 → 我的 iPhone → Senfy",
+  "@backupStorageIphoneLocation": {
+    "description": "Path in the iPhone Files app to the Senfy documents folder."
+  },
+  "backupStorageAndroidTitle": "在 Android 上",
+  "@backupStorageAndroidTitle": {
+    "description": "Heading for where financial backup files are saved on Android."
+  },
+  "backupStorageAndroidLocation": "儲存備份時選擇資料夾",
+  "@backupStorageAndroidLocation": {
+    "description": "Explains that the user selects a destination folder when exporting on Android."
+  },
+  "backupStorageRemovalTitle": "請妥善保管備份",
+  "@backupStorageRemovalTitle": {
+    "description": "Prominent heading of the warning about protecting backups before uninstalling Senfy on iPhone."
+  },
+  "backupStorageRemovalHint": "在 iPhone 上刪除 Senfy 時，應用程式資料夾中的備份也會被刪除\n\n刪除應用程式前，請開啟「檔案」，將備份移至 iCloud Drive 或 Senfy 之外的資料夾",
+  "@backupStorageRemovalHint": {
+    "description": "Explains that uninstalling on iPhone removes the Senfy folder and recommends moving backups outside it first."
+  },
+  "settingsAppVersion": "版本 {version}",
+  "@settingsAppVersion": {
+    "description": "App version badge displayed separately from the brand and tagline in the settings footer.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "Application version number without a localized prefix."
+      }
+    }
+  },
+  "saveBackup": "儲存備份",
+  "@saveBackup": {
+    "description": "Settings label: Save backup."
+  },
+  "keepACopyOutsideTheDatabase": "在資料庫外保留一份副本",
+  "@keepACopyOutsideTheDatabase": {
+    "description": "Supporting text for the save-backup settings action."
+  },
+  "restoreBackup": "恢複資料",
+  "@restoreBackup": {
+    "description": "Settings label: Restore backup."
+  },
+  "replaceDataFromASenfyFile": "用 Senfy 文件中的資料替換目前資料",
+  "@replaceDataFromASenfyFile": {
+    "description": "Supporting text for the restore-backup settings action."
+  },
+  "onIphoneSavedBackupsAreInFiles": "在 iPhone 上，備份儲存在「檔案」→「我的 iPhone」→「Senfy」。刪除應用程式前，請先將備份移至其他位置。在 Android 上，儲存時可選擇目的地",
+  "@onIphoneSavedBackupsAreInFiles": {
+    "description": "Explains where platform backup files are saved and that iPhone backups should be copied elsewhere before uninstalling."
+  },
+  "subscription": "訂閱",
+  "@subscription": {
+    "description": "Settings section heading for Premium and purchase management."
+  },
+  "demoModeNoCharges": "演示模式 · 免費",
+  "@demoModeNoCharges": {
+    "description": "Short subscription status emphasizing demo mode and the absence of charges."
+  },
+  "restorePurchases": "恢復購買",
+  "@restorePurchases": {
+    "description": "Settings label: Restore purchases."
+  },
+  "availableAfterStoreSetup": "商店設定後可用",
+  "@availableAfterStoreSetup": {
+    "description": "Supporting text explaining that purchase restoration needs store integration."
+  },
+  "demoModeRealPurchasesAreNotConnected": "演示模式：真實購買未連接",
+  "@demoModeRealPurchasesAreNotConnected": {
+    "description": "Explains that actual store purchases are not connected in this demo."
+  },
+  "manageSubscription": "管理訂閱",
+  "@manageSubscription": {
+    "description": "Settings label: Manage subscription."
+  },
+  "noActiveStoreSubscription": "無活躍商店訂閱",
+  "@noActiveStoreSubscription": {
+    "description": "Supporting text when no actual store subscription exists."
+  },
+  "thereIsNoStoreSubscriptionToManage": "演示模式下沒有可管理的商店訂閱",
+  "@thereIsNoStoreSubscriptionToManage": {
+    "description": "Feedback when subscription management is selected in demo mode."
+  },
+  "developmentTools": "開發工具",
+  "@developmentTools": {
+    "description": "Heading for controls visible only in debug builds."
+  },
+  "testPremiumAccess": "測試 Premium 權限",
+  "@testPremiumAccess": {
+    "description": "Settings label: Test Premium access."
+  },
+  "onlyVisibleInDebugBuildsDoesNot": "僅在調試版本中可見。不模擬真實購買，也不包含在備份中",
+  "@onlyVisibleInDebugBuildsDoesNot": {
+    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  },
+  "free": "免費",
+  "@free": {
+    "description": "Label for the free access tier in development controls."
+  },
+  "premiumActive": "Premium 主動",
+  "@premiumActive": {
+    "description": "Settings label: Premium active."
+  },
+  "premiumExpired": "Premium 已過期",
+  "@premiumExpired": {
+    "description": "Settings label: Premium expired."
+  },
+  "madeForAMoreMindfulEverydayV1": "為更用心的每一天而生",
+  "@madeForAMoreMindfulEverydayV1": {
+    "description": "Brand tagline displayed below the app name and separate version badge in settings."
+  },
+  "backupSaved": "備份已儲存",
+  "@backupSaved": {
+    "description": "Settings label: Backup saved."
+  },
+  "savingCancelled": "儲存取消",
+  "@savingCancelled": {
+    "description": "Settings label: Saving cancelled."
+  },
+  "replaceYourData": "要替換目前資料嗎？",
+  "@replaceYourData": {
+    "description": "Settings label: Replace your data."
+  },
+  "theBackupWillReplaceAllTransactionsCategories": "所有收支記錄、分類、預算和設定都將被替換",
+  "@theBackupWillReplaceAllTransactionsCategories": {
+    "description": "Emphasized warning listing the data replaced when restoring a financial backup."
+  },
+  "backupRestoreSaveHint": "先儲存目前資料的備份，方便以後恢復",
+  "@backupRestoreSaveHint": {
+    "description": "Explains that saving the current financial data first allows it to be restored later."
+  },
+  "cancel": "取消",
+  "@cancel": {
+    "description": "Action to close a dialog without applying changes."
+  },
+  "replaceWithoutSaving": "不儲存直接替換",
+  "@replaceWithoutSaving": {
+    "description": "Settings label: Replace without saving."
+  },
+  "saveAndRestore": "儲存並恢復",
+  "@saveAndRestore": {
+    "description": "Settings label: Save and restore."
+  },
+  "backupRestored": "備份已恢復",
+  "@backupRestored": {
+    "description": "Settings label: Backup restored."
+  },
+  "newCategory": "新類別",
+  "@newCategory": {
+    "description": "Category editor label: New category."
+  },
+  "expenses": "費用",
+  "@expenses": {
+    "description": "Label for expense totals and the expense-only filter."
+  },
+  "income": "收入",
+  "@income": {
+    "description": "Label for income totals, transactions and category type."
+  },
+  "freeIncludes3ActiveCustomCategoriesArchived": "Free 包括 3 個活動自訂類別。存檔類別保留在您的報告中",
+  "@freeIncludes3ActiveCustomCategoriesArchived": {
+    "description": "Explains the free limit of three active custom categories and retention of archived history."
+  },
+  "archived": "存檔",
+  "@archived": {
+    "description": "Heading or status label for an archived category that remains in history."
+  },
+  "builtIn": "內置",
+  "@builtIn": {
+    "description": "Category status label for a predefined category."
+  },
+  "custom": "自訂",
+  "@custom": {
+    "description": "Category status label for a user-created category."
+  },
+  "restoreCategory": "恢復類別",
+  "@restoreCategory": {
+    "description": "Category editor label: Restore category."
+  },
+  "archiveCategory": "歸檔類別",
+  "@archiveCategory": {
+    "description": "Category editor label: Archive category."
+  },
+  "editCategory": "編輯類別",
+  "@editCategory": {
+    "description": "Category editor label: Edit category."
+  },
+  "name": "名稱",
+  "@name": {
+    "description": "Input label for a custom category name."
+  },
+  "expense": "支出",
+  "@expense": {
+    "description": "Label for a single expense transaction or category type."
+  },
+  "icon": "圖示",
+  "@icon": {
+    "description": "Section heading above the category icon palette."
+  },
+  "color": "顏色",
+  "@color": {
+    "description": "Section heading above the category color palette."
+  },
+  "color2": "顏色",
+  "@color2": {
+    "description": "Accessible label for a category color."
+  },
+  "enterACategoryName": "輸入類別名稱",
+  "@enterACategoryName": {
+    "description": "Validation error for an empty custom category name."
+  },
+  "saveCategory": "儲存類別",
+  "@saveCategory": {
+    "description": "Category editor label: Save category."
+  },
+  "changeCurrency": "變更記帳幣別",
+  "@changeCurrency": {
+    "description": "Currency conversion label: Change currency."
+  },
+  "oneCurrencyAClearPicture": "一種貨幣。清晰圖片",
+  "@oneCurrencyAClearPicture": {
+    "description": "Currency conversion label: One currency. A clear picture."
+  },
+  "allTransactionsAndBudgetsWillBeConverted": "所有交易和預算都將使用您提供的一種匯率進行轉換。這不是歷史匯率轉換",
+  "@allTransactionsAndBudgetsWillBeConverted": {
+    "description": "Explains that all history and budgets use a single manually supplied conversion rate, not historical rates."
+  },
+  "chooseTheCurrencyForYourTransactionsAnd": "選擇您的交易和報告的貨幣",
+  "@chooseTheCurrencyForYourTransactionsAnd": {
+    "description": "Explains that one currency applies to all transactions and reports."
+  },
+  "newCurrency": "新幣",
+  "@newCurrency": {
+    "description": "Currency conversion label: New currency."
+  },
+  "exchangeRate": "匯率",
+  "@exchangeRate": {
+    "description": "Currency conversion label: Exchange rate."
+  },
+  "previewConversion": "預覽轉換",
+  "@previewConversion": {
+    "description": "Currency conversion label: Preview conversion."
+  },
+  "saveCurrency": "儲存貨幣",
+  "@saveCurrency": {
+    "description": "Currency conversion label: Save currency."
+  },
+  "beforeAfter": "之前 → 之後",
+  "@beforeAfter": {
+    "description": "Heading for original and converted money values in the currency preview."
+  },
+  "transactionsBudgets": "交易：{value1} · 預算：{value2}",
+  "@transactionsBudgets": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Transaction count, already formatted as a string."
+      },
+      "value2": {
+        "type": "String",
+        "description": "Budget count, already formatted as a string."
+      }
+    },
+    "description": "Currency conversion preview summary with transaction and budget counts."
+  },
+  "budget": "預算",
+  "@budget": {
+    "description": "Label for a monthly category spending limit."
+  },
+  "eachAmountIsRoundedToTheNew": "每個金額均四捨五入到新貨幣的最小單位。轉換前必須儲存備份",
+  "@eachAmountIsRoundedToTheNew": {
+    "description": "Explains conversion rounding and the requirement to save a backup first."
+  },
+  "saveBackupConvert": "儲存備份並轉換",
+  "@saveBackupConvert": {
+    "description": "Currency conversion label: Save backup & convert."
+  },
+  "convertAllYourData": "轉換您的所有資料嗎？",
+  "@convertAllYourData": {
+    "description": "Currency conversion label: Convert all your data."
+  },
+  "transactionsAndBudgetsWillChangeToUndo": "交易和預算將會改變。要稍後撤消此操作，請恢復備份。需要儲存備份",
+  "@transactionsAndBudgetsWillChangeToUndo": {
+    "description": "Confirmation warning that undoing a currency conversion requires restoring its mandatory backup."
+  },
+  "currencyConvertedBackupSaved": "貨幣轉換。備份已儲存",
+  "@currencyConvertedBackupSaved": {
+    "description": "Currency conversion label: Currency converted. Backup saved."
+  },
+  "backupCancelledNothingWasChanged": "備份已取消。沒有任何改變",
+  "@backupCancelledNothingWasChanged": {
+    "description": "Feedback when cancelling the mandatory backup prevents currency conversion."
+  },
+  "premiumCategoriesShortTitle": "不限數量的分類",
+  "@premiumCategoriesShortTitle": {
+    "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
+  },
+  "analyticsPremiumTitle": "更好地掌控",
+  "@analyticsPremiumTitle": {
+    "description": "Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line."
+  },
+  "analyticsPremiumTitleAccent": "您的財務",
+  "@analyticsPremiumTitleAccent": {
+    "description": "Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent."
+  },
+  "analyticsPremiumDescription": "Premium 解鎖詳細報告和每月支出計劃。您將得到以下結果：",
+  "@analyticsPremiumDescription": {
+    "description": "Explains that the following analytics features require Premium, without interactive locked controls."
+  },
+  "analyticsComparisonTitle": "比較週期",
+  "@analyticsComparisonTitle": {
+    "description": "Feature heading for month and year comparisons in the Premium analytics introduction."
+  },
+  "analyticsComparisonDescription": "查看收入和支出如何按月、年和類別變化",
+  "@analyticsComparisonDescription": {
+    "description": "Brief explanation of the paid period comparison feature."
+  },
+  "analyticsTrendsTitle": "年度趨勢",
+  "@analyticsTrendsTitle": {
+    "description": "Feature heading for the annual chart in the Premium analytics introduction."
+  },
+  "analyticsTrendsDescription": "在單個圖表中找出您支出最高的月份",
+  "@analyticsTrendsDescription": {
+    "description": "Brief explanation of the paid monthly breakdown chart for a year."
+  },
+  "savedBudgets": "節省的預算",
+  "@savedBudgets": {
+    "description": "Heading for previously created budgets that remain visible without active Premium."
+  },
+  "savedBudgetsReadOnly": "您的預算還在這裡。創建和編輯預算需要 Premium",
+  "@savedBudgetsReadOnly": {
+    "description": "Explains read-only access to all saved budgets after Premium ends."
+  },
+  "thisPeriodIsStillInProgress": "本期仍在進行中",
+  "@thisPeriodIsStillInProgress": {
+    "description": "Notice that the selected current calendar period is incomplete."
+  },
+  "aBiggerPicture": "更大的圖片",
+  "@aBiggerPicture": {
+    "description": "Analytics label: A bigger picture."
+  },
+  "compareMonthsAndYearsSpotChangesBy": "比較月份和年份，按類別發現變化，並探索您的年度趨勢",
+  "@compareMonthsAndYearsSpotChangesBy": {
+    "description": "Premium comparison description covering periods, categories and yearly trends."
+  },
+  "yearAtAGlance": "年份一覽",
+  "@yearAtAGlance": {
+    "description": "Analytics label: Year at a glance."
+  },
+  "categoryBudgets": "類別預算",
+  "@categoryBudgets": {
+    "description": "Analytics label: Category budgets."
+  },
+  "addBudgetShort": "添加",
+  "@addBudgetShort": {
+    "description": "Compact add action beside the category budgets section heading; opens the budget editor."
+  },
+  "addBudget": "添加預算",
+  "@addBudget": {
+    "description": "Analytics label: Add budget."
+  },
+  "previousMonth": "上個月",
+  "@previousMonth": {
+    "description": "Analytics label: Previous month."
+  },
+  "nextMonth": "下個月",
+  "@nextMonth": {
+    "description": "Analytics label: Next month."
+  },
+  "spendWithAPlan": "計劃消費",
+  "@spendWithAPlan": {
+    "description": "Analytics label: Spend with a plan."
+  },
+  "setMonthlyCategoryLimitsSeeWhatS": "設定每月類別限制。在下次購買之前查看還剩下什麼",
+  "@setMonthlyCategoryLimitsSeeWhatS": {
+    "description": "Premium budget description about category limits and remaining amounts."
+  },
+  "aPlanStartsHere": "計劃從這裡開始",
+  "@aPlanStartsHere": {
+    "description": "Analytics label: A plan starts here."
+  },
+  "chooseACategoryAndAMonthlySpending": "選擇類別和每月支出限額",
+  "@chooseACategoryAndAMonthlySpending": {
+    "description": "Empty-budget guidance to choose a category and a monthly limit."
+  },
+  "createBudget": "創建預算",
+  "@createBudget": {
+    "description": "Analytics label: Create budget."
+  },
+  "previousMonthCopiedExistingLimitsWereKept": "複製上個月。保留現有限制",
+  "@previousMonthCopiedExistingLimitsWereKept": {
+    "description": "Feedback after copying previous-month budgets without replacing existing limits."
+  },
+  "copyPreviousMonth": "複製上個月",
+  "@copyPreviousMonth": {
+    "description": "Analytics label: Copy previous month."
+  },
+  "illustrationYourReportsUnlockWithPremium": "圖·您的報告用Premium 解鎖",
+  "@illustrationYourReportsUnlockWithPremium": {
+    "description": "Caption distinguishing an illustrative Premium preview from actual user reports."
+  },
+  "explorePremium": "瞭解 Premium",
+  "@explorePremium": {
+    "description": "Analytics label: Explore Premium."
+  },
+  "comparedWithThePreviousPeriod": "期間對比",
+  "@comparedWithThePreviousPeriod": {
+    "description": "Heading for the summary comparing the selected period with the preceding period."
+  },
+  "byCategory": "按類別",
+  "@byCategory": {
+    "description": "Section heading for the previous-period comparison by expense category."
+  },
+  "analyticsNoPreviousExpenses": "上一期間沒有支出",
+  "@analyticsNoPreviousExpenses": {
+    "description": "Explains that expense amounts were zero in the previous comparison period; no percentage change is shown"
+  },
+  "analyticsNoPreviousIncome": "上一期間沒有收入",
+  "@analyticsNoPreviousIncome": {
+    "description": "Explains that income amounts were zero in the previous comparison period; no percentage change is shown"
+  },
+  "analyticsAmountIncreased": "增加 {amount}",
+  "@analyticsAmountIncreased": {
+    "description": "Describes the absolute increase compared with the previous period, followed in the UI by the localized percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Absolute difference formatted with the accounting currency and locale, without a negative sign"
+      }
+    }
+  },
+  "analyticsAmountDecreased": "減少 {amount}",
+  "@analyticsAmountDecreased": {
+    "description": "Describes the absolute decrease compared with the previous period, followed in the UI by the localized percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Absolute difference formatted with the accounting currency and locale, without a negative sign"
+      }
+    }
+  },
+  "analyticsAmountUnchanged": "無變化",
+  "@analyticsAmountUnchanged": {
+    "description": "Comparison status when current and previous amounts are equal, including two zero amounts"
+  },
+  "noPreviousAmount": "沒有先前金額",
+  "@noPreviousAmount": {
+    "description": "Explanation shown when a percentage change cannot be calculated because the previous amount is zero."
+  },
+  "overBudgetBy": "超出預算 {value1}",
+  "@overBudgetBy": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Excess amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted monetary excess above its limit."
+  },
+  "left": "剩餘 {value1}",
+  "@left": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Remaining amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted remaining monetary amount."
+  },
+  "monthlyBudget": "每月預算",
+  "@monthlyBudget": {
+    "description": "Budget editor label: Monthly budget."
+  },
+  "category": "類別",
+  "@category": {
+    "description": "Label or title for choosing a transaction category."
+  },
+  "spendingLimit": "消費限額",
+  "@spendingLimit": {
+    "description": "Amount input label for a monthly category budget."
+  },
+  "saveBudget": "節省預算",
+  "@saveBudget": {
+    "description": "Budget editor label: Save budget."
+  },
+  "budgetActions": "預算操作",
+  "@budgetActions": {
+    "description": "Tooltip for the budget editor actions menu."
+  },
+  "deleteBudget": "刪除預算",
+  "@deleteBudget": {
+    "description": "Budget editor label: Delete budget."
+  },
+  "overview": "概覽",
+  "@overview": {
+    "description": "Bottom navigation label for the financial overview."
+  },
+  "transactions": "交易",
+  "@transactions": {
+    "description": "Heading of the transaction history page."
+  },
+  "insights": "分析",
+  "@insights": {
+    "description": "Bottom navigation label and heading for financial analytics."
+  },
+  "settings": "設定",
+  "@settings": {
+    "description": "Bottom navigation label and heading for app settings."
+  },
+  "storedOnYourDevice": "存儲在您的設備上",
+  "@storedOnYourDevice": {
+    "description": "Tracker navigation and reports label: Stored on your device."
+  },
+  "makeRoomForWhatMatters": "為重要的事情騰出空間",
+  "@makeRoomForWhatMatters": {
+    "description": "Short introductory subtitle on the overview page."
+  },
+  "everyLittleDetailInOnePlace": "每一個小細節，都集中在一處",
+  "@everyLittleDetailInOnePlace": {
+    "description": "Introductory subtitle on the transaction history page."
+  },
+  "understandYourMoneyALittleBetter": "更好地瞭解你的錢",
+  "@understandYourMoneyALittleBetter": {
+    "description": "Introductory subtitle on the analytics page."
+  },
+  "yourMoneyYourPreferences": "你的錢。您的偏好",
+  "@yourMoneyYourPreferences": {
+    "description": "Introductory subtitle on the settings page."
+  },
+  "recentTransactions": "近期交易",
+  "@recentTransactions": {
+    "description": "Tracker navigation and reports label: Recent transactions."
+  },
+  "seeAll": "查看全部",
+  "@seeAll": {
+    "description": "Tracker navigation and reports label: See all."
+  },
+  "aFreshStart": "一個新的開始",
+  "@aFreshStart": {
+    "description": "Tracker navigation and reports label: A fresh start."
+  },
+  "addYourFirstExpenseOrIncomeTo": "添加您的第一筆支出或收入，讓您的資金一目瞭然",
+  "@addYourFirstExpenseOrIncomeTo": {
+    "description": "Empty-overview guidance to record the first transaction."
+  },
+  "addTransaction": "添加交易",
+  "@addTransaction": {
+    "description": "Tracker navigation and reports label: Add transaction."
+  },
+  "addExpense": "添加費用",
+  "@addExpense": {
+    "description": "Tracker navigation and reports label: Add expense."
+  },
+  "history": "歷史記錄",
+  "@history": {
+    "description": "Bottom navigation label for transaction history."
+  },
+  "searchNotes": "搜索筆記",
+  "@searchNotes": {
+    "description": "Tracker navigation and reports label: Search notes."
+  },
+  "all": "全部",
+  "@all": {
+    "description": "History type filter that includes both income and expenses."
+  },
+  "allCategories": "所有類別",
+  "@allCategories": {
+    "description": "Tracker navigation and reports label: All categories."
+  },
+  "applyFilters": "應用程式",
+  "@applyFilters": {
+    "description": "Button that applies the draft category multiselection and closes the history filter sheet."
+  },
+  "selectedCategoriesCount": "{count, plural, other{已選擇 {count} 個類別}}",
+  "@selectedCategoriesCount": {
+    "description": "Number of categories selected in the history filter button and category sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of explicitly selected categories."
+      }
+    }
+  },
+  "clearCategory": "清除類別",
+  "@clearCategory": {
+    "description": "Action to clear all selected history categories while keeping the other filters."
+  },
+  "nothingHereYet": "這裡還沒有",
+  "@nothingHereYet": {
+    "description": "Tracker navigation and reports label: Nothing here yet."
+  },
+  "tryAnotherPeriodOrFilterOrAdd": "嘗試其他期間或過濾器，或添加交易",
+  "@tryAnotherPeriodOrFilterOrAdd": {
+    "description": "Empty-history guidance to adjust filters or period, or add a transaction."
+  },
+  "month": "月份",
+  "@month": {
+    "description": "Period selector option for a calendar month."
+  },
+  "year": "年份",
+  "@year": {
+    "description": "Period selector option for a calendar year."
+  },
+  "previousPeriod": "上期",
+  "@previousPeriod": {
+    "description": "Tracker navigation and reports label: Previous period."
+  },
+  "chooseAYear": "選擇年份",
+  "@chooseAYear": {
+    "description": "Tracker navigation and reports label: Choose a year."
+  },
+  "nextPeriod": "下一期",
+  "@nextPeriod": {
+    "description": "Tracker navigation and reports label: Next period."
+  },
+  "currentPeriod": "目前週期",
+  "@currentPeriod": {
+    "description": "Tracker navigation and reports label: Current period."
+  },
+  "remainingThisPeriod": "本期結餘",
+  "@remainingThisPeriod": {
+    "description": "Income minus expenses for the selected period; this is not a bank balance."
+  },
+  "whereItAllGoes": "支出分布",
+  "@whereItAllGoes": {
+    "description": "Heading of the chart showing expenses by category."
+  },
+  "totalSpent": "總支出",
+  "@totalSpent": {
+    "description": "Caption for the total expense amount inside the spending donut chart."
+  },
+  "categories2": "{value1} 類別",
+  "@categories2": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Category count, already formatted as a string."
+      }
+    },
+    "description": "Legacy chart caption containing a preformatted category count."
+  },
+  "yourFirstExpenseWillBringThisChart": "您的第一筆支出將使這張圖表變得栩栩如生",
+  "@yourFirstExpenseWillBringThisChart": {
+    "description": "Empty-chart guidance that an expense is required to display category spending."
+  },
+  "newTransaction": "新交易",
+  "@newTransaction": {
+    "description": "Transaction editor label: New transaction."
+  },
+  "editTransaction": "編輯交易",
+  "@editTransaction": {
+    "description": "Transaction editor label: Edit transaction."
+  },
+  "amount": "金額",
+  "@amount": {
+    "description": "Input label for the transaction amount in the accounting currency."
+  },
+  "category2": "類別",
+  "@category2": {
+    "description": "Compact section heading above the category picker in the transaction form."
+  },
+  "date": "日期",
+  "@date": {
+    "description": "Input label for the calendar date of a transaction."
+  },
+  "noteOptional": "注（可選）",
+  "@noteOptional": {
+    "description": "Label for the optional transaction comment."
+  },
+  "saveTransaction": "儲存交易",
+  "@saveTransaction": {
+    "description": "Transaction editor label: Save transaction."
+  },
+  "deleteTransaction": "刪除交易",
+  "deleteAction": "刪除",
+  "@deleteAction": {
+    "description": "Short neutral action label in a transaction deletion confirmation dialog."
+  },
+  "@deleteTransaction": {
+    "description": "Transaction editor label: Delete transaction."
+  },
+  "deleteTransactionConfirmation": "這筆交易將從歷史記錄中刪除，該時段的匯總金額將重新計算",
+  "@deleteTransactionConfirmation": {
+    "description": "Explains that deleting a transaction removes it from history and recalculates the totals for the period."
+  },
+  "chooseACategory": "選擇類別",
+  "@chooseACategory": {
+    "description": "Validation hint requiring a category selection."
+  },
+  "transactionDeleted": "交易已刪除",
+  "@transactionDeleted": {
+    "description": "Transaction editor label: Transaction deleted."
+  },
+  "undo": "撤消",
+  "@undo": {
+    "description": "Snackbar action that restores a deleted transaction."
+  },
+  "close": "關閉",
+  "@close": {
+    "description": "Tooltip and accessibility label for closing a screen or panel."
+  },
+  "makeSpaceForEveryPartOfYour": "為您生活的每個部分騰出空間",
+  "@makeSpaceForEveryPartOfYour": {
+    "description": "Premium offer subtitle when opened for additional custom categories."
+  },
+  "seeHowYourHabitsChangeOverTime": "查看您的習慣如何隨時間變化",
+  "@seeHowYourHabitsChangeOverTime": {
+    "description": "Premium offer subtitle when opened for period comparisons."
+  },
+  "giveEveryCategoryALittleDirection": "給每個類別一個小方向",
+  "@giveEveryCategoryALittleDirection": {
+    "description": "Premium offer subtitle when opened for category budgets."
+  },
+  "moreClarityMorePossibilities": "更清晰。更多可能性",
+  "@moreClarityMorePossibilities": {
+    "description": "Default Premium offer subtitle when no specific paid feature prompted it."
+  },
+  "unlimitedCustomCategories": "無限自訂類別",
+  "@unlimitedCustomCategories": {
+    "description": "Premium offer label: Unlimited custom categories."
+  },
+  "periodComparisonsYearlyTrends": "期間比較和年度趨勢",
+  "@periodComparisonsYearlyTrends": {
+    "description": "Premium offer label: Period comparisons & yearly trends."
+  },
+  "monthlyCategoryBudgets": "每月類別預算",
+  "@monthlyCategoryBudgets": {
+    "description": "Premium offer label: Monthly category budgets."
+  },
+  "yearly": "每年",
+  "@yearly": {
+    "description": "Label of the annual subscription plan."
+  },
+  "monthly": "每月",
+  "@monthly": {
+    "description": "Label of the monthly subscription plan."
+  },
+  "demo": "演示",
+  "@demo": {
+    "description": "Badge identifying a demonstration subscription plan."
+  },
+  "demoModeNoChargesStorePurchasesAre": "演示模式 · 無費用\n商店購買未連接。價格將在商店設定後出現",
+  "@demoModeNoChargesStorePurchasesAre": {
+    "description": "Prominent paywall notice that billing is a demo and store prices are not configured."
+  },
+  "demoOnlyNoPaymentWasMadeAnd": "僅演示。未付款且未激活訂閱",
+  "@demoOnlyNoPaymentWasMadeAnd": {
+    "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
+  },
+  "previewSubscription": "預覽訂閱",
+  "@previewSubscription": {
+    "description": "Premium offer label: Preview subscription."
+  },
+  "demoModeStoreRestorationIsNotConnected": "演示模式：存儲恢復未連接",
+  "@demoModeStoreRestorationIsNotConnected": {
+    "description": "Demo restoration feedback explaining that store restoration is not connected."
+  },
+  "noTrialPeriodRealSubscriptionManagementWill": "無試用期。連接商店支付後即可進行真正的訂閱管理",
+  "@noTrialPeriodRealSubscriptionManagementWill": {
+    "description": "Paywall footer explaining the absence of a trial and future store subscription management."
+  },
+  "yourCurrency": "你的記帳幣別",
+  "@yourCurrency": {
+    "description": "Onboarding label: Your currency."
+  },
+  "letSGetStarted": "讓我們開始吧",
+  "@letSGetStarted": {
+    "description": "Onboarding label: Let’s get started."
+  },
+  "noRegistrationRequired": "無需註冊",
+  "@noRegistrationRequired": {
+    "description": "Onboarding footer stating that registration is not required, without promising an ad-free app."
+  },
+  "appName": "Senfy",
+  "@appName": {
+    "description": "Application brand name. Keep Senfy unchanged in every locale."
+  },
+  "continueFree": "繼續免費",
+  "@continueFree": {
+    "description": "Action to dismiss the Premium offer immediately and continue using free features."
+  },
+  "categoryRequired": "選擇類別",
+  "@categoryRequired": {
+    "description": "Validation error requiring a category selection."
+  },
+  "errorAmount": "輸入金額",
+  "@errorAmount": {
+    "description": "Validation error for a non-positive or unsupported transaction amount."
+  },
+  "errorPrecision": "使用該貨幣支持的小數位數",
+  "@errorPrecision": {
+    "description": "Validation error when a value has more fractional digits than the currency supports."
+  },
+  "errorRate": "輸入正匯率（最多 12 位小數）",
+  "@errorRate": {
+    "description": "Validation error for a non-positive or excessively precise manual exchange rate."
+  },
+  "errorBackup": "此備份已損壞或使用不支持的格式",
+  "@errorBackup": {
+    "description": "Error shown when a backup is corrupt or uses an unsupported format."
+  },
+  "errorStaleConversion": "您的資料已更改。請再次預覽轉換結果",
+  "@errorStaleConversion": {
+    "description": "Error when data changed after previewing a currency conversion; the preview must be refreshed."
+  },
+  "errorConversion": "請檢查資料。轉換後的金額必須大於零且不超出允許範圍",
+  "@errorConversion": {
+    "description": "Validation error when conversion yields zero or an out-of-range amount."
+  },
+  "errorBudgetExists": "所選月份已存在此類別的預算",
+  "@errorBudgetExists": {
+    "description": "Moving the budget would overwrite an existing budget in the selected month; neither budget is changed"
+  },
+  "errorBudgetChanged": "預算已更改，請重新打開後重試",
+  "@errorBudgetChanged": {
+    "description": "The original budget changed or was removed after opening the editor; saving is rejected to preserve current data"
+  },
+  "errorGeneric": "無法完成此操作。您儲存的資料是安全的。請再試一次",
+  "@errorGeneric": {
+    "description": "General operation failure message reassuring that saved data remains safe."
+  },
+  "errorUndo": "更改貨幣後無法撤消。如果需要，恢復備份",
+  "@errorUndo": {
+    "description": "Error when a deleted transaction cannot be restored after a currency change."
+  },
+  "uiKit": "UI 套件",
+  "@uiKit": {
+    "description": "Shared components label: UI kit."
+  },
+  "uiKitDescription": "共享組件和設計代幣",
+  "@uiKitDescription": {
+    "description": "Description of the shared component and design-token catalog."
+  },
+  "primaryAction": "主要動作",
+  "@primaryAction": {
+    "description": "Shared components label: Primary action."
+  },
+  "secondaryAction": "輔助動作",
+  "@secondaryAction": {
+    "description": "Shared components label: Secondary action."
+  },
+  "inputExample": "輸入示例",
+  "@inputExample": {
+    "description": "Shared components label: Example input."
+  },
+  "loadingData": "打開您的智能設備…",
+  "@loadingData": {
+    "description": "Accessible loading text while the local tracker is initialized."
+  },
+  "noActiveCategories": "恢復設定中的類別以添加交易",
+  "@noActiveCategories": {
+    "description": "Guidance to restore an archived category before recording a transaction."
+  },
+  "iconColor": "顏色 {number}",
+  "@iconColor": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "One-based index of the color in the category palette."
+      }
+    },
+    "description": "Accessibility label identifying a color swatch by its one-based palette number."
+  },
+  "demoPurchaseResult": "僅演示。未付款且未激活訂閱",
+  "@demoPurchaseResult": {
+    "description": "Demo purchase feedback; no payment is made and Premium is not activated."
+  },
+  "demoRestoreResult": "演示模式：存儲恢復未連接",
+  "@demoRestoreResult": {
+    "description": "Demo restore feedback indicating that real store restoration is unavailable."
+  },
+  "backupSavedResult": "備份已儲存",
+  "@backupSavedResult": {
+    "description": "Action feedback label: Backup saved."
+  },
+  "backupCancelledResult": "儲存取消",
+  "@backupCancelledResult": {
+    "description": "Feedback that saving a backup was cancelled."
+  },
+  "backupRestoredResult": "備份已恢復",
+  "@backupRestoredResult": {
+    "description": "Action feedback label: Backup restored."
+  },
+  "conversionSavedResult": "貨幣轉換。備份已儲存",
+  "@conversionSavedResult": {
+    "description": "Action feedback label: Currency converted. Backup saved."
+  },
+  "conversionCancelledResult": "備份已取消。沒有任何改變",
+  "@conversionCancelledResult": {
+    "description": "Feedback that currency conversion did not change data because the mandatory backup was cancelled."
+  },
+  "copiedBudgetsTitle": "預算已複製",
+  "@copiedBudgetsTitle": {
+    "description": "Success notification title after copying the previous month’s budgets"
+  },
+  "copiedBudgetsDescription": "已保留現有額度",
+  "@copiedBudgetsDescription": {
+    "description": "Success notification detail confirming that existing budget limits were preserved during copying"
+  },
+  "copiedBudgetsResult": "複製上個月。保留現有限制",
+  "@copiedBudgetsResult": {
+    "description": "Feedback that previous-month budgets were copied and existing limits retained."
+  },
+  "categoryExpenseGroceries": "雜貨",
+  "@categoryExpenseGroceries": {
+    "description": "Localized name of the built-in expense category: Groceries."
+  },
+  "categoryExpenseCafe": "咖啡館和餐廳",
+  "@categoryExpenseCafe": {
+    "description": "Localized name of the built-in expense category: Cafés & dining."
+  },
+  "categoryExpenseTransport": "運輸",
+  "@categoryExpenseTransport": {
+    "description": "Localized name of the built-in expense category: Transport."
+  },
+  "categoryExpenseHome": "居家與帳單",
+  "@categoryExpenseHome": {
+    "description": "Localized name of the built-in expense category: Home & bills."
+  },
+  "categoryExpenseShopping": "購物",
+  "@categoryExpenseShopping": {
+    "description": "Localized name of the built-in expense category: Shopping."
+  },
+  "categoryExpenseHealth": "健康",
+  "@categoryExpenseHealth": {
+    "description": "Localized name of the built-in expense category: Health."
+  },
+  "categoryExpenseFun": "娛樂",
+  "@categoryExpenseFun": {
+    "description": "Localized name of the built-in expense category: Entertainment."
+  },
+  "categoryExpenseEducation": "教育",
+  "@categoryExpenseEducation": {
+    "description": "Localized name of the built-in expense category: Education."
+  },
+  "categoryExpenseTravel": "旅行",
+  "@categoryExpenseTravel": {
+    "description": "Localized name of the built-in expense category: Travel."
+  },
+  "categoryExpenseOther": "其他",
+  "@categoryExpenseOther": {
+    "description": "Localized name of the built-in expense category: Other."
+  },
+  "categoryIncomeSalary": "工資",
+  "@categoryIncomeSalary": {
+    "description": "Localized name of the built-in income category: Salary."
+  },
+  "categoryIncomeFreelance": "自由職業",
+  "@categoryIncomeFreelance": {
+    "description": "Localized name of the built-in income category: Freelance."
+  },
+  "categoryIncomeGift": "禮品",
+  "@categoryIncomeGift": {
+    "description": "Localized name of the built-in income category: Gifts."
+  },
+  "categoryIncomeInvestments": "投資",
+  "@categoryIncomeInvestments": {
+    "description": "Localized name of the built-in income category: Investments."
+  },
+  "categoryIncomeOther": "其他收入",
+  "@categoryIncomeOther": {
+    "description": "Localized name of the built-in income category: Other income."
+  },
+  "categoriesCount": "{count, plural, =0{暫無類別} other{{count} 個類別}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of expense categories in the chart."
+      }
+    },
+    "description": "Pluralized number of expense categories displayed in the spending chart."
+  },
+  "continueAction": "繼續",
+  "@continueAction": {
+    "description": "Generic confirmation button used to continue an action."
+  },
+  "senfyPremium": "Senfy Premium",
+  "@senfyPremium": {
+    "description": "Name of the paid subscription tier. Keep the Senfy brand unchanged."
+  },
+  "couldNotOpenYourData": "無法打開您的資料",
+  "@couldNotOpenYourData": {
+    "description": "Heading on the recoverable database initialization error screen."
+  },
+  "yourDatabaseHasNotBeenResetRetry": "您的資料庫尚未重置。重試打開它",
+  "@yourDatabaseHasNotBeenResetRetry": {
+    "description": "Database-error reassurance that data was not reset and opening can be retried."
+  },
+  "retry": "重試",
+  "@retry": {
+    "description": "Action to retry opening the local database after initialization failed."
+  },
+  "exchangeRateEquation": "1 {from} = X {to}",
+  "@exchangeRateEquation": {
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "description": "Old ISO currency code."
+      },
+      "to": {
+        "type": "String",
+        "description": "New ISO currency code."
+      }
+    },
+    "description": "Manual-rate equation showing old and new ISO currency codes."
+  },
+  "budgetCategory": "預算·{category}",
+  "@budgetCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "description": "Localized built-in category name or unchanged user-provided category name."
+      }
+    },
+    "description": "Conversion preview label for a particular category budget."
+  },
+  "searchCategories": "搜索類別",
+  "@searchCategories": {
+    "description": "Search field hint in the history category selection panel."
+  },
+  "premiumBadgeLabel": "Premium",
+  "@premiumBadgeLabel": {
+    "description": "Compact header button label for opening the Premium offer when access is inactive."
+  },
+  "proBadgeLabel": "PRO",
+  "@proBadgeLabel": {
+    "description": "Compact outlined badge indicating active Premium access, including development access."
+  },
+  "clearSearch": "清除搜索",
+  "@clearSearch": {
+    "description": "Tooltip and accessibility label for clearing a search field."
+  },
+  "noMatchingCategories": "無匹配類別",
+  "@noMatchingCategories": {
+    "description": "Empty result message when category search finds no matches."
+  },
+  "tryAnotherCategoryQuery": "嘗試其他名稱或清除搜索",
+  "@tryAnotherCategoryQuery": {
+    "description": "Supporting guidance in the category search empty-state card."
+  },
+  "resetFilters": "復位",
+  "@resetFilters": {
+    "description": "Action to reset history type, category and comment search while retaining the period."
+  },
+  "transactionsFound": "{count, plural, =0{暫無交易} other{{count} 筆交易}}",
+  "@transactionsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of transactions matching the current history filters."
+      }
+    },
+    "description": "Pluralized number of transactions matching the history filters for the selected period."
+  },
+  "subscriptionTestMode": "測試模式·無實際費用",
+  "@subscriptionTestMode": {
+    "description": "Visible notice identifying RevenueCat Test Store purchases and the absence of real charges."
+  },
+  "subscriptionUnknown": "訂閱狀態不可用",
+  "@subscriptionUnknown": {
+    "description": "Status before customer information can be retrieved, without claiming the user is Free."
+  },
+  "subscriptionNetwork": "無法連接到訂閱服務 — 檢查您的連接並重試",
+  "@subscriptionNetwork": {
+    "description": "Subscription network failure with a retry suggestion."
+  },
+  "subscriptionConfiguration": "此版本的應用程式尚未配置購買功能",
+  "@subscriptionConfiguration": {
+    "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
+  },
+  "subscriptionUnavailable": "訂閱計劃不可用 - 請稍後重試",
+  "@subscriptionUnavailable": {
+    "description": "Current offering or selected product is unavailable."
+  },
+  "subscriptionNotAllowed": "商店無法完成購買 — 檢查您的帳戶和付款設定",
+  "@subscriptionNotAllowed": {
+    "description": "Store or purchase permission error."
+  },
+  "subscriptionUnsupported": "訂閱適用於 iOS 和 Android 應用程式",
+  "@subscriptionUnsupported": {
+    "description": "Billing operations are unsupported on the current platform."
+  },
+  "subscriptionBusy": "訂閱操作已在進行中",
+  "@subscriptionBusy": {
+    "description": "Repeated billing operation was blocked."
+  },
+  "subscriptionError": "無法完成訂閱操作 — 請重試",
+  "@subscriptionError": {
+    "description": "Fallback subscription error without exposing technical SDK messages."
+  },
+  "subscriptionPurchased": "Premium 權限已啟用",
+  "@subscriptionPurchased": {
+    "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
+  },
+  "subscriptionPurchaseThankYou": "感謝你訂閱！\n如果對應用程式有任何意見或改善建議，歡迎隨時聯絡支援團隊",
+  "@subscriptionPurchaseThankYou": {
+    "description": "Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation."
+  },
+  "subscriptionRestored": "Premium 權限已恢復",
+  "@subscriptionRestored": {
+    "description": "Restore completed with an active Premium entitlement."
+  },
+  "subscriptionNothingToRestore": "未發現有效的 Premium 購買",
+  "@subscriptionNothingToRestore": {
+    "description": "Restore completed but did not grant the Premium entitlement."
+  },
+  "subscriptionPending": "付款正在等待批准 - Premium 將在確認後激活",
+  "@subscriptionPending": {
+    "description": "Purchase is pending and access has not been granted."
+  },
+  "subscriptionEntitlementMissing": "購買已完成，但 Premium 權限尚未生效 — 請嘗試恢復購買",
+  "@subscriptionEntitlementMissing": {
+    "description": "Store transaction completed without granting the required entitlement."
+  },
+  "subscriptionRestoreDescription": "恢復之前購買的權限",
+  "@subscriptionRestoreDescription": {
+    "description": "Settings subtitle for user-initiated restore."
+  },
+  "subscriptionRenewsOn": "續訂日期：{date}",
+  "@subscriptionRenewsOn": {
+    "description": "Subscription renewal date, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "subscriptionEndsOn": "訪問權限有效期至 {date}",
+  "@subscriptionEndsOn": {
+    "description": "Access expiration date when automatic renewal is off, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "weekly": "每周",
+  "@weekly": {
+    "description": "Label of the weekly subscription plan."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Native name of English in the language selector; keep this autonym in every locale."
+  },
+  "languageCroatian": "Hrvatski",
+  "@languageCroatian": {
+    "description": "Native name of Croatian in the language selector; keep this autonym in every locale."
+  },
+  "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "Native name of French in the language selector; keep this autonym in every locale."
+  },
+  "languageGerman": "Deutsch",
+  "@languageGerman": {
+    "description": "Native name of German in the language selector; keep this autonym in every locale."
+  },
+  "languageGreek": "Ελληνικά",
+  "@languageGreek": {
+    "description": "Native name of Greek in the language selector; keep this autonym in every locale."
+  },
+  "languageItalian": "Italiano",
+  "@languageItalian": {
+    "description": "Native name of Italian in the language selector; keep this autonym in every locale."
+  },
+  "languageMalay": "Bahasa Melayu",
+  "@languageMalay": {
+    "description": "Native name of Malay in the language selector; keep this autonym in every locale."
+  },
+  "languageNorwegianBokmal": "Norsk bokmål",
+  "@languageNorwegianBokmal": {
+    "description": "Native name of NorwegianBokmal in the language selector; keep this autonym in every locale."
+  },
+  "languagePolish": "Polski",
+  "@languagePolish": {
+    "description": "Native name of Polish in the language selector; keep this autonym in every locale."
+  },
+  "languagePortuguese": "Português",
+  "@languagePortuguese": {
+    "description": "Native name of Portuguese in the language selector; keep this autonym in every locale."
+  },
+  "languageRussian": "Русский",
+  "@languageRussian": {
+    "description": "Native name of Russian in the language selector; keep this autonym in every locale."
+  },
+  "languageSimplifiedChinese": "简体中文",
+  "@languageSimplifiedChinese": {
+    "description": "Native name of SimplifiedChinese in the language selector; keep this autonym in every locale."
+  },
+  "languageSpanish": "Español",
+  "@languageSpanish": {
+    "description": "Native name of Spanish in the language selector; keep this autonym in every locale."
+  },
+  "languageTurkish": "Türkçe",
+  "@languageTurkish": {
+    "description": "Native name of Turkish in the language selector; keep this autonym in every locale."
+  },
+  "languageUkrainian": "Українська",
+  "@languageUkrainian": {
+    "description": "Native name of Ukrainian in the language selector; keep this autonym in every locale."
+  },
+  "historyFiltersTitle": "篩選",
+  "@historyFiltersTitle": {
+    "description": "Heading of the history search and filters card, next to the reset action."
+  },
+  "currentLanguage": "目前語言",
+  "@currentLanguage": {
+    "description": "Caption identifying the currently selected application language, including the onboarding draft before it is saved."
+  },
+  "searchLanguages": "搜索語言",
+  "@searchLanguages": {
+    "description": "Search field hint for filtering languages by native name, English name or language code."
+  },
+  "noMatchingLanguages": "未找到語言",
+  "@noMatchingLanguages": {
+    "description": "Empty search result title on the language selection screen."
+  },
+  "tryAnotherLanguageQuery": "請嘗試其他名稱或語言代碼",
+  "@tryAnotherLanguageQuery": {
+    "description": "Suggestion to search using a different language name or language code."
+  },
+  "chooseAMonth": "選擇月份",
+  "@chooseAMonth": {
+    "description": "Title of the month-and-year picker, with no day selection."
+  },
+  "pickerDone": "完成",
+  "@pickerDone": {
+    "description": "Action confirming the draft date or period chosen in a picker."
+  },
+  "undoSecondsRemaining": "還可在 {seconds} 秒內撤銷",
+  "@undoSecondsRemaining": {
+    "description": "Accessibility label for the remaining undo time in the transaction-deletion snackbar.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "description": "Remaining whole seconds before the undo notification disappears, from zero to five."
+      }
+    }
+  },
+  "currentMonth": "本月",
+  "@currentMonth": {
+    "description": "Noninteractive status indicating that the displayed monthly period is the current calendar month."
+  },
+  "currentYear": "今年",
+  "@currentYear": {
+    "description": "Noninteractive status indicating that the displayed yearly period is the current calendar year."
+  },
+  "returnToCurrentMonth": "回到本月",
+  "@returnToCurrentMonth": {
+    "description": "Enabled action returning the selected period to the current calendar month."
+  },
+  "returnToCurrentYear": "回到今年",
+  "@returnToCurrentYear": {
+    "description": "Enabled action returning the selected period to the current calendar year."
+  },
+  "searchCurrencies": "貨幣代碼或符號",
+  "@searchCurrencies": {
+    "description": "Search field hint for filtering currencies by ISO code or currency symbol."
+  },
+  "noMatchingCurrencies": "未找到貨幣",
+  "@noMatchingCurrencies": {
+    "description": "Empty search result title on the currency selection screen."
+  },
+  "tryAnotherCurrencyQuery": "請嘗試其他貨幣代碼或符號",
+  "@tryAnotherCurrencyQuery": {
+    "description": "Suggestion to search using a different currency ISO code or currency symbol."
+  },
+  "premiumAdFreeTitle": "無廣告",
+  "@premiumAdFreeTitle": {
+    "description": "Title of the Premium benefit that removes advertising."
+  },
+  "premiumAdFreeDescription": "Premium 移除整個應用程式中的廣告",
+  "@premiumAdFreeDescription": {
+    "description": "Premium benefit explaining that ads are removed throughout the application while Premium is active."
+  },
+  "addTransactionDiscoveryMessage": "支出還是收入？輕點幾下就記好",
+  "@addTransactionDiscoveryMessage": {
+    "description": "Informational explanation of the central plus button in the navigation tour; advancing the tour never opens the transaction editor."
+  },
+  "onboardingQuickStartTitle": "三步添加第一筆記錄",
+  "@onboardingQuickStartTitle": {
+    "description": "Heading of the three numbered onboarding instructions for adding the first financial transaction."
+  },
+  "onboardingStartStep": "點選下方的“{buttonLabel}”",
+  "@onboardingStartStep": {
+    "description": "First onboarding instruction pointing to the real start button below the instructions card.",
+    "placeholders": {
+      "buttonLabel": {
+        "type": "String",
+        "description": "Localized caption of the start button shown below this card"
+      }
+    }
+  },
+  "onboardingAddStep": "在“{overviewLabel}”頁面，點選底部中間的 + 按鈕",
+  "@onboardingAddStep": {
+    "description": "Second onboarding instruction locating the central plus button on the overview screen that appears after starting the app.",
+    "placeholders": {
+      "overviewLabel": {
+        "type": "String",
+        "description": "Localized name of the Overview tab where the central plus button is available"
+      }
+    }
+  },
+  "onboardingSaveStep": "輸入金額、選擇類別並儲存記錄",
+  "@onboardingSaveStep": {
+    "description": "Third onboarding instruction explaining the amount, category and save action in the transaction form."
+  },
+  "discoveryOverviewMessage": "還剩多少，錢花在哪，一目瞭然",
+  "@discoveryOverviewMessage": {
+    "description": "Short explanation of the Overview tab during the one-time navigation tour."
+  },
+  "discoveryHistoryMessage": "搜索加篩選，每筆記錄輕鬆找到",
+  "@discoveryHistoryMessage": {
+    "description": "Short explanation of transaction search and filters in the History tab during the tour."
+  },
+  "discoveryAnalyticsMessage": "用 Premium 跟蹤開銷，規劃預算",
+  "@discoveryAnalyticsMessage": {
+    "description": "Short explanation of the Premium reports and budgets in the Analytics tab during the tour."
+  },
+  "discoverySettingsMessage": "按喜好設定 Senfy，別忘了備份資料",
+  "@discoverySettingsMessage": {
+    "description": "Short explanation of preferences, categories and backups in the Settings tab during the tour."
+  },
+  "discoveryNext": "下一步",
+  "@discoveryNext": {
+    "description": "Button advancing to the next informational step without activating the highlighted navigation control."
+  },
+  "discoveryBack": "上一步",
+  "@discoveryBack": {
+    "description": "Button returning to the previous informational step of the navigation tour."
+  },
+  "discoverySkip": "跳過",
+  "@discoverySkip": {
+    "description": "Button dismissing the entire navigation tour and recording its acknowledgement."
+  },
+  "discoveryDone": "完成",
+  "@discoveryDone": {
+    "description": "Button completing and closing the last step of the navigation tour."
+  },
+  "discoveryStepProgress": "第 {current} 步，共 {total} 步",
+  "@discoveryStepProgress": {
+    "description": "Current position in the one-time navigation tour.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "One-based index of the currently highlighted tour step"
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of steps in the navigation tour"
+      }
+    }
+  },
+  "categoryFilterCount": "{count} 個分類",
+  "@categoryFilterCount": {
+    "description": "Compact category count in the history filter; omits the word selected to leave room for the clear button.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of selected categories in the history filter"
+      }
+    }
+  },
+  "categoryArchiveTitle": "分類歸檔",
+  "@categoryArchiveTitle": {
+    "description": "Title of the separate screen for archived categories."
+  },
+  "categoryArchiveCount": "歸檔（{count}）",
+  "@categoryArchiveCount": {
+    "description": "Always-visible action in the category screen app bar opening the archive, with the total count of archived categories of all types.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Total number of archived income and expense categories"
+      }
+    }
+  },
+  "categoryArchiveDescription": "添加記錄時不再顯示這些分類，但歷史記錄和報表會保留",
+  "@categoryArchiveDescription": {
+    "description": "Explains that archived categories are hidden from new transaction forms while historical entries and reports remain available."
+  },
+  "categoryArchiveEmpty": "暫無已歸檔分類",
+  "@categoryArchiveEmpty": {
+    "description": "Empty state title for the currently selected transaction type in the category archive."
+  },
+  "categoryArchiveEmptyDescription": "歸檔的此類分類會顯示在這裡",
+  "@categoryArchiveEmptyDescription": {
+    "description": "Explains where archived categories of the selected transaction type will appear."
+  },
+  "categoryListEmptyDescription": "點選 + 添加分類，或從歸檔中恢復分類",
+  "@categoryListEmptyDescription": {
+    "description": "Suggests adding a category with the plus button or restoring a category from the archive when the active list is empty."
+  },
+  "categoryArchivedResult": "分類已移至歸檔",
+  "@categoryArchivedResult": {
+    "description": "Confirmation after a category has successfully been moved to the archive."
+  },
+  "categoryRestoredResult": "分類已恢復到列表",
+  "@categoryRestoredResult": {
+    "description": "Confirmation after an archived category has successfully been restored to the active list."
+  },
+  "premiumUnlimitedCategoriesTitle": "自訂分類不限量",
+  "@premiumUnlimitedCategoriesTitle": {
+    "description": "Premium benefit title stating that custom categories are unlimited."
+  },
+  "premiumUnlimitedCategoriesDescription": "按需創建任意數量的支出和收入分類",
+  "@premiumUnlimitedCategoriesDescription": {
+    "description": "Premium benefit explaining that users can create as many expense and income categories as needed."
+  },
+  "freeCustomCategoryLimitTitle": "{limit, plural, other{最多 {limit} 個自訂分類}}",
+  "@freeCustomCategoryLimitTitle": {
+    "description": "Prominent title showing how many personalized categories are available in the basic version; used in category management and creation.",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryUsage": "已使用 {used} 個，共 {limit} 個",
+  "@customCategoryUsage": {
+    "description": "Number of currently active custom categories used across both expense and income types, compared with the free limit.",
+    "placeholders": {
+      "used": {
+        "type": "int",
+        "description": "Current number of active user-created categories of both transaction types"
+      },
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryLimitDescription": "基礎版中，支出和收入共用此限額，已歸檔分類不計入",
+  "@customCategoryLimitDescription": {
+    "description": "Explains that the basic version shares the active custom category allowance across expenses and income and excludes archived categories."
+  },
+  "expenseAdded": "支出已添加",
+  "@expenseAdded": {
+    "description": "Confirmation that a new expense was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "incomeAdded": "收入已添加",
+  "@incomeAdded": {
+    "description": "Confirmation that a new income was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "keepTransaction": "保留",
+  "@keepTransaction": {
+    "description": "Non-destructive action that cancels transaction deletion and keeps the transaction and current editor draft unchanged."
+  },
+  "categoryAdded": "分類已添加",
+  "@categoryAdded": {
+    "description": "Confirmation shown after a new category has been saved successfully and the category editor has fully closed."
+  },
+  "transactionUpdated": "交易已更新",
+  "@transactionUpdated": {
+    "description": "Confirmation shown after successfully saving changes to an existing transaction and fully closing the editor."
+  },
+  "transactionNoteLabel": "備注",
+  "@transactionNoteLabel": {
+    "description": "Label for the transaction note row and the separate note editor."
+  },
+  "optionalFieldHint": "選填",
+  "@optionalFieldHint": {
+    "description": "Placeholder for an optional transaction note that has not been entered."
+  },
+  "deleteAmountDigit": "刪除最後一個字符",
+  "@deleteAmountDigit": {
+    "description": "Accessibility label for the custom amount keypad backspace key, which deletes the final character."
+  },
+  "clearAmount": "長按清空金額",
+  "@clearAmount": {
+    "description": "Tooltip explaining that holding the custom keypad backspace key clears the entire amount."
+  },
+  "transactionDateToday": "今天，{date}",
+  "@transactionDateToday": {
+    "description": "Transaction date display when the selected date is today, followed by a localized month and day.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "The selected date formatted as a localized month and day, without a year"
+      }
+    }
+  },
+  "noAvailableCategories": "暫無可用分類",
+  "@noAvailableCategories": {
+    "description": "Empty state title when there are no categories available for the selected transaction type."
+  },
+  "manageCategoriesHint": "請在設定中添加分類或恢復已歸檔的分類",
+  "@manageCategoriesHint": {
+    "description": "Explains how to add or restore a category in Settings when no categories are available for transaction entry."
+  },
+  "saveNote": "儲存備注",
+  "@saveNote": {
+    "description": "Tooltip for saving the edited note back to the transaction draft without saving the transaction itself."
+  },
+  "welcomeHeadline": "清楚掌握\n每一筆花費",
+  "@welcomeHeadline": {
+    "description": "Main welcome headline expressing that Senfy helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts."
+  },
+  "welcomeDescription": "收入、支出和結餘，一目瞭然",
+  "@welcomeDescription": {
+    "description": "Short welcome description listing income, expenses and remaining balance in one place."
+  },
+  "welcomePrivacy": "收支記錄儲存在您的設備上",
+  "@welcomePrivacy": {
+    "description": "Concise reassurance that financial transaction records are stored on the device; this does not claim that analytics or diagnostics stay on the device."
+  },
+  "addTransactionNote": "添加備注",
+  "@addTransactionNote": {
+    "description": "Action label in the compact transaction date and note bar when no note has been entered."
+  },
+  "transactionActions": "交易操作",
+  "@transactionActions": {
+    "description": "Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action."
+  },
+  "adsPrivacySubtitle": "隱私",
+  "@adsPrivacySubtitle": {
+    "description": "Settings row label for advertising privacy options required by UMP."
+  },
+  "adsPrivacyTitle": "廣告偏好設定",
+  "@adsPrivacyTitle": {
+    "description": "Action that opens the advertising privacy options form."
+  },
+  "adsPrivacyUnavailable": "無法打開廣告偏好設定，請稍後重試",
+  "@adsPrivacyUnavailable": {
+    "description": "Notice when the advertising privacy options form cannot be presented."
+  },
+  "privacyPolicy": "隱私政策",
+  "@privacyPolicy": {
+    "description": "Title of the privacy policy document and its link."
+  },
+  "termsOfUse": "使用條款",
+  "@termsOfUse": {
+    "description": "Title of the terms of use document and its link."
+  },
+  "legalSectionTitle": "法律信息",
+  "@legalSectionTitle": {
+    "description": "Settings section heading for legal documents."
+  },
+  "legalDocumentPendingTitle": "文件準備中",
+  "@legalDocumentPendingTitle": {
+    "description": "Title on the explicit placeholder screen used until a public legal document is configured."
+  },
+  "legalDocumentPendingBody": "公開文件將在發佈前顯示在此處，目前這是用於測試介面的臨時頁面",
+  "@legalDocumentPendingBody": {
+    "description": "Explains that the legal document is a testing placeholder and will be published before release."
+  },
+  "subscriptionBillingDisclosure": "訂閱會自動續訂，直到您在商店設定中取消，刪除應用程式不會取消訂閱",
+  "@subscriptionBillingDisclosure": {
+    "description": "Paywall disclosure explaining automatic renewal, cancellation in the store and that uninstalling does not cancel a subscription."
+  },
+  "adsSectionTitle": "廣告",
+  "@adsSectionTitle": {
+    "description": "Settings section heading for advertising privacy and developer diagnostics."
+  },
+  "adsPrivacyNotRequired": "Google 目前不要求此設備顯示隱私選項表單",
+  "@adsPrivacyNotRequired": {
+    "description": "Feedback when UMP reports that a privacy options form is not required for the current device."
+  },
+  "externalLinkUnavailable": "無法打開鏈接，請稍後重試",
+  "@externalLinkUnavailable": {
+    "description": "Feedback when the operating system cannot open an external legal or subscription management URL."
+  },
+  "currentSubscriptionPlan": "目前方案",
+  "@currentSubscriptionPlan": {
+    "description": "Title of the settings row showing the SDK-confirmed access tier and subscription period when known."
+  },
+  "upgradeToPremium": "升級到 Premium",
+  "@upgradeToPremium": {
+    "description": "Action opening the Premium offer for a user without active Premium access."
+  },
+  "contactSupport": "聯絡支持",
+  "@contactSupport": {
+    "description": "Action opening the in-app support message form without exposing the recipient address"
+  },
+  "cancelSubscription": "取消訂閱",
+  "@cancelSubscription": {
+    "description": "Inline action in active Premium details that opens store cancellation without Customer Center."
+  },
+  "aboutApp": "關於應用程式",
+  "@aboutApp": {
+    "description": "Settings navigation item and page title for Senfy app information, its version and legal documents."
+  },
+  "additionalSettings": "更多設定",
+  "@additionalSettings": {
+    "description": "Settings section heading above subscription, support, app information and required advertising privacy options."
+  },
+  "supportMessageIntro": "告訴我們遇到的問題或希望改進的地方",
+  "@supportMessageIntro": {
+    "description": "Introduction to the in-app support message form"
+  },
+  "supportMessageHint": "您的消息",
+  "@supportMessageHint": {
+    "description": "Placeholder for the multiline support message field"
+  },
+  "supportReplyHint": "我們會通過此郵箱回復您的消息",
+  "@supportReplyHint": {
+    "description": "Explains why the required reply email is collected with a support request"
+  },
+  "supportMessageSend": "發送消息",
+  "@supportMessageSend": {
+    "description": "Button saving the email and support message directly to Firestore"
+  },
+  "supportMessageSending": "正在發送…",
+  "@supportMessageSending": {
+    "description": "Progress label while Firestore commits a support request"
+  },
+  "supportMessageAccepted": "消息已發送",
+  "@supportMessageAccepted": {
+    "description": "Confirmation after Firestore acknowledges the committed support request"
+  },
+  "supportMessageInvalid": "請輸入不超過 2000 個字符的消息",
+  "@supportMessageInvalid": {
+    "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportConnectionFailed": "無法連接",
+  "@supportConnectionFailed": {
+    "description": "Short neutral title when the initial support connection check fails"
+  },
+  "supportConnectionHint": "請檢查網路連接",
+  "@supportConnectionHint": {
+    "description": "Actionable suggestion to check internet access after the support connection check fails"
+  },
+  "supportConnectionRetry": "重試連接",
+  "@supportConnectionRetry": {
+    "description": "Compact button that retries the support connection check without clearing the form"
+  },
+  "supportConnectionChecking": "正在連接…",
+  "@supportConnectionChecking": {
+    "description": "Progress label while retrying the support connection check"
+  },
+  "supportMessageNetwork": "無法確認是否發送成功，文本已保留，請重試",
+  "@supportMessageNetwork": {
+    "description": "Network or timeout failure; the current message remains in the editor"
+  },
+  "supportMessageRateLimited": "請求過於頻繁，請稍後重試",
+  "@supportMessageRateLimited": {
+    "description": "Error when the ten-minute support request cooldown applies"
+  },
+  "supportMessageUnavailable": "支持服務暫時不可用，文本已保留，請稍後重試",
+  "@supportMessageUnavailable": {
+    "description": "Error when Firebase initialization, anonymous authentication or Firestore access is unavailable"
+  },
+  "supportEmailLabel": "回復郵箱",
+  "@supportEmailLabel": {
+    "description": "Label for the required contact email on the support form"
+  },
+  "supportEmailHint": "you@example.com",
+  "@supportEmailHint": {
+    "description": "Example email address in the support email field"
+  },
+  "supportEmailInvalid": "請輸入有效的電子郵箱地址",
+  "@supportEmailInvalid": {
+    "description": "Validation error for an invalid contact email address"
+  },
+  "supportCooldownHint": "每 10 分鐘可發送一條消息",
+  "@supportCooldownHint": {
+    "description": "Explains that one support request is allowed per ten minutes"
+  },
+  "supportCooldownUntil": "您可以在 {time} 發送下一條消息",
+  "@supportCooldownUntil": {
+    "description": "Shows when another support request can be sent after the ten-minute limit",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:30",
+        "description": "Localized local time at which the ten-minute cooldown ends"
+      }
+    }
+  },
+  "languageJapanese": "日本語",
+  "@languageJapanese": {
+    "description": "Native name of the Japanese interface language in the language picker."
+  },
+  "languageKorean": "한국어",
+  "@languageKorean": {
+    "description": "Native name of the Korean interface language in the language picker."
+  },
+  "languageTraditionalChinese": "繁體中文",
+  "@languageTraditionalChinese": {
+    "description": "Native name of the TraditionalChinese interface language in the language picker."
+  },
+  "languageDutch": "Nederlands",
+  "@languageDutch": {
+    "description": "Native name of the Dutch interface language in the language picker."
+  },
+  "languageSwedish": "Svenska",
+  "@languageSwedish": {
+    "description": "Native name of the Swedish interface language in the language picker."
+  },
+  "languageDanish": "Dansk",
+  "@languageDanish": {
+    "description": "Native name of the Danish interface language in the language picker."
+  },
+  "languageCzech": "Čeština",
+  "@languageCzech": {
+    "description": "Native name of the Czech interface language in the language picker."
+  },
+  "languageRomanian": "Română",
+  "@languageRomanian": {
+    "description": "Native name of the Romanian interface language in the language picker."
+  },
+  "languageIndonesian": "Bahasa Indonesia",
+  "@languageIndonesian": {
+    "description": "Native name of the Indonesian interface language in the language picker."
+  },
+  "languageVietnamese": "Tiếng Việt",
+  "@languageVietnamese": {
+    "description": "Native name of the Vietnamese interface language in the language picker."
+  },
+  "languageThai": "ไทย",
+  "@languageThai": {
+    "description": "Native name of the Thai interface language in the language picker."
+  },
+  "languageHindi": "हिन्दी",
+  "@languageHindi": {
+    "description": "Native name of the Hindi interface language in the language picker."
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Native name of the Arabic interface language in the language picker."
+  },
+  "languageHebrew": "עברית",
+  "@languageHebrew": {
+    "description": "Native name of the Hebrew interface language in the language picker."
+  },
+  "languageHungarian": "Magyar",
+  "@languageHungarian": {
+    "description": "Native name of the Hungarian interface language in the language picker."
+  },
+  "languageFinnish": "Suomi",
+  "@languageFinnish": {
+    "description": "Native name of the Finnish interface language in the language picker."
+  },
+  "languageSlovak": "Slovenčina",
+  "@languageSlovak": {
+    "description": "Native name of the Slovak interface language in the language picker."
+  },
+  "languageSlovenian": "Slovenščina",
+  "@languageSlovenian": {
+    "description": "Native name of the Slovenian interface language in the language picker."
+  }
+}

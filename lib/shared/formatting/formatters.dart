@@ -3,6 +3,21 @@ import 'package:senfy/core/money.dart';
 
 int _pow10(int digits) => BigInt.from(10).pow(digits).toInt();
 
+extension NumberFormatDigits on NumberFormat {
+  String localizeDigits(String text) {
+    final zero = symbols.ZERO_DIGIT.runes.single;
+    const asciiZero = 0x30;
+    const asciiNine = 0x39;
+    return String.fromCharCodes(
+      text.runes.map(
+        (rune) => rune >= asciiZero && rune <= asciiNine
+            ? zero + rune - asciiZero
+            : rune,
+      ),
+    );
+  }
+}
+
 extension CurrencyFormatting on Currency {
   String format(int minor, String locale, {bool compact = false}) {
     final scale = _pow10(digits);
@@ -17,7 +32,7 @@ extension CurrencyFormatting on Currency {
     final decimal = (magnitude % scale).toString().padLeft(digits, '0');
     final fraction = digits == 0
         ? ''
-        : '${formatter.symbols.DECIMAL_SEP}$decimal';
+        : '${formatter.symbols.DECIMAL_SEP}${formatter.localizeDigits(decimal)}';
     final sign = minor < 0 ? '−' : '';
 
     final pattern = formatter.symbols.CURRENCY_PATTERN.split(';').first;

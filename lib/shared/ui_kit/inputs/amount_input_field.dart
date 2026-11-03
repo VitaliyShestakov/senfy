@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:senfy/core/money.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
+import 'package:senfy/shared/formatting/formatters.dart';
 import 'package:senfy/shared/theme/components/amount_input_tokens.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
@@ -33,9 +34,11 @@ class AppAmountInputField extends StatelessWidget {
     final formatter = NumberFormat.decimalPattern(context.localeName);
     final parts = amount.replaceAll(',', '.').split('.');
     final whole = int.tryParse(parts.first) ?? 0;
-    final value =
-        '${formatter.format(whole)}'
-        '${parts.length == 2 ? '${formatter.symbols.DECIMAL_SEP}${parts.last}' : ''}';
+    final fraction = parts.length == 2
+        ? '${formatter.symbols.DECIMAL_SEP}'
+              '${formatter.localizeDigits(parts.last)}'
+        : '';
+    final value = '${formatter.format(whole)}$fraction';
     return Semantics(
       textField: true,
       label: label,

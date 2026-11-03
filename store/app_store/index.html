@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senfy — тексты App Store</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #19343b; background: #f0f5f3; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1020px; padding: 32px 20px 64px; margin: auto; }
+h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 10px; letter-spacing: -.04em; }
+p { line-height: 1.6; margin: 8px 0; }
+.muted { color: #587078; }
+.toolbar, .field, details { background: #fff; border: 1px solid #d8e4df; border-radius: 18px; padding: 22px; margin-top: 18px; }
+.toolbar label { display: block; font-weight: 650; margin-bottom: 9px; }
+select { width: 100%; padding: 12px; font: inherit; border-radius: 10px; border: 1px solid #b6cec3; background: white; color: inherit; }
+.field-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+h2 { font-size: 18px; margin: 0; }
+.count { margin-left: 9px; font-size: 13px; font-weight: 500; color: #487164; white-space: nowrap; }
+button { padding: 10px 14px; font: inherit; font-size: 14px; color: white; background: #008d76; border: 0; border-radius: 10px; cursor: pointer; }
+button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #60bda7; outline-offset: 3px; }
+textarea { display: block; width: 100%; min-height: 68px; resize: vertical; border: 1px solid #e0e9e4; border-radius: 10px; padding: 14px; color: #19343b; background: #f9fcfa; font: 16px/1.65 system-ui, sans-serif; }
+textarea.description { height: 560px; }
+textarea.promotional_text, textarea.keywords { height: 116px; }
+a { color: #007e68; text-underline-offset: 3px; }
+.raw { font-size: 13px; display: inline-block; margin-top: 10px; }
+.reference { background: #fff6df; padding: 14px; border-radius: 10px; margin-top: 14px; }
+.reference button { margin-top: 10px; }
+#notice { min-height: 26px; color: #007e68; margin-top: 8px; }
+summary { cursor: pointer; font-weight: 650; }
+li { margin: 10px 0; line-height: 1.5; }
+@media (max-width: 600px) { main { padding: 24px 12px; } .toolbar, .field, details { padding: 16px; } textarea.description { height: 460px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Senfy · Тексты App Store</h1>
+<p class="muted">33 языка приложения, отдельный английский вариант для Великобритании и пять полей для каждой локализации</p>
+<p><a href="../google_play/index.html">Тексты для Google Play</a></p>
+<div class="toolbar">
+<label for="locale">Выберите язык</label>
+<select id="locale"></select>
+<p id="store-language" class="muted"></p>
+<p id="notice" aria-live="polite"></p>
+<details>
+<summary>Правки этой локализации после проверки</summary>
+<ul id="review-changes"></ul>
+</details>
+</div>
+<div id="fields"></div>
+<details>
+<summary>Что осталось проверить перед публикацией</summary>
+<ul id="release-findings"></ul>
+</details>
+<details>
+<summary>Источники и границы исследования</summary>
+<p>Семантика основана на открытых витринах конкурентов и функциях Senfy. Числа установок Google Play — накопленные диапазоны; оценки Sensor Tower относятся к указанному периоду. Частотность и сложность запросов для каждого рынка не измерены</p>
+<p>Редакторская проверка текстов выполнена. Независимая вычитка носителями языков, частотность запросов и настройки в App Store Connect не проверены</p>
+<ul id="sources"></ul>
+<p><a href="catalog.json">Открыть весь набор в JSON</a></p>
+</details>
+</main>
+<script id="catalog" type="application/json">{
+  "prepared_on": "2026-11-03",
+  "platform": "App Store",
+  "primary_category": "Finance",
+  "character_limits": {
+    "name": 30,
+    "subtitle": 30,
+    "promotional_text": 170,
+    "keywords": 100,
+    "description": 4000
+  },
+  "notes": [
+    "Names and subtitles prioritise grammatical, accurate wording within the limits; unused characters are intentional when a longer label would be unnatural",
+    "Copy reflects manual income and expense tracking; Premium is weekly auto-renewing, trial eligibility is conditional, currency conversion uses a rate entered by the user",
+    "Folder names identify copy variants; select the corresponding App Store language manually, not an inferred API locale code",
+    "Public listing research informs keyword hypotheses; per-query search volume, difficulty, ranking and customer acquisition were not measured or guaranteed",
+    "Supported currency set expanded to 51, covering the agreed European, American, Asia-Pacific, Middle Eastern and CIS currencies; one selected currency and a manually entered exchange rate still apply",
+    "All 33 application languages are supported for store metadata by both Apple and Google. Bulgarian has been removed. English (U.K.) is retained as an additional regional copy variant",
+    "Names/subtitles <=30 characters, promotional texts <=170, keywords <=100 and descriptions <=4000. Natural readable copy takes priority over padding fields, particularly in Chinese, Japanese and Korean",
+    "New translations were authored and edited by AI agents; Google/Bing requests did not return usable translations. Independent native-speaker review and measured keyword volumes are not available",
+    "Google Play locale codes follow the official list: Hebrew iw-IL, Norwegian no-NO, Traditional Chinese zh-TW. App Store folder names are copy variants rather than an inferred API-locale mapping"
+  ],
+  "sources": [
+    {
+      "title": "Apple: App Store search",
+      "url": "https://developer.apple.com/app-store/search/"
+    },
+    {
+      "title": "Apple: Product page and metadata limits",
+      "url": "https://developer.apple.com/app-store/product-page/"
+    },
+    {
+      "title": "Apple: Supported App Store localizations and storefront defaults",
+      "url": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/"
+    },
+    {
+      "title": "Appfigures: Russia iPhone Finance chart; available snapshot, not download counts",
+      "url": "https://appfigures.com/top-apps/ios-app-store/russia/iphone/finance"
+    },
+    {
+      "title": "Sensor Tower: Russia iOS budgeting and planning, Q4 2025 estimates",
+      "url": "https://sensortower.com/blog/2025-q4-ios-top-5-personal-finance-budgeting-and-planning-units-ru-63e363f0e1714cfff1979caa"
+    },
+    {
+      "title": "Money Manager: Google Play cumulative install bucket",
+      "url": "https://play.google.com/store/apps/details?hl=en_US&id=com.realbyteapps.moneymanagerfree"
+    },
+    {
+      "title": "Monefy: Google Play cumulative install bucket",
+      "url": "https://play.google.com/store/apps/details?hl=en_US&id=com.monefy.app.lite"
+    },
+    {
+      "title": "Wallet: Google Play cumulative install bucket",
+      "url": "https://play.google.com/store/apps/details?hl=en-GB&id=com.droid4you.application.wallet"
+    },
+    {
+      "title": "German storefront vocabulary",
+      "url": "https://apps.apple.com/de/iphone/grouping/160547"
+    },
+    {
+      "title": "Monefy: French listing",
+      "url": "https://apps.apple.com/fr/app/monefy-gestion-du-budget/id1212024409?platform=ipad"
+    },
+    {
+      "title": "Monefy: Italian listing",
+      "url": "https://apps.apple.com/it/app/monefy-gestione-spese/id1212024409"
+    },
+    {
+      "title": "Monefy: Spanish listing",
+      "url": "https://apps.apple.com/es/app/monefy-control-de-gastos/id1212024409?platform=ipad"
+    },
+    {
+      "title": "Monefy: Brazilian Portuguese listing",
+      "url": "https://apps.apple.com/br/app/monefy-finan%C3%A7as-pessoais/id1212024409"
+    },
+    {
+      "title": "Polish storefront vocabulary",
+      "url": "https://apps.apple.com/pl/ipad/grouping/160547?l=pl"
+    },
+    {
+      "title": "Croatian storefront vocabulary",
+      "url": "https://apps.apple.com/hr/app/tro%C5%A1kovnik/id6738608998"
+    },
+    {
+      "title": "Greek storefront vocabulary",
+      "url": "https://apps.apple.com/gr/app/iparadaki/id493973769"
+    },
+    {
+      "title": "Malay storefront vocabulary",
+      "url": "https://apps.apple.com/my/app/daily-cost-buku-perbelanjaan/id6784723743?l=ms"
+    },
+    {
+      "title": "Norwegian storefront vocabulary",
+      "url": "https://apps.apple.com/no/app/pengeflow-budsjett/id6790089592"
+    },
+    {
+      "title": "Turkish storefront vocabulary",
+      "url": "https://apps.apple.com/tr/app/gelir-gider-b%C3%BCt%C3%A7e-takibi/id6760613790"
+    },
+    {
+      "title": "Ukrainian storefront vocabulary",
+      "url": "https://apps.apple.com/ua/app/lumina-tracker/id6770595359?platform=ipad"
+    },
+    {
+      "title": "Simplified Chinese storefront vocabulary",
+      "url": "https://apps.apple.com/cn/app/%E9%9A%8F%E6%89%8B%E8%AE%B0-%E5%BF%AB%E6%8D%B7%E8%87%AA%E5%8A%A8%E8%AE%B0%E8%B4%A6/id372353614"
+    },
+    {
+      "title": "Apple: Accurate metadata, subscriptions and privacy requirements",
+      "url": "https://developer.apple.com/app-store/review/guidelines/"
+    },
+    {
+      "title": "Senfy: Public Privacy Policy, HTTP 200 and embedded text read during review",
+      "url": "https://sites.google.com/view/senfy/privacy-policy"
+    },
+    {
+      "title": "Senfy: Public Terms and Conditions, HTTP 200 and embedded text read during review",
+      "url": "https://sites.google.com/view/senfy/terms-conditions"
+    },
+    {
+      "title": "SIX: Official ISO 4217 currency codes and minor units",
+      "url": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html"
+    },
+    {
+      "title": "Dutch storefront vocabulary",
+      "url": "https://apps.apple.com/nl/app/monefy-de-slimme-bespaarapp/id1212024409?platform=ipad"
+    },
+    {
+      "title": "Swedish storefront vocabulary",
+      "url": "https://apps.apple.com/se/app/monefy-privatekonomi/id1212024409"
+    },
+    {
+      "title": "Danish storefront vocabulary",
+      "url": "https://apps.apple.com/dk/iphone/grouping/160547?l=da"
+    },
+    {
+      "title": "Finnish storefront vocabulary: Kukkaro",
+      "url": "https://apps.apple.com/fi/app/kukkaro-budjetti-ja-menot/id6819010995?platform=ipad"
+    },
+    {
+      "title": "Finnish storefront vocabulary: Budjettikoutsi",
+      "url": "https://apps.apple.com/fi/app/budjettikoutsi/id6757117665?platform=watch"
+    },
+    {
+      "title": "Hungarian storefront vocabulary",
+      "url": "https://apps.apple.com/hu/iphone/story/id6784260528?l=hu"
+    },
+    {
+      "title": "Romanian storefront vocabulary",
+      "url": "https://apps.apple.com/ro/app/bugetel-cheltuieli/id6823099068"
+    },
+    {
+      "title": "Local storefront vocabulary; no measured keyword volumes",
+      "url": "https://apps.apple.com/cz/iphone/room/6470026059?l=cs"
+    },
+    {
+      "title": "Local storefront vocabulary; no measured keyword volumes",
+      "url": "https://apps.apple.com/sk/iphone/story/id6784260528?l=sk"
+    },
+    {
+      "title": "Local storefront vocabulary; no measured keyword volumes",
+      "url": "https://apps.apple.com/sk/ipad/room/6749072634?l=sk"
+    },
+    {
+      "title": "Local storefront vocabulary; no measured keyword volumes",
+      "url": "https://apps.apple.com/si/app/ra%C4%8Dunovodski-izra%C4%8Duni/id969954457"
+    },
+    {
+      "title": "Local storefront vocabulary; no measured keyword volumes",
+      "url": "https://apps.apple.com/id/app/catatara-catatan-keuangan/id6795977036"
+    },
+    {
+      "title": "Local storefront vocabulary; no measured keyword volumes",
+      "url": "https://apps.apple.com/sa/app/%D9%85%D8%B5%D8%A7%D8%B1%D9%8A%D9%81-%D8%AF%D9%81%D8%AA%D8%B1-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D9%88-%D8%A7%D9%84%D8%AF%D8%AE%D9%84/id1249537911"
+    },
+    {
+      "title": "Local storefront vocabulary; no measured keyword volumes",
+      "url": "https://apps.apple.com/il/app/%D7%A1%D7%9B%D7%9D-%D7%9C%D7%99-%D7%A0%D7%99%D7%94%D7%95%D7%9C-%D7%9B%D7%A1%D7%A3-%D7%97%D7%9B%D7%9D/id6475006592"
+    },
+    {
+      "title": "Vietnamese finance listing vocabulary: expense management and income",
+      "url": "https://apps.apple.com/vn/app/imoney-qu%E1%BA%A3n-l%C3%BD-chi-ti%C3%AAu/id6451407574"
+    },
+    {
+      "title": "Thai finance listing vocabulary: income, expenses and budgets",
+      "url": "https://apps.apple.com/th/app/%E0%B8%A3-%E0%B8%9A%E0%B8%88-%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%94/id6758928110"
+    },
+    {
+      "title": "Hindi expense, income and budgeting vocabulary from Realbyte official Play listing",
+      "url": "https://play.google.com/store/apps/details?id=com.realbyteapps.moneymanagerfree&hl=hi"
+    },
+    {
+      "title": "Taiwan storefront: 記帳、收支、預算 vocabulary",
+      "url": "https://apps.apple.com/tw/app/天天記帳-簡單-實用的記帳本/id954944283"
+    },
+    {
+      "title": "Japan storefront: 家計簿・収支・予算 vocabulary",
+      "url": "https://apps.apple.com/jp/app/家計簿-money-manager/id1613883157"
+    },
+    {
+      "title": "Korea storefront: 가계부・수입・지출 vocabulary",
+      "url": "https://apps.apple.com/kr/app/간편-가계부-지출-관리-수입-기록/id482361839"
+    },
+    {
+      "title": "Google: Store listing languages",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9844778?hl=en"
+    },
+    {
+      "title": "Google: Store listing limits and policies",
+      "url": "https://support.google.com/googleplay/android-developer/answer/13393723?hl=en"
+    }
+  ],
+  "localizations": [
+    {
+      "folder": "ru-RU",
+      "app_language": "ru",
+      "label": "Русский",
+      "app_store_language": "Russian",
+      "fallback_copy": null,
+      "characters": {
+        "name": 30,
+        "subtitle": 30,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3991
+      },
+      "fields": {
+        "name": "Senfy: учет расходов и доходов",
+        "subtitle": "Бюджет, контроль трат и лимиты",
+        "promotional_text": "Записывайте доходы и расходы за пару касаний, следите за бюджетом и понимайте, куда уходят деньги. Без регистрации и подключения банка. Начните с первой траты уже сегодня",
+        "keywords": "трекер,деньги,личные,семейный,домашняя,бухгалтерия,дневник,офлайн,категории,анализ,журнал,статистика",
+        "description": "Senfy помогает вести учёт расходов и доходов, видеть траты по категориям и планировать месячный бюджет с Premium. Добавляйте покупки за пару касаний, находите нужные записи и понимайте, куда уходят деньги. Начните без регистрации и подключения банка\n\nБЫСТРЫЙ УЧЕТ НА КАЖДЫЙ ДЕНЬ\nДобавьте расход или доход: укажите сумму, выберите категорию и дату, при желании оставьте комментарий. Записывайте продукты, транспорт, кафе, покупки для дома, зарплату и другие поступления. Ручной ввод помогает учитывать и наличные, и траты по карте — вы сами решаете, что попадет в ваш финансовый дневник\n\nПОНЯТНАЯ КАРТИНА РАСХОДОВ\nСколько заработали за месяц? На что потратили больше всего? Какова разница между записанными доходами и расходами? На главном экране доступны суммы доходов и расходов за выбранный период и распределение трат по категориям. Наглядная диаграмма помогает увидеть крупные статьи расходов и заметить повседневные мелочи, которые складываются в ощутимую сумму\n\nИСТОРИЯ, ПОИСК И ФИЛЬТРЫ\nЗаписанные операции собраны в истории. Ищите записи по комментарию, отбирайте доходы или расходы, выбирайте категории и переключайте периоды. Проверьте, когда оплатили покупку, найдите нужную сумму или уточните расходы за месяц. Ошиблись при вводе? Отредактируйте запись и продолжайте учет\n\nКАТЕГОРИИ ПОД ВАШ ОБРАЗ ЖИЗНИ\nИспользуйте готовые категории или создавайте свои с названием, значком и цветом. Отделяйте повседневные покупки от крупных трат, рабочие поступления от других доходов. В бесплатной версии можно добавить до трех своих категорий, а Premium снимает этот лимит\n\nЛИЧНЫЕ ФИНАНСЫ БЕЗ ЛИШНИХ ШАГОВ\nДля ведения записей не нужно создавать аккаунт или передавать доступ к банковскому приложению. Основной учет работает без интернета, финансовые записи хранятся на устройстве. Добавляйте траты дома, в дороге и после покупок, когда удобно. Это простой способ заменить разрозненные заметки о деньгах одной понятной историей\n\nРЕЗЕРВНАЯ КОПИЯ ВАШИХ ЗАПИСЕЙ\nСохраняйте финансовые данные в файл и восстанавливайте их из резервной копии. Так можно перенести свой учет или сохранить отдельную копию перед изменениями. Экспорт и восстановление доступны в настройках. Для сохранения после удаления приложения перенесите файл за пределы его папки\n\nВАЛЮТА И ОФОРМЛЕНИЕ\nДоступна 51 валюта, включая RUB, BYN, KZT, AMD, AZN, KGS, MDL, TJS, TMT, UZS, UAH и GEL. Учёт ведётся в одной выбранной валюте. При её смене укажите курс вручную и проверьте пересчитанные суммы до подтверждения. Выберите светлую или тёмную тему и один из 33 языков интерфейса\n\nБОЛЬШЕ ВОЗМОЖНОСТЕЙ С PREMIUM\n• Планируйте месячный бюджет по категориям и задавайте лимиты расходов\n• Смотрите, сколько уже потрачено и какая часть бюджета осталась\n• Сравнивайте доходы и расходы между месяцами и годами\n• Изучайте годовую динамику и изменения трат по категориям\n• Создавайте собственные категории без ограничения их количества\n• Пользуйтесь приложением без рекламы\n\nБазовый учет доходов и расходов доступен бесплатно. Premium нужен для бюджетов, расширенных сравнений, неограниченного числа своих категорий и отключения рекламы\n\nНАЧНИТЕ С ОДНОЙ ПОКУПКИ\nДобавьте сегодняшний расход, затем запишите поступления. Возвращайтесь к истории и обзору, чтобы лучше понимать свои привычки и находить возможности для экономии. Регулярный учет превращает отдельные покупки в ясную картину вашего бюджета\n\nУСЛОВИЯ ПОДПИСКИ\nPremium оформляется по автоматически продлеваемой недельной подписке. Стоимость и доступность пробного периода указаны на экране оформления. Оплата проходит через аккаунт Apple. Подписка продлевается, пока вы не отмените ее в настройках подписок Apple. Удаление приложения не отменяет подписку. Для отмены продления отключите его не позднее чем за 24 часа до окончания текущего периода. Если доступен пробный период, после его завершения начнется платная подписка Senfy\n\nПолитика конфиденциальности: https://sites.google.com/view/senfy/privacy-policy\nУсловия использования: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Кошелёк заменён на конкретные функции: бюджет, контроль трат и лимиты",
+        "Удалены дубли ключевых слов; уточнена разница между записанными доходами и расходами",
+        "Добавлен точный список валют и ручной ввод курса"
+      ],
+      "google_play_locale": "ru-RU",
+      "google_play_short_description": "Учет расходов и доходов, история операций и бюджет по категориям с Premium"
+    },
+    {
+      "folder": "en-US",
+      "app_language": "en",
+      "label": "English — United States",
+      "app_store_language": "English (U.S.)",
+      "fallback_copy": null,
+      "characters": {
+        "name": 30,
+        "subtitle": 29,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3976
+      },
+      "fields": {
+        "name": "Senfy: Money & Expense Tracker",
+        "subtitle": "Income Log and Budget Planner",
+        "promotional_text": "Track expenses and income in a few taps. See where your money goes, review spending and keep your budget clear. No sign-up or bank connection needed. Start tracking today",
+        "keywords": "spending,offline,cash,personal,household,ledger,categories,monthly,limits,diary,analysis,bookkeeping",
+        "description": "Track expenses and income with Senfy, your everyday money journal. Add purchases in a few taps, see your spending by category and plan monthly budgets with Premium. Start without signing up or connecting a bank account\n\nQUICK EXPENSE AND INCOME TRACKING\nEnter an amount, choose a category and date, and add a note if you need one. Log groceries, transport, coffee, household purchases, salary and other income. Record both cash and card spending manually, so you decide which transactions belong in your spending diary\n\nSEE YOUR SPENDING CLEARLY\nHow much did you earn this month? Which categories took the largest share? What is the difference between recorded income and expenses? Your overview shows income, expenses and spending by category for the selected period. A clear chart helps you spot the purchases that shape your monthly spending, including small everyday costs that add up\n\nHISTORY, SEARCH AND FILTERS\nFind your recorded transactions in one history. Search by note, filter income or expenses, choose categories and switch periods. Find a purchase, check its date or review a previous month. If you entered something incorrectly, edit the transaction and carry on with your tracking\n\nCATEGORIES THAT FIT YOUR LIFE\nUse built-in categories or create your own with a name, icon and color. Separate everyday purchases from larger expenses, and salary from other income. The free version includes up to three custom categories. Premium removes that limit, giving you more room to organize your spending your way\n\nEVERYDAY TRACKING, EVEN OFFLINE\nThere is no account to create and no need to share access to your banking app. Core expense tracking works without an internet connection, and financial records are stored on your device. Add a purchase at home, on the go or after shopping. Turn scattered money notes into a history you can return to whenever you need it\n\nBACK UP YOUR FINANCIAL RECORDS\nSave your financial data to a file and restore it from a backup. Keep a separate copy before making changes or use a backup to move your records. Export and restore are available in settings. To keep a backup after deleting the app, move the file outside the app's own folder\n\nCURRENCY, LANGUAGE AND APPEARANCE\nChoose from 51 currencies, including USD, EUR, GBP, BRL, PLN, NOK, MYR and UAH. Senfy keeps your records in one selected currency. To change it, enter the exchange rate yourself and review the converted amounts before confirming. Choose a light or dark theme and one of 33 interface languages\n\nGO FURTHER WITH PREMIUM\n• Set monthly spending limits for individual categories\n• See how much of a category budget is spent and what remains\n• Compare income and expenses between months and years\n• Explore annual trends and changes in category spending\n• Create unlimited custom categories\n• Use the app without ads\n\nBasic income and expense tracking is free. Premium adds category budgets, advanced comparisons, unlimited custom categories and an ad-free experience\n\nSTART WITH ONE PURCHASE\nLog today's expense, then record your income. Return to your history and overview to understand your habits and find opportunities to spend more thoughtfully. Regular entries build a clearer view of your household spending\n\nAny feedback about the app or an idea for improving your daily tracking? Contact support from the app and tell us what would make your spending diary more useful for you\n\nSUBSCRIPTION DETAILS\nPremium is an auto-renewing weekly subscription. The price and any available trial terms are shown before purchase. Payment is handled through your Apple Account. Manage or cancel your subscription in Apple's subscription settings. Turn off renewal at least 24 hours before the current period ends. If a trial is available, the paid subscription begins after it ends. Deleting the app does not cancel your subscription\n\nPrivacy Policy: https://sites.google.com/view/senfy/privacy-policy\nTerms of Use: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Добавлено двоеточие; название укладывается в 30 символов, учёт доходов перенесён в подзаголовок",
+        "Ключи сужены до ручного учёта расходов; удалён неоднозначный wallet",
+        "Уточнены доступные валюты, ручной курс и происхождение сумм в обзоре"
+      ],
+      "google_play_locale": "en-US",
+      "google_play_short_description": "Track income and expenses, review spending and plan budgets with Premium"
+    },
+    {
+      "folder": "en-GB",
+      "app_language": "en",
+      "label": "English — United Kingdom",
+      "app_store_language": "English (U.K.)",
+      "fallback_copy": null,
+      "characters": {
+        "name": 30,
+        "subtitle": 29,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3976
+      },
+      "fields": {
+        "name": "Senfy: Money & Expense Tracker",
+        "subtitle": "Income Log and Budget Planner",
+        "promotional_text": "Track expenses and income in a few taps. See where your money goes, review spending and keep your budget clear. No sign-up or bank connection needed. Start tracking today",
+        "keywords": "spending,offline,cash,personal,household,ledger,categories,monthly,limits,diary,analysis,bookkeeping",
+        "description": "Track expenses and income with Senfy, your everyday money journal. Add purchases in a few taps, see your spending by category and plan monthly budgets with Premium. Start without signing up or connecting a bank account\n\nQUICK EXPENSE AND INCOME TRACKING\nEnter an amount, choose a category and date, and add a note if you need one. Log groceries, transport, coffee, household purchases, salary and other income. Record both cash and card spending manually, so you decide which transactions belong in your spending diary\n\nSEE YOUR SPENDING CLEARLY\nHow much did you earn this month? Which categories took the largest share? What is the difference between recorded income and expenses? Your overview shows income, expenses and spending by category for the selected period. A clear chart helps you spot the purchases that shape your monthly spending, including small everyday costs that add up\n\nHISTORY, SEARCH AND FILTERS\nFind your recorded transactions in one history. Search by note, filter income or expenses, choose categories and switch periods. Find a purchase, check its date or review a previous month. If you entered something incorrectly, edit the transaction and carry on with your tracking\n\nCATEGORIES THAT FIT YOUR LIFE\nUse built-in categories or create your own with a name, icon and colour. Separate everyday purchases from larger expenses, and salary from other income. The free version includes up to three custom categories. Premium removes that limit, giving you more room to organise your spending your way\n\nEVERYDAY TRACKING, EVEN OFFLINE\nThere is no account to create and no need to share access to your banking app. Core expense tracking works without an internet connection, and financial records are stored on your device. Add a purchase at home, on the go or after shopping. Turn scattered money notes into a history you can return to whenever you need it\n\nBACK UP YOUR FINANCIAL RECORDS\nSave your financial data to a file and restore it from a backup. Keep a separate copy before making changes or use a backup to move the records. Export and restore are available in settings. To keep a backup after deleting the app, move the file outside the app's own folder\n\nCURRENCY, LANGUAGE AND APPEARANCE\nChoose from 51 currencies, including GBP, USD, EUR, BRL, PLN, NOK, MYR and UAH. Senfy keeps your records in one selected currency. To change it, enter the exchange rate yourself and review the converted amounts before confirming. Choose a light or dark theme and one of 33 interface languages\n\nGO FURTHER WITH PREMIUM\n• Set monthly spending limits for individual categories\n• See how much of a category budget is spent and what remains\n• Compare income and expenses between months and years\n• Explore annual trends and changes in category spending\n• Create unlimited custom categories\n• Use the app without ads\n\nBasic income and expense tracking is free. Premium adds category budgets, advanced comparisons, unlimited custom categories and an ad-free experience\n\nSTART WITH ONE PURCHASE\nLog today's expense, then record your income. Return to your history and overview to understand your habits and find opportunities to spend more thoughtfully. Regular entries build a clearer view of your household spending\n\nAny feedback about the app or an idea for improving your daily tracking? Contact support from the app and tell us what would make your spending diary more useful for you\n\nSUBSCRIPTION DETAILS\nPremium is an auto-renewing weekly subscription. The price and any available trial terms are shown before purchase. Payment is handled through your Apple Account. Manage or cancel your subscription in Apple's subscription settings. Turn off renewal at least 24 hours before the current period ends. If a trial is available, the paid subscription begins after it ends. Deleting the app does not cancel your subscription\n\nPrivacy Policy: https://sites.google.com/view/senfy/privacy-policy\nTerms of Use: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Синхронизированы название и семантика с en-US; сохранено британское написание",
+        "Уточнены доступные валюты и ручной курс"
+      ],
+      "google_play_locale": "en-GB",
+      "google_play_short_description": "Track income and expenses, review spending and plan budgets with Premium"
+    },
+    {
+      "folder": "de-DE",
+      "app_language": "de",
+      "label": "Deutsch",
+      "app_store_language": "German",
+      "fallback_copy": null,
+      "characters": {
+        "name": 29,
+        "subtitle": 30,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3982
+      },
+      "fields": {
+        "name": "Senfy: Haushaltsbuch & Budget",
+        "subtitle": "Ausgaben & Einnahmen im Alltag",
+        "promotional_text": "Erfassen Sie Einnahmen und Ausgaben mit wenigen Fingertipps. Sehen Sie, wohin Ihr Geld fließt, und behalten Sie Ihre Budgets im Blick — ohne Anmeldung oder Bankverbindung",
+        "keywords": "geld,kassenbuch,finanzplaner,kosten,privat,familie,übersicht,offline,kategorien,monatlich,auswertung",
+        "description": "Senfy ist Ihr Haushaltsbuch für Einnahmen, Ausgaben und den täglichen Überblick über Ihr Geld. Halten Sie Einkäufe fest, erkennen Sie Ihre Gewohnheiten und organisieren Sie Ihr persönliches Budget. Starten Sie ohne Registrierung und ohne ein Bankkonto zu verbinden\n\nEINNAHMEN UND AUSGABEN SCHNELL ERFASSEN\nBetrag eingeben, Kategorie und Datum wählen, bei Bedarf eine Notiz ergänzen. Erfassen Sie Lebensmittel, Fahrten, Kaffee, Einkäufe für den Haushalt, Gehalt und andere Einnahmen. Bargeld und Kartenzahlungen erfassen Sie manuell. Sie entscheiden, welche Buchungen erfasst werden\n\nVERSTEHEN, WOHIN DAS GELD GEHT\nWie viel haben Sie diesen Monat eingenommen? Welche Kategorien machen den größten Anteil aus? Was bleibt nach den Einkäufen übrig? Die Übersicht zeigt Einnahmen, Ausgaben und ihre Verteilung im gewählten Zeitraum. Das Diagramm zeigt große Ausgaben und kleine Alltagskäufe\n\nVERLAUF, SUCHE UND FILTER\nAlle erfassten Buchungen stehen im Verlauf. Suchen Sie nach Notizen, filtern Sie Einnahmen oder Ausgaben, wählen Sie Kategorien und wechseln Sie den Zeitraum. Prüfen Sie ein Kaufdatum oder sehen Sie frühere Monate durch. Bei einer falschen Eingabe können Sie die Buchung bearbeiten und Ihre Aufzeichnungen fortsetzen\n\nKATEGORIEN FÜR IHREN ALLTAG\nNutzen Sie vorhandene Kategorien oder legen Sie eigene mit Namen, Symbol und Farbe an. Trennen Sie tägliche Einkäufe von größeren Anschaffungen und Ihr Gehalt von sonstigen Einnahmen. Kostenlos sind bis zu drei eigene Kategorien möglich. Premium hebt diese Grenze auf und gibt Ihnen mehr Spielraum bei der Organisation\n\nAUCH OHNE INTERNET BUCH FÜHREN\nSie brauchen keine Registrierung und keine Bankverbindung. Die grundlegende Erfassung funktioniert offline, Ihre Finanzaufzeichnungen werden auf dem Gerät gespeichert. Tragen Sie Käufe zu Hause, unterwegs oder nach dem Einkauf ein. Aus verstreuten Geldnotizen wird ein Verlauf, den Sie bei Bedarf wieder aufrufen können\n\nSICHERN UND WIEDERHERSTELLEN\nSpeichern Sie Ihre Finanzdaten in einer Datei und stellen Sie diese aus einer Sicherung wieder her. Bewahren Sie vor Änderungen eine Kopie auf oder nutzen Sie die Datei, um die Aufzeichnungen zu übertragen. Export und Wiederherstellung finden Sie in den Einstellungen. Verschieben Sie die Sicherung aus dem App-Ordner, damit sie nach dem Löschen der App erhalten bleibt\n\nWÄHRUNG, SPRACHE UND DARSTELLUNG\nVerfügbar sind 51 Währungen, darunter EUR, USD, GBP, PLN, NOK und UAH. Sie führen Ihre Aufzeichnungen in einer ausgewählten Währung. Bei einem Wechsel geben Sie den Kurs selbst ein und prüfen die umgerechneten Beträge vor der Bestätigung. Wählen Sie außerdem ein helles oder dunkles Design und eine von 33 Sprachen\n\nMEHR MÖGLICHKEITEN MIT PREMIUM\n• Monatliche Ausgabenlimits je Kategorie festlegen\n• Ausgaben und verbleibendes Budget sehen\n• Einnahmen und Ausgaben zwischen Monaten und Jahren vergleichen\n• Jahresverläufe und Veränderungen nach Kategorie betrachten\n• Eigene Kategorien ohne Mengenbegrenzung erstellen\n• Die App ohne Werbung nutzen\n\nDie grundlegende Erfassung von Einnahmen und Ausgaben ist kostenlos. Premium ergänzt Kategorie-Budgets, erweiterte Vergleiche, unbegrenzt eigene Kategorien und die werbefreie Nutzung\n\nMIT EINEM EINKAUF BEGINNEN\nErfassen Sie eine Ausgabe von heute und anschließend Ihre Einnahmen. Entdecken Sie beim Blick in Verlauf und Übersicht Ihre Gewohnheiten und Sparmöglichkeiten\n\nABONNEMENT\nPremium ist ein Wochenabo mit automatischer Verlängerung. Preis und Bedingungen eines möglichen Probezeitraums stehen vor dem Kauf fest. Die Zahlung erfolgt über Ihren Apple Account. Verwalten oder kündigen Sie das Abo in den Apple-Abonnementeinstellungen. Deaktivieren Sie die Verlängerung mindestens 24 Stunden vor Ende des laufenden Zeitraums. Auf eine mögliche Testphase folgt das kostenpflichtige Abo. Das Löschen der App kündigt das Abo nicht\n\nDatenschutz: https://sites.google.com/view/senfy/privacy-policy\nNutzungsbedingungen: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Название оформлено с Senfy: без неестественной подгонки длины",
+        "Упрощены фразы об учёте и абонементе; сохранено обращение Sie",
+        "Уточнены доступные валюты и ручной курс"
+      ],
+      "google_play_locale": "de-DE",
+      "google_play_short_description": "Einnahmen und Ausgaben erfassen, mit Premium Monatsbudgets planen"
+    },
+    {
+      "folder": "fr-FR",
+      "app_language": "fr",
+      "label": "Français",
+      "app_store_language": "French",
+      "fallback_copy": null,
+      "characters": {
+        "name": 26,
+        "subtitle": 27,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3965
+      },
+      "fields": {
+        "name": "Senfy: Dépenses et revenus",
+        "subtitle": "Budget, catégories et suivi",
+        "promotional_text": "Notez vos dépenses et revenus en quelques gestes. Voyez où va votre argent, retrouvez vos achats et gérez votre budget chaque jour, sans inscription ni connexion bancaire",
+        "keywords": "argent,personnel,ménage,gestion,hors ligne,limites,analyse,journal,quotidien,historique,comptabilité",
+        "description": "Senfy vous aide à suivre vos dépenses et revenus, comprendre vos habitudes et organiser votre budget personnel. Notez vos achats et retrouvez vos opérations dans l’application. Commencez sans inscription ni connexion à votre banque\n\nNOTEZ VOS DÉPENSES AU QUOTIDIEN\nNotez un montant, choisissez une catégorie et une date, puis ajoutez une note si nécessaire. Courses, transports, café, achats pour la maison, salaire ou autres revenus : chaque opération trouve sa place. Saisissez vos paiements en espèces ou par carte et choisissez le contenu de votre carnet de comptes\n\nCOMPRENEZ OÙ VA VOTRE ARGENT\nCombien avez-vous gagné ce mois-ci ? Quelles catégories représentent les plus grosses dépenses ? Que reste-t-il après vos achats ? La vue d’ensemble présente les revenus, dépenses et leur répartition sur la période choisie. Le graphique révèle les postes importants et les petits achats qui pèsent sur votre budget\n\nHISTORIQUE, RECHERCHE ET FILTRES\nRetrouvez vos opérations enregistrées dans l’historique. Recherchez une note, filtrez les revenus ou les dépenses, choisissez une catégorie et changez de période. Vérifiez la date d’un achat ou consultez les dépenses d’un mois précédent. Une erreur de saisie ? Modifiez l’opération et poursuivez votre suivi\n\nDES CATÉGORIES À VOTRE IMAGE\nUtilisez les catégories proposées ou créez les vôtres avec un nom, une icône et une couleur. Distinguez les achats courants des dépenses exceptionnelles et le salaire des autres rentrées d’argent. La version gratuite permet jusqu’à trois catégories personnelles. Premium supprime cette limite\n\nVOS COMPTES, MÊME HORS LIGNE\nAucun compte à créer ni accès bancaire à fournir. Le suivi de base fonctionne sans connexion Internet et les données financières sont stockées sur votre appareil. Notez une dépense à la maison, pendant un trajet ou après vos courses. Retrouvez vos notes dans un historique consultable à tout moment\n\nSAUVEGARDE ET RESTAURATION\nEnregistrez vos données financières dans un fichier et restaurez-les depuis une sauvegarde. Gardez une copie avant une modification ou utilisez-la pour transférer vos données. L’export et la restauration sont accessibles dans les réglages. Pour conserver la copie après la suppression de l’application, déplacez le fichier en dehors de son dossier\n\nDEVISE, LANGUE ET APPARENCE\n51 devises sont disponibles, dont EUR, USD, GBP, PLN, NOK et UAH. Vos opérations sont tenues dans une seule devise sélectionnée. Pour en changer, saisissez vous-même le taux de change et vérifiez les montants convertis avant de confirmer. Choisissez aussi le thème clair ou sombre et l’une des 33 langues\n\nALLEZ PLUS LOIN AVEC PREMIUM\n• Fixez des limites mensuelles de dépenses par catégorie\n• Consultez le montant dépensé et le budget restant\n• Comparez les revenus et dépenses entre mois et années\n• Analysez les tendances annuelles et les variations par catégorie\n• Créez des catégories personnelles sans limite de nombre\n• Utilisez l’application sans publicité\n\nLe suivi de base des revenus et dépenses est gratuit. Premium ajoute les budgets par catégorie, les comparaisons avancées, les catégories illimitées et la suppression des publicités\n\nCOMMENCEZ PAR UN ACHAT\nNotez une dépense aujourd’hui, puis vos revenus. Consultez l’historique et la vue d’ensemble pour comprendre vos habitudes et repérer des possibilités d’économies\n\nABONNEMENT\nPremium est un abonnement hebdomadaire à renouvellement automatique. Le prix et les conditions d’un éventuel essai sont indiqués avant l’achat. Le paiement est effectué via votre compte Apple. Gérez ou résiliez l’abonnement dans les réglages des abonnements Apple, au moins 24 heures avant la fin de la période en cours pour éviter le renouvellement. Un éventuel essai est suivi d’un abonnement payant. Supprimer l’application ne résilie pas l’abonnement\n\nConfidentialité : https://sites.google.com/view/senfy/privacy-policy\nConditions d’utilisation : https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Исправлено название Suivi dépenses на естественное Dépenses et revenus",
+        "Подзаголовок описывает бюджет, категории и учёт вместо ожидания платёжного кошелька",
+        "Исправлены фразы об оплате и поиске; уточнены валюты и ручной курс"
+      ],
+      "google_play_locale": "fr-FR",
+      "google_play_short_description": "Suivez vos revenus et dépenses, planifiez votre budget mensuel avec Premium"
+    },
+    {
+      "folder": "it-IT",
+      "app_language": "it",
+      "label": "Italiano",
+      "app_store_language": "Italian",
+      "fallback_copy": null,
+      "characters": {
+        "name": 30,
+        "subtitle": 28,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3966
+      },
+      "fields": {
+        "name": "Senfy: Entrate, spese e budget",
+        "subtitle": "Controllo e diario dei soldi",
+        "promotional_text": "Registra spese ed entrate in pochi tocchi. Scopri dove vanno i tuoi soldi e organizza il budget quotidiano, senza registrazione né collegamento alla banca. Inizia da oggi",
+        "keywords": "gestione,personale,familiare,denaro,contabilità,offline,limiti,analisi,storico,mensile,registro,casa",
+        "description": "Senfy è il tuo diario delle spese, registro delle entrate e alleato per il budget personale. Annota gli acquisti, scopri dove vanno i tuoi soldi e prendi decisioni partendo dalle tue registrazioni. Inizia senza creare un account o collegare il conto bancario\n\nSPESE ED ENTRATE IN POCHI TOCCHI\nInserisci l’importo, scegli categoria e data e aggiungi una nota se serve. Registra la spesa alimentare, i trasporti, il caffè, gli acquisti per la casa, lo stipendio e le altre entrate. Registra manualmente sia i contanti sia i pagamenti con carta: decidi tu quali movimenti inserire nel diario del denaro\n\nSCOPRI COME SPENDI\nQuanto hai guadagnato questo mese? Quali categorie incidono di più? Quanto resta dopo gli acquisti? La panoramica mostra entrate, uscite e distribuzione delle spese per il periodo scelto. Un grafico chiaro aiuta a distinguere le voci più importanti e a notare i piccoli acquisti quotidiani che, sommati, fanno la differenza\n\nCRONOLOGIA, RICERCA E FILTRI\nRitrova i movimenti salvati in un’unica cronologia. Cerca nelle note, filtra entrate o uscite, seleziona categorie e cambia periodo. Controlla la data di un acquisto, trova un importo o consulta le spese del mese precedente. Hai sbagliato un dato? Modifica il movimento e continua a tenere i conti\n\nCATEGORIE PER LA TUA VITA\nUsa le categorie già disponibili o creane di nuove scegliendo nome, icona e colore. Separa gli acquisti di ogni giorno dalle spese straordinarie e lo stipendio dalle altre entrate. La versione gratuita include fino a tre categorie personali. Premium elimina questo limite e ti lascia più libertà per organizzare le tue registrazioni\n\nI TUOI CONTI ANCHE OFFLINE\nNon devi creare un account né fornire accesso alla tua banca. Le funzioni di registrazione di base funzionano senza Internet e i dati finanziari sono conservati sul dispositivo. Annota un acquisto a casa, in viaggio o dopo la spesa. Trasforma gli appunti sparsi in una cronologia ordinata da consultare quando vuoi\n\nCOPIE DI SICUREZZA E RIPRISTINO\nSalva i dati finanziari in un file e ripristinali da una copia di sicurezza. Conserva una copia prima delle modifiche oppure usala per trasferire le tue registrazioni. Esportazione e ripristino sono nelle impostazioni. Per conservare il file dopo la disinstallazione, spostalo fuori dalla cartella dell’app\n\nVALUTA, LINGUA E ASPETTO\nPuoi scegliere tra 51 valute, tra cui EUR, USD, GBP, PLN, NOK e UAH. I movimenti sono registrati in una sola valuta selezionata. Per cambiarla, inserisci il tasso di cambio e controlla l’anteprima degli importi convertiti prima di confermare. Scegli anche il tema chiaro o scuro e una delle 33 lingue\n\nPIÙ POSSIBILITÀ CON PREMIUM\n• Imposta limiti mensili di spesa per categoria\n• Controlla quanto hai speso e il budget che rimane\n• Confronta entrate e spese tra mesi e anni\n• Esamina l’andamento annuale e le variazioni per categoria\n• Crea categorie personali senza limiti di quantità\n• Usa l’app senza pubblicità\n\nLa registrazione di base di entrate e spese è gratuita. Premium aggiunge budget per categoria, confronti avanzati, categorie personali illimitate e rimozione della pubblicità\n\nINIZIA DAL PROSSIMO ACQUISTO\nRegistra una spesa di oggi e poi tutte le tue entrate. Torna alla cronologia e alla panoramica per capire le tue abitudini e individuare dove puoi risparmiare. Registrazioni regolari aiutano a capire il bilancio di casa\n\nABBONAMENTO\nPremium è un abbonamento settimanale con rinnovo automatico. Prezzo e condizioni dell’eventuale prova sono visibili prima dell’acquisto. Il pagamento viene addebitato al tuo account Apple. Gestisci o annulla l’abbonamento nelle impostazioni degli abbonamenti Apple. Disattiva il rinnovo almeno 24 ore prima della fine del periodo in corso. Dopo un’eventuale prova inizia l’abbonamento a pagamento. Eliminare l’app non annulla l’abbonamento\n\nPrivacy: https://sites.google.com/view/senfy/privacy-policy\nCondizioni d’uso: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Убран неоднозначный portafoglio из подзаголовка",
+        "Исправлены фразы о ручном вводе, категориях и оплате через Apple",
+        "Уточнены доступные валюты и ручной курс"
+      ],
+      "google_play_locale": "it-IT",
+      "google_play_short_description": "Registra entrate e uscite, pianifica il budget mensile con Premium"
+    },
+    {
+      "folder": "es-ES",
+      "app_language": "es",
+      "label": "Español — España",
+      "app_store_language": "Spanish (Spain)",
+      "fallback_copy": null,
+      "characters": {
+        "name": 24,
+        "subtitle": 30,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3954
+      },
+      "fields": {
+        "name": "Senfy: Gastos e ingresos",
+        "subtitle": "Presupuesto y control personal",
+        "promotional_text": "Registra gastos e ingresos en pocos toques. Entiende en qué gastas y organiza tu propio presupuesto mensual. Sin registro ni conexión bancaria. Añade tu primer movimiento",
+        "keywords": "dinero,familiar,hogar,planificador,contabilidad,diario,offline,categorías,límites,registro,historial",
+        "description": "Senfy es tu registro de gastos e ingresos y tu ayuda para organizar el presupuesto personal. Anota compras, descubre adónde va tu dinero y toma decisiones a partir de tus propios datos. Empieza sin crear una cuenta ni conectar tu banco\n\nGASTOS E INGRESOS EN UNOS TOQUES\nIntroduce un importe, elige una categoría y una fecha, y añade una nota si la necesitas. Registra el supermercado, el transporte, el café, las compras del hogar, la nómina y otros ingresos. Anota manualmente tanto el efectivo como los pagos con tarjeta: tú decides qué movimientos forman parte de tu diario de dinero\n\nENTIENDE EN QUÉ GASTAS\n¿Cuánto has ingresado este mes? ¿Qué categorías se llevan la mayor parte? ¿Cuánto queda después de las compras? El resumen muestra ingresos, gastos y su distribución por categorías durante el periodo elegido. Un gráfico claro muestra los gastos principales y las pequeñas compras que, sumadas, cuentan\n\nHISTORIAL, BÚSQUEDA Y FILTROS\nReúne tus operaciones registradas en un historial. Busca por nota, filtra ingresos o gastos, selecciona categorías y cambia de periodo. Encuentra una compra, comprueba su fecha o revisa el mes anterior. Si te has equivocado al introducir un dato, edita la operación y sigue llevando tus cuentas\n\nCATEGORÍAS PARA TU DÍA A DÍA\nUsa las categorías incluidas o crea las tuyas con un nombre, un icono y un color. Separa las compras habituales de los gastos extraordinarios y la nómina de otras entradas de dinero. La versión gratuita permite añadir hasta tres categorías propias. Premium elimina ese límite para que puedas organizar tus movimientos con más detalle\n\nTUS CUENTAS TAMBIÉN SIN INTERNET\nSin registro ni conexión a tu banco. El registro básico funciona sin conexión y los datos financieros se guardan en el dispositivo. Añade compras en casa, de camino o al salir de una tienda. Cambia las notas dispersas por un historial al que puedas volver cuando te haga falta\n\nCOPIA DE SEGURIDAD Y RESTAURACIÓN\nGuarda los datos financieros en un archivo y recupéralos desde una copia de seguridad. Conserva una copia antes de hacer cambios o úsala para trasladar tus registros. La exportación y la restauración están en los ajustes. Para mantener el archivo después de desinstalar la app, muévelo fuera de su carpeta\n\nMONEDA, IDIOMA Y APARIENCIA\nPuedes elegir entre 51 monedas, como EUR, USD, GBP, BRL, PLN y UAH. Los registros usan una sola moneda seleccionada. Para cambiarla, introduce tú el tipo de cambio y revisa los importes convertidos antes de confirmar. Elige también el tema claro u oscuro y uno de los 33 idiomas\n\nMÁS POSIBILIDADES CON PREMIUM\n• Fija límites de gasto mensuales por categoría\n• Consulta cuánto has gastado y qué presupuesto queda\n• Compara ingresos y gastos entre meses y años\n• Analiza la evolución anual y los cambios por categoría\n• Crea categorías propias sin límite de cantidad\n• Usa la aplicación sin anuncios\n\nEl registro básico de ingresos y gastos es gratuito. Premium añade presupuestos por categoría, comparaciones avanzadas, categorías propias ilimitadas y la eliminación de anuncios\n\nEMPIEZA POR UNA COMPRA\nAnota un gasto de hoy y después registra tus ingresos. Revisa el historial y el resumen para entender tus hábitos y descubrir oportunidades de ahorro. Los registros frecuentes convierten las compras sueltas en una visión útil del presupuesto doméstico\n\nSUSCRIPCIÓN\nPremium es una suscripción semanal con renovación automática. El precio y las condiciones de una posible prueba se muestran antes de comprar. El pago se realiza mediante tu cuenta de Apple. Gestiona o cancela la suscripción en los ajustes de suscripciones de Apple. Desactiva la renovación al menos 24 horas antes de que termine el periodo actual. Tras una prueba, si está disponible, comienza la suscripción de pago. Eliminar la aplicación no cancela la suscripción\n\nPrivacidad: https://sites.google.com/view/senfy/privacy-policy\nCondiciones de uso: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Название заменено на естественное Gastos e ingresos",
+        "Удалены дубли personal и неоднозначное обещание cartera",
+        "Уточнены месячный бюджет, доступные валюты и ручной курс"
+      ],
+      "google_play_locale": "es-ES",
+      "google_play_short_description": "Registra ingresos y gastos y planifica tu presupuesto mensual con Premium"
+    },
+    {
+      "folder": "pt-BR",
+      "app_language": "pt",
+      "label": "Português — Brasil",
+      "app_store_language": "Portuguese (Brazil)",
+      "fallback_copy": null,
+      "characters": {
+        "name": 25,
+        "subtitle": 30,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3988
+      },
+      "fields": {
+        "name": "Senfy: Controle de gastos",
+        "subtitle": "Despesas, receitas e orçamento",
+        "promotional_text": "Registre gastos e receitas em poucos toques. Veja para onde vai seu dinheiro e organize seu orçamento, sem cadastro nem conexão com o banco. Comece com sua próxima compra",
+        "keywords": "dinheiro,pessoal,familiar,planejamento,offline,limites,registro,análise,mensal,histórico,diário,casa",
+        "description": "Senfy é seu controle de gastos, registro de receitas e aliado no orçamento pessoal. Anote compras, entenda para onde vai seu dinheiro e tome decisões com base nos seus registros. Comece sem criar uma conta nem conectar seu banco\n\nREGISTRE GASTOS E RECEITAS RAPIDAMENTE\nInforme o valor, escolha a categoria e a data e adicione uma observação se precisar. Anote compras de supermercado, transporte e café, compras para a casa, salário e outras entradas. Registre manualmente tanto dinheiro em espécie quanto pagamentos com cartão. Você escolhe quais movimentações entram no seu diário financeiro\n\nENTENDA COMO VOCÊ GASTA\nQuanto entrou neste mês? Quais categorias tiveram mais despesas? O que sobrou depois das compras? A visão geral mostra receitas, despesas e a distribuição dos gastos no período selecionado. O gráfico mostra custos maiores e pequenas compras do dia a dia que fazem diferença no orçamento\n\nHISTÓRICO, BUSCA E FILTROS\nMantenha as movimentações registradas em um só histórico. Pesquise por observação, filtre receitas ou despesas, selecione categorias e altere o período. Encontre uma compra, confira a data ou reveja o mês anterior. Errou ao digitar? Edite a movimentação e continue o controle\n\nCATEGORIAS DO SEU JEITO\nUse as categorias prontas ou crie as suas com nome, ícone e cor. Separe as compras de rotina dos gastos maiores e o salário das outras entradas. A versão gratuita permite adicionar até três categorias próprias. O Premium remove esse limite para que você organize seus registros com mais detalhes\n\nCONTROLE FINANCEIRO TAMBÉM OFFLINE\nVocê não precisa criar uma conta nem fornecer acesso ao aplicativo do banco. O registro básico funciona sem internet e os dados financeiros ficam armazenados no dispositivo. Anote gastos em casa, no caminho ou depois das compras. Troque anotações espalhadas por um histórico que pode consultar quando precisar\n\nBACKUP E RESTAURAÇÃO\nSalve seus dados financeiros em um arquivo e restaure os registros a partir de um backup. Guarde uma cópia antes de alterações ou use o arquivo para transferir os dados. Exportação e restauração ficam nas configurações. Para manter o backup depois de excluir o aplicativo, mova o arquivo para fora da pasta dele\n\nMOEDA, IDIOMA E APARÊNCIA\nSão 51 moedas disponíveis, incluindo BRL, USD, EUR, GBP, PLN, NOK, MYR e UAH. Os registros usam uma única moeda selecionada. Para mudar, informe a taxa de câmbio manualmente e confira os valores convertidos antes de confirmar. Escolha também o tema claro ou escuro e um dos 33 idiomas\n\nMAIS POSSIBILIDADES COM PREMIUM\n• Defina limites mensais de gastos por categoria\n• Veja quanto foi gasto e quanto resta do orçamento\n• Compare receitas e despesas entre meses e anos\n• Analise a evolução anual e as mudanças por categoria\n• Crie categorias próprias sem limite de quantidade\n• Use o aplicativo sem anúncios\n\nO registro básico de receitas e despesas é gratuito. O Premium acrescenta orçamentos por categoria, comparações avançadas, categorias próprias ilimitadas e remoção de anúncios\n\nCOMECE COM UMA COMPRA\nRegistre uma despesa de hoje e depois suas receitas. Reveja o histórico e a visão geral para entender seus hábitos e encontrar oportunidades de economizar. Anotações regulares ajudam a entender o orçamento da casa\n\nPARA O SEU DIA A DIA\nAnote gastos do mercado e do transporte. Uma observação ajuda a lembrar o contexto da compra; a revisão mostra o que você deseja repensar\n\nASSINATURA\nO Premium é uma assinatura semanal com renovação automática. O preço e as condições de um eventual teste são exibidos antes da compra. O pagamento é feito pela sua Conta Apple. Gerencie ou cancele a assinatura nos ajustes de assinaturas da Apple. Desative a renovação pelo menos 24 horas antes do fim do período atual. Após um teste, quando disponível, começa a assinatura paga. Excluir o aplicativo não cancela a assinatura\n\nPrivacidade: https://sites.google.com/view/senfy/privacy-policy\nTermos de uso: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Исправлено название и сохранены бразильские формулировки",
+        "Убраны неоднозначные ключи кошелька; уточнён текст категорий и истории",
+        "Добавлен BRL; описание отражает 24 доступные валюты и ручной ввод курса"
+      ],
+      "google_play_locale": "pt-BR",
+      "google_play_short_description": "Registre receitas e despesas e planeje o orçamento mensal com Premium"
+    },
+    {
+      "folder": "pl-PL",
+      "app_language": "pl",
+      "label": "Polski",
+      "app_store_language": "Polish",
+      "fallback_copy": null,
+      "characters": {
+        "name": 24,
+        "subtitle": 26,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3954
+      },
+      "fields": {
+        "name": "Senfy: Wydatki i dochody",
+        "subtitle": "Budżet domowy i planowanie",
+        "promotional_text": "Zapisuj wydatki i dochody kilkoma dotknięciami. Sprawdzaj, na co wydajesz pieniądze, i planuj miesięczny budżet. Bez rejestracji i łączenia z bankiem. Dodaj pierwszy wpis",
+        "keywords": "pieniądze,rodzinny,przychody,dziennik,offline,limity,wykresy,miesiąc,zapis,kategorie,koszty,rachunki",
+        "description": "Senfy to dziennik wydatków i dochodów, który pomaga uporządkować budżet domowy. Zapisuj zakupy, sprawdzaj, na co wydajesz pieniądze, i podejmuj decyzje na podstawie własnych danych. Zacznij bez rejestracji i bez podłączania konta bankowego\n\nSZYBKIE ZAPISYWANIE WYDATKÓW\nPodaj kwotę, wybierz kategorię i datę, a w razie potrzeby dodaj notatkę. Zapisuj zakupy spożywcze, transport, kawę, wydatki na dom, wynagrodzenie i inne dochody. Płatności gotówką i kartą wprowadzasz ręcznie, więc samodzielnie decydujesz, które transakcje znajdą się w Twoim dzienniku finansowym\n\nZOBACZ, NA CO WYDAJESZ\nIle pieniędzy wpłynęło w tym miesiącu? Które kategorie pochłonęły najwięcej? Co zostało po zakupach? Ekran podsumowania pokazuje dochody, wydatki i podział kosztów w wybranym okresie. Czytelny wykres pomaga dostrzec główne wydatki oraz drobne codzienne zakupy, które razem tworzą istotną kwotę\n\nHISTORIA, WYSZUKIWANIE I FILTRY\nWszystkie zapisane transakcje znajdziesz w jednej historii. Szukaj po notatce, filtruj dochody lub wydatki, wybieraj kategorie i zmieniaj okres. Znajdź konkretny zakup, sprawdź jego datę albo przejrzyj poprzedni miesiąc. Pomyłkę we wpisie możesz poprawić, edytując transakcję\n\nKATEGORIE DOPASOWANE DO CIEBIE\nKorzystaj z gotowych kategorii lub twórz własne, wybierając nazwę, ikonę i kolor. Oddziel zakupy codzienne od większych wydatków, a wypłatę od pozostałych wpływów. W wersji bezpłatnej możesz dodać do trzech własnych kategorii. Premium znosi ten limit i pozwala dokładniej uporządkować zapisy\n\nFINANSE TAKŻE BEZ INTERNETU\nNie musisz tworzyć konta ani udostępniać dostępu do aplikacji bankowej. Podstawowe zapisywanie działa offline, a dane finansowe są przechowywane na urządzeniu. Dodaj wydatek w domu, w drodze lub po zakupach. Zastąp rozproszone notatki historią, do której możesz wrócić, gdy potrzebujesz sprawdzić swoje wydatki\n\nKOPIA ZAPASOWA I PRZYWRACANIE\nZapisuj dane finansowe w pliku i przywracaj je z kopii zapasowej. Zachowaj osobną kopię przed zmianami lub wykorzystaj ją do przeniesienia swoich zapisów. Eksport i przywracanie są dostępne w ustawieniach. Aby zachować plik po usunięciu aplikacji, przenieś go poza jej folder\n\nWALUTA, JĘZYK I WYGLĄD\nDo wyboru 51 walut, w tym PLN, EUR, USD, GBP, NOK i UAH. Zapisy prowadzisz w jednej wybranej walucie. Aby ją zmienić, samodzielnie podaj kurs i sprawdź podgląd przeliczonych kwot przed zatwierdzeniem. Wybierz też jasny lub ciemny motyw oraz jeden z 33 języków\n\nWIĘCEJ MOŻLIWOŚCI Z PREMIUM\n• Ustalaj miesięczne limity wydatków według kategorii\n• Sprawdzaj wykorzystaną i pozostałą część budżetu\n• Porównuj dochody i wydatki między miesiącami oraz latami\n• Analizuj roczne trendy i zmiany w poszczególnych kategoriach\n• Twórz własne kategorie bez ograniczenia ich liczby\n• Korzystaj z aplikacji bez reklam\n\nPodstawowa ewidencja dochodów i wydatków jest bezpłatna. Premium dodaje budżety kategorii, rozszerzone porównania, nieograniczoną liczbę własnych kategorii i usunięcie reklam\n\nZACZNIJ OD JEDNEGO ZAKUPU\nZapisz dzisiejszy wydatek, a następnie dochody. Wracaj do historii i podsumowania, aby lepiej zrozumieć swoje nawyki i zauważyć możliwości oszczędzania. Regularne wpisy pomagają zrozumieć domowy budżet\n\nMasz uwagi do aplikacji lub pomysł na usprawnienie codziennych wpisów? Napisz do pomocy technicznej w naszej aplikacji i powiedz, co ułatwiłoby Ci prowadzenie domowego budżetu\n\nSUBSKRYPCJA\nPremium to tygodniowa subskrypcja odnawiana automatycznie. Cena i warunki ewentualnego okresu próbnego są widoczne przed zakupem. Płatność odbywa się przez konto Apple. Możesz zarządzać subskrypcją lub anulować ją w ustawieniach subskrypcji Apple. Wyłącz odnawianie co najmniej 24 godziny przed końcem bieżącego okresu. Po ewentualnym okresie próbnym rozpoczyna się płatna subskrypcja. Usunięcie aplikacji nie anuluje subskrypcji\n\nPrywatność: https://sites.google.com/view/senfy/privacy-policy\nWarunki użytkowania: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Исправлены название с dochody и подзаголовок вместо неестественного oszczędność",
+        "Унифицировано обозначение доходов, исправлен рекламный текст",
+        "Добавлен PLN; описание отражает 24 доступные валюты и ручной ввод курса"
+      ],
+      "google_play_locale": "pl-PL",
+      "google_play_short_description": "Zapisuj przychody i wydatki, planuj miesięczny budżet z Premium"
+    },
+    {
+      "folder": "hr-HR",
+      "app_language": "hr",
+      "label": "Hrvatski",
+      "app_store_language": "Croatian",
+      "fallback_copy": null,
+      "characters": {
+        "name": 25,
+        "subtitle": 22,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3981
+      },
+      "fields": {
+        "name": "Senfy: Troškovi i prihodi",
+        "subtitle": "Kućni budžet i analiza",
+        "promotional_text": "Zabilježite troškove i prihode u nekoliko dodira. Pogledajte kamo odlazi novac i isplanirajte mjesečni budžet, bez registracije i povezivanja s bankom. Dodajte prvi zapis",
+        "keywords": "osobni,obitelj,planer,evidencija,dnevnik,offline,kategorije,saldo,mjesečno,statistika,povijest,novac",
+        "description": "Senfy je vaš dnevnik troškova i prihoda te pomoć pri organizaciji kućnog budžeta. Bilježite kupnje, pogledajte kamo odlazi novac i donosite odluke na temelju vlastitih zapisa. Započnite bez registracije i povezivanja bankovnog računa\n\nBRZO BILJEŽENJE TROŠKOVA I PRIHODA\nUnesite iznos, odaberite kategoriju i datum te po želji dodajte bilješku. Zabilježite namirnice, prijevoz, kavu, kupnje za dom, plaću i druge prihode. Gotovinske i kartične troškove unosite ručno, pa sami odlučujete koje ćete transakcije unijeti u financijski dnevnik\n\nPOGLEDAJTE KAKO TROŠITE\nKoliko ste zaradili ovog mjeseca? Koje kategorije imaju najveći udio? Koliko ostaje nakon kupnji? Pregled prikazuje prihode, rashode i raspodjelu troškova za odabrano razdoblje. Jasan grafikon pomaže uočiti veće izdatke, ali i male svakodnevne kupnje koje se tijekom mjeseca zbrajaju u značajan iznos\n\nPOVIJEST, PRETRAŽIVANJE I FILTRI\nZabilježene transakcije nalaze se u povijesti. Pretražujte bilješke, filtrirajte prihode ili troškove, birajte kategorije i mijenjajte razdoblja. Pronađite kupnju, provjerite datum ili pregledajte prethodni mjesec. Ako pogriješite pri unosu, uredite transakciju i nastavite voditi evidenciju\n\nKATEGORIJE PRILAGOĐENE VAMA\nKoristite postojeće kategorije ili izradite vlastite s nazivom, ikonom i bojom. Odvojite svakodnevne kupnje od većih izdataka, a plaću od drugih prihoda. Besplatna verzija omogućuje do tri vlastite kategorije. Premium uklanja to ograničenje i pruža više prostora za organizaciju zapisa\n\nEVIDENCIJA I BEZ INTERNETA\nNe morate izraditi korisnički račun ni dati pristup bankovnoj aplikaciji. Osnovno bilježenje radi bez internetske veze, a financijski zapisi ostaju na uređaju. Dodajte kupnju kod kuće, na putu ili nakon odlaska u trgovinu. Zamijenite razbacane bilješke preglednom poviješću kojoj se možete vratiti po potrebi\n\nSIGURNOSNA KOPIJA I VRAĆANJE\nSpremite financijske podatke u datoteku i vratite ih iz sigurnosne kopije. Sačuvajte zasebnu kopiju prije promjena ili je koristite za prijenos svojih zapisa. Izvoz i vraćanje dostupni su u postavkama. Da biste zadržali datoteku nakon brisanja aplikacije, premjestite je izvan njezine mape\n\nVALUTA, JEZIK I IZGLED\nDostupna je 51 valuta, uključujući EUR, USD, GBP, PLN, NOK i UAH. Zapisi se vode u jednoj odabranoj valuti. Pri promjeni sami unesite tečaj i provjerite preračunate iznose prije potvrde. Odaberite i svijetlu ili tamnu temu te jedan od 33 jezika\n\nVIŠE MOGUĆNOSTI UZ PREMIUM\n• Postavite mjesečne limite potrošnje po kategorijama\n• Provjerite potrošeni iznos i preostali budžet\n• Usporedite prihode i troškove između mjeseci i godina\n• Pregledajte godišnje trendove i promjene po kategorijama\n• Izradite neograničen broj vlastitih kategorija\n• Koristite aplikaciju bez oglasa\n\nOsnovno bilježenje prihoda i troškova je besplatno. Premium donosi budžete po kategorijama, napredne usporedbe, neograničen broj vlastitih kategorija i uklanjanje oglasa\n\nZAPOČNITE JEDNOM KUPNJOM\nZabilježite današnji trošak, a zatim prihode. Vraćajte se povijesti i pregledu kako biste bolje razumjeli navike i prepoznali prilike za štednju. Redoviti zapisi daju korisniji pregled kućnog budžeta\n\nSVAKODNEVNI PREGLED NOVCA\nBilježite ono što vam je važno, od kupnje namirnica do povremenih većih izdataka. Kratka bilješka može objasniti okolnosti kupnje, a kategorija olakšati kasniji pregled. Tako vlastitim tempom stvarate evidenciju koja odgovara vašem načinu života\n\nPRETPLATA\nPremium je tjedna pretplata s automatskom obnovom. Cijena i uvjeti eventualnog probnog razdoblja prikazuju se prije kupnje. Plaćanje se provodi putem Apple računa. Pretplatom upravljate ili je otkazujete u Apple postavkama pretplata. Isključite obnovu najmanje 24 sata prije isteka tekućeg razdoblja. Nakon eventualnog probnog razdoblja počinje plaćena pretplata. Brisanje aplikacije ne otkazuje pretplatu\n\nPrivatnost: https://sites.google.com/view/senfy/privacy-policy\nUvjeti korištenja: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Исправлены название, сочетание te datum te и фразы о категориях",
+        "Рекламный текст предлагает создать запись вместо двусмысленного призыва к покупке",
+        "Указаны месячный бюджет и доступные валюты"
+      ],
+      "google_play_locale": "hr",
+      "google_play_short_description": "Pratite prihode i rashode te planirajte mjesečni proračun uz Premium"
+    },
+    {
+      "folder": "el-GR",
+      "app_language": "el",
+      "label": "Ελληνικά",
+      "app_store_language": "Greek",
+      "fallback_copy": null,
+      "characters": {
+        "name": 22,
+        "subtitle": 26,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3972
+      },
+      "fields": {
+        "name": "Senfy: Έξοδα και έσοδα",
+        "subtitle": "Προϋπολογισμός και ανάλυση",
+        "promotional_text": "Καταγράψτε έξοδα και έσοδα με λίγα αγγίγματα. Δείτε πού πηγαίνουν τα χρήματά σας και οργανώστε τον προϋπολογισμό σας, χωρίς εγγραφή ή σύνδεση με τράπεζα. Ξεκινήστε σήμερα",
+        "keywords": "χρήματα,προσωπικά,οικογενειακός,ημερολόγιο,εκτός σύνδεσης,κατηγορίες,όρια,υπόλοιπο,μηνιαία,διάγραμμα",
+        "description": "Το Senfy είναι το ημερολόγιο εξόδων και εσόδων που σας βοηθά να οργανώσετε τον προσωπικό σας προϋπολογισμό. Καταγράψτε αγορές, δείτε πού πηγαίνουν τα χρήματα και αποφασίστε με βάση τις καταχωρίσεις σας. Ξεκινήστε χωρίς εγγραφή και χωρίς σύνδεση τραπεζικού λογαριασμού\n\nΓΡΗΓΟΡΗ ΚΑΤΑΓΡΑΦΗ ΚΑΘΕ ΜΕΡΑ\nΠληκτρολογήστε το ποσό, επιλέξτε κατηγορία και ημερομηνία και προσθέστε μια σημείωση αν θέλετε. Καταγράψτε τρόφιμα, μετακινήσεις, καφέ, αγορές για το σπίτι, μισθό και άλλα έσοδα. Καταγράψτε χειροκίνητα πληρωμές με μετρητά ή κάρτα και επιλέξτε τι θα περιλαμβάνει το ημερολόγιό σας\n\nΚΑΤΑΝΟΗΣΤΕ ΤΙΣ ΔΑΠΑΝΕΣ ΣΑΣ\nΠόσα κερδίσατε αυτόν τον μήνα; Ποιες κατηγορίες έχουν το μεγαλύτερο μερίδιο; Τι απομένει μετά τις αγορές; Η επισκόπηση δείχνει έσοδα, έξοδα και κατανομή ανά κατηγορία για την επιλεγμένη περίοδο. Ένα σαφές διάγραμμα βοηθά να εντοπίσετε μεγάλες δαπάνες και μικρές καθημερινές αγορές που αθροίζονται\n\nΙΣΤΟΡΙΚΟ, ΑΝΑΖΗΤΗΣΗ ΚΑΙ ΦΙΛΤΡΑ\nΒρείτε τις καταχωρίσεις σας σε ένα ιστορικό. Αναζητήστε σημειώσεις, φιλτράρετε έσοδα ή έξοδα, επιλέξτε κατηγορίες και αλλάξτε περίοδο. Ελέγξτε πότε έγινε μια αγορά ή δείτε έναν προηγούμενο μήνα. Αν κάνατε λάθος, επεξεργαστείτε τη συναλλαγή και συνεχίστε την καταγραφή\n\nΚΑΤΗΓΟΡΙΕΣ ΣΤΑ ΜΕΤΡΑ ΣΑΣ\nΧρησιμοποιήστε τις έτοιμες κατηγορίες ή δημιουργήστε δικές σας με όνομα, εικονίδιο και χρώμα. Ξεχωρίστε τις καθημερινές αγορές από τα μεγαλύτερα έξοδα και τον μισθό από άλλες εισπράξεις. Η δωρεάν έκδοση επιτρέπει έως τρεις δικές σας κατηγορίες. Το Premium καταργεί αυτό το όριο\n\nΚΑΤΑΓΡΑΦΗ ΚΑΙ ΧΩΡΙΣ ΔΙΑΔΙΚΤΥΟ\nΔεν χρειάζεται λογαριασμός ή πρόσβαση στην τραπεζική εφαρμογή σας. Η βασική καταγραφή λειτουργεί χωρίς σύνδεση στο διαδίκτυο και τα οικονομικά αρχεία αποθηκεύονται στη συσκευή. Προσθέστε αγορές στο σπίτι, καθ’ οδόν ή μετά τα ψώνια. Αντικαταστήστε τις διάσπαρτες σημειώσεις με ένα ιστορικό που μπορείτε να συμβουλευτείτε όποτε χρειαστεί\n\nΑΝΤΙΓΡΑΦΟ ΑΣΦΑΛΕΙΑΣ ΚΑΙ ΕΠΑΝΑΦΟΡΑ\nΑποθηκεύστε τα οικονομικά δεδομένα σε αρχείο και επαναφέρετέ τα από αντίγραφο ασφαλείας. Κρατήστε χωριστό αντίγραφο πριν από αλλαγές ή χρησιμοποιήστε το για μεταφορά των καταχωρίσεων. Εξαγωγή και επαναφορά υπάρχουν στις ρυθμίσεις. Για να παραμείνει το αρχείο μετά τη διαγραφή της εφαρμογής, μετακινήστε το έξω από τον φάκελό της\n\nΝΟΜΙΣΜΑ, ΓΛΩΣΣΑ ΚΑΙ ΕΜΦΑΝΙΣΗ\nΥποστηρίζονται 51 νομίσματα, μεταξύ των οποίων EUR, USD, GBP, PLN, NOK και UAH. Οι καταχωρίσεις χρησιμοποιούν ένα επιλεγμένο νόμισμα. Για αλλαγή, εισαγάγετε εσείς την ισοτιμία και ελέγξτε την προεπισκόπηση των ποσών πριν επιβεβαιώσετε. Επιλέξτε επίσης φωτεινό ή σκοτεινό θέμα και μία από τις 33 γλώσσες\n\nΠΕΡΙΣΣΟΤΕΡΑ ΜΕ ΤΟ PREMIUM\n• Ορίστε μηνιαία όρια δαπανών ανά κατηγορία\n• Δείτε πόσα ξοδέψατε και τι απομένει από τον προϋπολογισμό\n• Συγκρίνετε έσοδα και έξοδα μεταξύ μηνών και ετών\n• Εξετάστε ετήσιες τάσεις και αλλαγές ανά κατηγορία\n• Δημιουργήστε δικές σας κατηγορίες χωρίς όριο αριθμού\n• Χρησιμοποιήστε την εφαρμογή χωρίς διαφημίσεις\n\nΗ βασική καταγραφή εσόδων και εξόδων παρέχεται δωρεάν. Το Premium προσθέτει προϋπολογισμούς κατηγοριών, προηγμένες συγκρίσεις, απεριόριστες δικές σας κατηγορίες και αφαίρεση διαφημίσεων\n\nΞΕΚΙΝΗΣΤΕ ΜΕ ΜΙΑ ΑΓΟΡΑ\nΚαταγράψτε ένα σημερινό έξοδο και μετά τα έσοδά σας. Επιστρέψτε στο ιστορικό και την επισκόπηση για να κατανοήσετε συνήθειες και να εντοπίσετε ευκαιρίες οικονομίας\n\nΈχετε σχόλια ή ιδέες βελτίωσης; Γράψτε στην υποστήριξη μέσα από την εφαρμογή και πείτε μας τι θα σας βοηθούσε στην καταγραφή\n\nΣΥΝΔΡΟΜΗ\nΤο Premium είναι εβδομαδιαία συνδρομή με αυτόματη ανανέωση. Η τιμή και οι όροι τυχόν δοκιμής εμφανίζονται πριν από την αγορά. Η πληρωμή γίνεται μέσω του λογαριασμού Apple. Διαχειριστείτε ή ακυρώστε τη συνδρομή στις ρυθμίσεις συνδρομών Apple. Απενεργοποιήστε την ανανέωση τουλάχιστον 24 ώρες πριν λήξει η τρέχουσα περίοδος. Μετά από τυχόν δοκιμή αρχίζει η συνδρομή επί πληρωμή. Η διαγραφή της εφαρμογής δεν ακυρώνει τη συνδρομή\n\nΑπόρρητο: https://sites.google.com/view/senfy/privacy-policy\nΌροι χρήσης: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Исправлено название с перечислением в родительном падеже",
+        "Убрано обещание функции накоплений из подзаголовка",
+        "Унифицированы повелительные формы; уточнены валюты и ручной курс"
+      ],
+      "google_play_locale": "el-GR",
+      "google_play_short_description": "Καταγράψτε έσοδα και έξοδα, σχεδιάστε μηνιαίο προϋπολογισμό με Premium"
+    },
+    {
+      "folder": "ms-MY",
+      "app_language": "ms",
+      "label": "Bahasa Melayu",
+      "app_store_language": "Malay",
+      "fallback_copy": null,
+      "characters": {
+        "name": 29,
+        "subtitle": 30,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3981
+      },
+      "fields": {
+        "name": "Senfy: Belanja dan Pendapatan",
+        "subtitle": "Rekod harian dan bajet bulanan",
+        "promotional_text": "Catat belanja dan pendapatan dengan beberapa ketikan. Semak perbelanjaan harian dan rancang bajet bulanan sendiri, tanpa pendaftaran atau sambungan bank. Mulakan hari ini",
+        "keywords": "perbelanjaan,belanjawan,peribadi,keluarga,penjejak,perancang,luar talian,kategori,wang,diari,catatan",
+        "description": "Senfy ialah diari perbelanjaan dan pendapatan untuk membantu anda menyusun bajet peribadi. Catat pembelian, lihat ke mana wang anda pergi dan buat keputusan berdasarkan rekod sendiri. Mulakan tanpa mendaftar akaun atau menyambungkan akaun bank\n\nCATAT BELANJA DAN PENDAPATAN DENGAN MUDAH\nMasukkan jumlah, pilih kategori dan tarikh, kemudian tambah nota jika mahu. Catat barangan dapur, tambang, kopi, keperluan rumah, gaji dan pendapatan lain. Rekod pembayaran tunai dan kad secara manual. Anda memilih transaksi yang dimasukkan ke dalam diari kewangan\n\nFAHAMI CORAK PERBELANJAAN ANDA\nBerapakah pendapatan bulan ini? Kategori mana mengambil bahagian terbesar? Berapa yang tinggal selepas membeli-belah? Gambaran keseluruhan menunjukkan pendapatan, perbelanjaan dan pecahan mengikut kategori bagi tempoh pilihan. Carta menunjukkan kos besar serta pembelian kecil harian yang semakin bertambah\n\nSEJARAH, CARIAN DAN PENAPIS\nTransaksi anda tersedia dalam sejarah. Cari mengikut nota, tapis pendapatan atau perbelanjaan, pilih kategori dan tukar tempoh. Cari pembelian tertentu, semak tarikhnya atau lihat bulan terdahulu. Tersilap memasukkan maklumat? Edit transaksi dan teruskan merekod\n\nKATEGORI MENGIKUT KEHIDUPAN ANDA\nGunakan kategori sedia ada atau cipta kategori dengan nama, ikon dan warna. Asingkan pembelian harian daripada perbelanjaan besar, serta gaji daripada pendapatan lain. Versi percuma membolehkan sehingga tiga kategori tersuai. Premium membuang had tersebut supaya anda boleh menyusun rekod dengan lebih terperinci\n\nREKOD HARIAN WALAUPUN LUAR TALIAN\nAnda tidak perlu mencipta akaun atau memberi akses kepada aplikasi bank. Perekodan asas berfungsi tanpa internet dan rekod kewangan disimpan pada peranti. Tambah pembelian di rumah, ketika dalam perjalanan atau selepas membeli-belah. Tukar nota wang yang berselerak menjadi satu sejarah yang boleh dirujuk apabila diperlukan\n\nSANDARAN DAN PEMULIHAN\nSimpan data kewangan dalam fail dan pulihkannya daripada sandaran. Simpan salinan berasingan sebelum membuat perubahan atau gunakan fail untuk memindahkan rekod anda. Eksport dan pemulihan tersedia dalam tetapan. Untuk mengekalkan fail selepas aplikasi dipadam, pindahkannya ke luar folder aplikasi\n\nMATA WANG, BAHASA DAN TEMA\nTersedia 51 mata wang, termasuk MYR, USD, EUR, GBP, PLN, NOK dan UAH. Rekod menggunakan satu mata wang pilihan. Untuk menukarnya, masukkan kadar pertukaran sendiri dan semak pratonton jumlah sebelum mengesahkan. Pilih juga tema cerah atau gelap dan satu daripada 33 bahasa\n\nLEBIH BANYAK DENGAN PREMIUM\n• Tetapkan had perbelanjaan bulanan mengikut kategori\n• Lihat jumlah yang dibelanjakan dan baki bajet\n• Bandingkan pendapatan dan perbelanjaan antara bulan dan tahun\n• Teliti trend tahunan serta perubahan perbelanjaan kategori\n• Cipta kategori tersuai tanpa had bilangan\n• Gunakan aplikasi tanpa iklan\n\nCatatan asas pendapatan dan perbelanjaan adalah percuma. Premium menambah bajet kategori, perbandingan lanjutan, kategori tersuai tanpa had dan penyingkiran iklan\n\nMULAKAN DENGAN SATU PEMBELIAN\nCatat satu perbelanjaan hari ini, kemudian pendapatan anda. Kembali kepada sejarah dan gambaran keseluruhan untuk memahami tabiat serta mencari ruang berjimat. Rekod yang konsisten memberi gambaran bajet isi rumah yang lebih berguna\n\nUNTUK KEGUNAAN SEHARIAN\nCatat pembelian yang dirancang dan spontan. Tambah nota untuk mengingati tujuan bayaran, kemudian semak mengikut kategori\n\nLANGGANAN\nPremium ialah langganan mingguan yang diperbaharui secara automatik. Harga dan syarat percubaan, jika ada, dipaparkan sebelum pembelian. Bayaran melalui Akaun Apple anda. Urus atau batalkan langganan dalam tetapan langganan Apple. Matikan pembaharuan sekurang-kurangnya 24 jam sebelum tempoh semasa berakhir. Selepas percubaan, jika ditawarkan, langganan berbayar bermula. Memadam aplikasi tidak membatalkan langganan\n\nPrivasi: https://sites.google.com/view/senfy/privacy-policy\nSyarat penggunaan: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Ежедневный бюджет заменён на ежедневную запись и месячный бюджет",
+        "Убрано сужение функций только до наличных",
+        "Исправлены Temukan и pembelian rumah; добавлен MYR, описание валют обновлено"
+      ],
+      "google_play_locale": "ms-MY",
+      "google_play_short_description": "Catat pendapatan dan perbelanjaan, rancang bajet bulanan dengan Premium"
+    },
+    {
+      "folder": "nb-NO",
+      "app_language": "nb",
+      "label": "Norsk bokmål",
+      "app_store_language": "Norwegian",
+      "fallback_copy": null,
+      "characters": {
+        "name": 28,
+        "subtitle": 28,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3978
+      },
+      "fields": {
+        "name": "Senfy: Utgifter og inntekter",
+        "subtitle": "Budsjett og forbruksoversikt",
+        "promotional_text": "Registrer utgifter og inntekter med få trykk. Se hvor pengene går, finn igjen kjøpene dine og planlegg månedsbudsjettet. Uten registrering og banktilkobling. Begynn i dag",
+        "keywords": "penger,privat,husholdning,planlegger,regnskap,dagbok,offline,kategorier,grenser,diagram,registrering",
+        "description": "Senfy er utgiftsdagboken som hjelper deg å holde oversikt over inntekter, forbruk og husholdningsbudsjett. Registrer kjøp, se hvor pengene går og ta beslutninger med utgangspunkt i dine egne notater. Kom i gang uten registrering eller tilkobling til banken\n\nREGISTRER UTGIFTER OG INNTEKTER RASKT\nSkriv inn beløpet, velg kategori og dato, og legg til en merknad hvis du ønsker det. Før matvarer, transport, kaffe, innkjøp til hjemmet, lønn og andre inntekter. Du legger selv inn både kontantkjøp og kortbetalinger og bestemmer hvilke transaksjoner som skal stå i pengedagboken\n\nSE HVA DU BRUKER PENGER PÅ\nHvor mye tjente du denne måneden? Hvilke kategorier står for mest? Hva er igjen etter kjøpene? Oversikten viser inntekter, utgifter og fordeling på kategorier for perioden du velger. Diagrammet viser store utgiftsposter og små hverdagskjøp som til sammen påvirker budsjettet\n\nHISTORIKK, SØK OG FILTRE\nTransaksjonene samles i historikken. Søk i merknader, filtrer inntekter eller utgifter, velg kategorier og bytt periode. Finn et kjøp, sjekk datoen eller gå gjennom en tidligere måned. Har du skrevet inn noe feil, kan du redigere transaksjonen og fortsette registreringen\n\nKATEGORIER SOM PASSER DEG\nBruk de innebygde kategoriene eller lag dine egne med navn, ikon og farge. Skill daglige kjøp fra større utgifter og lønn fra andre inntekter. Gratisversjonen gir deg opptil tre egne kategorier. Premium fjerner denne grensen, slik at du kan organisere registreringene mer detaljert\n\nREGISTRER OGSÅ UTEN NETT\nDu trenger ikke opprette en konto eller koble til nettbanken. Grunnleggende registrering fungerer uten internett, og de økonomiske registreringene lagres på enheten. Registrer kjøp hjemme, på vei til jobb eller etter handleturen. Samle spredte notater om penger i en historikk du kan gå tilbake til når du trenger den\n\nSIKKERHETSKOPI OG GJENOPPRETTING\nLagre økonomiske data i en fil og gjenopprett dem fra en sikkerhetskopi. Ta vare på en egen kopi før du gjør endringer, eller bruk filen til å flytte registreringene dine. Eksport og gjenoppretting ligger i innstillingene. Flytt sikkerhetskopien ut av appens mappe hvis du vil beholde den etter at appen slettes\n\nVALUTA, SPRÅK OG UTSEENDE\nVelg blant 51 valutaer, blant annet NOK, EUR, USD, GBP, PLN og UAH. Du fører registreringene i én valgt valuta. Ved valutabytte oppgir du kursen selv og ser gjennom de omregnede beløpene før du bekrefter. Velg også lyst eller mørkt tema og ett av 33 språk\n\nFLERE MULIGHETER MED PREMIUM\n• Sett månedlige utgiftsgrenser for kategorier\n• Se hvor mye som er brukt og hva som er igjen av budsjettet\n• Sammenlign inntekter og utgifter mellom måneder og år\n• Utforsk årsutvikling og endringer i kategorienes forbruk\n• Opprett egne kategorier uten antallsbegrensning\n• Bruk appen uten annonser\n\nGrunnleggende registrering av inntekter og utgifter er gratis. Premium legger til kategoribudsjetter, avanserte sammenligninger, ubegrenset antall egne kategorier og fjerning av annonser\n\nBEGYNN MED ETT KJØP\nRegistrer en utgift fra i dag og deretter inntektene dine. Gå tilbake til historikken og oversikten for å forstå vanene dine og finne muligheter til å spare. Jevnlige notater gir et nyttig bilde av husholdningsbudsjettet\n\nPENGEVANER I HVERDAGEN\nNoter både planlagte innkjøp og små spontane kjøp. Merknader hjelper deg å huske hva et beløp gjaldt, og kategorier gjør senere gjennomgang enklere. Du velger detaljnivået i dagboken\n\nABONNEMENT\nPremium er et ukentlig abonnement med automatisk fornyelse. Pris og vilkår for en eventuell prøveperiode vises før kjøpet. Betaling skjer via Apple-kontoen din. Administrer eller avslutt abonnementet i Apples abonnementsinnstillinger. Slå av fornyelse minst 24 timer før gjeldende periode utløper. Etter en eventuell prøveperiode begynner det betalte abonnementet. Sletting av appen avslutter ikke abonnementet\n\nPersonvern: https://sites.google.com/view/senfy/privacy-policy\nBruksvilkår: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Неестественное составное название заменено на Utgifter og inntekter",
+        "Исправлены føre oversikt и двусмысленные акценты на накоплениях",
+        "Добавлен NOK; описание отражает 24 доступные валюты и ручной ввод курса"
+      ],
+      "google_play_locale": "no-NO",
+      "google_play_short_description": "Før inntekter og utgifter, og planlegg månedsbudsjett med Premium"
+    },
+    {
+      "folder": "tr-TR",
+      "app_language": "tr",
+      "label": "Türkçe",
+      "app_store_language": "Turkish",
+      "fallback_copy": null,
+      "characters": {
+        "name": 25,
+        "subtitle": 29,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3980
+      },
+      "fields": {
+        "name": "Senfy: Gelir Gider Takibi",
+        "subtitle": "Aylık bütçe, harcama kontrolü",
+        "promotional_text": "Gelir ve giderlerinizi birkaç dokunuşla kaydedin. Harcamalarınızı izleyin ve aylık bütçenizi planlayın. Üyelik veya banka bağlantısı gerekmez. Bugün ilk kaydınızı ekleyin",
+        "keywords": "kişisel,aile,planlayıcı,muhasebe,günlük,çevrimdışı,limit,bakiye,analiz,para,kayıt,rapor,defter,liste",
+        "description": "Senfy, gelir ve gider takibinde kişisel bütçe yardımcınız. Alışverişlerinizi kaydedin, harcamalarınızı görün ve kayıtlarınıza göre karar verin. Hesap oluşturmadan ve banka hesabı bağlamadan başlayın\n\nGELİR VE GİDERLERİ HIZLICA KAYDEDİN\nTutarı girin, kategori ile tarihi seçin ve isterseniz bir not ekleyin. Market, ulaşım, kahve, ev alışverişi, maaş ve diğer gelirleri kaydedin. Nakit ve kart harcamalarını elle girersiniz; para günlüğünüzde hangi işlemlerin bulunacağına siz karar verirsiniz\n\nHARCAMALARINIZI ANLAYIN\nBu ay ne kadar kazandınız? En çok hangi kategorilere harcadınız? Alışverişlerden sonra ne kadar kaldı? Genel bakış, seçtiğiniz dönemin gelirlerini, giderlerini ve kategori dağılımını gösterir. Anlaşılır grafikler, büyük harcamaları ve ay boyunca birikerek bütçeyi etkileyen küçük günlük alışverişleri fark etmenize yardımcı olur\n\nGEÇMİŞ, ARAMA VE FİLTRELER\nKaydettiğiniz işlemleri tek bir geçmişte bulun. Notlara göre arayın, gelir veya giderleri filtreleyin, kategorileri seçin ve dönemi değiştirin. Alışverişi bulun, tarihini kontrol edin veya önceki ayı inceleyin. Yanlış bilgi girdiyseniz işlemi düzenleyip takibinize devam edin\n\nYAŞAMINIZA UYGUN KATEGORİLER\nHazır kategorileri kullanın veya ad, simge ve renk seçerek kendi kategorilerinizi oluşturun. Günlük harcamaları büyük giderlerden, maaşı diğer gelirlerden ayırın. Ücretsiz sürümde en fazla üç özel kategori ekleyebilirsiniz. Premium bu sınırı kaldırarak kayıtlarınızı daha ayrıntılı düzenlemenizi sağlar\n\nİNTERNET OLMADAN DA TAKİP EDİN\nHesap oluşturmanız veya banka uygulamanıza erişim vermeniz gerekmez. Temel kayıt işlemleri internet olmadan çalışır ve finansal kayıtlar cihazınızda saklanır. Evde, yolda veya alışverişten sonra gider ekleyin. Dağınık para notlarını, ihtiyaç duyduğunuzda inceleyebileceğiniz tek bir geçmişte toplayın\n\nYEDEKLEME VE GERİ YÜKLEME\nVerilerinizi dosyaya kaydedin ve yedekten geri yükleyin. Değişiklik yapmadan önce ayrı bir kopya saklayın veya kayıtlarınızı taşımak için dosyayı kullanın. Dışa aktarma ve geri yükleme ayarlarda bulunur. Uygulamayı sildikten sonra yedeğin kalması için dosyayı uygulamanın klasörü dışına taşıyın\n\nPARA BİRİMİ, DİL VE GÖRÜNÜM\nDesteklenen 51 para birimi arasında TRY, USD, EUR, AZN, UZS ve UAH bulunur. Kayıtlar tek bir seçili para biriminde tutulur. Değiştirirken kuru kendiniz girin ve onaylamadan önce dönüştürülen tutarları kontrol edin. Açık veya koyu temayı ve 33 dilden birini de seçebilirsiniz\n\nPREMIUM İLE DAHA FAZLASI\n• Kategoriler için aylık harcama limitleri belirleyin\n• Ne kadar harcandığını ve bütçeden ne kaldığını görün\n• Aylar ve yıllar arasında gelir ve giderleri karşılaştırın\n• Yıllık eğilimleri ve kategori bazındaki değişimleri inceleyin\n• Sayı sınırı olmadan özel kategoriler oluşturun\n• Uygulamayı reklamsız kullanın\n\nTemel gelir ve gider kaydı ücretsizdir. Premium; kategori bütçeleri, gelişmiş karşılaştırmalar, sınırsız özel kategori ve reklamların kaldırılmasını sunar\n\nTEK BİR ALIŞVERİŞLE BAŞLAYIN\nBugünkü bir giderinizi, ardından gelirlerinizi kaydedin. Alışkanlıklarınızı anlamak ve tasarruf edebileceğiniz alanları fark etmek için geçmişe ve genel bakışa dönün. Düzenli kayıtlarla ev bütçenizi anlayabilirsiniz\n\nGÜNLÜK PARA ALIŞKANLIKLARI\nPlanlı alışverişleri ve küçük harcamaları not edin. Bir tutarın ne için ödendiğini hatırlamak için açıklama ekleyin. Kategorileri ve dönemleri kullanarak kayıtları yeniden inceleyin. Kayıtlarınızın ne kadar ayrıntılı olacağını siz seçersiniz\n\nABONELİK\nPremium, otomatik yenilenen haftalık bir aboneliktir. Fiyat ve varsa deneme koşulları satın almadan önce gösterilir. Ödeme Apple Hesabınız üzerinden yapılır. Aboneliğinizi Apple abonelik ayarlarından yönetin veya iptal edin. Yenilemeyi mevcut dönem bitmeden en az 24 saat önce kapatın. Varsa deneme süresinden sonra ücretli abonelik başlar. Uygulamayı silmek aboneliği iptal etmez\n\nGizlilik: https://sites.google.com/view/senfy/privacy-policy\nKullanım koşulları: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Исправлены неестественное az sayıda dokunuşla и перегруженный вводный абзац",
+        "Заголовки и ключи описывают доходы, расходы и месячный бюджет",
+        "Уточнены доступные валюты и ручной курс"
+      ],
+      "google_play_locale": "tr-TR",
+      "google_play_short_description": "Gelir ve giderleri kaydedin, Premium ile aylık bütçenizi planlayın"
+    },
+    {
+      "folder": "uk-UA",
+      "app_language": "uk",
+      "label": "Українська",
+      "app_store_language": "Ukrainian",
+      "fallback_copy": null,
+      "characters": {
+        "name": 29,
+        "subtitle": 27,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3991
+      },
+      "fields": {
+        "name": "Senfy: облік витрат і доходів",
+        "subtitle": "Бюджет, діаграми та історія",
+        "promotional_text": "Записуйте витрати й доходи кількома дотиками. Дивіться, куди йдуть гроші, знаходьте операції та плануйте місячний бюджет без реєстрації й підключення банку. Додайте запис",
+        "keywords": "трекер,гроші,особистий,сімейний,домашня,бухгалтерія,аналіз,офлайн,ліміти,категорії,планування,журнал",
+        "description": "Senfy — облік витрат і доходів, домашній бюджет і контроль грошей в одному застосунку. Записуйте покупки, дивіться, куди йдуть кошти, і приймайте рішення на основі власних записів. Почніть без реєстрації та підключення банку\n\nШВИДКИЙ ОБЛІК НА ЩОДЕНЬ\nУкажіть суму, виберіть категорію й дату та за бажанням додайте коментар. Записуйте продукти, транспорт, каву, покупки для дому, зарплату й інші надходження. Вручну враховуйте як готівкові витрати, так і платежі карткою: ви самі вирішуєте, які операції потраплять до вашого фінансового щоденника\n\nЗРОЗУМІЙТЕ СВОЇ ВИТРАТИ\nСкільки заробили цього місяця? На які категорії витратили найбільше? Що залишилося після покупок? Огляд показує доходи, витрати та розподіл за категоріями за вибраний період. Наочна діаграма допомагає помітити великі статті витрат і дрібні щоденні покупки, які разом складаються у відчутну суму\n\nІСТОРІЯ, ПОШУК І ФІЛЬТРИ\nУсі записані операції доступні в історії. Шукайте за коментарем, відбирайте доходи або витрати, вибирайте категорії та змінюйте період. Знайдіть покупку, перевірте дату або перегляньте попередній місяць. Помилилися під час введення? Відредагуйте операцію та продовжуйте вести облік\n\nКАТЕГОРІЇ ПІД ВАШ СПОСІБ ЖИТТЯ\nВибирайте готові категорії або створюйте власні з назвою, значком і кольором. Відокремлюйте щоденні покупки від великих витрат, а зарплату від інших надходжень. У безкоштовній версії можна додати до трьох власних категорій. Premium знімає це обмеження й дає більше простору для впорядкування записів\n\nОБЛІК ТАКОЖ БЕЗ ІНТЕРНЕТУ\nНе потрібно створювати акаунт чи надавати доступ до банківського застосунку. Основний облік працює без інтернету, а фінансові записи зберігаються на пристрої. Додавайте покупки вдома, у дорозі або після покупок. Замініть розрізнені нотатки історією, до якої можна повернутися за потреби\n\nРЕЗЕРВНА КОПІЯ ТА ВІДНОВЛЕННЯ\nЗберігайте фінансові дані у файл і відновлюйте їх із резервної копії. Збережіть копію перед змінами або використовуйте файл для перенесення записів. Експорт і відновлення доступні в налаштуваннях. Щоб зберегти копію після видалення застосунку, перемістіть файл за межі його папки\n\nВАЛЮТА, МОВА ТА ОФОРМЛЕННЯ\nДоступна 51 валюта, зокрема UAH, USD, EUR, PLN, NOK, MYR, BRL, KZT, BYN і GEL. Облік ведеться в одній вибраній валюті. Для її зміни введіть курс вручну й перевірте суми після перерахунку до підтвердження. Виберіть також світлу або темну тему та одну з 33 мов\n\nБІЛЬШЕ МОЖЛИВОСТЕЙ ІЗ PREMIUM\n• Плануйте місячний бюджет за категоріями та задавайте ліміти\n• Дивіться, скільки вже витрачено та яка частина бюджету залишилася\n• Порівнюйте доходи й витрати між місяцями та роками\n• Аналізуйте річну динаміку та зміни за категоріями\n• Створюйте власні категорії без обмеження кількості\n• Користуйтеся застосунком без реклами\n\nОсновний облік доходів і витрат безкоштовний. Premium додає бюджети за категоріями, розширені порівняння, необмежену кількість власних категорій і вимкнення реклами\n\nПОЧНІТЬ З ОДНІЄЇ ПОКУПКИ\nЗапишіть сьогоднішню витрату, а потім доходи. Повертайтеся до історії та огляду, щоб краще розуміти свої звички й знаходити можливості для заощаджень. Регулярні записи допомагають зрозуміти домашній бюджет\n\nГРОШІ В ПОВСЯКДЕННОМУ ЖИТТІ\nЗаписуйте як заплановані покупки, так і дрібні спонтанні витрати. Коментар допоможе згадати, за що сплачено певну суму, а категорія полегшить пошук. Ви самі обираєте, наскільки детальними будуть записи\n\nПІДПИСКА\nPremium — щотижнева підписка з автоматичним поновленням. Ціну й умови пробного періоду, якщо він доступний, показано перед покупкою. Оплата здійснюється через ваш обліковий запис Apple. Керуйте підпискою або скасовуйте її в налаштуваннях підписок Apple. Вимкніть поновлення щонайменше за 24 години до завершення поточного періоду. Після можливого пробного періоду починається платна підписка. Видалення застосунку не скасовує підписку\n\nКонфіденційність: https://sites.google.com/view/senfy/privacy-policy\nУмови використання: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Исправлены кальки після магазину и докладність щоденника",
+        "Гаманець заменён на конкретные функции бюджета, диаграмм и истории",
+        "Добавлен UAH; описание отражает 24 доступные валюты и ручной ввод курса"
+      ],
+      "google_play_locale": "uk",
+      "google_play_short_description": "Облік витрат і доходів, історія операцій і планування бюджету з Premium"
+    },
+    {
+      "folder": "zh-Hans",
+      "app_language": "zh",
+      "label": "简体中文",
+      "app_store_language": "Chinese (Simplified)",
+      "fallback_copy": null,
+      "characters": {
+        "name": 23,
+        "subtitle": 30,
+        "promotional_text": 170,
+        "keywords": 100,
+        "description": 3973
+      },
+      "fields": {
+        "name": "Senfy: 收支记账、家庭预算与日常开支管理",
+        "subtitle": "免注册、不连银行，离线记录，支持分类图表、搜索筛选和手动备份",
+        "promotional_text": "轻点几下，记下一笔收入或支出。无需注册，也不用连接银行，基础记账离线可用。用直观的分类图表了解开销，按备注搜索历史，随时检查并编辑记录。免费使用基础收支功能，并可创建三个自定义分类；Premium 提供分类月度预算、跨月跨年对比、年度趋势、无限自定义分类和无广告体验。支持手动保存与恢复财务备份，从今天的第一笔记录开始，让日常消费记录更清楚",
+        "keywords": "消费日记,个人财务,生活账单,现金花费,月度统计,工资记录,账目明细,交易备注,开销分析,收入明细,分类限额,支出流水,记帐工具,零钱记录,收支对比,花费查询,手动记录,本地存储,日常采购,自定义分类",
+        "description": "Senfy 是你的日常记账工具、收支账本和个人预算助手。记录每一次购物，看看钱花在哪里，用账目了解消费习惯。无需注册账号，也不用连接银行账户，从今天的一笔支出开始，把花费记清楚\n\n快速记录收入与支出\n输入金额，选择分类和日期，需要时添加备注，就能保存一笔账。买菜、交通、咖啡、家居用品、工资和其他收入，都可以按自己的习惯记录。现金消费和银行卡支付均由你手动填写，你决定哪些交易进入账本，什么时候补记，以及需要留下哪些说明\n\n看懂每个月的钱花在哪里\n这个月收入多少？哪类支出占比最高？扣除已记录的开支后还剩多少？概览页面展示所选期间的收入、支出和分类分布。直观的图表帮助你注意大额花销，也能看到那些单笔不大、累计起来却不容忽视的日常购买。把感觉变成可以回看的数字，让支出结构更容易理解\n\n历史记录、搜索与筛选\n所有已保存的收支都能在历史中找到。按备注搜索，筛选收入或支出，选择分类，切换查看期间。想确认一笔购物的日期、找到某次付款，或回看上个月的开销时，不必再翻零散的便签。金额或分类填错了，可以编辑交易，再继续记录。给容易忘记的支出写一句备注，也能让之后的查找更方便\n\n按生活习惯整理分类\n使用内置分类，或为自己的生活创建专属分类，并选择名称、图标和颜色。将日常购买与较大的开支分开，将工资与其他收入分开，让账目更符合你的实际需要。免费版最多可以添加三个自定义分类；Premium 取消这一数量限制，方便你用更细的分类整理记录\n\n基础记账无需联网\n记录账目不需要创建账号，也不需要向银行应用授予访问权限。基础记账支持离线使用，财务记录保存在设备上。你可以在家里、通勤路上或购物后添加交易，再在方便的时候查看概览。无需等待银行同步，也不必为了记一笔现金支出改变自己的支付方式；按照真实发生的金额手动填写即可\n\n把数据留一份备份\n在设置中将财务数据保存为文件，需要时再从备份恢复。进行重要调整前，可以先保留一份独立副本；更换设备时，也可以利用备份文件转移记录。若希望卸载应用后仍保留备份，请将文件移到应用自身文件夹之外。备份由你手动保存和保管\n\n选择货币、语言和外观\n目前支持 51 种货币，包括 CNY、USD、EUR、GBP、BRL、PLN、MYR 和 UAH。账目使用一种选定的记账货币；如需更改，请自行输入汇率，并在确认前核对金额换算预览。也可以选择浅色或深色主题，以及 33 种界面语言中的一种\n\n使用 Premium 进一步规划\n• 为不同分类设置月度支出预算和限额\n• 查看某类预算已经花了多少、还剩多少\n• 比较不同月份或年份的收入和支出\n• 查看年度走势与分类花费的变化\n• 创建自定义分类，不受数量限制\n• 享受无广告的应用体验\n\n基础收入和支出记录可以免费使用。分类预算、进阶期间对比、无限自定义分类以及移除广告需要 Premium。你可以先建立自己的日常记录，再根据需要选择是否使用进阶功能。按需要选择适合自己的功能\n\n从一笔小额消费开始\n第一次记账，不必一次整理所有历史。先记录今天的一杯咖啡、一趟车费或一次买菜，再加入已经收到的工资和其他收入。金额、分类、日期构成清楚的基础；有需要时，再写下交易背景。逐步积累后，你会拥有可以回看的记录，而不是只能凭印象估计这个月花了多少\n\n让备注帮助你记住细节\n相同金额的两次消费，原因可能完全不同。给其中一笔添加简短说明，之后就可以通过备注搜索找到它。例如记录购买的用品、某次出行的背景，或一笔临时收入的来源。备注的详细程度由你决定，既可以只留几个字，也可以补充有助于之后理解账目的信息\n\n用分类观察生活中的选择\n分类不只是给一笔支出贴上名称，也能帮助你回顾自己的消费分布。把食品、交通和其他日常开销分开记录，再在所选期间查看占比，便能发现哪些项目是生活中的主要成本。你可以按原有习惯使用内置分类，也可以在可用额度内加入自己的分类，让记录方式跟着生活变化\n\n把回顾变成简单的习惯\n在方便的时候打开概览，看看本月已记录的收入与支出；需要核对某笔交易时，再到历史中搜索或筛选。你可以回看某个分类，也可以换一个月份观察不同期间。无需每天做复杂分析，先保持记录的连续性，就能为之后的预算安排积累依据。Senfy 帮你整理账目，具体如何分配生活开支仍由你决定\n\n为每月支出留出计划\n使用 Premium 时，可以为选定分类设置月度预算。结合已经记录的消费，查看该分类花费与剩余额度，了解自己的安排执行到了哪里。日常购物、出行或兴趣开销，都可以按照实际需要规划。预算是帮助你观察和安排的工具，并不替你进行付款，也不会自动改变你的银行余额\n\n用对比了解变化\n如果你想进一步回顾不同期间，Premium 提供月份和年份之间的收入与支出比较，以及年度变化和分类分析。某个月花费增加，可能来自计划内的大额购买，也可能是日常开销累积。结合历史记录与备注回看，能帮助你理解变化发生的背景，而不只是看到一个增加或减少的数字\n\n适合希望主动整理账目的人\n无论是刚开始记录生活费，还是想把现金购买和卡片消费放在同一份手动记录里，都可以按自己的节奏使用 Senfy。它适合个人日常收支，也适合由你记录和回顾家庭中的生活开销。你无需连接多个银行，便可以先做好自己选择记录的那部分账目，逐步形成适合自己的方法\n\n恢复前，先确认要保留哪些数据\n恢复备份会用所选文件中的账目替换当前财务数据。确认恢复时，可以选择先保存当前数据的副本，再导入需要的记录。这样无论是更换设备，还是回到之前保存的一份账目，都可以先把当前内容留好。备份恢复用于替换账目，并不是把两份记录自动合并；选对文件，再确认操作，会让整理过程更清楚\n\n把搜索条件组合起来\n想查看某类开支时，可以同时利用期间、交易类型、分类和备注搜索。先选择月份或年份，再决定只看收入还是支出，必要时选中相关分类并填写搜索词。这样的查找方式适合从较多记录中缩小范围，例如回看某个月写有出行备注的交通开支。记录时留下清楚的备注，之后就更容易找到对应交易\n\n选择适合自己的显示方式\nSenfy 提供浅色、深色和跟随系统的主题选择，也可以在设置中更改界面语言。选择熟悉的语言后，继续使用已有的交易记录，不必因为显示方式变化重新录入金额。颜色和图标则可以帮助区分自己的分类，让记录既方便填写，也方便日后回看。你的账目可以保持原来的内容，同时换一种更合适的查看方式\n\n记录日期，按期间回看\n为交易选择实际发生的日期，之后就可以在相应月份或年份中找到它。漏记了前几天的一笔消费，可以添加记录时选择对应日期；如果日期填错，也可以编辑交易。概览和历史都支持按月或按年查看，便于先了解一段时间的收支情况，再找出具体交易，核对数字背后的购买和收入来源\n\n为偶尔的大额购买留下背景\n添置家居用品、支付一次较大的生活开支，可能让某个月的支出明显增加。为这笔交易添加说明，在之后回顾时便能理解原因。把日常支出和偶发支出放进适合的分类，也有助于观察生活成本的结构。需要跨期比较时，可以结合 Premium 的对比功能与具体交易记录一起查看\n\n更换设备时，分别处理记录与订阅\n财务备份用于保存和恢复你的账目。准备换设备时，先保存文件，并把需要保留的副本移到应用文件夹之外，再在新设备上通过恢复入口选择它。如果已经订阅 Premium，可以通过恢复购买入口检查对应的购买权限。恢复财务记录与恢复订阅是两项操作，分别完成，才能把自己的账目和已购权限处理清楚\n\n订阅结束后，基础记录仍可使用\n你可以先使用免费的收入和支出记录功能，再判断是否需要分类月度预算或进阶对比。Premium 到期不会因此自动删除已有财务记录，基础收支仍可继续记录和查找。预算的创建和编辑等付费功能需要有效订阅。是否续订由你决定，定期保存自己的财务备份也能帮助你保留独立的数据副本\n\n理解概览中的差额\n概览根据你录入并保存的交易计算收入和支出，所显示的差额来自所选期间的记录。它帮助你回顾自己的账目，并不代表银行提供的实时账户余额。先记录你希望纳入统计的实际收入与花费，再查看相应月份的结果，就能明确这些数字反映的范围。记录是否完整，也由你选择保存的内容决定\n\n需要帮助时，欢迎联系支持\n如果使用中发现问题，或想到让记账更顺手的改进方式，可以通过应用的支持入口向我们反馈。描述遇到的情况和你希望完成的操作，有助于我们理解你的需要。Senfy 希望把日常收支记录做得清楚、直接，让你把精力放在生活本身，也能在需要时找到自己的账目\n\n更改记账货币前，先查看换算\n现有账目采用一种选定的货币。想更改时，请从支持的币种中选择目标，并手动输入汇率。确认前可以查看换算预览；执行换算时，应用会先保存当前财务数据的备份，再更新记录中的金额和预算。先核对汇率及结果，保管好原始副本，便于以后需要时查看此前的数据\n\n关于 Premium 订阅\nPremium 采用按周自动续订的订阅方式。价格以及是否提供试用、试用的具体条件，均在购买确认前展示。付款通过你的 Apple 账户进行。你可以在 Apple 的订阅设置中管理或取消订阅；如不希望续订，请至少在当前订阅期结束前 24 小时关闭自动续订。若提供试用，试用结束后将开始付费订阅。删除应用不会取消订阅\n\n从今天的一笔收入或支出开始，让自己的消费记录更清楚。用历史查找细节，用分类理解日常，用概览回顾每个月，再按实际需要选择预算和进阶对比功能。记录属于你，整理的节奏也由你决定\n\n隐私政策：https://sites.google.com/view/senfy/privacy-policy\n使用条款：https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "review_changes": [
+        "Название сокращено до естественного описания учёта и бюджета",
+        "Убраны дубли ключей; рекламный текст переписан без повторного перечня одних возможностей",
+        "Повторяющиеся блоки заменены конкретными сведениями о фильтрах, замене данных при восстановлении, смене валюты и подписке"
+      ],
+      "google_play_locale": "zh-CN",
+      "google_play_short_description": "记录收入与支出，查看分类花费，用 Premium 规划每月预算，无需注册或连接银行"
+    },
+    {
+      "folder": "nl-NL",
+      "app_language": "nl",
+      "label": "Нидерландский",
+      "app_store_language": "Dutch",
+      "google_play_locale": "nl-NL",
+      "google_play_short_description": "Houd inkomsten en uitgaven bij en plan categoriebudgetten met Premium",
+      "fields": {
+        "name": "Senfy: Uitgaven & Inkomsten",
+        "subtitle": "Huishoudboekje en budget",
+        "promotional_text": "Houd inkomsten en uitgaven bij, ontdek je bestedingspatroon en plan categoriebudgetten met Premium. Zonder registratie of bankkoppeling. Begin met je eerste aankoop",
+        "keywords": "geld,financiën,kosten,kasboek,bijhouden,overzicht,offline,dagboek,categorieën,maand,analyse,saldo",
+        "description": "Senfy helpt je uitgaven en inkomsten bij te houden, je geldzaken te begrijpen en maandbudgetten te plannen met Premium. Leg een aankoop vast met een paar tikken en bekijk waar je geld naartoe gaat. Begin zonder registratie of bankkoppeling\n\nSNEL JE INKOMSTEN EN UITGAVEN BIJHOUDEN\nVoer een bedrag in, kies een categorie en datum en voeg eventueel een notitie toe. Noteer boodschappen, vervoer, koffie, huur, salaris of freelance-inkomsten. Je registreert contante betalingen en kaartuitgaven zelf, zodat alleen de transacties die jij kiest in je huishoudboekje komen\n\nEEN HELDER OVERZICHT VAN JE GELD\nHoeveel heb je deze maand verdiend? Welke categorie neemt het meeste geld in beslag? Het overzicht toont je geregistreerde inkomsten, uitgaven en de verdeling van je kosten. De grafiek maakt zichtbaar hoe kleine aankopen bijdragen aan je totale bestedingen\n\nGESCHIEDENIS, ZOEKEN EN FILTEREN\nVind eerdere transacties terug in één geschiedenis. Zoek in notities, filter op inkomsten of uitgaven en kies categorieën en perioden. Controleer een aankoop of bekijk de vorige maand. Een verkeerd ingevoerde transactie kun je bewerken of verwijderen\n\nCATEGORIEËN VOOR JOUW DAGELIJKS LEVEN\nGebruik standaardcategorieën of maak eigen categorieën met een naam, pictogram en kleur. Onderscheid vaste lasten, dagelijkse boodschappen en andere aankopen. Gratis zijn maximaal drie eigen actieve categorieën beschikbaar. Gearchiveerde categorieën blijven in je rapporten; Premium maakt eigen categorieën onbeperkt\n\nBIJHOUDEN ZONDER EXTRA ACCOUNT\nJe hoeft geen account aan te maken of toegang tot je bank te delen. Het bijhouden van je financiële gegevens werkt ook offline. Je financiële administratie wordt op je apparaat bewaard. Voeg onderweg een aankoop toe en werk thuis je notities bij, op het moment dat het jou past\n\nBEWAAR EEN BACK-UP VAN JE ADMINISTRATIE\nSla je financiële gegevens op in een bestand en herstel ze vanuit een back-up. Bewaar een afzonderlijke kopie voordat je wijzigingen maakt of neem je gegevens mee naar een ander apparaat. Verplaats de back-up buiten de eigen appmap als je deze wilt bewaren nadat je Senfy verwijdert\n\nVALUTA EN PERSOONLIJKE VOORKEUREN\nKies uit 51 valuta's, waaronder EUR, USD, GBP, CHF en PLN. Je administratie gebruikt één geselecteerde valuta. Bij een valutawijziging voer je zelf een wisselkoers in en controleer je het voorbeeld met de omgerekende bedragen. Een back-up is verplicht voor de omzetting. Kies verder een licht of donker thema en een van de 33 interfacetalen\n\nMEER GRIP OP JE UITGAVEN MET PREMIUM\n• Stel maandelijkse uitgavenlimieten per categorie in\n• Bekijk hoeveel van je categoriebudget is besteed en wat er overblijft\n• Vergelijk inkomsten en uitgaven tussen maanden en jaren\n• Ontdek jaarlijkse trends en veranderingen per categorie\n• Maak onbeperkt eigen categorieën\n• Gebruik de app zonder advertenties\n\nBasisregistratie van inkomsten en uitgaven is gratis. Premium voegt budgetplanning, uitgebreidere vergelijkingen, onbeperkt eigen categorieën en een advertentievrije ervaring toe\n\nMAAK VAN LOSSE NOTITIES EEN GELDDAGBOEK\nBegin met één aankoop, voeg je inkomsten toe en keer regelmatig terug naar het overzicht. Zo bouw je een bruikbare geschiedenis op van je huishoudelijke kosten. Heb je feedback of een idee voor verbetering? Neem vanuit de app contact op met support\n\nABONNEMENTSINFORMATIE\nPremium is een wekelijks abonnement dat automatisch wordt verlengd. De prijs en eventuele proefvoorwaarden worden vóór de aankoop getoond. Je Apple Account wordt belast. Beheer of beëindig je abonnement in de abonnementsinstellingen van Apple. Schakel verlenging uiterlijk 24 uur vóór het einde van de huidige periode uit. Na een eventuele proefperiode begint het betaalde abonnement. De app verwijderen beëindigt je abonnement niet\n\nPrivacybeleid: https://sites.google.com/view/senfy/privacy-policy\nGebruiksvoorwaarden: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 27,
+        "subtitle": 24,
+        "promotional_text": 164,
+        "keywords": 97,
+        "description": 3927
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "sv-SE",
+      "app_language": "sv",
+      "label": "Шведский",
+      "app_store_language": "Swedish",
+      "google_play_locale": "sv-SE",
+      "google_play_short_description": "Håll koll på inkomster och utgifter och planera kategoribudgetar med Premium",
+      "fields": {
+        "name": "Senfy: Utgifter & Inkomster",
+        "subtitle": "Budget och privatekonomi",
+        "promotional_text": "Håll koll på inkomster och utgifter, se vart pengarna går och planera kategoribudgetar med Premium. Ingen registrering eller bankkoppling. Börja med ett köp idag",
+        "keywords": "pengar,hushållskassa,kassabok,kostnader,ekonomi,översikt,offline,dagbok,kategorier,analys,saldo",
+        "description": "Senfy hjälper dig att hålla koll på utgifter och inkomster, förstå din privatekonomi och planera månadsbudgetar med Premium. Registrera en utgift med några tryck och se vart pengarna tar vägen. Kom igång utan registrering eller bankkoppling\n\nENKEL KASSABOK FÖR VARDAGEN\nAnge belopp, välj kategori och datum och lägg till en anteckning om du vill. Skriv upp mat, resor, fika, räkningar, lön och andra inkomster. Du registrerar både kontantköp och kortutgifter manuellt och väljer själv vad som ska ingå i din ekonomidagbok\n\nFÖRSTÅ VAD DU LÄGGER PENGARNA PÅ\nVad tjänade du den här månaden? Vilka kategorier står för störst utgifter? Översikten visar registrerade inkomster, utgifter och hur kostnaderna fördelas. Ett tydligt diagram hjälper dig att upptäcka både stora inköp och små vardagsutgifter som växer över tid\n\nHISTORIK, SÖKNING OCH FILTER\nDina transaktioner finns samlade i en historik. Sök i anteckningar, filtrera på inkomster eller utgifter, välj kategorier och byt period. Hitta ett tidigare köp, kontrollera datumet eller granska förra månaden. Ändra en felaktig registrering när du behöver\n\nKATEGORIER SOM PASSAR DITT LIV\nAnvänd färdiga kategorier eller skapa egna med namn, ikon och färg. Skilj mellan mat, boende, resor och andra kostnader och ordna dina inkomster på ditt sätt. Gratisversionen har upp till tre aktiva egna kategorier. Arkiverade kategorier finns kvar i rapporterna. Premium tar bort gränsen för egna kategorier\n\nVARDAGSEKONOMI ÄVEN UTAN INTERNET\nDu behöver inte skapa ett konto eller dela tillgång till din bank. Grundläggande registrering fungerar offline och dina ekonomiska uppgifter sparas på enheten. Lägg till ett köp på väg hem eller gå igenom dagens utgifter senare. Samla dina pengaanteckningar i en översikt du kan återvända till\n\nSÄKERHETSKOPIERA DINA UPPGIFTER\nSpara ekonomiska data i en fil och återställ dem från en säkerhetskopia. Behåll en egen kopia före ändringar eller använd filen för att flytta dina registreringar. Export och återställning finns i inställningarna. Flytta kopian utanför appens egen mapp om du vill behålla den efter att du tar bort Senfy\n\nVALUTA, SPRÅK OCH UTSEENDE\nVälj mellan 51 valutor, bland annat SEK, EUR, USD, NOK och DKK. Bokföringen använder en vald valuta. När du byter anger du själv växelkursen och granskar de omräknade beloppen före bekräftelse. En säkerhetskopia måste sparas före omräkningen. Välj ljust eller mörkt tema och ett av 33 gränssnittsspråk\n\nMER KONTROLL MED PREMIUM\n• Sätt månatliga utgiftsgränser för enskilda kategorier\n• Se hur mycket av budgeten som är använt och vad som återstår\n• Jämför inkomster och utgifter mellan månader och år\n• Utforska årstrender och förändringar per kategori\n• Skapa ett obegränsat antal egna kategorier\n• Använd appen utan reklam\n\nGrundläggande registrering av inkomster och utgifter är gratis. Premium lägger till kategoribudgetar, fler jämförelser, obegränsade egna kategorier och en reklamfri upplevelse\n\nSE HELHETEN I VARDAGENS KÖP\nMat, boende och resor syns var för sig. Du kan gå från en snabb översikt till en bestämd transaktion utan att lämna din egen historik\n\nBÖRJA MED DIN FÖRSTA UTGIFT\nRegistrera ett köp och lägg sedan till din inkomst. När du återkommer till historiken kan du lättare förstå dina köpvanor och hitta utrymme för mer medvetna val. Har du synpunkter eller förbättringsförslag? Kontakta supporten direkt från appen\n\nPRENUMERATIONSVILLKOR\nPremium är en veckoprenumeration som förnyas automatiskt. Pris och eventuella provvillkor visas före köpet. Betalning debiteras ditt Apple-konto. Hantera eller avsluta prenumerationen i Apples prenumerationsinställningar. Stäng av förnyelsen minst 24 timmar före den aktuella periodens slut. Efter en eventuell provperiod börjar den betalda prenumerationen. Att ta bort appen avslutar inte prenumerationen\n\nIntegritetspolicy: https://sites.google.com/view/senfy/privacy-policy\nAnvändarvillkor: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 27,
+        "subtitle": 24,
+        "promotional_text": 161,
+        "keywords": 95,
+        "description": 3945
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "da-DK",
+      "app_language": "da",
+      "label": "Датский",
+      "app_store_language": "Danish",
+      "google_play_locale": "da-DK",
+      "google_play_short_description": "Følg dine udgifter og indtægter, og planlæg kategoribudgetter med Premium",
+      "fields": {
+        "name": "Senfy: Udgifter & Indtægter",
+        "subtitle": "Budget og privatøkonomi",
+        "promotional_text": "Følg indtægter og udgifter, se hvor pengene går hen, og planlæg kategoribudgetter med Premium. Uden registrering eller bankforbindelse. Start med dit første køb",
+        "keywords": "penge,husholdning,forbrug,regnskab,overblik,offline,dagbog,kategorier,analyse,saldo,måned,økonomi",
+        "description": "Senfy gør det nemmere at holde styr på udgifter og indtægter, forstå dit forbrug og planlægge månedsbudgetter med Premium. Registrer et køb med få tryk, og se hvor pengene går hen. Kom i gang uden registrering eller forbindelse til din bank\n\nNEM REGISTRERING I HVERDAGEN\nAngiv beløbet, vælg kategori og dato, og tilføj en note, hvis du har brug for det. Notér dagligvarer, transport, kaffe, husleje, løn og andre indtægter. Både kontante køb og kortbetalinger registreres manuelt. Du bestemmer selv, hvilke poster der skal være i din økonomidagbog\n\nSE DIT FORBRUG TYDELIGT\nHvor meget tjente du denne måned? Hvilke kategorier fylder mest? Overblikket viser registrerede indtægter, udgifter og fordelingen af dit forbrug i den valgte periode. Et overskueligt diagram hjælper dig med at se, hvordan små hverdagskøb påvirker de samlede udgifter\n\nHISTORIK MED SØGNING OG FILTRE\nFind dine registreringer i én samlet historik. Søg i noter, filtrer indtægter eller udgifter, vælg kategorier, og skift periode. Find et tidligere køb, kontrollér en dato, eller gennemgå forrige måned. Ret en forkert registrering, og fortsæt med din daglige oversigt\n\nKATEGORIER TIL DIT LIV\nBrug de indbyggede kategorier, eller opret dine egne med navn, ikon og farve. Hold bolig, mad, rejser og andre udgifter adskilt, og giv dine indtægter passende kategorier. Gratisversionen giver op til tre aktive egne kategorier. Arkiverede kategorier bliver i rapporterne. Premium fjerner grænsen for egne kategorier\n\nØKONOMISK OVERBLIK OGSÅ OFFLINE\nDer er ingen konto at oprette og ingen bankadgang at dele. Den grundlæggende registrering virker uden internet, og de økonomiske oplysninger gemmes på din enhed. Tilføj et køb på farten eller registrer dagens indtægter hjemme. Saml dine spredte noter om penge ét sted\n\nGEM EN SIKKERHEDSKOPI\nEksportér dine økonomiske data til en fil, og gendan dem fra en sikkerhedskopi. Behold en kopi før større ændringer, eller brug filen til at flytte dine registreringer. Eksport og gendannelse findes i indstillingerne. Flyt filen uden for appens egen mappe, hvis du vil beholde den efter sletning af Senfy\n\nVALUTA OG PERSONLIGE INDSTILLINGER\nVælg mellem 51 valutaer, blandt andet DKK, EUR, USD, SEK og NOK. Dine registreringer bruger én valgt valuta. Ved skift angiver du selv valutakursen og ser de omregnede beløb, før du bekræfter. En sikkerhedskopi er påkrævet før omregningen. Vælg desuden lyst eller mørkt tema og et af 33 sprog\n\nMERE KONTROL MED PREMIUM\n• Sæt månedlige forbrugsgrænser for enkelte kategorier\n• Se hvor meget af kategoribudgettet du har brugt, og hvad der er tilbage\n• Sammenlign indtægter og udgifter mellem måneder og år\n• Udforsk årlige tendenser og ændringer i kategorierne\n• Opret et ubegrænset antal egne kategorier\n• Brug appen uden reklamer\n\nBasisregistrering af indtægter og udgifter er gratis. Premium giver kategoribudgetter, mere detaljerede sammenligninger, ubegrænsede egne kategorier og en reklamefri oplevelse\n\nGÅ FRA OVERBLIK TIL DETALJER\nSe mad, bolig og transport hver for sig, og find de registreringer, der ligger bag tallene. Du bestemmer selv, hvor detaljerede dine noter skal være\n\nSTART MED ET ENKELT KØB\nTilføj dagens første udgift, og registrer derefter dine indtægter. Vend tilbage til historikken for at forstå dine vaner og træffe mere bevidste valg om dit forbrug. Har du feedback eller en idé til forbedringer? Kontakt support direkte fra appen\n\nOM ABONNEMENTET\nPremium er et ugentligt abonnement med automatisk fornyelse. Pris og vilkår for en eventuel prøveperiode vises før købet. Betaling opkræves via din Apple-konto. Administrer eller opsig abonnementet i Apples abonnementsindstillinger. Slå fornyelse fra mindst 24 timer før periodens afslutning. Efter en eventuel prøveperiode starter det betalte abonnement. Sletning af appen opsiger ikke abonnementet\n\nPrivatlivspolitik: https://sites.google.com/view/senfy/privacy-policy\nBrugsvilkår: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 27,
+        "subtitle": 23,
+        "promotional_text": 160,
+        "keywords": 97,
+        "description": 3957
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "fi-FI",
+      "app_language": "fi",
+      "label": "Финский",
+      "app_store_language": "Finnish",
+      "google_play_locale": "fi-FI",
+      "google_play_short_description": "Kirjaa tulot ja menot ja suunnittele kuukausibudjetit Premiumilla",
+      "fields": {
+        "name": "Senfy: Menot & Tulot",
+        "subtitle": "Budjetti ja oma talous",
+        "promotional_text": "Kirjaa tulot ja menot, ymmärrä rahankäyttöäsi ja suunnittele luokkabudjetit Premiumilla. Ei rekisteröintiä tai pankkiliitäntää. Aloita ensimmäisestä ostoksesta",
+        "keywords": "raha,kulut,seuranta,kotitalous,tilikirja,kassakirja,kirjanpito,offline,luokat,raportit,saldo,säästö",
+        "description": "Senfy auttaa seuraamaan menoja ja tuloja, ymmärtämään rahankäyttöä ja suunnittelemaan kuukausibudjetteja Premiumilla. Kirjaa ostos muutamalla napautuksella ja katso, mihin rahat kuluvat. Aloita ilman rekisteröintiä tai pankkiyhteyttä\n\nHELPPO TULOJEN JA MENOJEN SEURANTA\nAnna summa, valitse luokka ja päiväys sekä lisää halutessasi muistiinpano. Kirjaa ruokaostokset, liikenne, kahvit, asuminen, palkka ja muut tulot. Syötät käteis- ja korttiostokset itse ja päätät, mitkä tapahtumat kuuluvat omaan talouspäiväkirjaasi\n\nNÄE RAHANKÄYTTÖSI KOKONAISKUVA\nPaljonko ansaitsit tässä kuussa? Mihin luokkaan rahaa kului eniten? Yleiskuva näyttää valitun ajanjakson kirjatut tulot, menot ja kulujen jakautumisen. Selkeä kaavio auttaa näkemään suurten hankintojen lisäksi pienet arkiostokset, joista kertyy kuukaudessa merkittävä summa\n\nHISTORIA, HAKU JA SUODATTIMET\nKaikki kirjaukset löytyvät samasta tapahtumahistoriasta. Hae muistiinpanoista, suodata tulot tai menot, valitse luokat ja vaihda ajanjaksoa. Etsi aiempi ostos, tarkista päiväys tai käy läpi edellinen kuukausi. Virheellisen tapahtuman voit muokata tai poistaa\n\nOMAAN ARKEEN SOPIVAT LUOKAT\nKäytä valmiita luokkia tai luo omat luokat nimellä, kuvakkeella ja värillä. Erottele ruoka, asuminen, matkat ja muut menot sekä järjestä tulosi haluamallasi tavalla. Maksuton versio sisältää enintään kolme aktiivista omaa luokkaa. Arkistoidut luokat säilyvät raporteissa. Premium poistaa omien luokkien määrärajan\n\nARKINEN TALOUS MYÖS ILMAN VERKKOA\nEt tarvitse käyttäjätiliä eikä sinun tarvitse jakaa pankkisi käyttöoikeuksia. Perusseuranta toimii ilman internetyhteyttä ja talouskirjaukset tallennetaan laitteellesi. Lisää ostos matkalla tai kirjaa päivän menot kotona. Kokoa hajallaan olevat rahamuistiinpanot helposti selattavaksi historiaksi\n\nVARMUUSKOPIOI TALOUSKIRJAUKSESI\nTallenna tiedot tiedostoon ja palauta ne varmuuskopiosta. Säilytä erillinen kopio ennen muutoksia tai siirrä kirjaukset kopion avulla toiselle laitteelle. Vienti ja palautus löytyvät asetuksista. Siirrä tiedosto sovelluksen oman kansion ulkopuolelle, jos haluat säilyttää sen Senfyn poistamisen jälkeen\n\nVALUUTTA, KIELI JA ULKOASU\nValitse 51 valuutasta, kuten EUR, USD, GBP, SEK ja NOK. Kirjanpito käyttää yhtä valittua valuuttaa. Vaihtaessasi valuuttaa annat itse vaihtokurssin ja tarkistat muunnetut summat esikatselusta ennen vahvistamista. Varmuuskopio on pakollinen ennen muunnosta. Valitse vaalea tai tumma teema ja yksi 33 käyttöliittymäkielestä\n\nENEMMÄN HALLINTAA PREMIUMILLA\n• Aseta kuukausittaiset menorajat eri luokille\n• Näe, paljonko luokan budjetista on käytetty ja jäljellä\n• Vertaa tuloja ja menoja kuukausien ja vuosien välillä\n• Tutki vuositrendejä ja muutoksia luokkien kuluissa\n• Luo rajattomasti omia luokkia\n• Käytä sovellusta ilman mainoksia\n\nTulojen ja menojen peruskirjaaminen on maksutonta. Premium tuo luokkabudjetit, laajemmat vertailut, rajattomat omat luokat ja mainoksettoman käyttökokemuksen\n\nKOKONAISKUVASTA YKSITYISKOHTIIN\nTarkastele ruoan, asumisen ja matkojen kuluja erikseen ja etsi summien taustalla olevat tapahtumat omasta historiastasi\n\nALOITA YHDESTÄ OSTOKSESTA\nKirjaa tämän päivän meno ja lisää sitten tulosi. Palaa historiaan ja yleiskuvaan, jotta opit tuntemaan rahankäyttötapasi paremmin. Säännölliset kirjaukset kokoavat ostoksista selkeän kuvan kotitaloutesi menoista. Onko sinulla palautetta tai kehitysidea? Ota yhteyttä tukeen suoraan sovelluksesta\n\nTILAUKSEN TIEDOT\nPremium on automaattisesti uusiutuva viikkotilaus. Hinta ja mahdollisen kokeilujakson ehdot näytetään ennen ostoa. Maksu veloitetaan Apple-tililtäsi. Hallitse tai peru tilaus Applen tilausasetuksissa. Poista uusiminen käytöstä vähintään 24 tuntia ennen nykyisen jakson päättymistä. Mahdollisen kokeilujakson jälkeen alkaa maksullinen tilaus. Sovelluksen poistaminen ei peru tilausta\n\nTietosuojakäytäntö: https://sites.google.com/view/senfy/privacy-policy\nKäyttöehdot: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 20,
+        "subtitle": 22,
+        "promotional_text": 159,
+        "keywords": 99,
+        "description": 3960
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "hu-HU",
+      "app_language": "hu",
+      "label": "Венгерский",
+      "app_store_language": "Hungarian",
+      "google_play_locale": "hu-HU",
+      "google_play_short_description": "Bevétel- és kiadáskövetés, havi kategóriakeretek tervezése Premiummal",
+      "fields": {
+        "name": "Senfy: Kiadások és bevételek",
+        "subtitle": "Költségvetés és pénzügyek",
+        "promotional_text": "Rögzítsd a bevételeket és kiadásokat, lásd mire megy el a pénzed, és tervezz kategóriakereteket Premiummal. Regisztráció és bankkapcsolat nélkül. Kezdd egy vásárlással",
+        "keywords": "pénz,költség,napló,háztartás,költés,kategória,elemzés,kimutatás,egyenleg,offline,havi,tervező",
+        "description": "A Senfy segít követni a kiadásokat és bevételeket, átlátni a háztartási pénzügyeket és havi költségkereteket tervezni Premiummal. Rögzíts egy vásárlást néhány koppintással, és nézd meg, mire megy el a pénzed. Kezdd regisztráció és bankkapcsolat nélkül\n\nGYORS PÉNZÜGYI NAPLÓ A MINDENNAPOKRA\nAdd meg az összeget, válassz kategóriát és dátumot, és írj jegyzetet, ha szükséges. Jegyezd fel az élelmiszert, utazást, kávét, lakhatást, fizetést és egyéb bevételeket. A készpénzes és kártyás költést kézzel rögzíted, így te döntöd el, mely tranzakciók kerülnek a saját nyilvántartásodba\n\nLÁSD ÁT, HOGYAN KÖLTESZ\nMennyi bevételed volt ebben a hónapban? Melyik kategóriára ment el a legtöbb? Az áttekintés megmutatja a kiválasztott időszak rögzített bevételeit, kiadásait és a költés megoszlását. A grafikonon a nagy vásárlások mellett a kisebb, összeadódó mindennapi költségeket is észreveheted\n\nELŐZMÉNYEK, KERESÉS ÉS SZŰRŐK\nMinden bejegyzésed egy helyen érhető el. Keress a jegyzetekben, szűrj bevételre vagy kiadásra, válassz kategóriákat és időszakot. Találj meg egy korábbi vásárlást, ellenőrizd a dátumot vagy tekintsd át az előző hónapot. A hibás tranzakciókat szerkesztheted és törölheted\n\nKATEGÓRIÁK A SAJÁT ÉLETEDHEZ\nHasználd a kész kategóriákat, vagy hozz létre sajátokat névvel, ikonnal és színnel. Különítsd el a napi bevásárlást a nagyobb kiadásoktól, illetve a fizetést más bevételektől. Az ingyenes változat legfeljebb három aktív saját kategóriát ad. Az archivált kategóriák megmaradnak a kimutatásokban. A Premium feloldja a saját kategóriák számának korlátját\n\nKÖVETÉS INTERNET NÉLKÜL IS\nNem kell fiókot létrehoznod vagy hozzáférést adnod a bankodhoz. Az alapvető pénzügyi nyilvántartás offline is működik, a pénzügyi adatok az eszközödön tárolódnak. Rögzíts egy kiadást útközben, vagy nézd át otthon a napodat. A szétszórt pénzügyi jegyzetekből visszakereshető előzmények lesznek\n\nBIZTONSÁGI MÁSOLAT A NYILVÁNTARTÁSRÓL\nMentsd a pénzügyi adatokat egy fájlba, és állítsd vissza őket biztonsági másolatból. Őrizz külön másolatot a változtatások előtt, vagy használd a fájlt a bejegyzések átvitelére. Az exportálás és visszaállítás a beállításokban érhető el. A Senfy törlése előtt helyezd át a másolatot az alkalmazás saját mappáján kívülre\n\nPÉNZNEM ÉS MEGJELENÉS\n51 pénznem közül választhatsz, például HUF, EUR, USD, GBP és CHF. A nyilvántartás egy kiválasztott pénznemet használ. Váltáskor te adod meg az árfolyamot, majd jóváhagyás előtt átnézed az átszámított összegeket. Az átváltás előtt biztonsági másolatot kell mentened. Világos vagy sötét témát és 33 kezelőfelületi nyelv egyikét választhatod\n\nTÖBB LEHETŐSÉG PREMIUMMAL\n• Állíts be havi kiadási limiteket kategóriánként\n• Nézd meg a felhasznált és fennmaradó keretet\n• Hasonlítsd össze a hónapok és évek bevételeit és kiadásait\n• Vizsgáld az éves trendeket és a kategóriák változásait\n• Hozz létre korlátlan saját kategóriát\n• Használd az alkalmazást reklámok nélkül\n\nA bevételek és kiadások alapkövetése ingyenes. A Premium kategóriakereteket, részletesebb összehasonlításokat, korlátlan saját kategóriát és reklámmentességet ad. Visszajelzéssel vagy fejlesztési ötlettel közvetlenül az alkalmazásból írhatsz az ügyfélszolgálatnak\n\nA TELJES KÉPTŐL A RÉSZLETEKIG\nNézd meg külön az étel, lakhatás és utazás költségeit, majd keresd vissza a számok mögötti bejegyzéseket a saját előzményeidben\n\nELŐFIZETÉSI TUDNIVALÓK\nA Premium automatikusan megújuló heti előfizetés. Az ár és az esetleges próbaidőszak feltételei vásárlás előtt láthatók. A díjat az Apple-fiókodra terheljük. Az előfizetés az Apple előfizetési beállításaiban kezelhető és mondható le. A megújulást legalább 24 órával az aktuális időszak vége előtt kapcsold ki. Az esetleges próba után fizetős előfizetés indul. Az alkalmazás törlése nem mondja le az előfizetést\n\nAdatvédelmi irányelvek: https://sites.google.com/view/senfy/privacy-policy\nFelhasználási feltételek: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 28,
+        "subtitle": 25,
+        "promotional_text": 167,
+        "keywords": 93,
+        "description": 3948
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "ro-RO",
+      "app_language": "ro",
+      "label": "Румынский",
+      "app_store_language": "Romanian",
+      "google_play_locale": "ro",
+      "google_play_short_description": "Urmărește veniturile și cheltuielile și planifică bugete pe categorii cu Premium",
+      "fields": {
+        "name": "Senfy: Cheltuieli și venituri",
+        "subtitle": "Buget și finanțe personale",
+        "promotional_text": "Notează veniturile și cheltuielile, vezi unde se duc banii și planifică bugete pe categorii cu Premium. Fără cont sau conectare la bancă. Începe cu prima cumpărătură",
+        "keywords": "bani,evidență,contabilitate,jurnal,portofel,offline,rapoarte,categorii,sold,economie,lunar,urmărire",
+        "description": "Senfy te ajută să urmărești cheltuielile și veniturile, să înțelegi unde se duc banii și să planifici bugete lunare cu Premium. Adaugă o cumpărătură în câteva atingeri și vezi imaginea de ansamblu. Începe fără înregistrare sau conectare la bancă\n\nEVIDENȚĂ ZILNICĂ SIMPLĂ\nIntrodu suma, alege categoria și data și adaugă o notă dacă ai nevoie. Înregistrează alimente, transport, cafea, locuință, salariu și alte venituri. Adaugi manual atât plățile în numerar, cât și cumpărăturile cu cardul. Tu alegi ce tranzacții intră în jurnalul tău financiar\n\nÎNȚELEGE MAI BINE CHELTUIELILE\nCât ai câștigat luna aceasta? Ce categorii au consumat cea mai mare parte din bani? Prezentarea generală arată veniturile și cheltuielile înregistrate și distribuția lor pe categorii pentru perioada aleasă. Graficul te ajută să observi atât cumpărăturile mari, cât și costurile mici de zi cu zi care se adună\n\nISTORIC, CĂUTARE ȘI FILTRE\nGăsește toate tranzacțiile într-un singur istoric. Caută în note, filtrează veniturile sau cheltuielile, alege categorii și schimbă perioada. Verifică o cumpărătură, caută o dată sau revizuiește luna trecută. Dacă ai introdus ceva greșit, editează tranzacția și continuă evidența\n\nCATEGORII POTRIVITE PENTRU TINE\nFolosește categoriile predefinite sau creează altele cu nume, pictogramă și culoare. Separă cumpărăturile zilnice de cheltuielile mari și salariul de alte încasări. Versiunea gratuită include până la trei categorii proprii active. Cele arhivate rămân în rapoarte. Premium elimină limita categoriilor proprii\n\nFINANȚE PERSONALE ȘI FĂRĂ INTERNET\nNu trebuie să creezi un cont sau să oferi acces la aplicația băncii. Evidența de bază funcționează offline, iar înregistrările financiare sunt stocate pe dispozitivul tău. Adaugă o cheltuială pe drum sau acasă, când îți este comod. Transformă notele răzlețe despre bani într-un istoric pe care îl poți consulta\n\nCOPII DE SIGURANȚĂ PENTRU DATE\nSalvează datele financiare într-un fișier și restaurează-le dintr-o copie de siguranță. Păstrează o copie înainte de modificări sau folosește fișierul pentru a muta evidența. Exportul și restaurarea sunt disponibile în setări. Dacă vrei să păstrezi copia după ștergerea Senfy, mută fișierul în afara dosarului aplicației\n\nMONEDĂ, LIMBĂ ȘI ASPECT\nAlege dintre 51 de monede, inclusiv RON, EUR, USD, GBP și MDL. Evidența folosește o singură monedă selectată. La schimbare introduci tu cursul valutar și verifici sumele convertite înainte de confirmare. Salvarea unei copii este obligatorie înainte de conversie. Alege și tema luminoasă sau întunecată și una dintre cele 33 de limbi ale interfeței\n\nMAI MULT CONTROL CU PREMIUM\n• Stabilește limite lunare de cheltuieli pentru fiecare categorie\n• Vezi cât ai folosit din buget și ce sumă a rămas\n• Compară veniturile și cheltuielile între luni și ani\n• Explorează tendințele anuale și schimbările pe categorii\n• Creează categorii proprii nelimitate\n• Folosește aplicația fără reclame\n\nEvidența de bază a veniturilor și cheltuielilor este gratuită. Premium adaugă bugete pe categorii, comparații avansate, categorii proprii nelimitate și o experiență fără reclame\n\nÎNCEPE CU O CUMPĂRĂTURĂ\nAdaugă o cheltuială, apoi înregistrează veniturile. Revino la istoric pentru a înțelege obiceiurile de consum și a găsi ocazii de a cheltui mai conștient. Ai observații sau o idee de îmbunătățire? Scrie echipei de asistență direct din aplicație\n\nDETALII DESPRE ABONAMENT\nPremium este un abonament săptămânal cu reînnoire automată. Prețul și condițiile unei eventuale perioade de probă sunt afișate înainte de cumpărare. Plata se face prin contul Apple. Gestionează sau anulează abonamentul în setările de abonamente Apple. Dezactivează reînnoirea cu cel puțin 24 de ore înainte de sfârșitul perioadei curente. După o eventuală probă începe abonamentul plătit. Ștergerea aplicației nu anulează abonamentul\n\nConfidențialitate: https://sites.google.com/view/senfy/privacy-policy\nCondiții de utilizare: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 29,
+        "subtitle": 26,
+        "promotional_text": 165,
+        "keywords": 99,
+        "description": 3998
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "cs-CZ",
+      "app_language": "cs",
+      "label": "Чешский",
+      "app_store_language": "Czech",
+      "google_play_locale": "cs-CZ",
+      "google_play_short_description": "Zapisujte příjmy a výdaje, sledujte útraty a plánujte rozpočty s Premium",
+      "fields": {
+        "name": "Senfy: Výdaje a příjmy",
+        "subtitle": "Osobní finance a rozpočet",
+        "promotional_text": "Mějte přehled o příjmech a výdajích. Zapisujte nákupy, sledujte kategorie a plánujte rozpočty s Premium. Bez registrace a propojení banky, s vlastní zálohou dat",
+        "keywords": "peníze,peněženka,domácnost,evidence,deník,offline,kategorie,přehled,útraty,statistiky,limity,měna",
+        "description": "Senfy je přehledný deník příjmů a výdajů pro každodenní správu osobních financí. Zapište nákup několika klepnutími, zjistěte, kam vaše peníze směřují, a plánujte měsíční rozpočet s Premium. Začněte bez registrace a bez připojení bankovního účtu\n\nRYCHLÉ ZAPISOVÁNÍ\nZadejte částku, vyberte kategorii a datum a podle potřeby připojte poznámku. Zaznamenejte potraviny, dopravu, kávu, nákupy pro domácnost i mzdu nebo jiné příjmy. Platby kartou i hotovost zadáváte ručně. Sami rozhodujete, které transakce ve vašem finančním deníku budou\n\nPŘEHLED O TOM, ZA CO UTRÁCÍTE\nSledujte zaznamenané příjmy, výdaje a jejich rozdíl za vybrané období. Graf výdajů podle kategorií ukáže větší nákupy i drobné útraty, které se během měsíce nasčítají. Vraťte se k záznamům a lépe porozumějte svým každodenním návykům\n\nHISTORIE, HLEDÁNÍ A FILTRY\nVšechny zaznamenané transakce najdete v historii. Hledejte podle poznámky, přepínejte období, filtrujte příjmy či výdaje a vyberte kategorie. Snadno si dohledáte dřívější nákup nebo zkontrolujete, kdy vznikl konkrétní výdaj. Chybný záznam můžete upravit nebo smazat; přehled se přepočítá podle aktuálních dat\n\nVLASTNÍ KATEGORIE\nPoužívejte přednastavené kategorie nebo si vytvořte vlastní názvy, ikony a barvy. Oddělte běžné nákupy od ostatních výdajů a mzdu od dalších příjmů. Bezplatná verze umožňuje tři aktivní vlastní kategorie, společně pro příjmy a výdaje. Archivované kategorie zůstávají v historii a přehledech a do tohoto limitu se nepočítají\n\nZÁZNAMY I BEZ INTERNETU\nPro základní evidenci nepotřebujete připojení k internetu ani bankovní přihlašovací údaje. Finanční záznamy jsou uložené ve vašem zařízení. Přidejte výdaj doma, na cestě nebo po nákupu, kdy se vám to hodí. Senfy pracuje s tím, co sami zaznamenáte; nejde o automatický import z banky\n\nZÁLOHA POD VAŠÍ KONTROLOU\nUložte finanční data do souboru a později je obnovte ze zálohy. Export i obnova jsou dostupné v nastavení. Před větší změnou si můžete zachovat samostatnou kopii záznamů. Pokud chcete zálohu uchovat po smazání aplikace, přesuňte ji mimo její vlastní složku\n\nMĚNA, JAZYK A VZHLED\nVyberte jednu z 51 měn včetně CZK, EUR, USD, PLN a GBP. Evidence se vede v jedné vybrané měně. Při změně zadáte kurz ručně, zkontrolujete náhled přepočtu a před potvrzením uložíte povinnou zálohu. Nejde o automatické historické kurzy. K dispozici je 33 jazyků a světlý i tmavý vzhled\n\nVÍCE MOŽNOSTÍ S PREMIUM\n• Měsíční rozpočty pro jednotlivé kategorie a limity výdajů\n• Přehled vyčerpané a zbývající části rozpočtu\n• Porovnání příjmů a výdajů mezi měsíci a roky\n• Roční trendy a změny podle kategorií\n• Neomezené vlastní kategorie a aplikace bez reklam\n\nZákladní evidence příjmů a výdajů je zdarma. Premium přidává rozpočty, rozšířená porovnání, neomezené vlastní kategorie a odstranění reklam. Začněte jedním dnešním výdajem a postupně si vytvořte přehled, ke kterému se můžete vracet. Připomínky a nápady na vylepšení nám pošlete přes podporu v aplikaci\n\nPŘEDPLATNÉ\nPremium je týdenní automaticky obnovované předplatné. Cena a podmínky případného zkušebního období se zobrazí před nákupem. Platba probíhá přes Apple Account. Předplatné spravujete a rušíte v nastavení předplatných Apple. Obnovování vypněte alespoň 24 hodin před koncem období. Po případné zkušební době začne placené předplatné. Smazání aplikace předplatné neruší\n\nSoukromí: https://sites.google.com/view/senfy/privacy-policy\nPodmínky: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 22,
+        "subtitle": 25,
+        "promotional_text": 160,
+        "keywords": 97,
+        "description": 3449
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "sk-SK",
+      "app_language": "sk",
+      "label": "Словацкий",
+      "app_store_language": "Slovak",
+      "google_play_locale": "sk",
+      "google_play_short_description": "Zapisujte príjmy a výdavky, sledujte útraty a plánujte rozpočty s Premium",
+      "fields": {
+        "name": "Senfy: Výdavky a príjmy",
+        "subtitle": "Osobné financie a rozpočet",
+        "promotional_text": "Zapisujte príjmy a výdavky, sledujte nákupy podľa kategórií a plánujte rozpočty s Premium. Bez registrácie a pripojenia banky, s vlastnou zálohou vašich údajov",
+        "keywords": "peniaze,peňaženka,domácnosť,evidencia,denník,offline,kategórie,prehľad,útraty,štatistiky,limity,mena",
+        "description": "Senfy je prehľadný denník príjmov a výdavkov na každodennú správu osobných financií. Zapíšte nákup niekoľkými ťuknutiami, zistite, kam vaše peniaze smerujú, a plánujte mesačný rozpočet s Premium. Začnite bez registrácie a bez pripojenia bankového účtu\n\nRÝCHLE ZAPISOVANIE\nZadajte sumu, vyberte kategóriu a dátum a podľa potreby pripojte poznámku. Zaznamenajte potraviny, dopravu, kávu, nákupy pre domácnosť aj mzdu alebo iné príjmy. Platby kartou aj hotovosť zadávate ručne. Sami rozhodujete, ktoré transakcie sa dostanú do vášho finančného denníka\n\nPREHĽAD O TOM, ZA ČO MÍŇATE\nSledujte zaznamenané príjmy, výdavky a ich rozdiel za vybrané obdobie. Graf výdavkov podľa kategórií ukáže väčšie nákupy aj drobné útraty, ktoré sa počas mesiaca nazbierajú. Vráťte sa k záznamom a lepšie porozumejte svojim každodenným návykom\n\nHISTÓRIA, HĽADANIE A FILTRE\nVšetky zaznamenané transakcie nájdete v histórii. Hľadajte podľa poznámky, prepínajte obdobia, filtrujte príjmy či výdavky a vyberte kategórie. Dohľadajte starší nákup alebo skontrolujte, kedy vznikol konkrétny výdavok. Chybný záznam môžete upraviť alebo odstrániť a prehľad sa prepočíta podľa aktuálnych údajov\n\nVLASTNÉ KATEGÓRIE\nPoužívajte predvolené kategórie alebo si vytvorte vlastné názvy, ikony a farby. Oddeľte bežné nákupy od ostatných výdavkov a mzdu od ďalších príjmov. Bezplatná verzia umožňuje tri aktívne vlastné kategórie spoločne pre príjmy a výdavky. Archivované kategórie zostávajú v histórii a prehľadoch a do tohto limitu sa nepočítajú\n\nZÁZNAMY AJ BEZ INTERNETU\nNa základnú evidenciu nepotrebujete internet ani bankové prihlasovacie údaje. Finančné záznamy sú uložené vo vašom zariadení. Pridajte výdavok doma, na ceste alebo po nákupe, keď sa vám to hodí. Senfy pracuje s tým, čo sami zaznamenáte; nejde o automatický import z banky\n\nZÁLOHA POD VAŠOU KONTROLOU\nUložte finančné údaje do súboru a neskôr ich obnovte zo zálohy. Export aj obnova sú dostupné v nastaveniach. Pred väčšou zmenou si môžete zachovať samostatnú kópiu záznamov. Ak chcete zálohu uchovať po odstránení aplikácie, presuňte ju mimo jej vlastného priečinka\n\nMENA, JAZYK A VZHĽAD\nVyberte jednu z 51 mien vrátane EUR, USD, CZK, PLN a GBP. Evidencia sa vedie v jednej vybranej mene. Pri zmene zadáte kurz ručne, skontrolujete náhľad prepočtu a pred potvrdením uložíte povinnú zálohu. Nejde o automatické historické kurzy. K dispozícii je 33 jazykov a svetlý aj tmavý vzhľad\n\nVIAC MOŽNOSTÍ S PREMIUM\n• Mesačné rozpočty pre jednotlivé kategórie a limity výdavkov\n• Prehľad vyčerpanej a zostávajúcej časti rozpočtu\n• Porovnanie príjmov a výdavkov medzi mesiacmi a rokmi\n• Ročné trendy a zmeny podľa kategórií\n• Neobmedzené vlastné kategórie a aplikácia bez reklám\n\nZákladná evidencia príjmov a výdavkov je zadarmo. Premium pridáva rozpočty, rozšírené porovnania, neobmedzené vlastné kategórie a odstránenie reklám. Začnite jedným dnešným výdavkom a postupne si vytvorte prehľad, ku ktorému sa môžete vracať. Pripomienky a nápady na vylepšenie nám pošlite cez podporu v aplikácii\n\nPREDPLATNÉ\nPremium je týždenné automaticky obnovované predplatné. Cena a podmienky prípadného skúšobného obdobia sa zobrazia pred nákupom. Platba prebieha cez Apple Account. Predplatné spravujete a rušíte v nastaveniach predplatných Apple. Obnovovanie vypnite aspoň 24 hodín pred koncom obdobia. Po prípadnej skúšobnej dobe začne platené predplatné. Odstránenie aplikácie predplatné neruší\n\nSúkromie: https://sites.google.com/view/senfy/privacy-policy\nPodmienky: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 23,
+        "subtitle": 26,
+        "promotional_text": 159,
+        "keywords": 100,
+        "description": 3529
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "sl-SI",
+      "app_language": "sl",
+      "label": "Словенский",
+      "app_store_language": "Slovenian",
+      "google_play_locale": "sl",
+      "google_play_short_description": "Beležite prihodke in odhodke ter načrtujte proračune s Premium",
+      "fields": {
+        "name": "Senfy: Odhodki in prihodki",
+        "subtitle": "Osebne finance in proračun",
+        "promotional_text": "Zapisujte prihodke in odhodke, preglejte porabo po kategorijah in načrtujte proračune s Premium. Brez registracije in povezave z banko, z lastno varnostno kopijo",
+        "keywords": "denar,denarnica,gospodinjstvo,zapis,dnevnik,offline,kategorije,pregled,stroški,statistika,omejitve",
+        "description": "Senfy je pregleden dnevnik prihodkov in odhodkov za vsakodnevno upravljanje osebnih financ. Nakup zabeležite z nekaj dotiki, preverite, kam gre vaš denar, in načrtujte mesečni proračun s Premium. Začnite brez registracije in brez povezovanja bančnega računa\n\nHITER VNOS ZA VSAK DAN\nVnesite znesek, izberite kategorijo in datum ter po potrebi dodajte opombo. Zapišite živila, prevoz, kavo, nakupe za dom, plačo in druge prihodke. Gotovinske in kartične nakupe vnašate ročno, zato sami določite, kaj spada v vaš finančni dnevnik. Redno beleženje vam pomaga ohraniti pregled nad vsakdanjo porabo\n\nJASEN PREGLED PORABE\nOglejte si zabeležene prihodke, odhodke in njihovo razliko za izbrano obdobje. Grafikon po kategorijah pokaže večje nakupe in drobne izdatke, ki se med mesecem seštejejo. Vrnite se k zapisom, preverite posamezne stroške in bolje razumite svoje potrošniške navade\n\nZGODOVINA, ISKANJE IN FILTRI\nVse zabeležene transakcije so zbrane v zgodovini. Iščite po opombi, zamenjajte obdobje, filtrirajte prihodke ali odhodke in izberite kategorije. Poiščite pretekli nakup ali preverite njegov datum. Napačno transakcijo lahko uredite ali izbrišete, pregled pa se preračuna na podlagi trenutnih podatkov\n\nKATEGORIJE PO VAŠE\nUporabite vgrajene kategorije ali ustvarite svoje z imenom, ikono in barvo. Ločite vsakdanje nakupe od drugih stroškov ter plačo od ostalih prihodkov. Brezplačna različica omogoča tri aktivne lastne kategorije skupaj za prihodke in odhodke. Arhivirane kategorije ostanejo v zgodovini in poročilih ter ne štejejo v omejitev\n\nBELEŽENJE TUDI BREZ INTERNETA\nOsnovno beleženje deluje brez internetne povezave in brez posredovanja bančnih prijavnih podatkov. Finančni zapisi so shranjeni v vaši napravi. Dodajte odhodek doma, na poti ali po nakupu, kadar vam ustreza. Senfy prikazuje podatke, ki jih zabeležite sami, in ne uvaža bančnih transakcij samodejno\n\nVARNOSTNA KOPIJA VAŠIH ZAPISOV\nShranite finančne podatke v datoteko in jih pozneje obnovite iz varnostne kopije. Izvoz in obnova sta na voljo v nastavitvah. Pred večjimi spremembami si lahko shranite ločeno kopijo. Če jo želite obdržati po izbrisu aplikacije, premaknite datoteko iz mape aplikacije na drugo mesto\n\nVALUTA, JEZIK IN VIDEZ\nNa voljo je 51 valut, vključno z EUR, USD, GBP, CHF in HUF. Evidenco vodite v eni izbrani valuti. Pri menjavi sami vnesete tečaj, preverite predogled pretvorbe in pred potrditvijo shranite obvezno varnostno kopijo. Pretvorba ne uporablja samodejnih zgodovinskih tečajev. Izbirate lahko med 33 jeziki ter svetlim in temnim videzom\n\nVEČ MOŽNOSTI S PREMIUM\n• Mesečni proračuni po kategorijah in omejitve porabe\n• Pregled porabljenega in preostalega dela proračuna\n• Primerjava prihodkov in odhodkov med meseci in leti\n• Letni trendi in spremembe po kategorijah\n• Neomejeno lastnih kategorij in uporaba brez oglasov\n\nOsnovno beleženje prihodkov in odhodkov je brezplačno. Premium doda proračune, razširjene primerjave, neomejeno lastnih kategorij in odstranitev oglasov. Začnite z današnjim nakupom, nato dodajte prihodek in se vračajte k pregledom. Predloge ali težave nam lahko sporočite podpori v aplikaciji\n\nNAROČNINA\nPremium je tedenska naročnina s samodejnim podaljševanjem. Cena in pogoji morebitnega preizkusnega obdobja so prikazani pred nakupom. Plačilo poteka prek Apple Account. Naročnino upravljate ali prekličete v nastavitvah naročnin Apple. Podaljševanje izklopite vsaj 24 ur pred koncem obdobja. Po morebitnem preizkusu se začne plačljiva naročnina. Izbris aplikacije ne prekliče naročnine\n\nZasebnost: https://sites.google.com/view/senfy/privacy-policy\nPogoji: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 26,
+        "subtitle": 26,
+        "promotional_text": 161,
+        "keywords": 98,
+        "description": 3645
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "id-ID",
+      "app_language": "id",
+      "label": "Индонезийский",
+      "app_store_language": "Indonesian",
+      "google_play_locale": "id",
+      "google_play_short_description": "Catat pemasukan dan pengeluaran. Susun anggaran bulanan dengan Premium",
+      "fields": {
+        "name": "Senfy: Catatan Keuangan",
+        "subtitle": "Pemasukan, Pengeluaran, Budget",
+        "promotional_text": "Catat uang masuk dan keluar, cek belanja per kategori, lalu susun anggaran dengan Premium. Tanpa registrasi atau menghubungkan bank, dengan cadangan data sendiri",
+        "keywords": "uang,harian,bulanan,dompet,kas,keluarga,pembukuan,belanja,offline,kategori,laporan,analisis,saldo",
+        "description": "Senfy membantu Anda mencatat pemasukan dan pengeluaran, memahami kebiasaan belanja, serta merencanakan anggaran bulanan dengan Premium. Jadikan catatan keuangan harian lebih rapi tanpa registrasi dan tanpa menghubungkan rekening bank. Mulai dari satu pengeluaran hari ini\n\nCATAT TRANSAKSI DENGAN CEPAT\nMasukkan jumlah, pilih kategori dan tanggal, lalu tambahkan catatan jika perlu. Rekam belanja bahan makanan, transportasi, kopi, kebutuhan rumah, gaji, dan pemasukan lain. Pengeluaran tunai maupun kartu dicatat secara manual. Anda menentukan sendiri transaksi yang masuk ke buku keuangan pribadi\n\nPAHAMI KE MANA UANG PERGI\nLihat pemasukan, pengeluaran, dan selisihnya untuk periode yang dipilih. Grafik kategori memperlihatkan bagian pengeluaran terbesar dan biaya kecil yang menumpuk selama sebulan. Buka ringkasan untuk meninjau kebiasaan belanja berdasarkan catatan Anda sendiri, bukan perkiraan saldo rekening bank\n\nRIWAYAT, PENCARIAN, DAN FILTER\nSemua transaksi terkumpul dalam satu riwayat. Cari berdasarkan catatan, pilih periode, saring pemasukan atau pengeluaran, dan tentukan kategori. Temukan pembelian lama atau periksa tanggal pengeluaran. Jika ada kesalahan, edit atau hapus transaksi; ringkasan akan diperbarui sesuai data terbaru\n\nKATEGORI SESUAI KEBUTUHAN\nGunakan kategori bawaan atau buat kategori sendiri dengan nama, ikon, dan warna. Pisahkan belanja sehari-hari dari pengeluaran lain, serta gaji dari sumber pemasukan lainnya. Versi gratis mencakup tiga kategori kustom aktif, dengan satu batas untuk pemasukan dan pengeluaran. Kategori yang diarsipkan tetap ada di laporan dan tidak dihitung dalam batas tersebut\n\nPENCATATAN DASAR TETAP BISA OFFLINE\nTidak perlu membuat akun atau memberikan akses ke aplikasi perbankan. Pencatatan dasar dapat digunakan tanpa internet dan data keuangan disimpan di perangkat. Tambahkan transaksi di rumah, di perjalanan, atau setelah berbelanja. Senfy mengolah data yang Anda masukkan; aplikasi ini tidak mengimpor transaksi bank secara otomatis\n\nCADANGAN DATA DALAM FILE\nSimpan salinan data keuangan ke file dan pulihkan dari cadangan ketika diperlukan. Ekspor dan pemulihan tersedia di pengaturan. Simpan salinan terpisah sebelum perubahan penting atau gunakan cadangan untuk memindahkan catatan. Agar file tetap ada setelah aplikasi dihapus, pindahkan ke luar folder aplikasi\n\nMATA UANG DAN TAMPILAN\nPilih salah satu dari 51 mata uang, termasuk IDR, USD, EUR, SGD, dan MYR. Catatan menggunakan satu mata uang pilihan. Saat mengganti mata uang, Anda memasukkan kurs secara manual, meninjau hasil konversi, dan wajib menyimpan cadangan sebelum konfirmasi. Kurs historis tidak diambil otomatis. Tersedia 33 bahasa, tema terang, dan tema gelap\n\nLEBIH LENGKAP DENGAN PREMIUM\n• Anggaran bulanan untuk setiap kategori dan batas pengeluaran\n• Pantau jumlah yang sudah terpakai dan sisa anggaran\n• Bandingkan pemasukan dan pengeluaran antarbulan dan antartahun\n• Tinjau tren tahunan serta perubahan per kategori\n• Buat kategori kustom tanpa batas\n• Gunakan aplikasi tanpa iklan\n\nPencatatan dasar pemasukan dan pengeluaran tersedia gratis. Premium menambahkan anggaran, perbandingan lanjutan, kategori kustom tanpa batas, dan penghapusan iklan. Kembali ke riwayat dan ringkasan untuk meninjau pengeluaran secara teratur. Kirim masukan atau ide perbaikan melalui dukungan di aplikasi\n\nINFORMASI LANGGANAN\nPremium adalah langganan mingguan yang diperpanjang otomatis. Harga serta ketentuan masa uji coba, jika tersedia, ditampilkan sebelum pembelian. Pembayaran melalui Apple Account. Kelola atau batalkan melalui pengaturan langganan Apple. Matikan perpanjangan setidaknya 24 jam sebelum periode berakhir. Jika tersedia, masa uji coba akan dilanjutkan dengan langganan berbayar. Menghapus aplikasi tidak membatalkan langganan\n\nPrivasi: https://sites.google.com/view/senfy/privacy-policy\nKetentuan: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 23,
+        "subtitle": 30,
+        "promotional_text": 161,
+        "keywords": 97,
+        "description": 3899
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "ar-SA",
+      "app_language": "ar",
+      "label": "Арабский",
+      "app_store_language": "Arabic",
+      "google_play_locale": "ar",
+      "google_play_short_description": "سجّل الدخل والمصروفات وتابع الإنفاق وخطّط الميزانية مع Premium",
+      "fields": {
+        "name": "Senfy: مصاريف ودخل",
+        "subtitle": "ميزانية شهرية وإدارة الأموال",
+        "promotional_text": "سجّل الدخل والمصروفات، وافهم إنفاقك حسب الفئة، وخطّط ميزانيتك مع Premium. ابدأ دون تسجيل أو ربط حساب بنكي، واحفظ نسخة من بياناتك المالية في ملف تختاره",
+        "keywords": "محفظة,نفقات,دفتر,يومي,سجل,تخطيط,راتب,فئات,تقارير,إحصائيات,إنفاق,مال,بدون إنترنت,تحليل,مراجعة",
+        "description": "Senfy دفتر للمصاريف والدخل يساعدك على فهم إنفاقك اليومي وإدارة أموالك الشخصية بوضوح. سجّل مشترياتك ببضع نقرات، وراجع توزيع المصروفات حسب الفئات، وخطّط ميزانيتك الشهرية مع Premium. ابدأ دون تسجيل ودون ربط حسابك البنكي\n\nتسجيل سريع لكل يوم\nأدخل المبلغ، واختر الفئة والتاريخ، وأضف ملاحظة عند الحاجة. سجّل البقالة والمواصلات والقهوة ومشتريات المنزل والراتب ومصادر الدخل الأخرى. تُدخل المصروفات النقدية والمدفوعة بالبطاقة يدويًا، لتقرر بنفسك ما تريد الاحتفاظ به في سجلك المالي\n\nاعرف أين تذهب أموالك\nشاهد الدخل والمصروفات المسجلة والفرق بينهما للفترة التي تختارها. يوضح رسم الفئات البنود الأكبر والمبالغ الصغيرة التي تتراكم خلال الشهر. ارجع إلى الملخص لفهم عاداتك بناءً على السجلات التي أدخلتها؛ الأرقام ليست رصيدًا مباشرًا لحسابك البنكي\n\nسجل وبحث ومرشحات\nتجد جميع المعاملات المسجلة في مكان واحد. ابحث في الملاحظات، وانتقل بين الفترات، واعرض الدخل أو المصروفات وحدد الفئات المناسبة. راجع تاريخ شراء سابق أو ابحث عن مبلغ أنفقته. يمكنك تعديل المعاملة الخاطئة أو حذفها، وتُحسب الملخصات من جديد وفق البيانات الحالية\n\nفئات تناسب حياتك\nاستخدم الفئات المدمجة أو أنشئ فئات خاصة بأسماء وألوان وأيقونات تختارها. افصل مشترياتك اليومية عن المصروفات الأخرى، والراتب عن بقية مصادر الدخل. تشمل النسخة المجانية ثلاث فئات مخصصة نشطة، بحد مشترك للدخل والمصروفات. تبقى الفئات المؤرشفة في السجل والتقارير ولا تدخل ضمن هذا الحد\n\nسجلاتك على جهازك\nلا تحتاج إلى إنشاء حساب أو تقديم بيانات الدخول إلى تطبيق البنك لتسجيل أموالك. تعمل وظائف التسجيل الأساسية دون إنترنت، وتُحفظ البيانات المالية على جهازك. أضف المصروف في المنزل أو أثناء التنقل أو بعد التسوق. يعتمد Senfy على ما تُدخله أنت، ولا يستورد معاملات البنك تلقائيًا\n\nنسخة احتياطية تحت سيطرتك\nاحفظ البيانات المالية في ملف واستعدها من النسخة الاحتياطية عند الحاجة. يتاح التصدير والاستعادة في الإعدادات. احتفظ بنسخة منفصلة قبل التغييرات المهمة أو استخدمها لنقل سجلاتك. للحفاظ على الملف بعد حذف التطبيق، انقله إلى مكان خارج مجلد التطبيق قبل الحذف\n\nالعملة واللغة والمظهر\nاختر من 51 عملة، تشمل SAR وAED وKWD وBHD وOMR وQAR وUSD وEUR. تُمسك السجلات بعملة واحدة محددة. عند تغييرها تُدخل سعر الصرف يدويًا، وتراجع معاينة المبالغ، وتحفظ نسخة احتياطية إلزامية قبل التأكيد. لا تُستخدم أسعار صرف تاريخية تلقائية. تتوفر 33 لغة ومظهر فاتح أو داكن\n\nمزايا PREMIUM\n• ضع حدود إنفاق شهرية لفئات المصروفات\n• راجع ما أُنفق من الميزانية وما تبقى منها\n• قارن الدخل والمصروفات بين الشهور والسنوات\n• استكشف الاتجاهات السنوية والتغيرات حسب الفئات\n• أنشئ فئات مخصصة غير محدودة\n• استخدم التطبيق بلا إعلانات\n\nالتسجيل الأساسي للدخل والمصروفات مجاني. يضيف Premium ميزانيات الفئات والمقارنات المتقدمة والفئات المخصصة غير المحدودة وإزالة الإعلانات. ابدأ بمصروف واحد اليوم، ثم أضف ما تتلقاه من دخل وعد إلى سجلك بانتظام. يمكنك إرسال ملاحظاتك أو اقتراحات التحسين من خلال الدعم داخل التطبيق\n\nتفاصيل الاشتراك\nPremium اشتراك أسبوعي يتجدد تلقائيًا. تظهر الأسعار وشروط الفترة التجريبية، إن توفرت، قبل الشراء. تُعالج المدفوعات عبر Apple Account. يمكنك إدارة الاشتراك أو إلغاؤه من إعدادات اشتراكات Apple. أوقف التجديد قبل نهاية الفترة الحالية بـ24 ساعة على الأقل. بعد الفترة التجريبية المتاحة يبدأ الاشتراك المدفوع. حذف التطبيق لا يلغي الاشتراك\n\nالخصوصية: https://sites.google.com/view/senfy/privacy-policy\nالشروط: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 18,
+        "subtitle": 28,
+        "promotional_text": 150,
+        "keywords": 92,
+        "description": 3145
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "he-IL",
+      "app_language": "he",
+      "label": "Иврит",
+      "app_store_language": "Hebrew",
+      "google_play_locale": "iw-IL",
+      "google_play_short_description": "רישום הכנסות והוצאות, מעקב קניות ותכנון תקציבים עם Premium",
+      "fields": {
+        "name": "Senfy: הוצאות והכנסות",
+        "subtitle": "תקציב חודשי ופיננסים אישיים",
+        "promotional_text": "רושמים הכנסות והוצאות, רואים לאן הכסף הולך ומתכננים תקציב עם Premium. מתחילים בלי הרשמה ובלי חיבור לבנק, ושומרים עותק של הנתונים הכספיים בקובץ לבחירתכם",
+        "keywords": "ארנק,כסף,מעקב,יומן,ניהול,משכורת,קניות,קטגוריות,דוחות,גרפים,יתרה,חיסכון,רישום,תכנון,סטטיסטיקה",
+        "description": "Senfy עוזר לרשום הכנסות והוצאות, להבין את הרגלי הקנייה ולתכנן תקציב חודשי עם Premium. מוסיפים קנייה בכמה הקשות ובודקים לאן הכסף הולך. דרך ברורה לנהל יומן כספי אישי, בלי הרשמה ובלי חיבור לחשבון הבנק\n\nרישום מהיר ליום-יום\nמזינים סכום, בוחרים קטגוריה ותאריך ומוסיפים הערה לפי הצורך. רושמים מצרכים, תחבורה, קפה, קניות לבית, משכורת והכנסות נוספות. הוצאות במזומן ובכרטיס מוזנות ידנית, כך שאתם בוחרים אילו תנועות ייכללו ברישום שלכם. אפשר להתחיל בקנייה אחת היום ולהוסיף את ההכנסה הבאה כשנוח לכם\n\nתמונה ברורה של ההוצאות\nצופים בהכנסות, בהוצאות ובהפרש ביניהן לתקופה שנבחרה. גרף לפי קטגוריות מציג את חלקן של הקניות הגדולות ושל ההוצאות הקטנות שמצטברות במשך החודש. חוזרים לסקירה כדי להבין הרגלים לפי מה שרשמתם בפועל. הסכומים אינם יתרה חיה של חשבון הבנק\n\nהיסטוריה, חיפוש וסינון\nכל התנועות שרשמתם מופיעות בהיסטוריה אחת. מחפשים לפי הערה, מחליפים תקופה, מסננים הכנסות או הוצאות ובוחרים קטגוריות. מוצאים קנייה ישנה או בודקים את תאריך ההוצאה. אם נפלה טעות, אפשר לערוך או למחוק את התנועה והסיכומים יחושבו מחדש לפי הנתונים הנוכחיים\n\nקטגוריות שמתאימות לחיים שלכם\nמשתמשים בקטגוריות המובנות או יוצרים קטגוריות אישיות עם שם, סמל וצבע. מפרידים בין קניות יומיומיות להוצאות אחרות ובין משכורת להכנסות ממקורות נוספים. הגרסה החינמית כוללת שלוש קטגוריות אישיות פעילות במגבלה משותפת להכנסות ולהוצאות. קטגוריות שהועברו לארכיון נשארות בהיסטוריה ובדוחות ואינן נספרות במגבלה\n\nהנתונים במכשיר שלכם\nאין צורך ליצור חשבון או למסור פרטי גישה לבנק כדי לנהל את הרישומים. המעקב הבסיסי פועל ללא אינטרנט והנתונים הכספיים נשמרים במכשיר. אפשר להוסיף הוצאה בבית, בדרך או אחרי קנייה. Senfy עובד עם הנתונים שמזינים ידנית ואינו מייבא תנועות מהבנק באופן אוטומטי\n\nגיבוי בקובץ בשליטתכם\nשומרים את הנתונים הכספיים בקובץ ומשחזרים אותם מגיבוי בעת הצורך. ייצוא ושחזור זמינים בהגדרות. אפשר לשמור עותק נפרד לפני שינויים חשובים או להשתמש בו להעברת הרישומים. כדי לשמור את הגיבוי גם לאחר מחיקת האפליקציה, יש להעביר את הקובץ מחוץ לתיקייה שלה לפני המחיקה\n\nמטבע, שפה ומראה\nבוחרים מבין 51 מטבעות, לרבות ILS, USD, EUR, GBP ו-CHF. הרישום מתנהל במטבע אחד שנבחר. בהחלפת המטבע מזינים את שער החליפין ידנית, בודקים את תצוגת ההמרה ושומרים גיבוי חובה לפני האישור. אין שימוש אוטומטי בשערים היסטוריים. אפשר לבחור מתוך 33 שפות ומראה בהיר או כהה\n\nיותר אפשרויות עם PREMIUM\n• תקציבים חודשיים לכל קטגוריה ומגבלות הוצאה\n• מעקב אחר החלק שנוצל והסכום שנותר בתקציב\n• השוואת הכנסות והוצאות בין חודשים ובין שנים\n• הצגת מגמות שנתיות ושינויים לפי קטגוריות\n• קטגוריות אישיות ללא הגבלה\n• שימוש באפליקציה ללא פרסומות\n\nהמעקב הבסיסי אחר הכנסות והוצאות זמין בחינם. Premium מוסיף תקציבים, השוואות מתקדמות, קטגוריות אישיות ללא הגבלה והסרת פרסומות. חזרו להיסטוריה ולסקירה כדי לבחון את ההוצאות לאורך זמן. אפשר לשלוח משוב או הצעות לשיפור דרך התמיכה באפליקציה\n\nפרטי המינוי\nPremium הוא מינוי שבועי המתחדש אוטומטית. המחיר ותנאי תקופת הניסיון, אם היא זמינה, מוצגים לפני הרכישה. התשלום מתבצע דרך Apple Account. מנהלים או מבטלים את המינוי בהגדרות המינויים של Apple. יש לכבות חידוש לפחות 24 שעות לפני סוף התקופה הנוכחית. לאחר תקופת ניסיון זמינה מתחיל מינוי בתשלום. מחיקת האפליקציה אינה מבטלת את המינוי\n\nפרטיות: https://sites.google.com/view/senfy/privacy-policy\nתנאים: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 21,
+        "subtitle": 27,
+        "promotional_text": 151,
+        "keywords": 92,
+        "description": 3106
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "vi-VN",
+      "app_language": "vi",
+      "label": "Вьетнамский",
+      "app_store_language": "Vietnamese",
+      "google_play_locale": "vi",
+      "google_play_short_description": "Ghi thu chi, xem lịch sử và lập ngân sách theo danh mục với Premium",
+      "fields": {
+        "name": "Senfy: Quản Lý Chi Tiêu",
+        "subtitle": "Sổ thu chi, ngân sách cá nhân",
+        "promotional_text": "Ghi thu nhập và chi tiêu chỉ với vài lần chạm. Xem tiền đã đi đâu, tìm lại giao dịch và bắt đầu thói quen quản lý tiền mỗi ngày. Không cần đăng ký hay liên kết ngân hàng",
+        "keywords": "tiền,ví,kế hoạch,nhật ký,tiết kiệm,thống kê,ngoại tuyến,gia đình,danh mục,ghi chép,báo cáo,tài chính",
+        "description": "Senfy là sổ thu chi cá nhân giúp bạn quản lý chi tiêu, ghi thu nhập và hiểu rõ tiền đã đi đâu. Nhập khoản mua sắm trong vài lần chạm, xem chi tiêu theo danh mục và lập ngân sách tháng với Premium. Bắt đầu mà không cần đăng ký tài khoản hay liên kết ngân hàng\n\nGHI THU CHI NHANH, DỄ DUY TRÌ\nChọn khoản thu hoặc chi, nhập số tiền, danh mục và ngày. Thêm ghi chú nếu cần để nhớ lý do chi tiêu. Ghi lại tiền ăn, cà phê, đi lại, mua sắm, tiền nhà, lương và thu nhập tự do. Các khoản tiền mặt hay thanh toán thẻ đều do bạn nhập thủ công; bạn quyết định nội dung trong sổ\n\nNHÌN RÕ BỨC TRANH TÀI CHÍNH\nTháng này đã thu bao nhiêu, đã chi bao nhiêu và chênh lệch thế nào? Màn hình tổng quan hiển thị số liệu từ các giao dịch bạn ghi, cùng biểu đồ chi tiêu theo danh mục. Nhìn lại khoản chi lớn và những khoản nhỏ tích lũy để hiểu thói quen, thay vì đoán tiền đã đi đâu\n\nLỊCH SỬ, TÌM KIẾM VÀ BỘ LỌC\nTìm giao dịch qua ghi chú, lọc khoản thu hoặc khoản chi và chọn danh mục. Đổi kỳ để xem lại tháng trước hay kiểm tra một lần mua sắm. Khi ghi nhầm số tiền hoặc ngày, bạn có thể sửa giao dịch. Lịch sử rõ ràng giúp bạn xem lại các quyết định chi tiêu trong cuộc sống hằng ngày\n\nDANH MỤC THEO CÁCH CỦA BẠN\nDùng danh mục có sẵn hoặc tạo danh mục riêng với tên, biểu tượng và màu sắc. Tách thực phẩm, đi lại và mua sắm để dễ đọc báo cáo. Bản miễn phí có tối đa 3 danh mục tùy chỉnh đang hoạt động, dùng chung cho thu và chi. Danh mục đã lưu trữ không tính vào hạn mức và vẫn có trong lịch sử, báo cáo. Premium bỏ giới hạn số danh mục tùy chỉnh\n\nDỮ LIỆU TÀI CHÍNH TRÊN THIẾT BỊ\nKhông cần tạo tài khoản hay cung cấp quyền truy cập ứng dụng ngân hàng để ghi sổ. Các chức năng ghi thu chi cơ bản dùng được khi không có internet. Dữ liệu tài chính được lưu trên thiết bị. Ghi lại khoản chi sau bữa trưa, trên đường đi hoặc khi tổng kết ngày, lúc nào thuận tiện với bạn\n\nSAO LƯU VÀ KHÔI PHỤC\nLưu dữ liệu tài chính thành tệp và khôi phục từ bản sao lưu trong Cài đặt. Bạn có thể giữ một bản riêng trước khi thay đổi hoặc chuyển sổ ghi chép. Trên iPhone, xóa ứng dụng cũng có thể xóa tệp trong thư mục Senfy, vì vậy hãy chuyển bản sao lưu ra ngoài thư mục ứng dụng trước khi xóa. Bản sao lưu nằm ở nơi bạn chủ động giữ lại\n\nTIỀN TỆ VÀ GIAO DIỆN\nChọn trong 51 loại tiền tệ, có VND, USD, EUR, JPY, KRW, THB và nhiều loại khác. Sổ dùng một tiền tệ được chọn. Khi đổi, bạn tự nhập tỷ giá, xem trước kết quả rồi xác nhận; phải lưu bản sao lưu trước khi quy đổi. Senfy không tự lấy tỷ giá lịch sử. Chọn giao diện sáng hoặc tối và một trong 33 ngôn ngữ\n\nLẬP KẾ HOẠCH VỚI PREMIUM\n• Đặt hạn mức chi tiêu hằng tháng cho từng danh mục\n• Xem đã dùng bao nhiêu ngân sách và còn lại bao nhiêu\n• So sánh thu nhập và chi tiêu giữa các tháng, các năm\n• Xem xu hướng cả năm và thay đổi theo danh mục\n• Tạo danh mục tùy chỉnh không giới hạn\n• Dùng ứng dụng không có quảng cáo\n\nGhi thu chi cơ bản miễn phí. Premium dành cho ngân sách theo danh mục, so sánh nâng cao, danh mục tùy chỉnh không giới hạn và trải nghiệm không quảng cáo. Bắt đầu từ một khoản chi hôm nay, sau đó thêm thu nhập để sổ phản ánh những gì bạn đã ghi\n\nBẮT ĐẦU TỪ CHI TIÊU QUEN THUỘC\nDùng Senfy để ghi tiền ăn trong tháng, tách mua sắm khỏi đi lại hoặc theo dõi chi phí sinh hoạt. Cuối ngày, thêm những khoản chưa ghi và xem lại danh mục. Các số tổng hợp phản ánh giao dịch bạn đã nhập, không tự lấy số dư từ ngân hàng. Bạn có thể bắt đầu với phần ghi sổ miễn phí rồi chọn Premium khi cần lập kế hoạch chi tiết hơn\n\nTHÔNG TIN ĐĂNG KÝ\nPremium là gói theo tuần, tự động gia hạn. Giá và điều kiện dùng thử, nếu đủ điều kiện, hiển thị trước khi mua. Thanh toán qua tài khoản Apple. Quản lý hoặc hủy trong phần đăng ký của Apple; tắt gia hạn ít nhất 24 giờ trước khi kỳ hiện tại kết thúc. Sau dùng thử, nếu có, gói trả phí bắt đầu. Xóa ứng dụng không hủy gói đăng ký\n\nQuyền riêng tư: https://sites.google.com/view/senfy/privacy-policy\nĐiều khoản: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 23,
+        "subtitle": 29,
+        "promotional_text": 169,
+        "keywords": 100,
+        "description": 3920
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "th-TH",
+      "app_language": "th",
+      "label": "Тайский",
+      "app_store_language": "Thai",
+      "google_play_locale": "th",
+      "google_play_short_description": "บันทึกรายรับรายจ่าย ดูสถิติ และวางงบประมาณด้วย Premium",
+      "fields": {
+        "name": "Senfy: บันทึกรายรับรายจ่าย",
+        "subtitle": "งบประมาณและบัญชีส่วนตัว",
+        "promotional_text": "จดรายรับรายจ่ายในไม่กี่ครั้งที่แตะ ดูว่าเงินไปไหน ค้นหารายการย้อนหลัง และเริ่มดูแลเงินทุกวัน ไม่ต้องสมัครบัญชีหรือเชื่อมต่อธนาคาร เริ่มจากรายจ่ายแรกได้เลย",
+        "keywords": "ค่าใช้จ่าย,การเงิน,เงินเดือน,ออฟไลน์,สถิติ,หมวดหมู่,ประวัติ,ยอดคงเหลือ,ออมเงิน,บ้าน,วิเคราะห์,กราฟ",
+        "description": "Senfy ช่วยบันทึกรายรับรายจ่าย ติดตามค่าใช้จ่าย และดูแลการเงินส่วนตัวให้เห็นภาพชัดขึ้น จดการซื้อในไม่กี่ครั้งที่แตะ ดูยอดตามหมวดหมู่ และวางงบประมาณรายเดือนด้วย Premium เริ่มใช้งานโดยไม่ต้องสมัครบัญชีหรือเชื่อมต่อแอปธนาคาร\n\nจดรายรับรายจ่ายได้ทุกวัน\nเลือกรายรับหรือรายจ่าย ป้อนจำนวนเงิน หมวดหมู่ และวันที่ พร้อมเพิ่มบันทึกเมื่อต้องการ จำค่ากาแฟ อาหาร การเดินทาง ซื้อของ ค่าบ้าน เงินเดือน และรายได้เสริมได้ในที่เดียว ทั้งเงินสดและการใช้บัตรเป็นรายการที่คุณป้อนเอง คุณจึงเลือกได้ว่าจะเก็บข้อมูลใดในสมุดบัญชี\n\nรู้ว่าเงินไปไหนบ้าง\nเดือนนี้มีรายรับเท่าไร จ่ายไปกับอะไร และรายรับต่างจากรายจ่ายเท่าไร? หน้าภาพรวมแสดงยอดจากรายการที่บันทึกในช่วงเวลาที่เลือก พร้อมกราฟรายจ่ายตามหมวดหมู่ ดูทั้งค่าใช้จ่ายก้อนใหญ่และค่าใช้จ่ายเล็กๆ ที่รวมกันเป็นยอดสำคัญ เพื่อเข้าใจนิสัยการใช้เงินของตัวเอง\n\nประวัติและการค้นหาที่ใช้ง่าย\nดูรายการย้อนหลัง ค้นหาจากบันทึก กรองรายรับหรือรายจ่าย และเลือกหมวดหมู่ที่สนใจ เปลี่ยนช่วงเวลาเพื่อกลับไปดูเดือนก่อน หาวันที่ซื้อของ หรือตรวจสอบยอด หากป้อนผิดสามารถแก้ไขรายการได้ คุณจึงกลับมาดูรายละเอียดได้โดยไม่ต้องรวบรวมจากบันทึกหลายแห่ง\n\nจัดหมวดหมู่ในแบบของคุณ\nใช้หมวดหมู่ที่มีให้ หรือสร้างเองพร้อมชื่อ ไอคอน และสี แยกอาหาร การเดินทาง บ้าน และการซื้อของเพื่ออ่านสรุปได้ง่าย รุ่นฟรีใช้หมวดหมู่ที่กำหนดเองซึ่งยังใช้งานอยู่ได้สูงสุด 3 หมวด โดยนับรวมทั้งรายรับและรายจ่าย หมวดหมู่ที่เก็บถาวรไม่นับในจำนวนนี้ และยังอยู่ในประวัติกับรายงาน Premium ยกเลิกข้อจำกัดจำนวนหมวดหมู่ที่กำหนดเอง\n\nบันทึกได้แม้ไม่มีอินเทอร์เน็ต\nการจดรายรับรายจ่ายพื้นฐานใช้งานแบบออฟไลน์ได้ ข้อมูลทางการเงินเก็บบนอุปกรณ์ ไม่ต้องลงทะเบียนหรือให้สิทธิ์เข้าถึงธนาคารเพื่อเริ่มจด เพิ่มค่าใช้จ่ายหลังมื้ออาหาร ระหว่างเดินทาง หรือทบทวนตอนเย็นได้ตามที่สะดวก คุณเป็นผู้บันทึกและดูแลข้อมูลของตัวเอง\n\nสำรองข้อมูลเป็นไฟล์\nบันทึกข้อมูลทางการเงินเป็นไฟล์และกู้คืนจากไฟล์สำรองได้ในส่วนการตั้งค่า เก็บสำเนาก่อนเปลี่ยนข้อมูลหรือเมื่อต้องการย้ายบันทึก บน iPhone การลบแอปอาจลบไฟล์ในโฟลเดอร์ Senfy ด้วย จึงควรย้ายไฟล์สำรองออกจากโฟลเดอร์แอปก่อนลบ เก็บไฟล์ไว้ในตำแหน่งที่คุณต้องการดูแลต่อ\n\nสกุลเงินและหน้าจอ\nรองรับ 51 สกุลเงิน เช่น THB, USD, EUR, JPY, CNY และ SGD ใช้สกุลเงินที่เลือกเพียงสกุลเดียวในการบันทึก เมื่อเปลี่ยนสกุลให้ป้อนอัตราแลกเปลี่ยนเอง ดูตัวอย่างยอดใหม่ และบันทึกไฟล์สำรองก่อนยืนยัน ไม่ใช่การใช้อัตราย้อนหลังตามวันของแต่ละรายการ เลือกหน้าจอสว่างหรือมืดและภาษาได้จาก 33 ภาษา\n\nวางแผนค่าใช้จ่ายด้วย Premium\n• ตั้งวงเงินรายจ่ายต่อเดือนสำหรับแต่ละหมวดหมู่\n• ดูยอดที่ใช้ไปและงบที่ยังเหลือก่อนซื้อครั้งถัดไป\n• เปรียบเทียบรายรับและรายจ่ายระหว่างเดือนหรือปี\n• ดูแนวโน้มรายปีและความเปลี่ยนแปลงตามหมวดหมู่\n• สร้างหมวดหมู่รายรับและรายจ่ายที่กำหนดเองได้ไม่จำกัด\n• ใช้แอปโดยไม่มีโฆษณา\n\nการจดรายรับรายจ่ายพื้นฐานใช้งานฟรี ส่วน Premium เพิ่มงบประมาณตามหมวดหมู่ การเปรียบเทียบขั้นสูง หมวดหมู่ที่กำหนดเองไม่จำกัด และการใช้งานแบบไม่มีโฆษณา เริ่มจากรายจ่ายหนึ่งรายการวันนี้ แล้วค่อยเพิ่มรายรับและกลับมาดูภาพรวมเป็นประจำ เพื่อให้บันทึกสะท้อนสิ่งที่คุณใช้จ่ายจริง\n\nเริ่มจากสิ่งใกล้ตัว\nลองจดค่ามื้อเช้า ค่าเดินทาง และรายรับที่เพิ่งได้รับก่อน แล้วค่อยกลับมาดูภาพรวมตอนสิ้นวัน แยกหมวดหมู่ที่ใช้บ่อยให้เหมาะกับชีวิต เช่น ค่าอาหารกับการซื้อของ เพื่อเห็นความต่างได้ง่ายขึ้น รายการที่คุณเพิ่มช่วยให้กลับมาทบทวนการใช้เงินได้ และแก้ไขได้หากจำจำนวนเงินหรือวันที่ผิด\n\nเข้าใจตัวเลขที่คุณบันทึก\nยอดรวมใน Senfy มาจากรายการที่ป้อน ไม่ใช่การดึงยอดจากบัญชีธนาคารโดยอัตโนมัติ คุณเลือกได้ว่าจะจดรายละเอียดมากน้อยแค่ไหน เมื่ออยากจัดการเกินกว่าประวัติรายรับรายจ่าย จึงค่อยเลือก Premium สำหรับการวางงบประมาณและเปรียบเทียบข้อมูลอย่างละเอียด\n\nรายละเอียดการสมัครสมาชิก\nPremium เป็นสมาชิกรายสัปดาห์ที่ต่ออายุอัตโนมัติ ราคาและเงื่อนไขทดลองใช้ฟรีหากมีสิทธิ์จะแสดงก่อนซื้อ ชำระเงินผ่านบัญชี Apple จัดการหรือยกเลิกได้ในส่วนการสมัครสมาชิกของ Apple ปิดการต่ออายุอย่างน้อย 24 ชั่วโมงก่อนสิ้นสุดรอบปัจจุบัน หากมีช่วงทดลอง จะเริ่มคิดค่าสมาชิกเมื่อหมดช่วงนั้น การลบแอปไม่ได้ยกเลิกสมาชิก\n\nความเป็นส่วนตัว: https://sites.google.com/view/senfy/privacy-policy\nข้อกำหนด: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 26,
+        "subtitle": 23,
+        "promotional_text": 154,
+        "keywords": 98,
+        "description": 3825
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "hi-IN",
+      "app_language": "hi",
+      "label": "Хинди",
+      "app_store_language": "Hindi",
+      "google_play_locale": "hi-IN",
+      "google_play_short_description": "रोज़ का खर्च और आय दर्ज करें, Premium से मासिक बजट बनाएँ",
+      "fields": {
+        "name": "Senfy: खर्च और आय",
+        "subtitle": "बजट और पैसों का हिसाब",
+        "promotional_text": "आय और खर्च कुछ टैप में लिखें, देखें पैसा कहाँ गया और पुराने लेन-देन खोजें। बिना पंजीकरण या बैंक कनेक्शन के रोज़मर्रा का हिसाब शुरू करें। पहली खरीदारी आज ही दर्ज करें",
+        "keywords": "वित्त,डायरी,रोजाना,बचत,ऑफ़लाइन,श्रेणी,वेतन,नकदी,रिकॉर्ड,विश्लेषण,रिपोर्ट,मासिक,घरेलू,तुलना,चार्ट",
+        "description": "Senfy से आय और खर्च का हिसाब रखें, अपनी रोज़मर्रा की खरीदारी दर्ज करें और समझें कि पैसा कहाँ जाता है। कुछ टैप में लेन-देन जोड़ें, श्रेणीवार खर्च देखें और Premium के साथ मासिक बजट बनाएँ। शुरू करने के लिए न पंजीकरण चाहिए, न बैंक खाते का कनेक्शन\n\nहर दिन खर्च लिखना आसान\nखर्च या आय चुनें, रकम, श्रेणी और तारीख दर्ज करें। चाहें तो नोट जोड़ें ताकि बाद में वजह याद रहे। किराना, चाय-कॉफ़ी, यात्रा, खरीदारी, घर के बिल, वेतन और फ़्रीलांस आय का रिकॉर्ड रखें। नकद और कार्ड के खर्च आप खुद दर्ज करते हैं; अपने हिसाब में क्या रखना है, यह आपके हाथ में है\n\nपैसों की स्पष्ट तस्वीर\nइस महीने कितना कमाया, किस पर सबसे अधिक खर्च हुआ और दर्ज आय व खर्च में कितना अंतर है? अवलोकन में चुनी हुई अवधि के योग और श्रेणीवार खर्च का चार्ट देखें। छोटी-छोटी खरीदारी जुड़कर बड़ी रकम बन सकती है। अपने रिकॉर्ड पर लौटकर आदतों को समझें और सोच-समझकर खर्च करने के मौके देखें\n\nपुराने लेन-देन ढूँढें\nइतिहास में नोट से खोजें, आय या खर्च का फ़िल्टर लगाएँ और श्रेणी चुनें। महीना या अवधि बदलकर पहले की खरीदारी जाँचें। रकम या तारीख गलत दर्ज हो गई हो तो लेन-देन संपादित करें। अलग-अलग कागज़ या नोट में खोजने के बजाय अपना दर्ज हिसाब एक जगह देखें\n\nअपनी ज़रूरत की श्रेणियाँ\nपहले से उपलब्ध श्रेणियाँ इस्तेमाल करें या नाम, आइकन और रंग चुनकर अपनी श्रेणी बनाएँ। घर, किराना, परिवहन और अन्य खर्च अलग रखें। मुफ़्त संस्करण में आय और खर्च को मिलाकर अधिकतम 3 सक्रिय कस्टम श्रेणियाँ हैं। संग्रहित श्रेणियाँ इस सीमा में नहीं गिनी जातीं और इतिहास व रिपोर्ट में रहती हैं। Premium में कस्टम श्रेणियों की संख्या पर सीमा नहीं है\n\nरिकॉर्ड आपके डिवाइस पर\nमूल आय-खर्च का हिसाब बिना इंटरनेट के भी चलता है। वित्तीय रिकॉर्ड आपके डिवाइस पर सहेजे जाते हैं। हिसाब लिखने के लिए खाता बनाना या बैंक ऐप की पहुँच देना ज़रूरी नहीं। घर पर, रास्ते में या खरीदारी के बाद जब सुविधाजनक हो, रकम दर्ज करें और बाद में फिर देखें\n\nबैकअप रखें, डेटा बहाल करें\nसेटिंग से वित्तीय डेटा की बैकअप फ़ाइल सहेजें और उससे बहाल करें। बड़े बदलाव से पहले एक अलग प्रति रखें या रिकॉर्ड ले जाने में उसका उपयोग करें। iPhone पर ऐप हटाने से Senfy फ़ोल्डर की फ़ाइलें भी मिट सकती हैं। ऐप हटाने से पहले बैकअप को उस फ़ोल्डर से बाहर सुरक्षित जगह ले जाएँ\n\nमुद्रा और अपनी पसंद का रूप\nINR, USD, EUR, GBP, AED सहित 51 मुद्राओं में से चुनें। रिकॉर्ड एक चुनी हुई मुद्रा में रहते हैं। मुद्रा बदलने पर विनिमय दर खुद दर्ज करें, बदली रकम का पूर्वावलोकन देखें और पुष्टि से पहले अनिवार्य बैकअप सहेजें। यह पुरानी तारीखों की दरों से रूपांतरण नहीं है। हल्की या गहरी थीम और 33 भाषाओं में से एक चुनें\n\nPremium से आगे की योजना\n• हर श्रेणी के लिए मासिक खर्च सीमा तय करें\n• देखें बजट में कितना खर्च हुआ और कितना बचा है\n• महीनों और सालों के बीच आय व खर्च की तुलना करें\n• सालाना रुझान और श्रेणियों के बदलाव समझें\n• असीमित कस्टम श्रेणियाँ बनाएँ\n• बिना विज्ञापन के ऐप इस्तेमाल करें\n\nमूल आय और खर्च दर्ज करना मुफ़्त है। Premium में श्रेणीवार बजट, विस्तृत तुलना, असीमित कस्टम श्रेणियाँ और विज्ञापन-मुक्त अनुभव मिलता है। आज की एक खरीदारी से शुरुआत करें, फिर आय जोड़ें और अपना रिकॉर्ड नियमित देखें\n\nअपनी दिनचर्या से शुरुआत करें\nचाय, बस का किराया या किराने की खरीदारी लिखें और आय आने पर उसे भी जोड़ें। दिन के अंत में छूटी हुई रकम दर्ज करके श्रेणियाँ देखें। ऐप के योग आपके दर्ज लेन-देन से बनते हैं; बैंक खाते की बाकी रकम अपने आप नहीं ली जाती। यह अपनी रोज़मर्रा की आदतों का रिकॉर्ड है, जिसे आप ज़रूरत के हिसाब से व्यवस्थित कर सकते हैं\n\nपहले मूल हिसाब के साथ शुरुआत करें। अधिक विस्तार से योजना बनानी हो तो Premium चुनें। ऐप के बारे में कोई राय या सुधार का विचार हो, तो सहायता अनुभाग से संदेश भेज सकते हैं\n\nसदस्यता की जानकारी\nPremium साप्ताहिक सदस्यता है जो अपने आप नवीनीकृत होती है। खरीदने से पहले कीमत और उपलब्ध होने पर परीक्षण की पात्रता व शर्तें दिखती हैं। भुगतान Apple खाते से होता है। Apple की सदस्यता सेटिंग में प्रबंधित या रद्द करें। मौजूदा अवधि खत्म होने से कम से कम 24 घंटे पहले नवीनीकरण बंद करें। परीक्षण हो तो उसके बाद भुगतान वाली सदस्यता शुरू होती है। ऐप हटाने से सदस्यता रद्द नहीं होती\n\nनिजता नीति: https://sites.google.com/view/senfy/privacy-policy\nशर्तें: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 17,
+        "subtitle": 21,
+        "promotional_text": 165,
+        "keywords": 96,
+        "description": 3871
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "zh-Hant",
+      "app_language": "zh-Hant",
+      "label": "Китайский (традиционный)",
+      "app_store_language": "Chinese (Traditional)",
+      "google_play_locale": "zh-TW",
+      "google_play_short_description": "隨手記錄收入與支出、查看消費分類；用 Premium 規劃每月預算，掌握花費方向",
+      "fields": {
+        "name": "Senfy: 記帳本・收支與預算管理",
+        "subtitle": "收入支出隨手記，離線掌握日常花費",
+        "promotional_text": "想知道錢都花在哪裡？用 Senfy 隨手記錄收入與支出，依分類查看消費，逐步建立記帳習慣。不必註冊帳號或連結銀行，基本記帳可離線使用。Premium 提供每月分類預算、年度趨勢、期間比較與無廣告體驗；支援 51 種記帳幣別，換幣時可自行輸入匯率並預覽結果，讓日常財務更有條理。先從今天的一筆消費開始，建立適合自己的記帳習慣",
+        "keywords": "家庭,生活,現金,薪資,消費,日記,帳簿,分類,分析,報表,統計,存錢,月度,年度,明細,備份,貨幣,開銷,個人,金錢,歷史,搜尋,餘額,理財,習慣,花費,記錄,離線,整理,計畫,日常,追蹤,日誌",
+        "description": "Senfy 是簡單實用的記帳本，幫你整理收入、支出與日常花費。買完早餐、搭車或收到薪水，只要輸入金額、選擇分類並儲存，就能留下清楚的收支紀錄。查看消費分布、回顧交易明細，透過 Premium 規劃每月預算，逐步了解自己的用錢習慣\n\n隨手記帳，不必從複雜設定開始\n不需要註冊帳號，也不用連結銀行。你可以從第一筆支出開始，按照自己的步調建立記帳習慣。Senfy 採手動記錄方式，現金付款與刷卡消費都能自行輸入；帳本內容由你決定，不會自動讀取銀行交易\n\n每一筆收支，都有清楚的脈絡\n新增記錄時輸入金額、選擇收入或支出分類，再設定日期；需要時也能補上備註。記錄買菜、外食、交通、居家採買與其他生活費，也可以整理薪資、接案報酬、禮金等收入。分開查看不同類型的金流，讓日常帳目更容易理解\n\n看懂錢花在哪裡\n總覽會依所選期間顯示已記錄的收入、支出與分類圖表。哪些花費占比較高？這個月有多少小額消費？透過圖表與明細，回頭檢視自己的支出。顯示的帳面結餘來自已記錄的收支差額，並非即時銀行餘額\n\n交易明細、搜尋與篩選\n所有已記錄交易集中在歷史紀錄。依備註搜尋、篩選收入或支出、選擇分類與月份，就能找到需要的紀錄。想確認某次採買、回顧上個月的生活費，或修正輸入錯誤，都能回到明細中處理。修改後，相關統計會隨之更新\n\n依照生活建立分類\n使用內建分類開始記帳，也可以建立自己的名稱、圖示與顏色。把日常餐費與旅遊開銷分開，或將不同來源的收入整理清楚。基本版本可使用最多 3 個啟用中的自訂分類，收入與支出共用這個額度；封存分類不占額度，而且原有記錄仍保留在歷史與報表中。Premium 可建立不限數量的自訂分類\n\n每月分類預算，讓花費有方向\nPremium 可為各個支出分類設定每月預算與花費上限。查看已使用的金額、剩餘額度及超出預算的部分，在下一次消費前先了解本月狀況。也能複製上個月的分類預算；既有額度會保留，方便延續自己的規劃\n\n回顧月份與年度變化\nPremium 提供月份、年度與分類之間的收支比較，以及年度花費趨勢。看看哪些月份支出較多、分類變化是否符合預期，再依照實際紀錄調整習慣。報表依據你輸入的資料，幫你掌握日常花費的變化\n\n離線記帳，財務紀錄保留在裝置\n基本收支記錄不必依賴網路，財務資料儲存在你的裝置。無論在家、通勤途中或採買之後，都能繼續記帳。商店購買、訂閱狀態確認及聯絡支援等線上功能仍需要網路連線\n\n檔案備份與還原\n在設定中將財務資料儲存為備份檔，也可以從備份還原，或利用檔案轉移自己的記帳資料。還原會取代目前的交易、分類、預算與相關設定，操作前可先保留現有資料的副本。iPhone 刪除應用程式時，也可能移除應用程式資料夾中的備份；請先將檔案移到 iCloud Drive 或其他資料夾。備份由你管理，並非自動雲端同步\n\n51 種記帳幣別，換幣前先預覽\n支援 TWD、HKD、USD、CNY、JPY、KRW、SGD、MYR、EUR 等 51 種幣別。帳本一次使用一種選定的記帳幣別。變更幣別時，由你輸入統一匯率，預覽換算後的交易與預算，並先儲存必要的備份，再確認變更。這不是歷史匯率換算，也不會自動下載即時匯率\n\n適合自己的使用方式\n提供淺色與深色主題，以及 33 種介面語言。從簡單的每日收支開始，逐漸建立分類與查閱紀錄的習慣。需要更完整的規劃時，再透過 Premium 使用每月分類預算、進階比較、年度趨勢、不限數量的自訂分類與無廣告體驗\n\n基本記帳免費使用\n收入與支出記錄、歷史搜尋、分類圖表及檔案備份可供日常使用。Premium 解鎖進階分析與規劃功能。你可以先記下今天的一筆消費，再慢慢整理平常的開銷。每次回顧都有自己的紀錄作為依據，無須一次建立複雜的財務計畫\n\n讓收支紀錄更貼近日常\n記帳不必等到月底才開始。採買後留下支出，收到收入時補上一筆，隔一段時間再回頭查看分類圖表與歷史。與其只記得幾筆大額付款，也可以把容易忽略的小額花費整理起來。長期留下的紀錄，能幫你更清楚地描述自己的消費習慣與每月收支\n\n有意見或改善建議？\n歡迎使用應用程式內的聯絡支援功能，告訴我們哪些操作可以更順手、哪些說明需要更清楚，或你遇到的問題。Senfy 的目標是讓日常記帳更容易持續，而不是增加整理金錢的負擔\n\n訂閱說明\nPremium 為每週自動續訂的訂閱。價格與可用試用方案的條件會在購買前顯示；試用資格依商店規則判定，並非所有使用者都可享有。款項透過 Apple 帳號收取。你可以在 Apple 的訂閱設定中管理或取消訂閱；若不希望續訂，請至少在目前期間結束前 24 小時關閉自動續訂。如有試用，試用結束後將開始付費訂閱。刪除應用程式不會取消訂閱\n\n隱私權政策：https://sites.google.com/view/senfy/privacy-policy\n使用條款：https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 18,
+        "subtitle": 16,
+        "promotional_text": 161,
+        "keywords": 98,
+        "description": 2037
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "ja-JP",
+      "app_language": "ja",
+      "label": "Японский",
+      "app_store_language": "Japanese",
+      "google_play_locale": "ja-JP",
+      "google_play_short_description": "支出と収入を手軽に記録。カテゴリ別に振り返り、Premiumで月間予算を管理する家計簿",
+      "fields": {
+        "name": "Senfy: 家計簿・収支管理と予算",
+        "subtitle": "支出と収入をかんたん記録・お金の見える化",
+        "promotional_text": "毎日の買い物や収入を数タップで記録。カテゴリ別のグラフで使い道を確認し、Premiumの月間予算や年間推移で家計を振り返りましょう。登録や銀行連携は不要で、基本の記帳はオフラインでも使えます。51通貨、バックアップ、検索・絞り込みにも対応。まずは今日の支出をひとつ記録するところから、自分に合う家計管理を始めてみませんか",
+        "keywords": "家計,生活費,出費,貯金,節約,財布,現金,日記,給料,月次,年次,グラフ,分類,履歴,検索,分析,統計,残高,買い物,経費,オフライン,バックアップ,個人,明細,習慣,家族,通貨,月額,支払い,記帳",
+        "description": "Senfyは、毎日の支出と収入をすっきり整理できる家計簿アプリです。買い物、交通費、外食、給料などを手軽に記録し、カテゴリ別のグラフでお金の使い道を確認。Premiumでは月間予算や年間の推移も見られるので、自分のペースで家計管理を続けられます\n\n【登録不要ですぐに記帳】\nアカウント登録や銀行口座との連携は必要ありません。金額を入力し、カテゴリと日付を選んで保存するだけ。必要に応じてメモも残せます。現金払いもカード払いも手動で記録でき、家計簿に何を残すかは自分で決められます\n\n【毎日の小さな出費も見える化】\n食料品、カフェ、通勤、日用品など、つい忘れてしまう支出をその都度メモ。収入と支出の合計やカテゴリごとの割合を見て、普段のお金の流れを振り返れます。画面の残高は入力した収支の差額であり、実際の銀行残高を取得したものではありません\n\n【履歴・検索・絞り込み】\n過去の取引は履歴にまとまります。メモを検索したり、収入・支出、カテゴリ、期間で絞り込んだりして、必要な記録を探せます。「先月は何に使った？」「あの買い物はいくらだった？」と気になったときも、日付やメモを頼りに確認。入力を間違えたら取引を編集でき、集計も更新されます\n\n【自分の暮らしに合うカテゴリ】\n最初から用意されたカテゴリで始めても、名前・アイコン・色を選んで自分用のカテゴリを作っても大丈夫。普段の食費と旅行中の出費、給料とその他の収入を分けるなど、見返しやすい整理ができます。無料版では有効なカスタムカテゴリを最大3個まで利用可能。収入と支出で共通の上限です。アーカイブしたカテゴリは上限に数えず、過去の記録は履歴とレポートに残ります。Premiumなら作成数の制限がありません\n\n【Premiumで月ごとの予算を計画】\nカテゴリごとに月間の支出上限を設定し、使った金額、残りの予算、超過した金額を確認できます。次の買い物をする前に、今月の状況を確かめましょう。前月の予算をコピーすることもでき、すでに設定済みの上限は保持されます。自分で決めた目安に沿って、無理のない支出管理を続けられます\n\n【月・年の比較と年間の推移】\nPremiumでは、月別・年別・カテゴリ別に収入と支出を比較できます。年間のグラフから支出の多い月を見つけたり、いつものカテゴリに変化がないか確認したりと、日々の記録を少し広い視点で振り返れます。自分で入力したデータをもとに、日々の使い方をじっくり見直せます\n\n【基本の記帳はオフラインでも】\nネットにつながらない場所でも、基本の収支記録を続けられます。財務記録は端末内に保存されるので、自宅でも外出先でも、その場で入力する習慣を作れます。ストアでの購入、購読状態の確認、サポートへの連絡など、オンライン機能には通信が必要です\n\n【バックアップと復元】\n設定から財務データをファイルに保存し、そのバックアップから復元できます。変更前のコピーを残したいときや、記録を移したいときにも役立ちます。復元すると現在の取引、カテゴリ、予算、関連設定は置き換わるため、操作前に今のデータも保存しておきましょう。iPhoneでアプリを削除すると、アプリのフォルダ内にあるバックアップも消える場合があります。削除前に「ファイル」からiCloud Driveなど別の場所へ移動してください。バックアップは自分で管理する方式で、自動クラウド同期ではありません\n\n【51通貨から記帳通貨を選択】\nJPY、USD、EUR、GBP、CNY、KRW、TWD、SGD、AUDなど51通貨に対応。ひとつの帳簿では選択したひとつの通貨を使います。通貨を変更する際は自分で為替レートを入力し、換算後の取引や予算をプレビュー。必須のバックアップを保存したうえで確定します。過去の取引日ごとのレートではなく、指定したひとつのレートで換算されます。リアルタイム為替の自動更新はありません\n\n【見やすい画面で続けやすく】\nライト・ダークのテーマと33の表示言語を用意しています。最初から細かく設定する必要はなく、まずは今日の支出をひとつ入力してみてください。何日か記録したらグラフと履歴を開き、よく使うカテゴリを見直す。小さな積み重ねが、自分のお金の使い方を理解する材料になります\n\n【無料で始めて、必要に応じてPremiumへ】\n基本の収入・支出の記録、履歴、検索、カテゴリ別の概要、ファイルのバックアップは日常の家計簿として利用できます。Premiumでは月間カテゴリ予算、詳しい期間比較、年間の推移、カスタムカテゴリの数の制限解除、広告なしの利用が可能です\n\n【習慣に合わせて使う家計簿】\n大きな買い物だけでなく、毎日の少額の支出も残しておくと、月末に思い出す手間を減らせます。給料を入力し、普段の生活費を記録し、必要なときに履歴を確認する。その繰り返しで、自分なりの家計管理を整えていきましょう。入力するタイミングや分類の仕方は、自分の暮らしに合わせて選べます\n\n【ご意見はアプリ内のサポートへ】\n使いにくいところや、もっと便利になるアイデアがあれば、アプリ内のサポートからお知らせください。毎日の記帳を無理なく続けられるよう、実際の使い方に沿った改善の声をお待ちしています\n\n【購読について】\nPremiumは週単位で自動更新される購読です。価格と利用可能な無料体験の条件は購入前に表示されます。無料体験の対象かどうかはストアの条件によって異なり、すべての方に提供されるわけではありません。お支払いはAppleアカウントを通じて行われます。購読はAppleの購読設定から管理・解約できます。更新を希望しない場合は、現在の期間が終了する24時間前までに自動更新を停止してください。無料体験が提供される場合、その終了後に有料購読が始まります。アプリを削除しても購読は解約されません\n\nプライバシーポリシー：https://sites.google.com/view/senfy/privacy-policy\n利用規約：https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 18,
+        "subtitle": 20,
+        "promotional_text": 160,
+        "keywords": 100,
+        "description": 2543
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    },
+    {
+      "folder": "ko-KR",
+      "app_language": "ko",
+      "label": "Корейский",
+      "app_store_language": "Korean",
+      "google_play_locale": "ko-KR",
+      "google_play_short_description": "수입과 지출을 간편하게 기록하는 가계부. 카테고리별 소비를 보고 Premium으로 예산을 계획하세요",
+      "fields": {
+        "name": "Senfy: 가계부・수입 지출 관리",
+        "subtitle": "매일 쓰는 소비 기록과 월별 예산 계획",
+        "promotional_text": "돈이 어디로 나가는지 궁금한가요? Senfy에 수입과 지출을 기록하고 카테고리별 차트로 소비를 살펴보세요. 회원가입이나 은행 연결 없이 기본 가계부를 오프라인으로 사용할 수 있어요. Premium으로 월별 예산, 기간 비교, 연간 추세와 광고 없는 기록을 시작하세요. 오늘 한 건부터 시작해 보세요",
+        "keywords": "용돈,생활비,가족,개인,금전,현금,월급,가계,재무,분류,분석,통계,잔액,내역,일기,절약,저축,오프라인,백업,월간,연간,내돈,지갑,금액,습관,보고서,검색,필터,통화,장부,정리,일상",
+        "description": "Senfy는 수입과 지출을 간편하게 기록하고 일상의 소비를 돌아보는 가계부입니다. 장보기, 교통비, 외식비, 월급 등 매일의 돈 흐름을 기록하세요. 카테고리별 차트로 지출을 확인하고, Premium으로 월별 예산을 계획하며 나에게 맞는 돈 관리 습관을 만들어 보세요\n\n회원가입 없이 바로 시작\n계정을 만들거나 은행을 연결할 필요가 없어요. 금액과 카테고리, 날짜를 선택해 저장하면 첫 기록이 완성됩니다. 필요하면 메모도 남기세요. 현금과 카드로 쓴 돈을 직접 입력하는 방식이며, 은행 거래나 카드 명세서를 자동으로 가져오지는 않습니다\n\n수입과 지출을 한눈에\n선택한 기간에 기록한 수입과 지출 합계, 카테고리별 소비를 확인할 수 있어요. 생활비가 어느 항목에 많이 쓰였는지, 작은 구매가 얼마나 모였는지 차트와 내역으로 살펴보세요. 표시되는 잔액은 직접 기록한 수입과 지출의 차이이며 실제 은행 계좌 잔액이 아닙니다\n\n기록을 찾기 쉬운 거래 내역\n메모 검색, 수입·지출 필터, 카테고리와 기간 선택으로 필요한 거래를 찾아보세요. 지난달에 산 물건이나 외식비가 궁금할 때 날짜와 메모를 바탕으로 확인할 수 있어요. 잘못 입력한 기록은 수정할 수 있으며 관련 합계도 함께 갱신됩니다\n\n생활에 맞는 카테고리\n기본 카테고리로 시작하거나 이름, 아이콘, 색상을 골라 나만의 카테고리를 만드세요. 평소 식비와 여행 비용을 나누고 월급과 다른 수입을 정리할 수 있어요. 무료 버전은 수입과 지출을 합쳐 활성 사용자 지정 카테고리를 최대 3개까지 지원합니다. 보관한 카테고리는 이 한도에 포함되지 않으며 이전 기록은 내역과 보고서에 남아요. Premium에서는 사용자 지정 카테고리 수 제한이 없어집니다\n\nPremium으로 월별 예산 계획\n카테고리별 월간 지출 한도를 정하고 이미 쓴 금액, 남은 예산, 초과한 금액을 확인하세요. 다음 구매 전에 이번 달 상황을 살펴볼 수 있어요. 지난달 예산을 복사할 수도 있으며 이미 설정한 한도는 유지됩니다. 직접 정한 계획을 일상적인 소비 기록과 함께 관리해 보세요\n\n월별·연도별 비교와 연간 추세\nPremium은 월, 연도, 카테고리별 수입과 지출 비교를 제공합니다. 연간 차트에서 지출이 많았던 달을 확인하고 소비 항목이 어떻게 변했는지 살펴보세요. 분석은 직접 입력한 기록을 바탕으로 소비 변화를 더 분명하게 보여 줍니다\n\n기본 가계부는 오프라인에서도\n기본적인 수입과 지출 기록은 인터넷 연결 없이 사용할 수 있고 금융 기록은 기기에 저장됩니다. 집이나 이동 중에도 구매 후 바로 기록해 보세요. 스토어 구매, 구독 상태 확인, 고객 지원 등 온라인 기능에는 인터넷 연결이 필요합니다\n\n파일로 백업하고 복원\n설정에서 금융 데이터를 백업 파일로 저장하고 필요할 때 복원할 수 있어요. 변경 전에 사본을 남기거나 기록을 옮길 때 활용하세요. 복원하면 현재 거래, 카테고리, 예산과 관련 설정이 교체되므로 기존 데이터의 사본을 먼저 저장하는 것이 좋습니다. iPhone에서 앱을 삭제하면 앱 폴더의 백업도 사라질 수 있어요. 삭제하기 전에 파일 앱에서 iCloud Drive 또는 다른 폴더로 백업을 옮겨 주세요. 백업은 직접 관리하는 방식이며 자동 클라우드 동기화가 아닙니다\n\n51개 통화에서 기록 통화 선택\nKRW, USD, EUR, JPY, CNY, TWD, SGD, AUD 등 51개 통화를 지원해요. 장부는 한 번에 하나의 선택한 통화로 기록합니다. 통화를 변경할 때 환율을 직접 입력하고 환산된 거래와 예산을 미리 확인한 뒤, 필수 백업을 저장하고 변경을 확정하세요. 과거 거래일의 환율이 아니라 지정한 하나의 환율을 적용하며 실시간 환율을 자동으로 내려받지 않습니다\n\n나에게 맞는 화면과 언어\n밝은 테마와 어두운 테마, 33개 인터페이스 언어를 제공합니다. 처음부터 복잡한 분류를 만들 필요는 없어요. 오늘 쓴 돈 한 건을 기록한 다음, 익숙해지면 카테고리와 조회 기간을 조정해 보세요. 나에게 필요한 방식으로 기록을 이어 갈 수 있습니다\n\n무료로 시작하고 필요할 때 확장\n기본 수입·지출 기록, 거래 내역과 검색, 카테고리별 차트, 파일 백업으로 일상 가계부를 시작하세요. Premium은 월별 카테고리 예산, 자세한 기간 비교와 연간 추세, 무제한 사용자 지정 카테고리, 광고 없는 이용을 제공합니다\n\n하루의 기록이 쌓이는 가계부\n큰 지출뿐 아니라 커피나 교통비처럼 작은 금액도 기록해 두면 월말에 기억을 더듬는 일을 줄일 수 있어요. 수입을 입력하고 생활비를 남긴 뒤, 필요할 때 거래 내역과 차트를 확인하세요. 매일의 기록을 통해 소비 습관을 돌아보고 앞으로의 예산을 계획할 자료를 쌓아 보세요\n\n의견이나 개선 아이디어가 있나요?\n앱 안의 고객 지원 기능으로 불편했던 점이나 더 나아졌으면 하는 부분을 알려 주세요. 일상에서 가계부를 더 편하게 사용할 수 있도록 실제 사용 경험을 바탕으로 한 의견을 기다립니다\n\n구독 안내\nPremium은 매주 자동 갱신되는 구독입니다. 가격과 이용 가능한 체험 조건은 구매 전에 표시되며, 체험 자격은 스토어 규칙에 따라 달라집니다. 모든 사용자에게 체험이 제공되는 것은 아닙니다. 결제는 Apple 계정으로 처리됩니다. Apple 구독 설정에서 관리하거나 취소할 수 있으며 갱신을 원하지 않으면 현재 기간이 끝나기 최소 24시간 전에 자동 갱신을 해제하세요. 체험이 제공되는 경우 종료 후 유료 구독이 시작됩니다. 앱을 삭제해도 구독은 취소되지 않습니다\n\n개인정보 처리방침: https://sites.google.com/view/senfy/privacy-policy\n이용약관: https://sites.google.com/view/senfy/terms-conditions"
+      },
+      "fallback_copy": null,
+      "characters": {
+        "name": 19,
+        "subtitle": 21,
+        "promotional_text": 166,
+        "keywords": 99,
+        "description": 2773
+      },
+      "review_changes": [
+        "Полный перевод интерфейса и семантика местного рынка",
+        "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
+        "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ]
+    }
+  ],
+  "reviewed_on": "2026-11-03",
+  "review_scope": "Editorial and product-claim review of 34 copy variants across 33 supported languages; character limits and locale mappings checked. AI-authored translations, no independent native-speaker certification or measured keyword volumes",
+  "supported_currencies": [
+    "RUB",
+    "USD",
+    "EUR",
+    "GBP",
+    "CNY",
+    "JPY",
+    "KZT",
+    "BYN",
+    "GEL",
+    "AMD",
+    "TRY",
+    "AED",
+    "KWD",
+    "BRL",
+    "PLN",
+    "NOK",
+    "MYR",
+    "UAH",
+    "AZN",
+    "KGS",
+    "MDL",
+    "TJS",
+    "TMT",
+    "UZS",
+    "CAD",
+    "AUD",
+    "NZD",
+    "CHF",
+    "SGD",
+    "HKD",
+    "MXN",
+    "ARS",
+    "CLP",
+    "COP",
+    "PEN",
+    "KRW",
+    "TWD",
+    "SEK",
+    "DKK",
+    "CZK",
+    "RON",
+    "IDR",
+    "VND",
+    "THB",
+    "INR",
+    "SAR",
+    "QAR",
+    "BHD",
+    "OMR",
+    "ILS",
+    "HUF"
+  ],
+  "release_findings": [
+    {
+      "kind": "policy_mismatch",
+      "title": "Privacy Policy расходится с отправкой обращений поддержки",
+      "details": "Публичная политика всё ещё утверждает, что во внешние сервисы передаются только агрегированные обезличенные данные. FirebaseSupportRepository отправляет email, сообщение и идентификатор отправителя в Firestore. Нужно привести опубликованную политику к фактической обработке данных",
+      "source": "https://sites.google.com/view/senfy/privacy-policy"
+    },
+    {
+      "kind": "not_verified",
+      "title": "Настройки App Store Connect и скриншоты не проверены в аккаунте",
+      "details": "Цены, trial eligibility, доступность продуктов, App Privacy, локализованные скриншоты и сохранение метаданных требуют проверки в App Store Connect. Подготовка текстов сама по себе не подтверждает эти настройки"
+    }
+  ]
+}</script>
+<script>
+'use strict';
+const catalog = JSON.parse(document.getElementById('catalog').textContent);
+const picker = document.getElementById('locale');
+const fields = document.getElementById('fields');
+const notice = document.getElementById('notice');
+const labels = {
+  name: 'Название',
+  subtitle: 'Подзаголовок',
+  promotional_text: 'Рекламный текст',
+  keywords: 'Ключевые слова',
+  description: 'Описание',
+};
+for (const entry of catalog.localizations) {
+  const option = document.createElement('option');
+  option.value = entry.folder;
+  option.textContent = entry.label;
+  picker.append(option);
+}
+function showLocale() {
+  const entry = catalog.localizations.find(item => item.folder === picker.value);
+  notice.textContent = '';
+  const reviewChanges = document.getElementById('review-changes');
+  reviewChanges.replaceChildren();
+  for (const change of entry.review_changes) {
+    const li = document.createElement('li');
+    li.textContent = change;
+    reviewChanges.append(li);
+  }
+  document.getElementById('store-language').textContent = 'В App Store Connect выберите: ' + entry.app_store_language;
+  fields.replaceChildren();
+  for (const [key, label] of Object.entries(labels)) {
+    const section = document.createElement('section');
+    section.className = 'field';
+    const header = document.createElement('div');
+    header.className = 'field-header';
+    const title = document.createElement('h2');
+    title.textContent = label;
+    const count = document.createElement('span');
+    count.className = 'count';
+    count.textContent = entry.characters[key] + ' / ' + catalog.character_limits[key];
+    title.append(count);
+    const textarea = document.createElement('textarea');
+    textarea.id = 'field-' + key;
+    textarea.className = key;
+    textarea.lang = entry.app_language;
+    textarea.dir = ['ar', 'he'].includes(entry.app_language) ? 'rtl' : 'ltr';
+    textarea.value = entry.fields[key];
+    textarea.readOnly = true;
+    textarea.spellcheck = false;
+    textarea.setAttribute('aria-label', label);
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = 'Копировать';
+    copy.setAttribute('aria-label', 'Копировать: ' + label);
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(textarea.value);
+        notice.textContent = 'Скопировано: ' + label;
+      } catch {
+        textarea.focus();
+        textarea.select();
+        notice.textContent = 'Текст выделен — нажмите Cmd+C или Ctrl+C';
+      }
+    });
+    const raw = document.createElement('a');
+    raw.className = 'raw';
+    raw.href = entry.folder + '/' + key + '.txt';
+    raw.textContent = 'Открыть TXT';
+    header.append(title, copy);
+    section.append(header, textarea, raw);
+    fields.append(section);
+  }
+}
+picker.addEventListener('change', showLocale);
+for (const finding of catalog.release_findings) {
+  const li = document.createElement('li');
+  const title = document.createElement('strong');
+  title.textContent = finding.title;
+  const details = document.createElement('p');
+  details.textContent = finding.details;
+  li.append(title, details);
+  if (finding.source) {
+    const a = document.createElement('a');
+    a.href = finding.source;
+    a.textContent = 'Источник';
+    li.append(a);
+  }
+  document.getElementById('release-findings').append(li);
+}
+for (const source of catalog.sources) {
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = source.url;
+  a.textContent = source.title;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  li.append(a);
+  document.getElementById('sources').append(li);
+}
+showLocale();
+</script>
+</body>
+</html>

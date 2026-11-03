@@ -1,0 +1,1814 @@
+{
+  "@@locale": "ro",
+  "developmentAccessIsActive": "Accesul pentru dezvoltare este activ",
+  "@developmentAccessIsActive": {
+    "description": "Premium card status when debug-only Premium access is enabled."
+  },
+  "moreInsightIntoYourEveryday": "Mai mult control · Fără reclame",
+  "@moreInsightIntoYourEveryday": {
+    "description": "Premium settings card summary highlighting detailed analytics and an ad-free application."
+  },
+  "preferences": "Preferințe",
+  "@preferences": {
+    "description": "Settings section heading for language, appearance, currency and categories."
+  },
+  "language": "Limbă",
+  "@language": {
+    "description": "Settings row or form label for the interface language."
+  },
+  "appearance": "Aspect",
+  "@appearance": {
+    "description": "Settings label: Appearance."
+  },
+  "light": "Luminos",
+  "@light": {
+    "description": "Label of the light appearance preference."
+  },
+  "dark": "Întunecat",
+  "@dark": {
+    "description": "Label of the dark appearance preference."
+  },
+  "system": "Sistem",
+  "@system": {
+    "description": "Appearance preference that follows the device theme."
+  },
+  "currency": "Monedă",
+  "@currency": {
+    "description": "Settings row label for the single accounting currency."
+  },
+  "categories": "Categorii",
+  "@categories": {
+    "description": "Title of the screen for managing transaction categories."
+  },
+  "personalizeYourTracker": "Personalizează evidența financiară",
+  "@personalizeYourTracker": {
+    "description": "Supporting text for the category management row in settings."
+  },
+  "yourData": "Datele tale",
+  "@yourData": {
+    "description": "Settings section heading for backup and restore actions."
+  },
+  "backupCopyLabel": "Copie de siguranță",
+  "@backupCopyLabel": {
+    "description": "Small label above the save-copy action in a settings preference card."
+  },
+  "backupRestoreLabel": "Restaurare",
+  "@backupRestoreLabel": {
+    "description": "Small label above the restore-data action in a settings preference card."
+  },
+  "backupStorageWarning": "Mută copia de siguranță înainte să ștergi aplicația",
+  "@backupStorageWarning": {
+    "description": "Reminder to move exported backups elsewhere before uninstalling the app."
+  },
+  "backupStorageHelpTitle": "Unde este salvată copia?",
+  "@backupStorageHelpTitle": {
+    "description": "Link and sheet title for information about where local backups are saved."
+  },
+  "backupStorageIosTitle": "Pe iOS",
+  "@backupStorageIosTitle": {
+    "description": "Heading for where financial backup files are saved on iOS."
+  },
+  "backupStorageIphoneLocation": "Fișiere → Pe iPhone-ul meu → Senfy",
+  "@backupStorageIphoneLocation": {
+    "description": "Path in the iPhone Files app to the Senfy documents folder."
+  },
+  "backupStorageAndroidTitle": "Pe Android",
+  "@backupStorageAndroidTitle": {
+    "description": "Heading for where financial backup files are saved on Android."
+  },
+  "backupStorageAndroidLocation": "Alege un dosar când salvezi copia",
+  "@backupStorageAndroidLocation": {
+    "description": "Explains that the user selects a destination folder when exporting on Android."
+  },
+  "backupStorageRemovalTitle": "Păstrează copia în siguranță",
+  "@backupStorageRemovalTitle": {
+    "description": "Prominent heading of the warning about protecting backups before uninstalling Senfy on iPhone."
+  },
+  "backupStorageRemovalHint": "Ștergerea Senfy de pe iPhone șterge și copiile din dosarul aplicației\n\nDeschide mai întâi Fișiere și mută copia în iCloud Drive sau într-un dosar din afara Senfy",
+  "@backupStorageRemovalHint": {
+    "description": "Explains that uninstalling on iPhone removes the Senfy folder and recommends moving backups outside it first."
+  },
+  "settingsAppVersion": "Versiunea {version}",
+  "@settingsAppVersion": {
+    "description": "App version badge displayed separately from the brand and tagline in the settings footer.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "Application version number without a localized prefix."
+      }
+    }
+  },
+  "saveBackup": "Salvează o copie",
+  "@saveBackup": {
+    "description": "Settings label: Save backup."
+  },
+  "keepACopyOutsideTheDatabase": "Păstrează o copie în afara bazei de date",
+  "@keepACopyOutsideTheDatabase": {
+    "description": "Supporting text for the save-backup settings action."
+  },
+  "restoreBackup": "Restaurează datele",
+  "@restoreBackup": {
+    "description": "Settings label: Restore backup."
+  },
+  "replaceDataFromASenfyFile": "Înlocuiește datele dintr-un fișier Senfy",
+  "@replaceDataFromASenfyFile": {
+    "description": "Supporting text for the restore-backup settings action."
+  },
+  "onIphoneSavedBackupsAreInFiles": "Pe iPhone, copiile sunt în Fișiere → Pe iPhone-ul meu → Senfy. Mută-le înainte să ștergi aplicația. Pe Android, alege destinația la salvare",
+  "@onIphoneSavedBackupsAreInFiles": {
+    "description": "Explains where platform backup files are saved and that iPhone backups should be copied elsewhere before uninstalling."
+  },
+  "subscription": "Abonament",
+  "@subscription": {
+    "description": "Settings section heading for Premium and purchase management."
+  },
+  "demoModeNoCharges": "Mod demonstrativ · Fără plăți",
+  "@demoModeNoCharges": {
+    "description": "Short subscription status emphasizing demo mode and the absence of charges."
+  },
+  "restorePurchases": "Restaurează achizițiile",
+  "@restorePurchases": {
+    "description": "Settings label: Restore purchases."
+  },
+  "availableAfterStoreSetup": "Disponibil după configurarea magazinului",
+  "@availableAfterStoreSetup": {
+    "description": "Supporting text explaining that purchase restoration needs store integration."
+  },
+  "demoModeRealPurchasesAreNotConnected": "Mod demonstrativ: achizițiile reale nu sunt conectate",
+  "@demoModeRealPurchasesAreNotConnected": {
+    "description": "Explains that actual store purchases are not connected in this demo."
+  },
+  "manageSubscription": "Gestionează abonamentul",
+  "@manageSubscription": {
+    "description": "Settings label: Manage subscription."
+  },
+  "noActiveStoreSubscription": "Niciun abonament activ în magazin",
+  "@noActiveStoreSubscription": {
+    "description": "Supporting text when no actual store subscription exists."
+  },
+  "thereIsNoStoreSubscriptionToManage": "În modul demonstrativ nu există un abonament de gestionat",
+  "@thereIsNoStoreSubscriptionToManage": {
+    "description": "Feedback when subscription management is selected in demo mode."
+  },
+  "developmentTools": "Instrumente de dezvoltare",
+  "@developmentTools": {
+    "description": "Heading for controls visible only in debug builds."
+  },
+  "testPremiumAccess": "Testează accesul Premium",
+  "@testPremiumAccess": {
+    "description": "Settings label: Test Premium access."
+  },
+  "onlyVisibleInDebugBuildsDoesNot": "Vizibil doar în versiunile de depanare. Nu simulează o achiziție reală și nu este inclus în copii",
+  "@onlyVisibleInDebugBuildsDoesNot": {
+    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  },
+  "free": "Gratuit",
+  "@free": {
+    "description": "Label for the free access tier in development controls."
+  },
+  "premiumActive": "Premium activ",
+  "@premiumActive": {
+    "description": "Settings label: Premium active."
+  },
+  "premiumExpired": "Premium expirat",
+  "@premiumExpired": {
+    "description": "Settings label: Premium expired."
+  },
+  "madeForAMoreMindfulEverydayV1": "Pentru o viață de zi cu zi mai conștientă",
+  "@madeForAMoreMindfulEverydayV1": {
+    "description": "Brand tagline displayed below the app name and separate version badge in settings."
+  },
+  "backupSaved": "Copie de siguranță salvată",
+  "@backupSaved": {
+    "description": "Settings label: Backup saved."
+  },
+  "savingCancelled": "Salvare anulată",
+  "@savingCancelled": {
+    "description": "Settings label: Saving cancelled."
+  },
+  "replaceYourData": "Înlocuiești datele?",
+  "@replaceYourData": {
+    "description": "Settings label: Replace your data."
+  },
+  "theBackupWillReplaceAllTransactionsCategories": "Toate tranzacțiile, categoriile, bugetele și setările vor fi înlocuite",
+  "@theBackupWillReplaceAllTransactionsCategories": {
+    "description": "Emphasized warning listing the data replaced when restoring a financial backup."
+  },
+  "backupRestoreSaveHint": "Salvează o copie a datelor actuale ca să le poți restaura ulterior",
+  "@backupRestoreSaveHint": {
+    "description": "Explains that saving the current financial data first allows it to be restored later."
+  },
+  "cancel": "Anulează",
+  "@cancel": {
+    "description": "Action to close a dialog without applying changes."
+  },
+  "replaceWithoutSaving": "Înlocuiește fără salvare",
+  "@replaceWithoutSaving": {
+    "description": "Settings label: Replace without saving."
+  },
+  "saveAndRestore": "Salvează și restaurează",
+  "@saveAndRestore": {
+    "description": "Settings label: Save and restore."
+  },
+  "backupRestored": "Copie de siguranță restaurată",
+  "@backupRestored": {
+    "description": "Settings label: Backup restored."
+  },
+  "newCategory": "Categorie nouă",
+  "@newCategory": {
+    "description": "Category editor label: New category."
+  },
+  "expenses": "Cheltuieli",
+  "@expenses": {
+    "description": "Label for expense totals and the expense-only filter."
+  },
+  "income": "Venituri",
+  "@income": {
+    "description": "Label for income totals, transactions and category type."
+  },
+  "freeIncludes3ActiveCustomCategoriesArchived": "Versiunea gratuită include 3 categorii proprii active. Cele arhivate rămân în rapoarte",
+  "@freeIncludes3ActiveCustomCategoriesArchived": {
+    "description": "Explains the free limit of three active custom categories and retention of archived history."
+  },
+  "archived": "Arhivată",
+  "@archived": {
+    "description": "Heading or status label for an archived category that remains in history."
+  },
+  "builtIn": "Predefinită",
+  "@builtIn": {
+    "description": "Category status label for a predefined category."
+  },
+  "custom": "Proprie",
+  "@custom": {
+    "description": "Category status label for a user-created category."
+  },
+  "restoreCategory": "Restaurează categoria",
+  "@restoreCategory": {
+    "description": "Category editor label: Restore category."
+  },
+  "archiveCategory": "Arhivează categoria",
+  "@archiveCategory": {
+    "description": "Category editor label: Archive category."
+  },
+  "editCategory": "Editează categoria",
+  "@editCategory": {
+    "description": "Category editor label: Edit category."
+  },
+  "name": "Nume",
+  "@name": {
+    "description": "Input label for a custom category name."
+  },
+  "expense": "Cheltuială",
+  "@expense": {
+    "description": "Label for a single expense transaction or category type."
+  },
+  "icon": "PICTOGRAMĂ",
+  "@icon": {
+    "description": "Section heading above the category icon palette."
+  },
+  "color": "CULOARE",
+  "@color": {
+    "description": "Section heading above the category color palette."
+  },
+  "color2": "Culoare",
+  "@color2": {
+    "description": "Accessible label for a category color."
+  },
+  "enterACategoryName": "Introdu numele categoriei",
+  "@enterACategoryName": {
+    "description": "Validation error for an empty custom category name."
+  },
+  "saveCategory": "Salvează categoria",
+  "@saveCategory": {
+    "description": "Category editor label: Save category."
+  },
+  "changeCurrency": "Schimbă moneda",
+  "@changeCurrency": {
+    "description": "Currency conversion label: Change currency."
+  },
+  "oneCurrencyAClearPicture": "O singură monedă. O imagine clară",
+  "@oneCurrencyAClearPicture": {
+    "description": "Currency conversion label: One currency. A clear picture."
+  },
+  "allTransactionsAndBudgetsWillBeConverted": "Toate tranzacțiile și bugetele se convertesc la un singur curs introdus de tine, nu la cursuri istorice",
+  "@allTransactionsAndBudgetsWillBeConverted": {
+    "description": "Explains that all history and budgets use a single manually supplied conversion rate, not historical rates."
+  },
+  "chooseTheCurrencyForYourTransactionsAnd": "Alege moneda pentru tranzacții și rapoarte",
+  "@chooseTheCurrencyForYourTransactionsAnd": {
+    "description": "Explains that one currency applies to all transactions and reports."
+  },
+  "newCurrency": "Monedă nouă",
+  "@newCurrency": {
+    "description": "Currency conversion label: New currency."
+  },
+  "exchangeRate": "Curs valutar",
+  "@exchangeRate": {
+    "description": "Currency conversion label: Exchange rate."
+  },
+  "previewConversion": "Previzualizează conversia",
+  "@previewConversion": {
+    "description": "Currency conversion label: Preview conversion."
+  },
+  "saveCurrency": "Salvează moneda",
+  "@saveCurrency": {
+    "description": "Currency conversion label: Save currency."
+  },
+  "beforeAfter": "Înainte → După",
+  "@beforeAfter": {
+    "description": "Heading for original and converted money values in the currency preview."
+  },
+  "transactionsBudgets": "Tranzacții: {value1} · Bugete: {value2}",
+  "@transactionsBudgets": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Transaction count, already formatted as a string."
+      },
+      "value2": {
+        "type": "String",
+        "description": "Budget count, already formatted as a string."
+      }
+    },
+    "description": "Currency conversion preview summary with transaction and budget counts."
+  },
+  "budget": "Buget",
+  "@budget": {
+    "description": "Label for a monthly category spending limit."
+  },
+  "eachAmountIsRoundedToTheNew": "Fiecare sumă se rotunjește la cea mai mică unitate a noii monede. Salvează o copie înainte de conversie",
+  "@eachAmountIsRoundedToTheNew": {
+    "description": "Explains conversion rounding and the requirement to save a backup first."
+  },
+  "saveBackupConvert": "Salvează copia și convertește",
+  "@saveBackupConvert": {
+    "description": "Currency conversion label: Save backup & convert."
+  },
+  "convertAllYourData": "Convertești toate datele?",
+  "@convertAllYourData": {
+    "description": "Currency conversion label: Convert all your data."
+  },
+  "transactionsAndBudgetsWillChangeToUndo": "Tranzacțiile și bugetele se vor modifica. Pentru anulare ulterioară, restaurează copia obligatorie",
+  "@transactionsAndBudgetsWillChangeToUndo": {
+    "description": "Confirmation warning that undoing a currency conversion requires restoring its mandatory backup."
+  },
+  "currencyConvertedBackupSaved": "Monedă convertită. Copie salvată",
+  "@currencyConvertedBackupSaved": {
+    "description": "Currency conversion label: Currency converted. Backup saved."
+  },
+  "backupCancelledNothingWasChanged": "Copie anulată. Nu s-a modificat nimic",
+  "@backupCancelledNothingWasChanged": {
+    "description": "Feedback when cancelling the mandatory backup prevents currency conversion."
+  },
+  "premiumCategoriesShortTitle": "Categorii nelimitate",
+  "@premiumCategoriesShortTitle": {
+    "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
+  },
+  "analyticsPremiumTitle": "Mai mult control",
+  "@analyticsPremiumTitle": {
+    "description": "Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line."
+  },
+  "analyticsPremiumTitleAccent": "asupra finanțelor tale",
+  "@analyticsPremiumTitleAccent": {
+    "description": "Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent."
+  },
+  "analyticsPremiumDescription": "Premium oferă rapoarte detaliate și planuri lunare de cheltuieli:",
+  "@analyticsPremiumDescription": {
+    "description": "Explains that the following analytics features require Premium, without interactive locked controls."
+  },
+  "analyticsComparisonTitle": "Compară perioade",
+  "@analyticsComparisonTitle": {
+    "description": "Feature heading for month and year comparisons in the Premium analytics introduction."
+  },
+  "analyticsComparisonDescription": "Vezi schimbările veniturilor și cheltuielilor pe luni, ani și categorii",
+  "@analyticsComparisonDescription": {
+    "description": "Brief explanation of the paid period comparison feature."
+  },
+  "analyticsTrendsTitle": "Tendințe anuale",
+  "@analyticsTrendsTitle": {
+    "description": "Feature heading for the annual chart in the Premium analytics introduction."
+  },
+  "analyticsTrendsDescription": "Vezi lunile cu cele mai mari cheltuieli într-un singur grafic",
+  "@analyticsTrendsDescription": {
+    "description": "Brief explanation of the paid monthly breakdown chart for a year."
+  },
+  "savedBudgets": "Bugete salvate",
+  "@savedBudgets": {
+    "description": "Heading for previously created budgets that remain visible without active Premium."
+  },
+  "savedBudgetsReadOnly": "Bugetele tale sunt păstrate. Crearea și editarea necesită Premium",
+  "@savedBudgetsReadOnly": {
+    "description": "Explains read-only access to all saved budgets after Premium ends."
+  },
+  "thisPeriodIsStillInProgress": "Această perioadă este încă în desfășurare",
+  "@thisPeriodIsStillInProgress": {
+    "description": "Notice that the selected current calendar period is incomplete."
+  },
+  "aBiggerPicture": "O imagine de ansamblu",
+  "@aBiggerPicture": {
+    "description": "Analytics label: A bigger picture."
+  },
+  "compareMonthsAndYearsSpotChangesBy": "Compară luni și ani, vezi schimbările pe categorii și explorează tendințele anuale",
+  "@compareMonthsAndYearsSpotChangesBy": {
+    "description": "Premium comparison description covering periods, categories and yearly trends."
+  },
+  "yearAtAGlance": "Anul dintr-o privire",
+  "@yearAtAGlance": {
+    "description": "Analytics label: Year at a glance."
+  },
+  "categoryBudgets": "Bugete pe categorii",
+  "@categoryBudgets": {
+    "description": "Analytics label: Category budgets."
+  },
+  "addBudgetShort": "Adaugă",
+  "@addBudgetShort": {
+    "description": "Compact add action beside the category budgets section heading; opens the budget editor."
+  },
+  "addBudget": "Adaugă buget",
+  "@addBudget": {
+    "description": "Analytics label: Add budget."
+  },
+  "previousMonth": "Luna precedentă",
+  "@previousMonth": {
+    "description": "Analytics label: Previous month."
+  },
+  "nextMonth": "Luna următoare",
+  "@nextMonth": {
+    "description": "Analytics label: Next month."
+  },
+  "spendWithAPlan": "Cheltuiește după un plan",
+  "@spendWithAPlan": {
+    "description": "Analytics label: Spend with a plan."
+  },
+  "setMonthlyCategoryLimitsSeeWhatS": "Stabilește limite lunare pe categorii și vezi cât rămâne înainte de următoarea cumpărătură",
+  "@setMonthlyCategoryLimitsSeeWhatS": {
+    "description": "Premium budget description about category limits and remaining amounts."
+  },
+  "aPlanStartsHere": "Planul începe aici",
+  "@aPlanStartsHere": {
+    "description": "Analytics label: A plan starts here."
+  },
+  "chooseACategoryAndAMonthlySpending": "Alege o categorie și o limită lunară de cheltuieli",
+  "@chooseACategoryAndAMonthlySpending": {
+    "description": "Empty-budget guidance to choose a category and a monthly limit."
+  },
+  "createBudget": "Creează buget",
+  "@createBudget": {
+    "description": "Analytics label: Create budget."
+  },
+  "previousMonthCopiedExistingLimitsWereKept": "Luna precedentă copiată. Limitele existente au fost păstrate",
+  "@previousMonthCopiedExistingLimitsWereKept": {
+    "description": "Feedback after copying previous-month budgets without replacing existing limits."
+  },
+  "copyPreviousMonth": "Copiază luna precedentă",
+  "@copyPreviousMonth": {
+    "description": "Analytics label: Copy previous month."
+  },
+  "illustrationYourReportsUnlockWithPremium": "Ilustrație · Deblochează rapoartele cu Premium",
+  "@illustrationYourReportsUnlockWithPremium": {
+    "description": "Caption distinguishing an illustrative Premium preview from actual user reports."
+  },
+  "explorePremium": "Deschide Premium",
+  "@explorePremium": {
+    "description": "Analytics label: Explore Premium."
+  },
+  "comparedWithThePreviousPeriod": "Compararea perioadelor",
+  "@comparedWithThePreviousPeriod": {
+    "description": "Heading for the summary comparing the selected period with the preceding period."
+  },
+  "byCategory": "Pe categorii",
+  "@byCategory": {
+    "description": "Section heading for the previous-period comparison by expense category."
+  },
+  "analyticsNoPreviousExpenses": "Fără cheltuieli în perioada precedentă",
+  "@analyticsNoPreviousExpenses": {
+    "description": "Explains that expense amounts were zero in the previous comparison period; no percentage change is shown"
+  },
+  "analyticsNoPreviousIncome": "Fără venituri în perioada precedentă",
+  "@analyticsNoPreviousIncome": {
+    "description": "Explains that income amounts were zero in the previous comparison period; no percentage change is shown"
+  },
+  "analyticsAmountIncreased": "Cu {amount} mai mult",
+  "@analyticsAmountIncreased": {
+    "description": "Describes the absolute increase compared with the previous period, followed in the UI by the localized percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Absolute difference formatted with the accounting currency and locale, without a negative sign"
+      }
+    }
+  },
+  "analyticsAmountDecreased": "Cu {amount} mai puțin",
+  "@analyticsAmountDecreased": {
+    "description": "Describes the absolute decrease compared with the previous period, followed in the UI by the localized percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Absolute difference formatted with the accounting currency and locale, without a negative sign"
+      }
+    }
+  },
+  "analyticsAmountUnchanged": "Fără schimbări",
+  "@analyticsAmountUnchanged": {
+    "description": "Comparison status when current and previous amounts are equal, including two zero amounts"
+  },
+  "noPreviousAmount": "Nicio sumă anterioară",
+  "@noPreviousAmount": {
+    "description": "Explanation shown when a percentage change cannot be calculated because the previous amount is zero."
+  },
+  "overBudgetBy": "Buget depășit cu {value1}",
+  "@overBudgetBy": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Excess amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted monetary excess above its limit."
+  },
+  "left": "Au rămas {value1}",
+  "@left": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Remaining amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted remaining monetary amount."
+  },
+  "monthlyBudget": "Buget lunar",
+  "@monthlyBudget": {
+    "description": "Budget editor label: Monthly budget."
+  },
+  "category": "Categorie",
+  "@category": {
+    "description": "Label or title for choosing a transaction category."
+  },
+  "spendingLimit": "Limită de cheltuieli",
+  "@spendingLimit": {
+    "description": "Amount input label for a monthly category budget."
+  },
+  "saveBudget": "Salvează bugetul",
+  "@saveBudget": {
+    "description": "Budget editor label: Save budget."
+  },
+  "budgetActions": "Acțiuni pentru buget",
+  "@budgetActions": {
+    "description": "Tooltip for the budget editor actions menu."
+  },
+  "deleteBudget": "Șterge bugetul",
+  "@deleteBudget": {
+    "description": "Budget editor label: Delete budget."
+  },
+  "overview": "Prezentare generală",
+  "@overview": {
+    "description": "Bottom navigation label for the financial overview."
+  },
+  "transactions": "Tranzacții",
+  "@transactions": {
+    "description": "Heading of the transaction history page."
+  },
+  "insights": "Analize",
+  "@insights": {
+    "description": "Bottom navigation label and heading for financial analytics."
+  },
+  "settings": "Setări",
+  "@settings": {
+    "description": "Bottom navigation label and heading for app settings."
+  },
+  "storedOnYourDevice": "Stocate pe dispozitivul tău",
+  "@storedOnYourDevice": {
+    "description": "Tracker navigation and reports label: Stored on your device."
+  },
+  "makeRoomForWhatMatters": "Fă loc lucrurilor importante",
+  "@makeRoomForWhatMatters": {
+    "description": "Short introductory subtitle on the overview page."
+  },
+  "everyLittleDetailInOnePlace": "Toate detaliile într-un singur loc",
+  "@everyLittleDetailInOnePlace": {
+    "description": "Introductory subtitle on the transaction history page."
+  },
+  "understandYourMoneyALittleBetter": "Înțelege-ți mai bine banii",
+  "@understandYourMoneyALittleBetter": {
+    "description": "Introductory subtitle on the analytics page."
+  },
+  "yourMoneyYourPreferences": "Banii tăi. Preferințele tale",
+  "@yourMoneyYourPreferences": {
+    "description": "Introductory subtitle on the settings page."
+  },
+  "recentTransactions": "Tranzacții recente",
+  "@recentTransactions": {
+    "description": "Tracker navigation and reports label: Recent transactions."
+  },
+  "seeAll": "Vezi tot",
+  "@seeAll": {
+    "description": "Tracker navigation and reports label: See all."
+  },
+  "aFreshStart": "Un nou început",
+  "@aFreshStart": {
+    "description": "Tracker navigation and reports label: A fresh start."
+  },
+  "addYourFirstExpenseOrIncomeTo": "Adaugă prima cheltuială sau primul venit pentru o imagine de ansamblu",
+  "@addYourFirstExpenseOrIncomeTo": {
+    "description": "Empty-overview guidance to record the first transaction."
+  },
+  "addTransaction": "Adaugă tranzacție",
+  "@addTransaction": {
+    "description": "Tracker navigation and reports label: Add transaction."
+  },
+  "addExpense": "Adaugă cheltuială",
+  "@addExpense": {
+    "description": "Tracker navigation and reports label: Add expense."
+  },
+  "history": "Istoric",
+  "@history": {
+    "description": "Bottom navigation label for transaction history."
+  },
+  "searchNotes": "Caută în note",
+  "@searchNotes": {
+    "description": "Tracker navigation and reports label: Search notes."
+  },
+  "all": "Toate",
+  "@all": {
+    "description": "History type filter that includes both income and expenses."
+  },
+  "allCategories": "Toate categoriile",
+  "@allCategories": {
+    "description": "Tracker navigation and reports label: All categories."
+  },
+  "applyFilters": "Aplică",
+  "@applyFilters": {
+    "description": "Button that applies the draft category multiselection and closes the history filter sheet."
+  },
+  "selectedCategoriesCount": "{count, plural, one{{count} categorie selectată} few{{count} categorii selectate} other{{count} de categorii selectate}}",
+  "@selectedCategoriesCount": {
+    "description": "Number of categories selected in the history filter button and category sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of explicitly selected categories."
+      }
+    }
+  },
+  "clearCategory": "Golește selecția de categorii",
+  "@clearCategory": {
+    "description": "Action to clear all selected history categories while keeping the other filters."
+  },
+  "nothingHereYet": "Nu este nimic aici încă",
+  "@nothingHereYet": {
+    "description": "Tracker navigation and reports label: Nothing here yet."
+  },
+  "tryAnotherPeriodOrFilterOrAdd": "Încearcă altă perioadă sau alt filtru ori adaugă o tranzacție",
+  "@tryAnotherPeriodOrFilterOrAdd": {
+    "description": "Empty-history guidance to adjust filters or period, or add a transaction."
+  },
+  "month": "Lună",
+  "@month": {
+    "description": "Period selector option for a calendar month."
+  },
+  "year": "An",
+  "@year": {
+    "description": "Period selector option for a calendar year."
+  },
+  "previousPeriod": "Perioada precedentă",
+  "@previousPeriod": {
+    "description": "Tracker navigation and reports label: Previous period."
+  },
+  "chooseAYear": "Alege anul",
+  "@chooseAYear": {
+    "description": "Tracker navigation and reports label: Choose a year."
+  },
+  "nextPeriod": "Perioada următoare",
+  "@nextPeriod": {
+    "description": "Tracker navigation and reports label: Next period."
+  },
+  "currentPeriod": "Perioada curentă",
+  "@currentPeriod": {
+    "description": "Tracker navigation and reports label: Current period."
+  },
+  "remainingThisPeriod": "Rămas în această perioadă",
+  "@remainingThisPeriod": {
+    "description": "Income minus expenses for the selected period; this is not a bank balance."
+  },
+  "whereItAllGoes": "Unde se duc banii",
+  "@whereItAllGoes": {
+    "description": "Heading of the chart showing expenses by category."
+  },
+  "totalSpent": "TOTAL CHELTUIT",
+  "@totalSpent": {
+    "description": "Caption for the total expense amount inside the spending donut chart."
+  },
+  "categories2": "{value1} categorii",
+  "@categories2": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Category count, already formatted as a string."
+      }
+    },
+    "description": "Legacy chart caption containing a preformatted category count."
+  },
+  "yourFirstExpenseWillBringThisChart": "Prima cheltuială va da viață acestui grafic",
+  "@yourFirstExpenseWillBringThisChart": {
+    "description": "Empty-chart guidance that an expense is required to display category spending."
+  },
+  "newTransaction": "Tranzacție nouă",
+  "@newTransaction": {
+    "description": "Transaction editor label: New transaction."
+  },
+  "editTransaction": "Editează tranzacția",
+  "@editTransaction": {
+    "description": "Transaction editor label: Edit transaction."
+  },
+  "amount": "Sumă",
+  "@amount": {
+    "description": "Input label for the transaction amount in the accounting currency."
+  },
+  "category2": "CATEGORIE",
+  "@category2": {
+    "description": "Compact section heading above the category picker in the transaction form."
+  },
+  "date": "Dată",
+  "@date": {
+    "description": "Input label for the calendar date of a transaction."
+  },
+  "noteOptional": "Notă (opțional)",
+  "@noteOptional": {
+    "description": "Label for the optional transaction comment."
+  },
+  "saveTransaction": "Salvează tranzacția",
+  "@saveTransaction": {
+    "description": "Transaction editor label: Save transaction."
+  },
+  "deleteTransaction": "Șterge tranzacția",
+  "deleteAction": "Șterge",
+  "@deleteAction": {
+    "description": "Short neutral action label in a transaction deletion confirmation dialog."
+  },
+  "@deleteTransaction": {
+    "description": "Transaction editor label: Delete transaction."
+  },
+  "deleteTransactionConfirmation": "Tranzacția va fi eliminată din istoric, iar totalurile perioadei vor fi recalculate",
+  "@deleteTransactionConfirmation": {
+    "description": "Explains that deleting a transaction removes it from history and recalculates the totals for the period."
+  },
+  "chooseACategory": "Alege o categorie",
+  "@chooseACategory": {
+    "description": "Validation hint requiring a category selection."
+  },
+  "transactionDeleted": "Tranzacție ștearsă",
+  "@transactionDeleted": {
+    "description": "Transaction editor label: Transaction deleted."
+  },
+  "undo": "Anulează acțiunea",
+  "@undo": {
+    "description": "Snackbar action that restores a deleted transaction."
+  },
+  "close": "Închide",
+  "@close": {
+    "description": "Tooltip and accessibility label for closing a screen or panel."
+  },
+  "makeSpaceForEveryPartOfYour": "Fă loc fiecărei părți a vieții tale",
+  "@makeSpaceForEveryPartOfYour": {
+    "description": "Premium offer subtitle when opened for additional custom categories."
+  },
+  "seeHowYourHabitsChangeOverTime": "Vezi cum se schimbă obiceiurile în timp",
+  "@seeHowYourHabitsChangeOverTime": {
+    "description": "Premium offer subtitle when opened for period comparisons."
+  },
+  "giveEveryCategoryALittleDirection": "Dă o direcție fiecărei categorii",
+  "@giveEveryCategoryALittleDirection": {
+    "description": "Premium offer subtitle when opened for category budgets."
+  },
+  "moreClarityMorePossibilities": "Mai multă claritate. Mai multe posibilități",
+  "@moreClarityMorePossibilities": {
+    "description": "Default Premium offer subtitle when no specific paid feature prompted it."
+  },
+  "unlimitedCustomCategories": "Categorii proprii nelimitate",
+  "@unlimitedCustomCategories": {
+    "description": "Premium offer label: Unlimited custom categories."
+  },
+  "periodComparisonsYearlyTrends": "Comparații între perioade și tendințe anuale",
+  "@periodComparisonsYearlyTrends": {
+    "description": "Premium offer label: Period comparisons & yearly trends."
+  },
+  "monthlyCategoryBudgets": "Bugete lunare pe categorii",
+  "@monthlyCategoryBudgets": {
+    "description": "Premium offer label: Monthly category budgets."
+  },
+  "yearly": "Anual",
+  "@yearly": {
+    "description": "Label of the annual subscription plan."
+  },
+  "monthly": "Lunar",
+  "@monthly": {
+    "description": "Label of the monthly subscription plan."
+  },
+  "demo": "Demonstrație",
+  "@demo": {
+    "description": "Badge identifying a demonstration subscription plan."
+  },
+  "demoModeNoChargesStorePurchasesAre": "MOD DEMONSTRATIV · Fără plăți\nAchizițiile din magazin nu sunt conectate. Prețurile vor apărea după configurare",
+  "@demoModeNoChargesStorePurchasesAre": {
+    "description": "Prominent paywall notice that billing is a demo and store prices are not configured."
+  },
+  "demoOnlyNoPaymentWasMadeAnd": "Doar demonstrație. Nu s-a efectuat nicio plată și nu s-a activat niciun abonament",
+  "@demoOnlyNoPaymentWasMadeAnd": {
+    "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
+  },
+  "previewSubscription": "Previzualizează abonamentul",
+  "@previewSubscription": {
+    "description": "Premium offer label: Preview subscription."
+  },
+  "demoModeStoreRestorationIsNotConnected": "Mod demonstrativ: restaurarea din magazin nu este conectată",
+  "@demoModeStoreRestorationIsNotConnected": {
+    "description": "Demo restoration feedback explaining that store restoration is not connected."
+  },
+  "noTrialPeriodRealSubscriptionManagementWill": "Fără perioadă de probă. Gestionarea abonamentelor reale va fi disponibilă după conectarea plăților",
+  "@noTrialPeriodRealSubscriptionManagementWill": {
+    "description": "Paywall footer explaining the absence of a trial and future store subscription management."
+  },
+  "yourCurrency": "Moneda ta",
+  "@yourCurrency": {
+    "description": "Onboarding label: Your currency."
+  },
+  "letSGetStarted": "Să începem",
+  "@letSGetStarted": {
+    "description": "Onboarding label: Let’s get started."
+  },
+  "noRegistrationRequired": "Fără înregistrare",
+  "@noRegistrationRequired": {
+    "description": "Onboarding footer stating that registration is not required, without promising an ad-free app."
+  },
+  "appName": "Senfy",
+  "@appName": {
+    "description": "Application brand name. Keep Senfy unchanged in every locale."
+  },
+  "continueFree": "Continuă gratuit",
+  "@continueFree": {
+    "description": "Action to dismiss the Premium offer immediately and continue using free features."
+  },
+  "categoryRequired": "Alege o categorie",
+  "@categoryRequired": {
+    "description": "Validation error requiring a category selection."
+  },
+  "errorAmount": "Introdu o sumă",
+  "@errorAmount": {
+    "description": "Validation error for a non-positive or unsupported transaction amount."
+  },
+  "errorPrecision": "Folosește numărul de zecimale acceptat de această monedă",
+  "@errorPrecision": {
+    "description": "Validation error when a value has more fractional digits than the currency supports."
+  },
+  "errorRate": "Introdu un curs pozitiv (cel mult 12 zecimale)",
+  "@errorRate": {
+    "description": "Validation error for a non-positive or excessively precise manual exchange rate."
+  },
+  "errorBackup": "Copia este deteriorată sau are un format neacceptat",
+  "@errorBackup": {
+    "description": "Error shown when a backup is corrupt or uses an unsupported format."
+  },
+  "errorStaleConversion": "Datele s-au schimbat. Previzualizează din nou conversia",
+  "@errorStaleConversion": {
+    "description": "Error when data changed after previewing a currency conversion; the preview must be refreshed."
+  },
+  "errorConversion": "Verifică datele. Sumele convertite trebuie să fie pozitive și în intervalul permis",
+  "@errorConversion": {
+    "description": "Validation error when conversion yields zero or an out-of-range amount."
+  },
+  "errorBudgetExists": "Există deja un buget pentru această categorie în luna aleasă",
+  "@errorBudgetExists": {
+    "description": "Moving the budget would overwrite an existing budget in the selected month; neither budget is changed"
+  },
+  "errorBudgetChanged": "Bugetul s-a schimbat — redeschide-l și încearcă din nou",
+  "@errorBudgetChanged": {
+    "description": "The original budget changed or was removed after opening the editor; saving is rejected to preserve current data"
+  },
+  "errorGeneric": "Acțiunea nu a putut fi finalizată. Datele salvate sunt în siguranță. Încearcă din nou",
+  "@errorGeneric": {
+    "description": "General operation failure message reassuring that saved data remains safe."
+  },
+  "errorUndo": "Nu se poate anula după schimbarea monedei. Restaurează o copie dacă este necesar",
+  "@errorUndo": {
+    "description": "Error when a deleted transaction cannot be restored after a currency change."
+  },
+  "uiKit": "Kit UI",
+  "@uiKit": {
+    "description": "Shared components label: UI kit."
+  },
+  "uiKitDescription": "Componente comune și elemente de design",
+  "@uiKitDescription": {
+    "description": "Description of the shared component and design-token catalog."
+  },
+  "primaryAction": "Acțiune principală",
+  "@primaryAction": {
+    "description": "Shared components label: Primary action."
+  },
+  "secondaryAction": "Acțiune secundară",
+  "@secondaryAction": {
+    "description": "Shared components label: Secondary action."
+  },
+  "inputExample": "Exemplu de introducere",
+  "@inputExample": {
+    "description": "Shared components label: Example input."
+  },
+  "loadingData": "Se deschide evidența financiară…",
+  "@loadingData": {
+    "description": "Accessible loading text while the local tracker is initialized."
+  },
+  "noActiveCategories": "Restaurează o categorie în Setări pentru a adăuga o tranzacție",
+  "@noActiveCategories": {
+    "description": "Guidance to restore an archived category before recording a transaction."
+  },
+  "iconColor": "Culoarea {number}",
+  "@iconColor": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "One-based index of the color in the category palette."
+      }
+    },
+    "description": "Accessibility label identifying a color swatch by its one-based palette number."
+  },
+  "demoPurchaseResult": "Doar demonstrație. Nu s-a efectuat nicio plată și nu s-a activat niciun abonament",
+  "@demoPurchaseResult": {
+    "description": "Demo purchase feedback; no payment is made and Premium is not activated."
+  },
+  "demoRestoreResult": "Mod demonstrativ: restaurarea din magazin nu este conectată",
+  "@demoRestoreResult": {
+    "description": "Demo restore feedback indicating that real store restoration is unavailable."
+  },
+  "backupSavedResult": "Copie de siguranță salvată",
+  "@backupSavedResult": {
+    "description": "Action feedback label: Backup saved."
+  },
+  "backupCancelledResult": "Salvare anulată",
+  "@backupCancelledResult": {
+    "description": "Feedback that saving a backup was cancelled."
+  },
+  "backupRestoredResult": "Copie de siguranță restaurată",
+  "@backupRestoredResult": {
+    "description": "Action feedback label: Backup restored."
+  },
+  "conversionSavedResult": "Monedă convertită. Copie salvată",
+  "@conversionSavedResult": {
+    "description": "Action feedback label: Currency converted. Backup saved."
+  },
+  "conversionCancelledResult": "Copie anulată. Nu s-a modificat nimic",
+  "@conversionCancelledResult": {
+    "description": "Feedback that currency conversion did not change data because the mandatory backup was cancelled."
+  },
+  "copiedBudgetsTitle": "Bugete copiate",
+  "@copiedBudgetsTitle": {
+    "description": "Success notification title after copying the previous month’s budgets"
+  },
+  "copiedBudgetsDescription": "Limitele existente au fost păstrate",
+  "@copiedBudgetsDescription": {
+    "description": "Success notification detail confirming that existing budget limits were preserved during copying"
+  },
+  "copiedBudgetsResult": "Luna precedentă copiată. Limitele existente au fost păstrate",
+  "@copiedBudgetsResult": {
+    "description": "Feedback that previous-month budgets were copied and existing limits retained."
+  },
+  "categoryExpenseGroceries": "Alimente",
+  "@categoryExpenseGroceries": {
+    "description": "Localized name of the built-in expense category: Groceries."
+  },
+  "categoryExpenseCafe": "Cafenele și restaurante",
+  "@categoryExpenseCafe": {
+    "description": "Localized name of the built-in expense category: Cafés & dining."
+  },
+  "categoryExpenseTransport": "Transport",
+  "@categoryExpenseTransport": {
+    "description": "Localized name of the built-in expense category: Transport."
+  },
+  "categoryExpenseHome": "Locuință și facturi",
+  "@categoryExpenseHome": {
+    "description": "Localized name of the built-in expense category: Home & bills."
+  },
+  "categoryExpenseShopping": "Cumpărături",
+  "@categoryExpenseShopping": {
+    "description": "Localized name of the built-in expense category: Shopping."
+  },
+  "categoryExpenseHealth": "Sănătate",
+  "@categoryExpenseHealth": {
+    "description": "Localized name of the built-in expense category: Health."
+  },
+  "categoryExpenseFun": "Divertisment",
+  "@categoryExpenseFun": {
+    "description": "Localized name of the built-in expense category: Entertainment."
+  },
+  "categoryExpenseEducation": "Educație",
+  "@categoryExpenseEducation": {
+    "description": "Localized name of the built-in expense category: Education."
+  },
+  "categoryExpenseTravel": "Călătorii",
+  "@categoryExpenseTravel": {
+    "description": "Localized name of the built-in expense category: Travel."
+  },
+  "categoryExpenseOther": "Altele",
+  "@categoryExpenseOther": {
+    "description": "Localized name of the built-in expense category: Other."
+  },
+  "categoryIncomeSalary": "Salariu",
+  "@categoryIncomeSalary": {
+    "description": "Localized name of the built-in income category: Salary."
+  },
+  "categoryIncomeFreelance": "Activități independente",
+  "@categoryIncomeFreelance": {
+    "description": "Localized name of the built-in income category: Freelance."
+  },
+  "categoryIncomeGift": "Cadouri",
+  "@categoryIncomeGift": {
+    "description": "Localized name of the built-in income category: Gifts."
+  },
+  "categoryIncomeInvestments": "Investiții",
+  "@categoryIncomeInvestments": {
+    "description": "Localized name of the built-in income category: Investments."
+  },
+  "categoryIncomeOther": "Alte venituri",
+  "@categoryIncomeOther": {
+    "description": "Localized name of the built-in income category: Other income."
+  },
+  "categoriesCount": "{count, plural, =0{Nicio categorie} one{{count} categorie} few{{count} categorii} other{{count} de categorii}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of expense categories in the chart."
+      }
+    },
+    "description": "Pluralized number of expense categories displayed in the spending chart."
+  },
+  "continueAction": "Continuă",
+  "@continueAction": {
+    "description": "Generic confirmation button used to continue an action."
+  },
+  "senfyPremium": "Senfy Premium",
+  "@senfyPremium": {
+    "description": "Name of the paid subscription tier. Keep the Senfy brand unchanged."
+  },
+  "couldNotOpenYourData": "Datele nu au putut fi deschise",
+  "@couldNotOpenYourData": {
+    "description": "Heading on the recoverable database initialization error screen."
+  },
+  "yourDatabaseHasNotBeenResetRetry": "Baza de date nu a fost resetată. Încearcă să o deschizi din nou",
+  "@yourDatabaseHasNotBeenResetRetry": {
+    "description": "Database-error reassurance that data was not reset and opening can be retried."
+  },
+  "retry": "Reîncearcă",
+  "@retry": {
+    "description": "Action to retry opening the local database after initialization failed."
+  },
+  "exchangeRateEquation": "1 {from} = X {to}",
+  "@exchangeRateEquation": {
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "description": "Old ISO currency code."
+      },
+      "to": {
+        "type": "String",
+        "description": "New ISO currency code."
+      }
+    },
+    "description": "Manual-rate equation showing old and new ISO currency codes."
+  },
+  "budgetCategory": "Buget · {category}",
+  "@budgetCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "description": "Localized built-in category name or unchanged user-provided category name."
+      }
+    },
+    "description": "Conversion preview label for a particular category budget."
+  },
+  "searchCategories": "Caută categorii",
+  "@searchCategories": {
+    "description": "Search field hint in the history category selection panel."
+  },
+  "premiumBadgeLabel": "Premium",
+  "@premiumBadgeLabel": {
+    "description": "Compact header button label for opening the Premium offer when access is inactive."
+  },
+  "proBadgeLabel": "PRO",
+  "@proBadgeLabel": {
+    "description": "Compact outlined badge indicating active Premium access, including development access."
+  },
+  "clearSearch": "Golește căutarea",
+  "@clearSearch": {
+    "description": "Tooltip and accessibility label for clearing a search field."
+  },
+  "noMatchingCategories": "Nicio categorie potrivită",
+  "@noMatchingCategories": {
+    "description": "Empty result message when category search finds no matches."
+  },
+  "tryAnotherCategoryQuery": "Încearcă alt nume sau golește căutarea",
+  "@tryAnotherCategoryQuery": {
+    "description": "Supporting guidance in the category search empty-state card."
+  },
+  "resetFilters": "Resetează",
+  "@resetFilters": {
+    "description": "Action to reset history type, category and comment search while retaining the period."
+  },
+  "transactionsFound": "{count, plural, =0{Nicio tranzacție} one{{count} tranzacție} few{{count} tranzacții} other{{count} de tranzacții}}",
+  "@transactionsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of transactions matching the current history filters."
+      }
+    },
+    "description": "Pluralized number of transactions matching the history filters for the selected period."
+  },
+  "subscriptionTestMode": "Mod de testare · Fără plăți reale",
+  "@subscriptionTestMode": {
+    "description": "Visible notice identifying RevenueCat Test Store purchases and the absence of real charges."
+  },
+  "subscriptionUnknown": "Starea abonamentului nu este disponibilă",
+  "@subscriptionUnknown": {
+    "description": "Status before customer information can be retrieved, without claiming the user is Free."
+  },
+  "subscriptionNetwork": "Conectarea la serviciul de abonamente a eșuat — verifică legătura și reîncearcă",
+  "@subscriptionNetwork": {
+    "description": "Subscription network failure with a retry suggestion."
+  },
+  "subscriptionConfiguration": "Achizițiile nu sunt configurate pentru această versiune",
+  "@subscriptionConfiguration": {
+    "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
+  },
+  "subscriptionUnavailable": "Abonamentele nu sunt disponibile — încearcă mai târziu",
+  "@subscriptionUnavailable": {
+    "description": "Current offering or selected product is unavailable."
+  },
+  "subscriptionNotAllowed": "Magazinul nu a putut finaliza achiziția — verifică setările contului și ale plății",
+  "@subscriptionNotAllowed": {
+    "description": "Store or purchase permission error."
+  },
+  "subscriptionUnsupported": "Abonamentele sunt disponibile în aplicațiile iOS și Android",
+  "@subscriptionUnsupported": {
+    "description": "Billing operations are unsupported on the current platform."
+  },
+  "subscriptionBusy": "O operațiune de abonament este deja în curs",
+  "@subscriptionBusy": {
+    "description": "Repeated billing operation was blocked."
+  },
+  "subscriptionError": "Operațiunea de abonament a eșuat — reîncearcă",
+  "@subscriptionError": {
+    "description": "Fallback subscription error without exposing technical SDK messages."
+  },
+  "subscriptionPurchased": "Acces Premium activat",
+  "@subscriptionPurchased": {
+    "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
+  },
+  "subscriptionPurchaseThankYou": "Îți mulțumim pentru abonament!\nNe poți scrie oricând la asistență dacă ai observații despre aplicație sau idei de îmbunătățire",
+  "@subscriptionPurchaseThankYou": {
+    "description": "Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation."
+  },
+  "subscriptionRestored": "Acces Premium restaurat",
+  "@subscriptionRestored": {
+    "description": "Restore completed with an active Premium entitlement."
+  },
+  "subscriptionNothingToRestore": "Nu s-a găsit nicio achiziție Premium activă",
+  "@subscriptionNothingToRestore": {
+    "description": "Restore completed but did not grant the Premium entitlement."
+  },
+  "subscriptionPending": "Plata așteaptă aprobarea — Premium se va activa după confirmare",
+  "@subscriptionPending": {
+    "description": "Purchase is pending and access has not been granted."
+  },
+  "subscriptionEntitlementMissing": "Achiziția s-a finalizat, dar Premium nu este disponibil — încearcă restaurarea achizițiilor",
+  "@subscriptionEntitlementMissing": {
+    "description": "Store transaction completed without granting the required entitlement."
+  },
+  "subscriptionRestoreDescription": "Restaurează accesul din achizițiile anterioare",
+  "@subscriptionRestoreDescription": {
+    "description": "Settings subtitle for user-initiated restore."
+  },
+  "subscriptionRenewsOn": "Se reînnoiește la {date}",
+  "@subscriptionRenewsOn": {
+    "description": "Subscription renewal date, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "subscriptionEndsOn": "Acces până la {date}",
+  "@subscriptionEndsOn": {
+    "description": "Access expiration date when automatic renewal is off, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "weekly": "Săptămânal",
+  "@weekly": {
+    "description": "Label of the weekly subscription plan."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Native name of English in the language selector; keep this autonym in every locale."
+  },
+  "languageCroatian": "Hrvatski",
+  "@languageCroatian": {
+    "description": "Native name of Croatian in the language selector; keep this autonym in every locale."
+  },
+  "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "Native name of French in the language selector; keep this autonym in every locale."
+  },
+  "languageGerman": "Deutsch",
+  "@languageGerman": {
+    "description": "Native name of German in the language selector; keep this autonym in every locale."
+  },
+  "languageGreek": "Ελληνικά",
+  "@languageGreek": {
+    "description": "Native name of Greek in the language selector; keep this autonym in every locale."
+  },
+  "languageItalian": "Italiano",
+  "@languageItalian": {
+    "description": "Native name of Italian in the language selector; keep this autonym in every locale."
+  },
+  "languageMalay": "Bahasa Melayu",
+  "@languageMalay": {
+    "description": "Native name of Malay in the language selector; keep this autonym in every locale."
+  },
+  "languageNorwegianBokmal": "Norsk bokmål",
+  "@languageNorwegianBokmal": {
+    "description": "Native name of NorwegianBokmal in the language selector; keep this autonym in every locale."
+  },
+  "languagePolish": "Polski",
+  "@languagePolish": {
+    "description": "Native name of Polish in the language selector; keep this autonym in every locale."
+  },
+  "languagePortuguese": "Português",
+  "@languagePortuguese": {
+    "description": "Native name of Portuguese in the language selector; keep this autonym in every locale."
+  },
+  "languageRussian": "Русский",
+  "@languageRussian": {
+    "description": "Native name of Russian in the language selector; keep this autonym in every locale."
+  },
+  "languageSimplifiedChinese": "简体中文",
+  "@languageSimplifiedChinese": {
+    "description": "Native name of SimplifiedChinese in the language selector; keep this autonym in every locale."
+  },
+  "languageSpanish": "Español",
+  "@languageSpanish": {
+    "description": "Native name of Spanish in the language selector; keep this autonym in every locale."
+  },
+  "languageTurkish": "Türkçe",
+  "@languageTurkish": {
+    "description": "Native name of Turkish in the language selector; keep this autonym in every locale."
+  },
+  "languageUkrainian": "Українська",
+  "@languageUkrainian": {
+    "description": "Native name of Ukrainian in the language selector; keep this autonym in every locale."
+  },
+  "historyFiltersTitle": "Filtre",
+  "@historyFiltersTitle": {
+    "description": "Heading of the history search and filters card, next to the reset action."
+  },
+  "currentLanguage": "Limba curentă",
+  "@currentLanguage": {
+    "description": "Caption identifying the currently selected application language, including the onboarding draft before it is saved."
+  },
+  "searchLanguages": "Caută limbi",
+  "@searchLanguages": {
+    "description": "Search field hint for filtering languages by native name, English name or language code."
+  },
+  "noMatchingLanguages": "Nu s-au găsit limbi",
+  "@noMatchingLanguages": {
+    "description": "Empty search result title on the language selection screen."
+  },
+  "tryAnotherLanguageQuery": "Încearcă alt nume sau alt cod de limbă",
+  "@tryAnotherLanguageQuery": {
+    "description": "Suggestion to search using a different language name or language code."
+  },
+  "chooseAMonth": "Alege luna",
+  "@chooseAMonth": {
+    "description": "Title of the month-and-year picker, with no day selection."
+  },
+  "pickerDone": "Gata",
+  "@pickerDone": {
+    "description": "Action confirming the draft date or period chosen in a picker."
+  },
+  "undoSecondsRemaining": "Anularea este disponibilă încă {seconds} s",
+  "@undoSecondsRemaining": {
+    "description": "Accessibility label for the remaining undo time in the transaction-deletion snackbar.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "description": "Remaining whole seconds before the undo notification disappears, from zero to five."
+      }
+    }
+  },
+  "currentMonth": "Luna aceasta",
+  "@currentMonth": {
+    "description": "Noninteractive status indicating that the displayed monthly period is the current calendar month."
+  },
+  "currentYear": "Anul acesta",
+  "@currentYear": {
+    "description": "Noninteractive status indicating that the displayed yearly period is the current calendar year."
+  },
+  "returnToCurrentMonth": "Înapoi la luna aceasta",
+  "@returnToCurrentMonth": {
+    "description": "Enabled action returning the selected period to the current calendar month."
+  },
+  "returnToCurrentYear": "Înapoi la anul acesta",
+  "@returnToCurrentYear": {
+    "description": "Enabled action returning the selected period to the current calendar year."
+  },
+  "searchCurrencies": "Cod sau simbol monetar",
+  "@searchCurrencies": {
+    "description": "Search field hint for filtering currencies by ISO code or currency symbol."
+  },
+  "noMatchingCurrencies": "Nu s-au găsit monede",
+  "@noMatchingCurrencies": {
+    "description": "Empty search result title on the currency selection screen."
+  },
+  "tryAnotherCurrencyQuery": "Încearcă alt cod sau simbol monetar",
+  "@tryAnotherCurrencyQuery": {
+    "description": "Suggestion to search using a different currency ISO code or currency symbol."
+  },
+  "premiumAdFreeTitle": "Fără reclame",
+  "@premiumAdFreeTitle": {
+    "description": "Title of the Premium benefit that removes advertising."
+  },
+  "premiumAdFreeDescription": "Premium elimină reclamele din întreaga aplicație",
+  "@premiumAdFreeDescription": {
+    "description": "Premium benefit explaining that ads are removed throughout the application while Premium is active."
+  },
+  "addTransactionDiscoveryMessage": "Cheltuială sau venit? Înregistrează în câteva atingeri",
+  "@addTransactionDiscoveryMessage": {
+    "description": "Informational explanation of the central plus button in the navigation tour; advancing the tour never opens the transaction editor."
+  },
+  "onboardingQuickStartTitle": "Prima tranzacție în 3 pași",
+  "@onboardingQuickStartTitle": {
+    "description": "Heading of the three numbered onboarding instructions for adding the first financial transaction."
+  },
+  "onboardingStartStep": "Atinge „{buttonLabel}” mai jos",
+  "@onboardingStartStep": {
+    "description": "First onboarding instruction pointing to the real start button below the instructions card.",
+    "placeholders": {
+      "buttonLabel": {
+        "type": "String",
+        "description": "Localized caption of the start button shown below this card"
+      }
+    }
+  },
+  "onboardingAddStep": "În ecranul „{overviewLabel}”, atinge + în partea de jos, la mijloc",
+  "@onboardingAddStep": {
+    "description": "Second onboarding instruction locating the central plus button on the overview screen that appears after starting the app.",
+    "placeholders": {
+      "overviewLabel": {
+        "type": "String",
+        "description": "Localized name of the Overview tab where the central plus button is available"
+      }
+    }
+  },
+  "onboardingSaveStep": "Introdu suma, alege categoria și salvează tranzacția",
+  "@onboardingSaveStep": {
+    "description": "Third onboarding instruction explaining the amount, category and save action in the transaction form."
+  },
+  "discoveryOverviewMessage": "Vezi cât rămâne și unde se duc banii",
+  "@discoveryOverviewMessage": {
+    "description": "Short explanation of the Overview tab during the one-time navigation tour."
+  },
+  "discoveryHistoryMessage": "Fiecare tranzacție la îndemână, cu căutare și filtre",
+  "@discoveryHistoryMessage": {
+    "description": "Short explanation of transaction search and filters in the History tab during the tour."
+  },
+  "discoveryAnalyticsMessage": "Urmărește cheltuielile și planifică bugete cu Premium",
+  "@discoveryAnalyticsMessage": {
+    "description": "Short explanation of the Premium reports and budgets in the Analytics tab during the tour."
+  },
+  "discoverySettingsMessage": "Personalizează Senfy și salvează copii ale datelor",
+  "@discoverySettingsMessage": {
+    "description": "Short explanation of preferences, categories and backups in the Settings tab during the tour."
+  },
+  "discoveryNext": "Înainte",
+  "@discoveryNext": {
+    "description": "Button advancing to the next informational step without activating the highlighted navigation control."
+  },
+  "discoveryBack": "Înapoi",
+  "@discoveryBack": {
+    "description": "Button returning to the previous informational step of the navigation tour."
+  },
+  "discoverySkip": "Omite",
+  "@discoverySkip": {
+    "description": "Button dismissing the entire navigation tour and recording its acknowledgement."
+  },
+  "discoveryDone": "Gata",
+  "@discoveryDone": {
+    "description": "Button completing and closing the last step of the navigation tour."
+  },
+  "discoveryStepProgress": "{current} din {total}",
+  "@discoveryStepProgress": {
+    "description": "Current position in the one-time navigation tour.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "One-based index of the currently highlighted tour step"
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of steps in the navigation tour"
+      }
+    }
+  },
+  "categoryFilterCount": "{count, plural, one{{count} categorie} few{{count} categorii} other{{count} de categorii}}",
+  "@categoryFilterCount": {
+    "description": "Compact category count in the history filter; omits the word selected to leave room for the clear button.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of selected categories in the history filter"
+      }
+    }
+  },
+  "categoryArchiveTitle": "Arhiva categoriilor",
+  "@categoryArchiveTitle": {
+    "description": "Title of the separate screen for archived categories."
+  },
+  "categoryArchiveCount": "Arhivă ({count})",
+  "@categoryArchiveCount": {
+    "description": "Always-visible action in the category screen app bar opening the archive, with the total count of archived categories of all types.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Total number of archived income and expense categories"
+      }
+    }
+  },
+  "categoryArchiveDescription": "Categoriile sunt ascunse la adăugarea tranzacțiilor, dar rămân în istoric și rapoarte",
+  "@categoryArchiveDescription": {
+    "description": "Explains that archived categories are hidden from new transaction forms while historical entries and reports remain available."
+  },
+  "categoryArchiveEmpty": "Încă nu există categorii arhivate",
+  "@categoryArchiveEmpty": {
+    "description": "Empty state title for the currently selected transaction type in the category archive."
+  },
+  "categoryArchiveEmptyDescription": "Categoriile de acest tip apar aici după arhivare",
+  "@categoryArchiveEmptyDescription": {
+    "description": "Explains where archived categories of the selected transaction type will appear."
+  },
+  "categoryListEmptyDescription": "Folosește + pentru a adăuga o categorie sau restaurează una din arhivă",
+  "@categoryListEmptyDescription": {
+    "description": "Suggests adding a category with the plus button or restoring a category from the archive when the active list is empty."
+  },
+  "categoryArchivedResult": "Categorie arhivată",
+  "@categoryArchivedResult": {
+    "description": "Confirmation after a category has successfully been moved to the archive."
+  },
+  "categoryRestoredResult": "Categorie restaurată în listă",
+  "@categoryRestoredResult": {
+    "description": "Confirmation after an archived category has successfully been restored to the active list."
+  },
+  "premiumUnlimitedCategoriesTitle": "Categorii proprii nelimitate",
+  "@premiumUnlimitedCategoriesTitle": {
+    "description": "Premium benefit title stating that custom categories are unlimited."
+  },
+  "premiumUnlimitedCategoriesDescription": "Creează câte categorii de cheltuieli și venituri ai nevoie",
+  "@premiumUnlimitedCategoriesDescription": {
+    "description": "Premium benefit explaining that users can create as many expense and income categories as needed."
+  },
+  "freeCustomCategoryLimitTitle": "{limit, plural, one{Până la {limit} categorie proprie} few{Până la {limit} categorii proprii} other{Până la {limit} de categorii proprii}}",
+  "@freeCustomCategoryLimitTitle": {
+    "description": "Prominent title showing how many personalized categories are available in the basic version; used in category management and creation.",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryUsage": "Utilizate: {used} din {limit}",
+  "@customCategoryUsage": {
+    "description": "Number of currently active custom categories used across both expense and income types, compared with the free limit.",
+    "placeholders": {
+      "used": {
+        "type": "int",
+        "description": "Current number of active user-created categories of both transaction types"
+      },
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryLimitDescription": "Versiunea de bază: o limită comună pentru cheltuieli și venituri; categoriile arhivate nu se numără",
+  "@customCategoryLimitDescription": {
+    "description": "Explains that the basic version shares the active custom category allowance across expenses and income and excludes archived categories."
+  },
+  "expenseAdded": "Cheltuială adăugată",
+  "@expenseAdded": {
+    "description": "Confirmation that a new expense was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "incomeAdded": "Venit adăugat",
+  "@incomeAdded": {
+    "description": "Confirmation that a new income was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "keepTransaction": "Păstrează",
+  "@keepTransaction": {
+    "description": "Non-destructive action that cancels transaction deletion and keeps the transaction and current editor draft unchanged."
+  },
+  "categoryAdded": "Categorie adăugată",
+  "@categoryAdded": {
+    "description": "Confirmation shown after a new category has been saved successfully and the category editor has fully closed."
+  },
+  "transactionUpdated": "Tranzacție actualizată",
+  "@transactionUpdated": {
+    "description": "Confirmation shown after successfully saving changes to an existing transaction and fully closing the editor."
+  },
+  "transactionNoteLabel": "Notă",
+  "@transactionNoteLabel": {
+    "description": "Label for the transaction note row and the separate note editor."
+  },
+  "optionalFieldHint": "Opțional",
+  "@optionalFieldHint": {
+    "description": "Placeholder for an optional transaction note that has not been entered."
+  },
+  "deleteAmountDigit": "Șterge ultimul caracter",
+  "@deleteAmountDigit": {
+    "description": "Accessibility label for the custom amount keypad backspace key, which deletes the final character."
+  },
+  "clearAmount": "Ține apăsat pentru a șterge suma",
+  "@clearAmount": {
+    "description": "Tooltip explaining that holding the custom keypad backspace key clears the entire amount."
+  },
+  "transactionDateToday": "Astăzi, {date}",
+  "@transactionDateToday": {
+    "description": "Transaction date display when the selected date is today, followed by a localized month and day.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "The selected date formatted as a localized month and day, without a year"
+      }
+    }
+  },
+  "noAvailableCategories": "Nu există categorii disponibile",
+  "@noAvailableCategories": {
+    "description": "Empty state title when there are no categories available for the selected transaction type."
+  },
+  "manageCategoriesHint": "Adaugă o categorie sau restaurează una din arhivă în Setări",
+  "@manageCategoriesHint": {
+    "description": "Explains how to add or restore a category in Settings when no categories are available for transaction entry."
+  },
+  "saveNote": "Salvează nota",
+  "@saveNote": {
+    "description": "Tooltip for saving the edited note back to the transaction draft without saving the transaction itself."
+  },
+  "welcomeHeadline": "Află unde\nse duc banii tăi",
+  "@welcomeHeadline": {
+    "description": "Main welcome headline expressing that Senfy helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts."
+  },
+  "welcomeDescription": "Venituri, cheltuieli și sold într-un singur loc",
+  "@welcomeDescription": {
+    "description": "Short welcome description listing income, expenses and remaining balance in one place."
+  },
+  "welcomePrivacy": "Înregistrările sunt stocate pe dispozitivul tău",
+  "@welcomePrivacy": {
+    "description": "Concise reassurance that financial transaction records are stored on the device; this does not claim that analytics or diagnostics stay on the device."
+  },
+  "addTransactionNote": "Adaugă notă",
+  "@addTransactionNote": {
+    "description": "Action label in the compact transaction date and note bar when no note has been entered."
+  },
+  "transactionActions": "Acțiuni pentru tranzacție",
+  "@transactionActions": {
+    "description": "Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action."
+  },
+  "adsPrivacySubtitle": "Confidențialitate",
+  "@adsPrivacySubtitle": {
+    "description": "Settings row label for advertising privacy options required by UMP."
+  },
+  "adsPrivacyTitle": "Preferințe pentru reclame",
+  "@adsPrivacyTitle": {
+    "description": "Action that opens the advertising privacy options form."
+  },
+  "adsPrivacyUnavailable": "Preferințele pentru reclame nu pot fi deschise. Încearcă mai târziu",
+  "@adsPrivacyUnavailable": {
+    "description": "Notice when the advertising privacy options form cannot be presented."
+  },
+  "privacyPolicy": "Politica de confidențialitate",
+  "@privacyPolicy": {
+    "description": "Title of the privacy policy document and its link."
+  },
+  "termsOfUse": "Condiții de utilizare",
+  "@termsOfUse": {
+    "description": "Title of the terms of use document and its link."
+  },
+  "legalSectionTitle": "Informații juridice",
+  "@legalSectionTitle": {
+    "description": "Settings section heading for legal documents."
+  },
+  "legalDocumentPendingTitle": "Document în pregătire",
+  "@legalDocumentPendingTitle": {
+    "description": "Title on the explicit placeholder screen used until a public legal document is configured."
+  },
+  "legalDocumentPendingBody": "Documentul public va fi disponibil aici înainte de lansare. Acesta este un text provizoriu pentru testarea interfeței",
+  "@legalDocumentPendingBody": {
+    "description": "Explains that the legal document is a testing placeholder and will be published before release."
+  },
+  "subscriptionBillingDisclosure": "Abonamentele se reînnoiesc automat până le anulezi în setările magazinului. Ștergerea aplicației nu anulează abonamentul",
+  "@subscriptionBillingDisclosure": {
+    "description": "Paywall disclosure explaining automatic renewal, cancellation in the store and that uninstalling does not cancel a subscription."
+  },
+  "adsSectionTitle": "Publicitate",
+  "@adsSectionTitle": {
+    "description": "Settings section heading for advertising privacy and developer diagnostics."
+  },
+  "adsPrivacyNotRequired": "Google nu solicită momentan un formular de opțiuni de confidențialitate pentru acest dispozitiv",
+  "@adsPrivacyNotRequired": {
+    "description": "Feedback when UMP reports that a privacy options form is not required for the current device."
+  },
+  "externalLinkUnavailable": "Linkul nu poate fi deschis. Încearcă mai târziu",
+  "@externalLinkUnavailable": {
+    "description": "Feedback when the operating system cannot open an external legal or subscription management URL."
+  },
+  "currentSubscriptionPlan": "Planul curent",
+  "@currentSubscriptionPlan": {
+    "description": "Title of the settings row showing the SDK-confirmed access tier and subscription period when known."
+  },
+  "upgradeToPremium": "Treci la Premium",
+  "@upgradeToPremium": {
+    "description": "Action opening the Premium offer for a user without active Premium access."
+  },
+  "contactSupport": "Contactează asistența",
+  "@contactSupport": {
+    "description": "Action opening the in-app support message form without exposing the recipient address"
+  },
+  "cancelSubscription": "Anulează abonamentul",
+  "@cancelSubscription": {
+    "description": "Inline action in active Premium details that opens store cancellation without Customer Center."
+  },
+  "aboutApp": "Despre aplicație",
+  "@aboutApp": {
+    "description": "Settings navigation item and page title for Senfy app information, its version and legal documents."
+  },
+  "additionalSettings": "Altele",
+  "@additionalSettings": {
+    "description": "Settings section heading above subscription, support, app information and required advertising privacy options."
+  },
+  "supportMessageIntro": "Spune-ne ce s-a întâmplat sau ce putem îmbunătăți",
+  "@supportMessageIntro": {
+    "description": "Introduction to the in-app support message form"
+  },
+  "supportMessageHint": "Mesajul tău",
+  "@supportMessageHint": {
+    "description": "Placeholder for the multiline support message field"
+  },
+  "supportReplyHint": "Vom folosi acest e-mail pentru a răspunde mesajului",
+  "@supportReplyHint": {
+    "description": "Explains why the required reply email is collected with a support request"
+  },
+  "supportMessageSend": "Trimite mesajul",
+  "@supportMessageSend": {
+    "description": "Button saving the email and support message directly to Firestore"
+  },
+  "supportMessageSending": "Se trimite…",
+  "@supportMessageSending": {
+    "description": "Progress label while Firestore commits a support request"
+  },
+  "supportMessageAccepted": "Mesaj trimis",
+  "@supportMessageAccepted": {
+    "description": "Confirmation after Firestore acknowledges the committed support request"
+  },
+  "supportMessageInvalid": "Scrie un mesaj de cel mult 2000 de caractere",
+  "@supportMessageInvalid": {
+    "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportConnectionFailed": "Conectarea a eșuat",
+  "@supportConnectionFailed": {
+    "description": "Short neutral title when the initial support connection check fails"
+  },
+  "supportConnectionHint": "Verifică conexiunea la internet",
+  "@supportConnectionHint": {
+    "description": "Actionable suggestion to check internet access after the support connection check fails"
+  },
+  "supportConnectionRetry": "Încearcă din nou",
+  "@supportConnectionRetry": {
+    "description": "Compact button that retries the support connection check without clearing the form"
+  },
+  "supportConnectionChecking": "Se conectează…",
+  "@supportConnectionChecking": {
+    "description": "Progress label while retrying the support connection check"
+  },
+  "supportMessageNetwork": "Trimiterea nu a putut fi confirmată. Textul este păstrat — reîncearcă",
+  "@supportMessageNetwork": {
+    "description": "Network or timeout failure; the current message remains in the editor"
+  },
+  "supportMessageRateLimited": "Prea multe cereri. Încearcă puțin mai târziu",
+  "@supportMessageRateLimited": {
+    "description": "Error when the ten-minute support request cooldown applies"
+  },
+  "supportMessageUnavailable": "Asistența nu este disponibilă acum. Textul este păstrat — încearcă mai târziu",
+  "@supportMessageUnavailable": {
+    "description": "Error when Firebase initialization, anonymous authentication or Firestore access is unavailable"
+  },
+  "supportEmailLabel": "E-mail pentru răspuns",
+  "@supportEmailLabel": {
+    "description": "Label for the required contact email on the support form"
+  },
+  "supportEmailHint": "you@example.com",
+  "@supportEmailHint": {
+    "description": "Example email address in the support email field"
+  },
+  "supportEmailInvalid": "Introdu o adresă de e-mail validă",
+  "@supportEmailInvalid": {
+    "description": "Validation error for an invalid contact email address"
+  },
+  "supportCooldownHint": "Poți trimite un mesaj la fiecare 10 minute",
+  "@supportCooldownHint": {
+    "description": "Explains that one support request is allowed per ten minutes"
+  },
+  "supportCooldownUntil": "Poți trimite un nou mesaj la {time}",
+  "@supportCooldownUntil": {
+    "description": "Shows when another support request can be sent after the ten-minute limit",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:30",
+        "description": "Localized local time at which the ten-minute cooldown ends"
+      }
+    }
+  },
+  "languageJapanese": "日本語",
+  "@languageJapanese": {
+    "description": "Native name of the Japanese interface language in the language picker."
+  },
+  "languageKorean": "한국어",
+  "@languageKorean": {
+    "description": "Native name of the Korean interface language in the language picker."
+  },
+  "languageTraditionalChinese": "繁體中文",
+  "@languageTraditionalChinese": {
+    "description": "Native name of the TraditionalChinese interface language in the language picker."
+  },
+  "languageDutch": "Nederlands",
+  "@languageDutch": {
+    "description": "Native name of the Dutch interface language in the language picker."
+  },
+  "languageSwedish": "Svenska",
+  "@languageSwedish": {
+    "description": "Native name of the Swedish interface language in the language picker."
+  },
+  "languageDanish": "Dansk",
+  "@languageDanish": {
+    "description": "Native name of the Danish interface language in the language picker."
+  },
+  "languageCzech": "Čeština",
+  "@languageCzech": {
+    "description": "Native name of the Czech interface language in the language picker."
+  },
+  "languageRomanian": "Română",
+  "@languageRomanian": {
+    "description": "Native name of the Romanian interface language in the language picker."
+  },
+  "languageIndonesian": "Bahasa Indonesia",
+  "@languageIndonesian": {
+    "description": "Native name of the Indonesian interface language in the language picker."
+  },
+  "languageVietnamese": "Tiếng Việt",
+  "@languageVietnamese": {
+    "description": "Native name of the Vietnamese interface language in the language picker."
+  },
+  "languageThai": "ไทย",
+  "@languageThai": {
+    "description": "Native name of the Thai interface language in the language picker."
+  },
+  "languageHindi": "हिन्दी",
+  "@languageHindi": {
+    "description": "Native name of the Hindi interface language in the language picker."
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Native name of the Arabic interface language in the language picker."
+  },
+  "languageHebrew": "עברית",
+  "@languageHebrew": {
+    "description": "Native name of the Hebrew interface language in the language picker."
+  },
+  "languageHungarian": "Magyar",
+  "@languageHungarian": {
+    "description": "Native name of the Hungarian interface language in the language picker."
+  },
+  "languageFinnish": "Suomi",
+  "@languageFinnish": {
+    "description": "Native name of the Finnish interface language in the language picker."
+  },
+  "languageSlovak": "Slovenčina",
+  "@languageSlovak": {
+    "description": "Native name of the Slovak interface language in the language picker."
+  },
+  "languageSlovenian": "Slovenščina",
+  "@languageSlovenian": {
+    "description": "Native name of the Slovenian interface language in the language picker."
+  }
+}

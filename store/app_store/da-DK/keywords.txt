@@ -1,0 +1,1 @@
+penge,husholdning,forbrug,regnskab,overblik,offline,dagbog,kategorier,analyse,saldo,måned,økonomi

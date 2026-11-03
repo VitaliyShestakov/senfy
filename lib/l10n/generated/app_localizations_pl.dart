@@ -975,9 +975,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
-  String get languageBulgarian => 'Български';
-
-  @override
   String get languageCroatian => 'Hrvatski';
 
   @override
@@ -1379,4 +1376,58 @@ class AppLocalizationsPl extends AppLocalizations {
   String supportCooldownUntil(String time) {
     return 'Kolejną wiadomość możesz wysłać o $time';
   }
+
+  @override
+  String get languageJapanese => '日本語';
+
+  @override
+  String get languageKorean => '한국어';
+
+  @override
+  String get languageTraditionalChinese => '繁體中文';
+
+  @override
+  String get languageDutch => 'Nederlands';
+
+  @override
+  String get languageSwedish => 'Svenska';
+
+  @override
+  String get languageDanish => 'Dansk';
+
+  @override
+  String get languageCzech => 'Čeština';
+
+  @override
+  String get languageRomanian => 'Română';
+
+  @override
+  String get languageIndonesian => 'Bahasa Indonesia';
+
+  @override
+  String get languageVietnamese => 'Tiếng Việt';
+
+  @override
+  String get languageThai => 'ไทย';
+
+  @override
+  String get languageHindi => 'हिन्दी';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageHebrew => 'עברית';
+
+  @override
+  String get languageHungarian => 'Magyar';
+
+  @override
+  String get languageFinnish => 'Suomi';
+
+  @override
+  String get languageSlovak => 'Slovenčina';
+
+  @override
+  String get languageSlovenian => 'Slovenščina';
 }

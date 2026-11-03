@@ -1,0 +1,37 @@
+Senfy je pregleden dnevnik prihodkov in odhodkov za vsakodnevno upravljanje osebnih financ. Nakup zabeležite z nekaj dotiki, preverite, kam gre vaš denar, in načrtujte mesečni proračun s Premium. Začnite brez registracije in brez povezovanja bančnega računa
+
+HITER VNOS ZA VSAK DAN
+Vnesite znesek, izberite kategorijo in datum ter po potrebi dodajte opombo. Zapišite živila, prevoz, kavo, nakupe za dom, plačo in druge prihodke. Gotovinske in kartične nakupe vnašate ročno, zato sami določite, kaj spada v vaš finančni dnevnik. Redno beleženje vam pomaga ohraniti pregled nad vsakdanjo porabo
+
+JASEN PREGLED PORABE
+Oglejte si zabeležene prihodke, odhodke in njihovo razliko za izbrano obdobje. Grafikon po kategorijah pokaže večje nakupe in drobne izdatke, ki se med mesecem seštejejo. Vrnite se k zapisom, preverite posamezne stroške in bolje razumite svoje potrošniške navade
+
+ZGODOVINA, ISKANJE IN FILTRI
+Vse zabeležene transakcije so zbrane v zgodovini. Iščite po opombi, zamenjajte obdobje, filtrirajte prihodke ali odhodke in izberite kategorije. Poiščite pretekli nakup ali preverite njegov datum. Napačno transakcijo lahko uredite ali izbrišete, pregled pa se preračuna na podlagi trenutnih podatkov
+
+KATEGORIJE PO VAŠE
+Uporabite vgrajene kategorije ali ustvarite svoje z imenom, ikono in barvo. Ločite vsakdanje nakupe od drugih stroškov ter plačo od ostalih prihodkov. Brezplačna različica omogoča tri aktivne lastne kategorije skupaj za prihodke in odhodke. Arhivirane kategorije ostanejo v zgodovini in poročilih ter ne štejejo v omejitev
+
+BELEŽENJE TUDI BREZ INTERNETA
+Osnovno beleženje deluje brez internetne povezave in brez posredovanja bančnih prijavnih podatkov. Finančni zapisi so shranjeni v vaši napravi. Dodajte odhodek doma, na poti ali po nakupu, kadar vam ustreza. Senfy prikazuje podatke, ki jih zabeležite sami, in ne uvaža bančnih transakcij samodejno
+
+VARNOSTNA KOPIJA VAŠIH ZAPISOV
+Shranite finančne podatke v datoteko in jih pozneje obnovite iz varnostne kopije. Izvoz in obnova sta na voljo v nastavitvah. Pred večjimi spremembami si lahko shranite ločeno kopijo. Če jo želite obdržati po izbrisu aplikacije, premaknite datoteko iz mape aplikacije na drugo mesto
+
+VALUTA, JEZIK IN VIDEZ
+Na voljo je 51 valut, vključno z EUR, USD, GBP, CHF in HUF. Evidenco vodite v eni izbrani valuti. Pri menjavi sami vnesete tečaj, preverite predogled pretvorbe in pred potrditvijo shranite obvezno varnostno kopijo. Pretvorba ne uporablja samodejnih zgodovinskih tečajev. Izbirate lahko med 33 jeziki ter svetlim in temnim videzom
+
+VEČ MOŽNOSTI S PREMIUM
+• Mesečni proračuni po kategorijah in omejitve porabe
+• Pregled porabljenega in preostalega dela proračuna
+• Primerjava prihodkov in odhodkov med meseci in leti
+• Letni trendi in spremembe po kategorijah
+• Neomejeno lastnih kategorij in uporaba brez oglasov
+
+Osnovno beleženje prihodkov in odhodkov je brezplačno. Premium doda proračune, razširjene primerjave, neomejeno lastnih kategorij in odstranitev oglasov. Začnite z današnjim nakupom, nato dodajte prihodek in se vračajte k pregledom. Predloge ali težave nam lahko sporočite podpori v aplikaciji
+
+NAROČNINA
+Premium je tedenska naročnina s samodejnim podaljševanjem. Cena in pogoji morebitnega preizkusnega obdobja so prikazani pred nakupom. Plačilo poteka prek Apple Account. Naročnino upravljate ali prekličete v nastavitvah naročnin Apple. Podaljševanje izklopite vsaj 24 ur pred koncem obdobja. Po morebitnem preizkusu se začne plačljiva naročnina. Izbris aplikacije ne prekliče naročnine
+
+Zasebnost: https://sites.google.com/view/senfy/privacy-policy
+Pogoji: https://sites.google.com/view/senfy/terms-conditions

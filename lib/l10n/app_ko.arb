@@ -1,0 +1,1814 @@
+{
+  "@@locale": "ko",
+  "developmentAccessIsActive": "개발용 이용 권한이 활성화되었습니다",
+  "@developmentAccessIsActive": {
+    "description": "Premium card status when debug-only Premium access is enabled."
+  },
+  "moreInsightIntoYourEveryday": "더 꼼꼼한 관리 · 광고 없음",
+  "@moreInsightIntoYourEveryday": {
+    "description": "Premium settings card summary highlighting detailed analytics and an ad-free application."
+  },
+  "preferences": "환경 설정",
+  "@preferences": {
+    "description": "Settings section heading for language, appearance, currency and categories."
+  },
+  "language": "언어",
+  "@language": {
+    "description": "Settings row or form label for the interface language."
+  },
+  "appearance": "화면 모드",
+  "@appearance": {
+    "description": "Settings label: Appearance."
+  },
+  "light": "라이트",
+  "@light": {
+    "description": "Label of the light appearance preference."
+  },
+  "dark": "다크",
+  "@dark": {
+    "description": "Label of the dark appearance preference."
+  },
+  "system": "시스템",
+  "@system": {
+    "description": "Appearance preference that follows the device theme."
+  },
+  "currency": "통화",
+  "@currency": {
+    "description": "Settings row label for the single accounting currency."
+  },
+  "categories": "카테고리",
+  "@categories": {
+    "description": "Title of the screen for managing transaction categories."
+  },
+  "personalizeYourTracker": "나에게 맞는 가계부",
+  "@personalizeYourTracker": {
+    "description": "Supporting text for the category management row in settings."
+  },
+  "yourData": "내 데이터",
+  "@yourData": {
+    "description": "Settings section heading for backup and restore actions."
+  },
+  "backupCopyLabel": "백업",
+  "@backupCopyLabel": {
+    "description": "Small label above the save-copy action in a settings preference card."
+  },
+  "backupRestoreLabel": "복원",
+  "@backupRestoreLabel": {
+    "description": "Small label above the restore-data action in a settings preference card."
+  },
+  "backupStorageWarning": "앱을 삭제하기 전에 백업을 다른 위치로 옮겨 주세요",
+  "@backupStorageWarning": {
+    "description": "Reminder to move exported backups elsewhere before uninstalling the app."
+  },
+  "backupStorageHelpTitle": "백업은 어디에 저장되나요?",
+  "@backupStorageHelpTitle": {
+    "description": "Link and sheet title for information about where local backups are saved."
+  },
+  "backupStorageIosTitle": "iOS",
+  "@backupStorageIosTitle": {
+    "description": "Heading for where financial backup files are saved on iOS."
+  },
+  "backupStorageIphoneLocation": "파일 → 나의 iPhone → Senfy",
+  "@backupStorageIphoneLocation": {
+    "description": "Path in the iPhone Files app to the Senfy documents folder."
+  },
+  "backupStorageAndroidTitle": "Android",
+  "@backupStorageAndroidTitle": {
+    "description": "Heading for where financial backup files are saved on Android."
+  },
+  "backupStorageAndroidLocation": "백업을 저장할 폴더를 선택하세요",
+  "@backupStorageAndroidLocation": {
+    "description": "Explains that the user selects a destination folder when exporting on Android."
+  },
+  "backupStorageRemovalTitle": "백업을 안전하게 보관하세요",
+  "@backupStorageRemovalTitle": {
+    "description": "Prominent heading of the warning about protecting backups before uninstalling Senfy on iPhone."
+  },
+  "backupStorageRemovalHint": "iPhone에서 Senfy를 삭제하면 앱 폴더의 백업도 삭제됩니다\n\n앱을 삭제하기 전에 파일을 열고 백업을 iCloud Drive나 Senfy 외부 폴더로 옮겨 주세요",
+  "@backupStorageRemovalHint": {
+    "description": "Explains that uninstalling on iPhone removes the Senfy folder and recommends moving backups outside it first."
+  },
+  "settingsAppVersion": "버전 {version}",
+  "@settingsAppVersion": {
+    "description": "App version badge displayed separately from the brand and tagline in the settings footer.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "Application version number without a localized prefix."
+      }
+    }
+  },
+  "saveBackup": "사본 저장",
+  "@saveBackup": {
+    "description": "Settings label: Save backup."
+  },
+  "keepACopyOutsideTheDatabase": "데이터베이스 외부에 사본 보관",
+  "@keepACopyOutsideTheDatabase": {
+    "description": "Supporting text for the save-backup settings action."
+  },
+  "restoreBackup": "데이터 복원",
+  "@restoreBackup": {
+    "description": "Settings label: Restore backup."
+  },
+  "replaceDataFromASenfyFile": "Senfy 파일의 데이터로 교체",
+  "@replaceDataFromASenfyFile": {
+    "description": "Supporting text for the restore-backup settings action."
+  },
+  "onIphoneSavedBackupsAreInFiles": "iPhone 백업은 파일 → 나의 iPhone → Senfy에 있습니다. 앱 삭제 전에 다른 곳으로 옮겨 주세요. Android에서는 저장 시 위치를 선택합니다",
+  "@onIphoneSavedBackupsAreInFiles": {
+    "description": "Explains where platform backup files are saved and that iPhone backups should be copied elsewhere before uninstalling."
+  },
+  "subscription": "구독",
+  "@subscription": {
+    "description": "Settings section heading for Premium and purchase management."
+  },
+  "demoModeNoCharges": "데모 모드 · 결제 없음",
+  "@demoModeNoCharges": {
+    "description": "Short subscription status emphasizing demo mode and the absence of charges."
+  },
+  "restorePurchases": "구매 복원",
+  "@restorePurchases": {
+    "description": "Settings label: Restore purchases."
+  },
+  "availableAfterStoreSetup": "스토어 설정 후 이용 가능",
+  "@availableAfterStoreSetup": {
+    "description": "Supporting text explaining that purchase restoration needs store integration."
+  },
+  "demoModeRealPurchasesAreNotConnected": "데모 모드: 실제 구매가 연결되지 않았습니다",
+  "@demoModeRealPurchasesAreNotConnected": {
+    "description": "Explains that actual store purchases are not connected in this demo."
+  },
+  "manageSubscription": "구독 관리",
+  "@manageSubscription": {
+    "description": "Settings label: Manage subscription."
+  },
+  "noActiveStoreSubscription": "활성 스토어 구독 없음",
+  "@noActiveStoreSubscription": {
+    "description": "Supporting text when no actual store subscription exists."
+  },
+  "thereIsNoStoreSubscriptionToManage": "데모 모드에는 관리할 스토어 구독이 없습니다",
+  "@thereIsNoStoreSubscriptionToManage": {
+    "description": "Feedback when subscription management is selected in demo mode."
+  },
+  "developmentTools": "개발 도구",
+  "@developmentTools": {
+    "description": "Heading for controls visible only in debug builds."
+  },
+  "testPremiumAccess": "Premium 이용 권한 테스트",
+  "@testPremiumAccess": {
+    "description": "Settings label: Test Premium access."
+  },
+  "onlyVisibleInDebugBuildsDoesNot": "디버그 버전에서만 표시됩니다. 실제 구매를 재현하지 않으며 백업에도 포함되지 않습니다",
+  "@onlyVisibleInDebugBuildsDoesNot": {
+    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  },
+  "free": "무료",
+  "@free": {
+    "description": "Label for the free access tier in development controls."
+  },
+  "premiumActive": "Premium 활성",
+  "@premiumActive": {
+    "description": "Settings label: Premium active."
+  },
+  "premiumExpired": "Premium 만료",
+  "@premiumExpired": {
+    "description": "Settings label: Premium expired."
+  },
+  "madeForAMoreMindfulEverydayV1": "일상의 돈을 더 세심하게",
+  "@madeForAMoreMindfulEverydayV1": {
+    "description": "Brand tagline displayed below the app name and separate version badge in settings."
+  },
+  "backupSaved": "백업을 저장했습니다",
+  "@backupSaved": {
+    "description": "Settings label: Backup saved."
+  },
+  "savingCancelled": "저장을 취소했습니다",
+  "@savingCancelled": {
+    "description": "Settings label: Saving cancelled."
+  },
+  "replaceYourData": "데이터를 교체할까요?",
+  "@replaceYourData": {
+    "description": "Settings label: Replace your data."
+  },
+  "theBackupWillReplaceAllTransactionsCategories": "모든 거래, 카테고리, 예산 및 설정이 교체됩니다",
+  "@theBackupWillReplaceAllTransactionsCategories": {
+    "description": "Emphasized warning listing the data replaced when restoring a financial backup."
+  },
+  "backupRestoreSaveHint": "나중에 복원할 수 있도록 현재 데이터의 사본을 저장하세요",
+  "@backupRestoreSaveHint": {
+    "description": "Explains that saving the current financial data first allows it to be restored later."
+  },
+  "cancel": "취소",
+  "@cancel": {
+    "description": "Action to close a dialog without applying changes."
+  },
+  "replaceWithoutSaving": "저장하지 않고 교체",
+  "@replaceWithoutSaving": {
+    "description": "Settings label: Replace without saving."
+  },
+  "saveAndRestore": "저장 후 복원",
+  "@saveAndRestore": {
+    "description": "Settings label: Save and restore."
+  },
+  "backupRestored": "백업을 복원했습니다",
+  "@backupRestored": {
+    "description": "Settings label: Backup restored."
+  },
+  "newCategory": "새 카테고리",
+  "@newCategory": {
+    "description": "Category editor label: New category."
+  },
+  "expenses": "지출",
+  "@expenses": {
+    "description": "Label for expense totals and the expense-only filter."
+  },
+  "income": "수입",
+  "@income": {
+    "description": "Label for income totals, transactions and category type."
+  },
+  "freeIncludes3ActiveCustomCategoriesArchived": "무료 버전은 활성 사용자 카테고리 3개를 제공합니다. 보관한 카테고리도 보고서에 남습니다",
+  "@freeIncludes3ActiveCustomCategoriesArchived": {
+    "description": "Explains the free limit of three active custom categories and retention of archived history."
+  },
+  "archived": "보관됨",
+  "@archived": {
+    "description": "Heading or status label for an archived category that remains in history."
+  },
+  "builtIn": "기본 제공",
+  "@builtIn": {
+    "description": "Category status label for a predefined category."
+  },
+  "custom": "사용자 지정",
+  "@custom": {
+    "description": "Category status label for a user-created category."
+  },
+  "restoreCategory": "카테고리 복원",
+  "@restoreCategory": {
+    "description": "Category editor label: Restore category."
+  },
+  "archiveCategory": "카테고리 보관",
+  "@archiveCategory": {
+    "description": "Category editor label: Archive category."
+  },
+  "editCategory": "카테고리 수정",
+  "@editCategory": {
+    "description": "Category editor label: Edit category."
+  },
+  "name": "이름",
+  "@name": {
+    "description": "Input label for a custom category name."
+  },
+  "expense": "지출",
+  "@expense": {
+    "description": "Label for a single expense transaction or category type."
+  },
+  "icon": "아이콘",
+  "@icon": {
+    "description": "Section heading above the category icon palette."
+  },
+  "color": "색상",
+  "@color": {
+    "description": "Section heading above the category color palette."
+  },
+  "color2": "색상",
+  "@color2": {
+    "description": "Accessible label for a category color."
+  },
+  "enterACategoryName": "카테고리 이름을 입력하세요",
+  "@enterACategoryName": {
+    "description": "Validation error for an empty custom category name."
+  },
+  "saveCategory": "카테고리 저장",
+  "@saveCategory": {
+    "description": "Category editor label: Save category."
+  },
+  "changeCurrency": "통화 변경",
+  "@changeCurrency": {
+    "description": "Currency conversion label: Change currency."
+  },
+  "oneCurrencyAClearPicture": "하나의 통화로 명확하게",
+  "@oneCurrencyAClearPicture": {
+    "description": "Currency conversion label: One currency. A clear picture."
+  },
+  "allTransactionsAndBudgetsWillBeConverted": "입력한 단일 환율로 모든 거래와 예산을 환산합니다. 과거 시점의 환율은 적용하지 않습니다",
+  "@allTransactionsAndBudgetsWillBeConverted": {
+    "description": "Explains that all history and budgets use a single manually supplied conversion rate, not historical rates."
+  },
+  "chooseTheCurrencyForYourTransactionsAnd": "거래와 보고서에 사용할 통화를 선택하세요",
+  "@chooseTheCurrencyForYourTransactionsAnd": {
+    "description": "Explains that one currency applies to all transactions and reports."
+  },
+  "newCurrency": "새 통화",
+  "@newCurrency": {
+    "description": "Currency conversion label: New currency."
+  },
+  "exchangeRate": "환율",
+  "@exchangeRate": {
+    "description": "Currency conversion label: Exchange rate."
+  },
+  "previewConversion": "환산 미리 보기",
+  "@previewConversion": {
+    "description": "Currency conversion label: Preview conversion."
+  },
+  "saveCurrency": "통화 저장",
+  "@saveCurrency": {
+    "description": "Currency conversion label: Save currency."
+  },
+  "beforeAfter": "변경 전 → 변경 후",
+  "@beforeAfter": {
+    "description": "Heading for original and converted money values in the currency preview."
+  },
+  "transactionsBudgets": "거래: {value1} · 예산: {value2}",
+  "@transactionsBudgets": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Transaction count, already formatted as a string."
+      },
+      "value2": {
+        "type": "String",
+        "description": "Budget count, already formatted as a string."
+      }
+    },
+    "description": "Currency conversion preview summary with transaction and budget counts."
+  },
+  "budget": "예산",
+  "@budget": {
+    "description": "Label for a monthly category spending limit."
+  },
+  "eachAmountIsRoundedToTheNew": "각 금액을 새 통화의 최소 단위로 반올림합니다. 환산 전에 백업을 저장해야 합니다",
+  "@eachAmountIsRoundedToTheNew": {
+    "description": "Explains conversion rounding and the requirement to save a backup first."
+  },
+  "saveBackupConvert": "백업 저장 후 환산",
+  "@saveBackupConvert": {
+    "description": "Currency conversion label: Save backup & convert."
+  },
+  "convertAllYourData": "모든 데이터를 환산할까요?",
+  "@convertAllYourData": {
+    "description": "Currency conversion label: Convert all your data."
+  },
+  "transactionsAndBudgetsWillChangeToUndo": "거래와 예산이 변경됩니다. 되돌리려면 백업을 복원하세요. 백업 저장은 필수입니다",
+  "@transactionsAndBudgetsWillChangeToUndo": {
+    "description": "Confirmation warning that undoing a currency conversion requires restoring its mandatory backup."
+  },
+  "currencyConvertedBackupSaved": "통화를 환산하고 백업을 저장했습니다",
+  "@currencyConvertedBackupSaved": {
+    "description": "Currency conversion label: Currency converted. Backup saved."
+  },
+  "backupCancelledNothingWasChanged": "백업을 취소했습니다. 변경 사항이 없습니다",
+  "@backupCancelledNothingWasChanged": {
+    "description": "Feedback when cancelling the mandatory backup prevents currency conversion."
+  },
+  "premiumCategoriesShortTitle": "카테고리 무제한",
+  "@premiumCategoriesShortTitle": {
+    "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
+  },
+  "analyticsPremiumTitle": "더 꼼꼼하게",
+  "@analyticsPremiumTitle": {
+    "description": "Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line."
+  },
+  "analyticsPremiumTitleAccent": "내 돈 관리",
+  "@analyticsPremiumTitleAccent": {
+    "description": "Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent."
+  },
+  "analyticsPremiumDescription": "Premium으로 상세 보고서와 월별 지출 계획을 이용하세요:",
+  "@analyticsPremiumDescription": {
+    "description": "Explains that the following analytics features require Premium, without interactive locked controls."
+  },
+  "analyticsComparisonTitle": "기간 비교",
+  "@analyticsComparisonTitle": {
+    "description": "Feature heading for month and year comparisons in the Premium analytics introduction."
+  },
+  "analyticsComparisonDescription": "월, 연도, 카테고리별 수입과 지출의 변화를 확인하세요",
+  "@analyticsComparisonDescription": {
+    "description": "Brief explanation of the paid period comparison feature."
+  },
+  "analyticsTrendsTitle": "연간 추이",
+  "@analyticsTrendsTitle": {
+    "description": "Feature heading for the annual chart in the Premium analytics introduction."
+  },
+  "analyticsTrendsDescription": "지출이 많았던 달을 한 그래프에서 확인하세요",
+  "@analyticsTrendsDescription": {
+    "description": "Brief explanation of the paid monthly breakdown chart for a year."
+  },
+  "savedBudgets": "저장된 예산",
+  "@savedBudgets": {
+    "description": "Heading for previously created budgets that remain visible without active Premium."
+  },
+  "savedBudgetsReadOnly": "예산은 보관되어 있습니다. 생성과 수정에는 Premium이 필요합니다",
+  "@savedBudgetsReadOnly": {
+    "description": "Explains read-only access to all saved budgets after Premium ends."
+  },
+  "thisPeriodIsStillInProgress": "아직 진행 중인 기간입니다",
+  "@thisPeriodIsStillInProgress": {
+    "description": "Notice that the selected current calendar period is incomplete."
+  },
+  "aBiggerPicture": "더 넓게 보는 가계",
+  "@aBiggerPicture": {
+    "description": "Analytics label: A bigger picture."
+  },
+  "compareMonthsAndYearsSpotChangesBy": "월과 연도를 비교하고 카테고리별 변화와 연간 추이를 살펴보세요",
+  "@compareMonthsAndYearsSpotChangesBy": {
+    "description": "Premium comparison description covering periods, categories and yearly trends."
+  },
+  "yearAtAGlance": "한눈에 보는 한 해",
+  "@yearAtAGlance": {
+    "description": "Analytics label: Year at a glance."
+  },
+  "categoryBudgets": "카테고리별 예산",
+  "@categoryBudgets": {
+    "description": "Analytics label: Category budgets."
+  },
+  "addBudgetShort": "추가",
+  "@addBudgetShort": {
+    "description": "Compact add action beside the category budgets section heading; opens the budget editor."
+  },
+  "addBudget": "예산 추가",
+  "@addBudget": {
+    "description": "Analytics label: Add budget."
+  },
+  "previousMonth": "이전 달",
+  "@previousMonth": {
+    "description": "Analytics label: Previous month."
+  },
+  "nextMonth": "다음 달",
+  "@nextMonth": {
+    "description": "Analytics label: Next month."
+  },
+  "spendWithAPlan": "계획적인 소비",
+  "@spendWithAPlan": {
+    "description": "Analytics label: Spend with a plan."
+  },
+  "setMonthlyCategoryLimitsSeeWhatS": "카테고리별 월 한도를 정하고 다음 구매 전에 남은 금액을 확인하세요",
+  "@setMonthlyCategoryLimitsSeeWhatS": {
+    "description": "Premium budget description about category limits and remaining amounts."
+  },
+  "aPlanStartsHere": "계획의 시작",
+  "@aPlanStartsHere": {
+    "description": "Analytics label: A plan starts here."
+  },
+  "chooseACategoryAndAMonthlySpending": "카테고리와 월 지출 한도를 선택하세요",
+  "@chooseACategoryAndAMonthlySpending": {
+    "description": "Empty-budget guidance to choose a category and a monthly limit."
+  },
+  "createBudget": "예산 만들기",
+  "@createBudget": {
+    "description": "Analytics label: Create budget."
+  },
+  "previousMonthCopiedExistingLimitsWereKept": "이전 달을 복사했습니다. 기존 한도는 유지됩니다",
+  "@previousMonthCopiedExistingLimitsWereKept": {
+    "description": "Feedback after copying previous-month budgets without replacing existing limits."
+  },
+  "copyPreviousMonth": "이전 달 복사",
+  "@copyPreviousMonth": {
+    "description": "Analytics label: Copy previous month."
+  },
+  "illustrationYourReportsUnlockWithPremium": "예시 · Premium으로 보고서를 이용하세요",
+  "@illustrationYourReportsUnlockWithPremium": {
+    "description": "Caption distinguishing an illustrative Premium preview from actual user reports."
+  },
+  "explorePremium": "Premium 열기",
+  "@explorePremium": {
+    "description": "Analytics label: Explore Premium."
+  },
+  "comparedWithThePreviousPeriod": "기간 비교",
+  "@comparedWithThePreviousPeriod": {
+    "description": "Heading for the summary comparing the selected period with the preceding period."
+  },
+  "byCategory": "카테고리별",
+  "@byCategory": {
+    "description": "Section heading for the previous-period comparison by expense category."
+  },
+  "analyticsNoPreviousExpenses": "이전 기간의 지출 없음",
+  "@analyticsNoPreviousExpenses": {
+    "description": "Explains that expense amounts were zero in the previous comparison period; no percentage change is shown"
+  },
+  "analyticsNoPreviousIncome": "이전 기간의 수입 없음",
+  "@analyticsNoPreviousIncome": {
+    "description": "Explains that income amounts were zero in the previous comparison period; no percentage change is shown"
+  },
+  "analyticsAmountIncreased": "{amount} 증가",
+  "@analyticsAmountIncreased": {
+    "description": "Describes the absolute increase compared with the previous period, followed in the UI by the localized percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Absolute difference formatted with the accounting currency and locale, without a negative sign"
+      }
+    }
+  },
+  "analyticsAmountDecreased": "{amount} 감소",
+  "@analyticsAmountDecreased": {
+    "description": "Describes the absolute decrease compared with the previous period, followed in the UI by the localized percentage",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "Absolute difference formatted with the accounting currency and locale, without a negative sign"
+      }
+    }
+  },
+  "analyticsAmountUnchanged": "변동 없음",
+  "@analyticsAmountUnchanged": {
+    "description": "Comparison status when current and previous amounts are equal, including two zero amounts"
+  },
+  "noPreviousAmount": "이전 금액 없음",
+  "@noPreviousAmount": {
+    "description": "Explanation shown when a percentage change cannot be calculated because the previous amount is zero."
+  },
+  "overBudgetBy": "예산보다 {value1} 초과",
+  "@overBudgetBy": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Excess amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted monetary excess above its limit."
+  },
+  "left": "{value1} 남음",
+  "@left": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Remaining amount formatted with the accounting currency and locale."
+      }
+    },
+    "description": "Budget status showing the formatted remaining monetary amount."
+  },
+  "monthlyBudget": "월 예산",
+  "@monthlyBudget": {
+    "description": "Budget editor label: Monthly budget."
+  },
+  "category": "카테고리",
+  "@category": {
+    "description": "Label or title for choosing a transaction category."
+  },
+  "spendingLimit": "지출 한도",
+  "@spendingLimit": {
+    "description": "Amount input label for a monthly category budget."
+  },
+  "saveBudget": "예산 저장",
+  "@saveBudget": {
+    "description": "Budget editor label: Save budget."
+  },
+  "budgetActions": "예산 작업",
+  "@budgetActions": {
+    "description": "Tooltip for the budget editor actions menu."
+  },
+  "deleteBudget": "예산 삭제",
+  "@deleteBudget": {
+    "description": "Budget editor label: Delete budget."
+  },
+  "overview": "개요",
+  "@overview": {
+    "description": "Bottom navigation label for the financial overview."
+  },
+  "transactions": "거래",
+  "@transactions": {
+    "description": "Heading of the transaction history page."
+  },
+  "insights": "분석",
+  "@insights": {
+    "description": "Bottom navigation label and heading for financial analytics."
+  },
+  "settings": "설정",
+  "@settings": {
+    "description": "Bottom navigation label and heading for app settings."
+  },
+  "storedOnYourDevice": "기기에 저장됨",
+  "@storedOnYourDevice": {
+    "description": "Tracker navigation and reports label: Stored on your device."
+  },
+  "makeRoomForWhatMatters": "중요한 것을 위한 여유",
+  "@makeRoomForWhatMatters": {
+    "description": "Short introductory subtitle on the overview page."
+  },
+  "everyLittleDetailInOnePlace": "작은 기록도 한곳에",
+  "@everyLittleDetailInOnePlace": {
+    "description": "Introductory subtitle on the transaction history page."
+  },
+  "understandYourMoneyALittleBetter": "내 돈의 흐름을 더 쉽게",
+  "@understandYourMoneyALittleBetter": {
+    "description": "Introductory subtitle on the analytics page."
+  },
+  "yourMoneyYourPreferences": "내 돈, 내 설정",
+  "@yourMoneyYourPreferences": {
+    "description": "Introductory subtitle on the settings page."
+  },
+  "recentTransactions": "최근 거래",
+  "@recentTransactions": {
+    "description": "Tracker navigation and reports label: Recent transactions."
+  },
+  "seeAll": "모두 보기",
+  "@seeAll": {
+    "description": "Tracker navigation and reports label: See all."
+  },
+  "aFreshStart": "새로운 시작",
+  "@aFreshStart": {
+    "description": "Tracker navigation and reports label: A fresh start."
+  },
+  "addYourFirstExpenseOrIncomeTo": "첫 지출이나 수입을 추가하여 가계를 한눈에 확인하세요",
+  "@addYourFirstExpenseOrIncomeTo": {
+    "description": "Empty-overview guidance to record the first transaction."
+  },
+  "addTransaction": "거래 추가",
+  "@addTransaction": {
+    "description": "Tracker navigation and reports label: Add transaction."
+  },
+  "addExpense": "지출 추가",
+  "@addExpense": {
+    "description": "Tracker navigation and reports label: Add expense."
+  },
+  "history": "내역",
+  "@history": {
+    "description": "Bottom navigation label for transaction history."
+  },
+  "searchNotes": "메모 검색",
+  "@searchNotes": {
+    "description": "Tracker navigation and reports label: Search notes."
+  },
+  "all": "전체",
+  "@all": {
+    "description": "History type filter that includes both income and expenses."
+  },
+  "allCategories": "모든 카테고리",
+  "@allCategories": {
+    "description": "Tracker navigation and reports label: All categories."
+  },
+  "applyFilters": "적용",
+  "@applyFilters": {
+    "description": "Button that applies the draft category multiselection and closes the history filter sheet."
+  },
+  "selectedCategoriesCount": "{count, plural, other{카테고리 {count}개 선택됨}}",
+  "@selectedCategoriesCount": {
+    "description": "Number of categories selected in the history filter button and category sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of explicitly selected categories."
+      }
+    }
+  },
+  "clearCategory": "카테고리 선택 해제",
+  "@clearCategory": {
+    "description": "Action to clear all selected history categories while keeping the other filters."
+  },
+  "nothingHereYet": "아직 기록이 없습니다",
+  "@nothingHereYet": {
+    "description": "Tracker navigation and reports label: Nothing here yet."
+  },
+  "tryAnotherPeriodOrFilterOrAdd": "다른 기간이나 필터를 선택하거나 거래를 추가하세요",
+  "@tryAnotherPeriodOrFilterOrAdd": {
+    "description": "Empty-history guidance to adjust filters or period, or add a transaction."
+  },
+  "month": "월",
+  "@month": {
+    "description": "Period selector option for a calendar month."
+  },
+  "year": "연도",
+  "@year": {
+    "description": "Period selector option for a calendar year."
+  },
+  "previousPeriod": "이전 기간",
+  "@previousPeriod": {
+    "description": "Tracker navigation and reports label: Previous period."
+  },
+  "chooseAYear": "연도 선택",
+  "@chooseAYear": {
+    "description": "Tracker navigation and reports label: Choose a year."
+  },
+  "nextPeriod": "다음 기간",
+  "@nextPeriod": {
+    "description": "Tracker navigation and reports label: Next period."
+  },
+  "currentPeriod": "현재 기간",
+  "@currentPeriod": {
+    "description": "Tracker navigation and reports label: Current period."
+  },
+  "remainingThisPeriod": "이번 기간의 남은 금액",
+  "@remainingThisPeriod": {
+    "description": "Income minus expenses for the selected period; this is not a bank balance."
+  },
+  "whereItAllGoes": "돈을 쓴 곳",
+  "@whereItAllGoes": {
+    "description": "Heading of the chart showing expenses by category."
+  },
+  "totalSpent": "총 지출",
+  "@totalSpent": {
+    "description": "Caption for the total expense amount inside the spending donut chart."
+  },
+  "categories2": "카테고리 {value1}개",
+  "@categories2": {
+    "placeholders": {
+      "value1": {
+        "type": "String",
+        "description": "Category count, already formatted as a string."
+      }
+    },
+    "description": "Legacy chart caption containing a preformatted category count."
+  },
+  "yourFirstExpenseWillBringThisChart": "첫 지출을 추가하면 그래프가 표시됩니다",
+  "@yourFirstExpenseWillBringThisChart": {
+    "description": "Empty-chart guidance that an expense is required to display category spending."
+  },
+  "newTransaction": "새 거래",
+  "@newTransaction": {
+    "description": "Transaction editor label: New transaction."
+  },
+  "editTransaction": "거래 수정",
+  "@editTransaction": {
+    "description": "Transaction editor label: Edit transaction."
+  },
+  "amount": "금액",
+  "@amount": {
+    "description": "Input label for the transaction amount in the accounting currency."
+  },
+  "category2": "카테고리",
+  "@category2": {
+    "description": "Compact section heading above the category picker in the transaction form."
+  },
+  "date": "날짜",
+  "@date": {
+    "description": "Input label for the calendar date of a transaction."
+  },
+  "noteOptional": "메모 (선택)",
+  "@noteOptional": {
+    "description": "Label for the optional transaction comment."
+  },
+  "saveTransaction": "거래 저장",
+  "@saveTransaction": {
+    "description": "Transaction editor label: Save transaction."
+  },
+  "deleteTransaction": "거래 삭제",
+  "deleteAction": "삭제",
+  "@deleteAction": {
+    "description": "Short neutral action label in a transaction deletion confirmation dialog."
+  },
+  "@deleteTransaction": {
+    "description": "Transaction editor label: Delete transaction."
+  },
+  "deleteTransactionConfirmation": "내역에서 거래를 삭제하고 해당 기간의 합계를 다시 계산합니다",
+  "@deleteTransactionConfirmation": {
+    "description": "Explains that deleting a transaction removes it from history and recalculates the totals for the period."
+  },
+  "chooseACategory": "카테고리를 선택하세요",
+  "@chooseACategory": {
+    "description": "Validation hint requiring a category selection."
+  },
+  "transactionDeleted": "거래를 삭제했습니다",
+  "@transactionDeleted": {
+    "description": "Transaction editor label: Transaction deleted."
+  },
+  "undo": "실행 취소",
+  "@undo": {
+    "description": "Snackbar action that restores a deleted transaction."
+  },
+  "close": "닫기",
+  "@close": {
+    "description": "Tooltip and accessibility label for closing a screen or panel."
+  },
+  "makeSpaceForEveryPartOfYour": "삶의 모든 부분을 위한 여유",
+  "@makeSpaceForEveryPartOfYour": {
+    "description": "Premium offer subtitle when opened for additional custom categories."
+  },
+  "seeHowYourHabitsChangeOverTime": "시간에 따른 소비 습관 확인",
+  "@seeHowYourHabitsChangeOverTime": {
+    "description": "Premium offer subtitle when opened for period comparisons."
+  },
+  "giveEveryCategoryALittleDirection": "카테고리마다 계획을",
+  "@giveEveryCategoryALittleDirection": {
+    "description": "Premium offer subtitle when opened for category budgets."
+  },
+  "moreClarityMorePossibilities": "더 명확하게, 더 다양하게",
+  "@moreClarityMorePossibilities": {
+    "description": "Default Premium offer subtitle when no specific paid feature prompted it."
+  },
+  "unlimitedCustomCategories": "사용자 카테고리 무제한",
+  "@unlimitedCustomCategories": {
+    "description": "Premium offer label: Unlimited custom categories."
+  },
+  "periodComparisonsYearlyTrends": "기간 비교 및 연간 추이",
+  "@periodComparisonsYearlyTrends": {
+    "description": "Premium offer label: Period comparisons & yearly trends."
+  },
+  "monthlyCategoryBudgets": "카테고리별 월 예산",
+  "@monthlyCategoryBudgets": {
+    "description": "Premium offer label: Monthly category budgets."
+  },
+  "yearly": "연간",
+  "@yearly": {
+    "description": "Label of the annual subscription plan."
+  },
+  "monthly": "월간",
+  "@monthly": {
+    "description": "Label of the monthly subscription plan."
+  },
+  "demo": "데모",
+  "@demo": {
+    "description": "Badge identifying a demonstration subscription plan."
+  },
+  "demoModeNoChargesStorePurchasesAre": "데모 모드 · 결제 없음\n스토어 구매가 연결되지 않았습니다. 설정 후 가격이 표시됩니다",
+  "@demoModeNoChargesStorePurchasesAre": {
+    "description": "Prominent paywall notice that billing is a demo and store prices are not configured."
+  },
+  "demoOnlyNoPaymentWasMadeAnd": "데모입니다. 결제가 이루어지지 않았으며 구독도 활성화되지 않았습니다",
+  "@demoOnlyNoPaymentWasMadeAnd": {
+    "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
+  },
+  "previewSubscription": "구독 미리 보기",
+  "@previewSubscription": {
+    "description": "Premium offer label: Preview subscription."
+  },
+  "demoModeStoreRestorationIsNotConnected": "데모 모드: 스토어 구매 복원이 연결되지 않았습니다",
+  "@demoModeStoreRestorationIsNotConnected": {
+    "description": "Demo restoration feedback explaining that store restoration is not connected."
+  },
+  "noTrialPeriodRealSubscriptionManagementWill": "무료 체험이 없습니다. 스토어 결제가 연결되면 실제 구독을 관리할 수 있습니다",
+  "@noTrialPeriodRealSubscriptionManagementWill": {
+    "description": "Paywall footer explaining the absence of a trial and future store subscription management."
+  },
+  "yourCurrency": "사용 통화",
+  "@yourCurrency": {
+    "description": "Onboarding label: Your currency."
+  },
+  "letSGetStarted": "시작하기",
+  "@letSGetStarted": {
+    "description": "Onboarding label: Let’s get started."
+  },
+  "noRegistrationRequired": "회원가입 불필요",
+  "@noRegistrationRequired": {
+    "description": "Onboarding footer stating that registration is not required, without promising an ad-free app."
+  },
+  "appName": "Senfy",
+  "@appName": {
+    "description": "Application brand name. Keep Senfy unchanged in every locale."
+  },
+  "continueFree": "무료로 계속",
+  "@continueFree": {
+    "description": "Action to dismiss the Premium offer immediately and continue using free features."
+  },
+  "categoryRequired": "카테고리를 선택하세요",
+  "@categoryRequired": {
+    "description": "Validation error requiring a category selection."
+  },
+  "errorAmount": "금액을 입력하세요",
+  "@errorAmount": {
+    "description": "Validation error for a non-positive or unsupported transaction amount."
+  },
+  "errorPrecision": "이 통화에서 지원하는 소수 자릿수를 사용하세요",
+  "@errorPrecision": {
+    "description": "Validation error when a value has more fractional digits than the currency supports."
+  },
+  "errorRate": "양수 환율을 입력하세요 (소수점 이하 최대 12자리)",
+  "@errorRate": {
+    "description": "Validation error for a non-positive or excessively precise manual exchange rate."
+  },
+  "errorBackup": "손상되었거나 지원하지 않는 형식의 백업입니다",
+  "@errorBackup": {
+    "description": "Error shown when a backup is corrupt or uses an unsupported format."
+  },
+  "errorStaleConversion": "데이터가 변경되었습니다. 환산 결과를 다시 미리 확인하세요",
+  "@errorStaleConversion": {
+    "description": "Error when data changed after previewing a currency conversion; the preview must be refreshed."
+  },
+  "errorConversion": "데이터를 확인하세요. 환산 금액은 0보다 크고 허용 범위 이내여야 합니다",
+  "@errorConversion": {
+    "description": "Validation error when conversion yields zero or an out-of-range amount."
+  },
+  "errorBudgetExists": "선택한 달에 이 카테고리의 예산이 이미 있습니다",
+  "@errorBudgetExists": {
+    "description": "Moving the budget would overwrite an existing budget in the selected month; neither budget is changed"
+  },
+  "errorBudgetChanged": "예산이 변경되었습니다. 다시 열고 시도하세요",
+  "@errorBudgetChanged": {
+    "description": "The original budget changed or was removed after opening the editor; saving is rejected to preserve current data"
+  },
+  "errorGeneric": "작업을 완료하지 못했습니다. 저장된 데이터는 안전합니다. 다시 시도하세요",
+  "@errorGeneric": {
+    "description": "General operation failure message reassuring that saved data remains safe."
+  },
+  "errorUndo": "통화를 변경한 후에는 실행을 취소할 수 없습니다. 필요하면 백업을 복원하세요",
+  "@errorUndo": {
+    "description": "Error when a deleted transaction cannot be restored after a currency change."
+  },
+  "uiKit": "UI 키트",
+  "@uiKit": {
+    "description": "Shared components label: UI kit."
+  },
+  "uiKitDescription": "공통 구성 요소와 디자인 토큰",
+  "@uiKitDescription": {
+    "description": "Description of the shared component and design-token catalog."
+  },
+  "primaryAction": "기본 작업",
+  "@primaryAction": {
+    "description": "Shared components label: Primary action."
+  },
+  "secondaryAction": "보조 작업",
+  "@secondaryAction": {
+    "description": "Shared components label: Secondary action."
+  },
+  "inputExample": "입력 예시",
+  "@inputExample": {
+    "description": "Shared components label: Example input."
+  },
+  "loadingData": "가계부를 여는 중…",
+  "@loadingData": {
+    "description": "Accessible loading text while the local tracker is initialized."
+  },
+  "noActiveCategories": "거래를 추가하려면 설정에서 카테고리를 복원하세요",
+  "@noActiveCategories": {
+    "description": "Guidance to restore an archived category before recording a transaction."
+  },
+  "iconColor": "색상 {number}",
+  "@iconColor": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "One-based index of the color in the category palette."
+      }
+    },
+    "description": "Accessibility label identifying a color swatch by its one-based palette number."
+  },
+  "demoPurchaseResult": "데모입니다. 결제가 이루어지지 않았으며 구독도 활성화되지 않았습니다",
+  "@demoPurchaseResult": {
+    "description": "Demo purchase feedback; no payment is made and Premium is not activated."
+  },
+  "demoRestoreResult": "데모 모드: 스토어 구매 복원이 연결되지 않았습니다",
+  "@demoRestoreResult": {
+    "description": "Demo restore feedback indicating that real store restoration is unavailable."
+  },
+  "backupSavedResult": "백업을 저장했습니다",
+  "@backupSavedResult": {
+    "description": "Action feedback label: Backup saved."
+  },
+  "backupCancelledResult": "저장을 취소했습니다",
+  "@backupCancelledResult": {
+    "description": "Feedback that saving a backup was cancelled."
+  },
+  "backupRestoredResult": "백업을 복원했습니다",
+  "@backupRestoredResult": {
+    "description": "Action feedback label: Backup restored."
+  },
+  "conversionSavedResult": "통화를 환산하고 백업을 저장했습니다",
+  "@conversionSavedResult": {
+    "description": "Action feedback label: Currency converted. Backup saved."
+  },
+  "conversionCancelledResult": "백업을 취소했습니다. 변경 사항이 없습니다",
+  "@conversionCancelledResult": {
+    "description": "Feedback that currency conversion did not change data because the mandatory backup was cancelled."
+  },
+  "copiedBudgetsTitle": "예산을 복사했습니다",
+  "@copiedBudgetsTitle": {
+    "description": "Success notification title after copying the previous month’s budgets"
+  },
+  "copiedBudgetsDescription": "기존 한도를 유지했습니다",
+  "@copiedBudgetsDescription": {
+    "description": "Success notification detail confirming that existing budget limits were preserved during copying"
+  },
+  "copiedBudgetsResult": "이전 달을 복사했습니다. 기존 한도는 유지됩니다",
+  "@copiedBudgetsResult": {
+    "description": "Feedback that previous-month budgets were copied and existing limits retained."
+  },
+  "categoryExpenseGroceries": "식료품",
+  "@categoryExpenseGroceries": {
+    "description": "Localized name of the built-in expense category: Groceries."
+  },
+  "categoryExpenseCafe": "카페·외식",
+  "@categoryExpenseCafe": {
+    "description": "Localized name of the built-in expense category: Cafés & dining."
+  },
+  "categoryExpenseTransport": "교통",
+  "@categoryExpenseTransport": {
+    "description": "Localized name of the built-in expense category: Transport."
+  },
+  "categoryExpenseHome": "주거·공과금",
+  "@categoryExpenseHome": {
+    "description": "Localized name of the built-in expense category: Home & bills."
+  },
+  "categoryExpenseShopping": "쇼핑",
+  "@categoryExpenseShopping": {
+    "description": "Localized name of the built-in expense category: Shopping."
+  },
+  "categoryExpenseHealth": "건강",
+  "@categoryExpenseHealth": {
+    "description": "Localized name of the built-in expense category: Health."
+  },
+  "categoryExpenseFun": "여가",
+  "@categoryExpenseFun": {
+    "description": "Localized name of the built-in expense category: Entertainment."
+  },
+  "categoryExpenseEducation": "교육",
+  "@categoryExpenseEducation": {
+    "description": "Localized name of the built-in expense category: Education."
+  },
+  "categoryExpenseTravel": "여행",
+  "@categoryExpenseTravel": {
+    "description": "Localized name of the built-in expense category: Travel."
+  },
+  "categoryExpenseOther": "기타",
+  "@categoryExpenseOther": {
+    "description": "Localized name of the built-in expense category: Other."
+  },
+  "categoryIncomeSalary": "급여",
+  "@categoryIncomeSalary": {
+    "description": "Localized name of the built-in income category: Salary."
+  },
+  "categoryIncomeFreelance": "프리랜스",
+  "@categoryIncomeFreelance": {
+    "description": "Localized name of the built-in income category: Freelance."
+  },
+  "categoryIncomeGift": "선물",
+  "@categoryIncomeGift": {
+    "description": "Localized name of the built-in income category: Gifts."
+  },
+  "categoryIncomeInvestments": "투자",
+  "@categoryIncomeInvestments": {
+    "description": "Localized name of the built-in income category: Investments."
+  },
+  "categoryIncomeOther": "기타 수입",
+  "@categoryIncomeOther": {
+    "description": "Localized name of the built-in income category: Other income."
+  },
+  "categoriesCount": "{count, plural, =0{카테고리 없음} other{카테고리 {count}개}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of expense categories in the chart."
+      }
+    },
+    "description": "Pluralized number of expense categories displayed in the spending chart."
+  },
+  "continueAction": "계속",
+  "@continueAction": {
+    "description": "Generic confirmation button used to continue an action."
+  },
+  "senfyPremium": "Senfy Premium",
+  "@senfyPremium": {
+    "description": "Name of the paid subscription tier. Keep the Senfy brand unchanged."
+  },
+  "couldNotOpenYourData": "데이터를 열지 못했습니다",
+  "@couldNotOpenYourData": {
+    "description": "Heading on the recoverable database initialization error screen."
+  },
+  "yourDatabaseHasNotBeenResetRetry": "데이터베이스는 초기화되지 않았습니다. 다시 열어 보세요",
+  "@yourDatabaseHasNotBeenResetRetry": {
+    "description": "Database-error reassurance that data was not reset and opening can be retried."
+  },
+  "retry": "다시 시도",
+  "@retry": {
+    "description": "Action to retry opening the local database after initialization failed."
+  },
+  "exchangeRateEquation": "1 {from} = X {to}",
+  "@exchangeRateEquation": {
+    "placeholders": {
+      "from": {
+        "type": "String",
+        "description": "Old ISO currency code."
+      },
+      "to": {
+        "type": "String",
+        "description": "New ISO currency code."
+      }
+    },
+    "description": "Manual-rate equation showing old and new ISO currency codes."
+  },
+  "budgetCategory": "예산 · {category}",
+  "@budgetCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "description": "Localized built-in category name or unchanged user-provided category name."
+      }
+    },
+    "description": "Conversion preview label for a particular category budget."
+  },
+  "searchCategories": "카테고리 검색",
+  "@searchCategories": {
+    "description": "Search field hint in the history category selection panel."
+  },
+  "premiumBadgeLabel": "Premium",
+  "@premiumBadgeLabel": {
+    "description": "Compact header button label for opening the Premium offer when access is inactive."
+  },
+  "proBadgeLabel": "PRO",
+  "@proBadgeLabel": {
+    "description": "Compact outlined badge indicating active Premium access, including development access."
+  },
+  "clearSearch": "검색 지우기",
+  "@clearSearch": {
+    "description": "Tooltip and accessibility label for clearing a search field."
+  },
+  "noMatchingCategories": "일치하는 카테고리 없음",
+  "@noMatchingCategories": {
+    "description": "Empty result message when category search finds no matches."
+  },
+  "tryAnotherCategoryQuery": "다른 이름을 입력하거나 검색을 지우세요",
+  "@tryAnotherCategoryQuery": {
+    "description": "Supporting guidance in the category search empty-state card."
+  },
+  "resetFilters": "초기화",
+  "@resetFilters": {
+    "description": "Action to reset history type, category and comment search while retaining the period."
+  },
+  "transactionsFound": "{count, plural, =0{거래 없음} other{거래 {count}건}}",
+  "@transactionsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of transactions matching the current history filters."
+      }
+    },
+    "description": "Pluralized number of transactions matching the history filters for the selected period."
+  },
+  "subscriptionTestMode": "테스트 모드 · 실제 결제 없음",
+  "@subscriptionTestMode": {
+    "description": "Visible notice identifying RevenueCat Test Store purchases and the absence of real charges."
+  },
+  "subscriptionUnknown": "구독 상태를 확인할 수 없습니다",
+  "@subscriptionUnknown": {
+    "description": "Status before customer information can be retrieved, without claiming the user is Free."
+  },
+  "subscriptionNetwork": "구독 서비스에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요",
+  "@subscriptionNetwork": {
+    "description": "Subscription network failure with a retry suggestion."
+  },
+  "subscriptionConfiguration": "이 버전에는 구매가 설정되지 않았습니다",
+  "@subscriptionConfiguration": {
+    "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
+  },
+  "subscriptionUnavailable": "구독 요금제를 불러올 수 없습니다. 나중에 다시 시도하세요",
+  "@subscriptionUnavailable": {
+    "description": "Current offering or selected product is unavailable."
+  },
+  "subscriptionNotAllowed": "구매를 완료하지 못했습니다. 계정과 결제 설정을 확인하세요",
+  "@subscriptionNotAllowed": {
+    "description": "Store or purchase permission error."
+  },
+  "subscriptionUnsupported": "구독은 iOS 및 Android 앱에서 이용할 수 있습니다",
+  "@subscriptionUnsupported": {
+    "description": "Billing operations are unsupported on the current platform."
+  },
+  "subscriptionBusy": "구독 작업이 이미 진행 중입니다",
+  "@subscriptionBusy": {
+    "description": "Repeated billing operation was blocked."
+  },
+  "subscriptionError": "구독 작업을 완료하지 못했습니다. 다시 시도하세요",
+  "@subscriptionError": {
+    "description": "Fallback subscription error without exposing technical SDK messages."
+  },
+  "subscriptionPurchased": "Premium 이용 권한이 활성화되었습니다",
+  "@subscriptionPurchased": {
+    "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
+  },
+  "subscriptionPurchaseThankYou": "구독해 주셔서 감사합니다!\n앱에 대한 의견이나 개선 아이디어가 있으면 언제든지 고객지원에 알려 주세요",
+  "@subscriptionPurchaseThankYou": {
+    "description": "Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation."
+  },
+  "subscriptionRestored": "Premium 이용 권한을 복원했습니다",
+  "@subscriptionRestored": {
+    "description": "Restore completed with an active Premium entitlement."
+  },
+  "subscriptionNothingToRestore": "활성 Premium 구매를 찾지 못했습니다",
+  "@subscriptionNothingToRestore": {
+    "description": "Restore completed but did not grant the Premium entitlement."
+  },
+  "subscriptionPending": "결제 승인 대기 중입니다. 확인 후 Premium이 활성화됩니다",
+  "@subscriptionPending": {
+    "description": "Purchase is pending and access has not been granted."
+  },
+  "subscriptionEntitlementMissing": "구매는 완료되었지만 Premium을 이용할 수 없습니다. 구매 복원을 시도하세요",
+  "@subscriptionEntitlementMissing": {
+    "description": "Store transaction completed without granting the required entitlement."
+  },
+  "subscriptionRestoreDescription": "이전 구매로 이용 권한 복원",
+  "@subscriptionRestoreDescription": {
+    "description": "Settings subtitle for user-initiated restore."
+  },
+  "subscriptionRenewsOn": "갱신일: {date}",
+  "@subscriptionRenewsOn": {
+    "description": "Subscription renewal date, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "subscriptionEndsOn": "이용 기한: {date}",
+  "@subscriptionEndsOn": {
+    "description": "Access expiration date when automatic renewal is off, formatted for the current app locale.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "Subscription renewal or expiration date formatted in the app locale"
+      }
+    }
+  },
+  "weekly": "주간",
+  "@weekly": {
+    "description": "Label of the weekly subscription plan."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Native name of English in the language selector; keep this autonym in every locale."
+  },
+  "languageCroatian": "Hrvatski",
+  "@languageCroatian": {
+    "description": "Native name of Croatian in the language selector; keep this autonym in every locale."
+  },
+  "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "Native name of French in the language selector; keep this autonym in every locale."
+  },
+  "languageGerman": "Deutsch",
+  "@languageGerman": {
+    "description": "Native name of German in the language selector; keep this autonym in every locale."
+  },
+  "languageGreek": "Ελληνικά",
+  "@languageGreek": {
+    "description": "Native name of Greek in the language selector; keep this autonym in every locale."
+  },
+  "languageItalian": "Italiano",
+  "@languageItalian": {
+    "description": "Native name of Italian in the language selector; keep this autonym in every locale."
+  },
+  "languageMalay": "Bahasa Melayu",
+  "@languageMalay": {
+    "description": "Native name of Malay in the language selector; keep this autonym in every locale."
+  },
+  "languageNorwegianBokmal": "Norsk bokmål",
+  "@languageNorwegianBokmal": {
+    "description": "Native name of NorwegianBokmal in the language selector; keep this autonym in every locale."
+  },
+  "languagePolish": "Polski",
+  "@languagePolish": {
+    "description": "Native name of Polish in the language selector; keep this autonym in every locale."
+  },
+  "languagePortuguese": "Português",
+  "@languagePortuguese": {
+    "description": "Native name of Portuguese in the language selector; keep this autonym in every locale."
+  },
+  "languageRussian": "Русский",
+  "@languageRussian": {
+    "description": "Native name of Russian in the language selector; keep this autonym in every locale."
+  },
+  "languageSimplifiedChinese": "简体中文",
+  "@languageSimplifiedChinese": {
+    "description": "Native name of SimplifiedChinese in the language selector; keep this autonym in every locale."
+  },
+  "languageSpanish": "Español",
+  "@languageSpanish": {
+    "description": "Native name of Spanish in the language selector; keep this autonym in every locale."
+  },
+  "languageTurkish": "Türkçe",
+  "@languageTurkish": {
+    "description": "Native name of Turkish in the language selector; keep this autonym in every locale."
+  },
+  "languageUkrainian": "Українська",
+  "@languageUkrainian": {
+    "description": "Native name of Ukrainian in the language selector; keep this autonym in every locale."
+  },
+  "historyFiltersTitle": "필터",
+  "@historyFiltersTitle": {
+    "description": "Heading of the history search and filters card, next to the reset action."
+  },
+  "currentLanguage": "현재 언어",
+  "@currentLanguage": {
+    "description": "Caption identifying the currently selected application language, including the onboarding draft before it is saved."
+  },
+  "searchLanguages": "언어 검색",
+  "@searchLanguages": {
+    "description": "Search field hint for filtering languages by native name, English name or language code."
+  },
+  "noMatchingLanguages": "언어를 찾지 못했습니다",
+  "@noMatchingLanguages": {
+    "description": "Empty search result title on the language selection screen."
+  },
+  "tryAnotherLanguageQuery": "다른 이름이나 언어 코드를 입력하세요",
+  "@tryAnotherLanguageQuery": {
+    "description": "Suggestion to search using a different language name or language code."
+  },
+  "chooseAMonth": "월 선택",
+  "@chooseAMonth": {
+    "description": "Title of the month-and-year picker, with no day selection."
+  },
+  "pickerDone": "완료",
+  "@pickerDone": {
+    "description": "Action confirming the draft date or period chosen in a picker."
+  },
+  "undoSecondsRemaining": "{seconds}초 동안 실행 취소 가능",
+  "@undoSecondsRemaining": {
+    "description": "Accessibility label for the remaining undo time in the transaction-deletion snackbar.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "description": "Remaining whole seconds before the undo notification disappears, from zero to five."
+      }
+    }
+  },
+  "currentMonth": "이번 달",
+  "@currentMonth": {
+    "description": "Noninteractive status indicating that the displayed monthly period is the current calendar month."
+  },
+  "currentYear": "올해",
+  "@currentYear": {
+    "description": "Noninteractive status indicating that the displayed yearly period is the current calendar year."
+  },
+  "returnToCurrentMonth": "이번 달로 돌아가기",
+  "@returnToCurrentMonth": {
+    "description": "Enabled action returning the selected period to the current calendar month."
+  },
+  "returnToCurrentYear": "올해로 돌아가기",
+  "@returnToCurrentYear": {
+    "description": "Enabled action returning the selected period to the current calendar year."
+  },
+  "searchCurrencies": "통화 코드 또는 기호",
+  "@searchCurrencies": {
+    "description": "Search field hint for filtering currencies by ISO code or currency symbol."
+  },
+  "noMatchingCurrencies": "통화를 찾지 못했습니다",
+  "@noMatchingCurrencies": {
+    "description": "Empty search result title on the currency selection screen."
+  },
+  "tryAnotherCurrencyQuery": "다른 통화 코드나 기호를 입력하세요",
+  "@tryAnotherCurrencyQuery": {
+    "description": "Suggestion to search using a different currency ISO code or currency symbol."
+  },
+  "premiumAdFreeTitle": "광고 없음",
+  "@premiumAdFreeTitle": {
+    "description": "Title of the Premium benefit that removes advertising."
+  },
+  "premiumAdFreeDescription": "Premium은 앱 전체에서 광고를 제거합니다",
+  "@premiumAdFreeDescription": {
+    "description": "Premium benefit explaining that ads are removed throughout the application while Premium is active."
+  },
+  "addTransactionDiscoveryMessage": "지출도 수입도 몇 번의 터치로 기록하세요",
+  "@addTransactionDiscoveryMessage": {
+    "description": "Informational explanation of the central plus button in the navigation tour; advancing the tour never opens the transaction editor."
+  },
+  "onboardingQuickStartTitle": "3단계로 첫 거래 기록",
+  "@onboardingQuickStartTitle": {
+    "description": "Heading of the three numbered onboarding instructions for adding the first financial transaction."
+  },
+  "onboardingStartStep": "아래 “{buttonLabel}” 버튼을 누르세요",
+  "@onboardingStartStep": {
+    "description": "First onboarding instruction pointing to the real start button below the instructions card.",
+    "placeholders": {
+      "buttonLabel": {
+        "type": "String",
+        "description": "Localized caption of the start button shown below this card"
+      }
+    }
+  },
+  "onboardingAddStep": "“{overviewLabel}” 화면 하단 중앙의 +를 누르세요",
+  "@onboardingAddStep": {
+    "description": "Second onboarding instruction locating the central plus button on the overview screen that appears after starting the app.",
+    "placeholders": {
+      "overviewLabel": {
+        "type": "String",
+        "description": "Localized name of the Overview tab where the central plus button is available"
+      }
+    }
+  },
+  "onboardingSaveStep": "금액을 입력하고 카테고리를 선택한 뒤 거래를 저장하세요",
+  "@onboardingSaveStep": {
+    "description": "Third onboarding instruction explaining the amount, category and save action in the transaction form."
+  },
+  "discoveryOverviewMessage": "남은 금액과 돈의 사용처를 확인하세요",
+  "@discoveryOverviewMessage": {
+    "description": "Short explanation of the Overview tab during the one-time navigation tour."
+  },
+  "discoveryHistoryMessage": "검색과 필터로 모든 거래를 손쉽게 확인하세요",
+  "@discoveryHistoryMessage": {
+    "description": "Short explanation of transaction search and filters in the History tab during the tour."
+  },
+  "discoveryAnalyticsMessage": "Premium으로 지출을 확인하고 예산을 계획하세요",
+  "@discoveryAnalyticsMessage": {
+    "description": "Short explanation of the Premium reports and budgets in the Analytics tab during the tour."
+  },
+  "discoverySettingsMessage": "Senfy를 나에게 맞추고 데이터를 백업하세요",
+  "@discoverySettingsMessage": {
+    "description": "Short explanation of preferences, categories and backups in the Settings tab during the tour."
+  },
+  "discoveryNext": "다음",
+  "@discoveryNext": {
+    "description": "Button advancing to the next informational step without activating the highlighted navigation control."
+  },
+  "discoveryBack": "이전",
+  "@discoveryBack": {
+    "description": "Button returning to the previous informational step of the navigation tour."
+  },
+  "discoverySkip": "건너뛰기",
+  "@discoverySkip": {
+    "description": "Button dismissing the entire navigation tour and recording its acknowledgement."
+  },
+  "discoveryDone": "완료",
+  "@discoveryDone": {
+    "description": "Button completing and closing the last step of the navigation tour."
+  },
+  "discoveryStepProgress": "{total}개 중 {current}번째",
+  "@discoveryStepProgress": {
+    "description": "Current position in the one-time navigation tour.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "One-based index of the currently highlighted tour step"
+      },
+      "total": {
+        "type": "int",
+        "description": "Total number of steps in the navigation tour"
+      }
+    }
+  },
+  "categoryFilterCount": "{count, plural, other{카테고리 {count}개}}",
+  "@categoryFilterCount": {
+    "description": "Compact category count in the history filter; omits the word selected to leave room for the clear button.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of selected categories in the history filter"
+      }
+    }
+  },
+  "categoryArchiveTitle": "카테고리 보관함",
+  "@categoryArchiveTitle": {
+    "description": "Title of the separate screen for archived categories."
+  },
+  "categoryArchiveCount": "보관함 ({count})",
+  "@categoryArchiveCount": {
+    "description": "Always-visible action in the category screen app bar opening the archive, with the total count of archived categories of all types.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Total number of archived income and expense categories"
+      }
+    }
+  },
+  "categoryArchiveDescription": "거래 추가 시 숨겨지지만 내역과 보고서에는 남습니다",
+  "@categoryArchiveDescription": {
+    "description": "Explains that archived categories are hidden from new transaction forms while historical entries and reports remain available."
+  },
+  "categoryArchiveEmpty": "보관된 카테고리가 없습니다",
+  "@categoryArchiveEmpty": {
+    "description": "Empty state title for the currently selected transaction type in the category archive."
+  },
+  "categoryArchiveEmptyDescription": "이 유형의 카테고리를 보관하면 여기에 표시됩니다",
+  "@categoryArchiveEmptyDescription": {
+    "description": "Explains where archived categories of the selected transaction type will appear."
+  },
+  "categoryListEmptyDescription": "+로 카테고리를 추가하거나 보관함에서 복원하세요",
+  "@categoryListEmptyDescription": {
+    "description": "Suggests adding a category with the plus button or restoring a category from the archive when the active list is empty."
+  },
+  "categoryArchivedResult": "카테고리를 보관했습니다",
+  "@categoryArchivedResult": {
+    "description": "Confirmation after a category has successfully been moved to the archive."
+  },
+  "categoryRestoredResult": "카테고리를 목록으로 복원했습니다",
+  "@categoryRestoredResult": {
+    "description": "Confirmation after an archived category has successfully been restored to the active list."
+  },
+  "premiumUnlimitedCategoriesTitle": "사용자 카테고리 무제한",
+  "@premiumUnlimitedCategoriesTitle": {
+    "description": "Premium benefit title stating that custom categories are unlimited."
+  },
+  "premiumUnlimitedCategoriesDescription": "필요한 만큼 지출과 수입 카테고리를 만드세요",
+  "@premiumUnlimitedCategoriesDescription": {
+    "description": "Premium benefit explaining that users can create as many expense and income categories as needed."
+  },
+  "freeCustomCategoryLimitTitle": "{limit, plural, other{사용자 카테고리 최대 {limit}개}}",
+  "@freeCustomCategoryLimitTitle": {
+    "description": "Prominent title showing how many personalized categories are available in the basic version; used in category management and creation.",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryUsage": "사용 중: {used} / {limit}",
+  "@customCategoryUsage": {
+    "description": "Number of currently active custom categories used across both expense and income types, compared with the free limit.",
+    "placeholders": {
+      "used": {
+        "type": "int",
+        "description": "Current number of active user-created categories of both transaction types"
+      },
+      "limit": {
+        "type": "int",
+        "description": "Maximum number of active custom categories allowed by the free plan, currently three"
+      }
+    }
+  },
+  "customCategoryLimitDescription": "기본 버전: 지출과 수입에 하나의 공통 한도가 적용되며 보관된 카테고리는 제외됩니다",
+  "@customCategoryLimitDescription": {
+    "description": "Explains that the basic version shares the active custom category allowance across expenses and income and excludes archived categories."
+  },
+  "expenseAdded": "지출을 추가했습니다",
+  "@expenseAdded": {
+    "description": "Confirmation that a new expense was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "incomeAdded": "수입을 추가했습니다",
+  "@incomeAdded": {
+    "description": "Confirmation that a new income was saved successfully; displayed after the transaction form has fully closed."
+  },
+  "keepTransaction": "유지",
+  "@keepTransaction": {
+    "description": "Non-destructive action that cancels transaction deletion and keeps the transaction and current editor draft unchanged."
+  },
+  "categoryAdded": "카테고리를 추가했습니다",
+  "@categoryAdded": {
+    "description": "Confirmation shown after a new category has been saved successfully and the category editor has fully closed."
+  },
+  "transactionUpdated": "거래를 수정했습니다",
+  "@transactionUpdated": {
+    "description": "Confirmation shown after successfully saving changes to an existing transaction and fully closing the editor."
+  },
+  "transactionNoteLabel": "메모",
+  "@transactionNoteLabel": {
+    "description": "Label for the transaction note row and the separate note editor."
+  },
+  "optionalFieldHint": "선택 사항",
+  "@optionalFieldHint": {
+    "description": "Placeholder for an optional transaction note that has not been entered."
+  },
+  "deleteAmountDigit": "마지막 문자 삭제",
+  "@deleteAmountDigit": {
+    "description": "Accessibility label for the custom amount keypad backspace key, which deletes the final character."
+  },
+  "clearAmount": "길게 눌러 금액 지우기",
+  "@clearAmount": {
+    "description": "Tooltip explaining that holding the custom keypad backspace key clears the entire amount."
+  },
+  "transactionDateToday": "오늘, {date}",
+  "@transactionDateToday": {
+    "description": "Transaction date display when the selected date is today, followed by a localized month and day.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "description": "The selected date formatted as a localized month and day, without a year"
+      }
+    }
+  },
+  "noAvailableCategories": "사용 가능한 카테고리 없음",
+  "@noAvailableCategories": {
+    "description": "Empty state title when there are no categories available for the selected transaction type."
+  },
+  "manageCategoriesHint": "설정에서 카테고리를 추가하거나 보관함에서 복원하세요",
+  "@manageCategoriesHint": {
+    "description": "Explains how to add or restore a category in Settings when no categories are available for transaction entry."
+  },
+  "saveNote": "메모 저장",
+  "@saveNote": {
+    "description": "Tooltip for saving the edited note back to the transaction draft without saving the transaction itself."
+  },
+  "welcomeHeadline": "내 돈이 어디로\n가는지 알아보세요",
+  "@welcomeHeadline": {
+    "description": "Main welcome headline expressing that Senfy helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts."
+  },
+  "welcomeDescription": "수입, 지출, 잔액을 한곳에서",
+  "@welcomeDescription": {
+    "description": "Short welcome description listing income, expenses and remaining balance in one place."
+  },
+  "welcomePrivacy": "기록은 기기에 저장됩니다",
+  "@welcomePrivacy": {
+    "description": "Concise reassurance that financial transaction records are stored on the device; this does not claim that analytics or diagnostics stay on the device."
+  },
+  "addTransactionNote": "메모 추가",
+  "@addTransactionNote": {
+    "description": "Action label in the compact transaction date and note bar when no note has been entered."
+  },
+  "transactionActions": "거래 작업",
+  "@transactionActions": {
+    "description": "Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action."
+  },
+  "adsPrivacySubtitle": "개인정보",
+  "@adsPrivacySubtitle": {
+    "description": "Settings row label for advertising privacy options required by UMP."
+  },
+  "adsPrivacyTitle": "광고 설정",
+  "@adsPrivacyTitle": {
+    "description": "Action that opens the advertising privacy options form."
+  },
+  "adsPrivacyUnavailable": "광고 설정을 열지 못했습니다. 나중에 다시 시도하세요",
+  "@adsPrivacyUnavailable": {
+    "description": "Notice when the advertising privacy options form cannot be presented."
+  },
+  "privacyPolicy": "개인정보 처리방침",
+  "@privacyPolicy": {
+    "description": "Title of the privacy policy document and its link."
+  },
+  "termsOfUse": "이용약관",
+  "@termsOfUse": {
+    "description": "Title of the terms of use document and its link."
+  },
+  "legalSectionTitle": "법적 정보",
+  "@legalSectionTitle": {
+    "description": "Settings section heading for legal documents."
+  },
+  "legalDocumentPendingTitle": "문서 준비 중",
+  "@legalDocumentPendingTitle": {
+    "description": "Title on the explicit placeholder screen used until a public legal document is configured."
+  },
+  "legalDocumentPendingBody": "정식 출시 전에 공개 문서가 여기에 표시됩니다. 현재는 화면 테스트용 임시 표시입니다",
+  "@legalDocumentPendingBody": {
+    "description": "Explains that the legal document is a testing placeholder and will be published before release."
+  },
+  "subscriptionBillingDisclosure": "스토어 설정에서 취소할 때까지 자동 갱신됩니다. 앱을 삭제해도 구독은 취소되지 않습니다",
+  "@subscriptionBillingDisclosure": {
+    "description": "Paywall disclosure explaining automatic renewal, cancellation in the store and that uninstalling does not cancel a subscription."
+  },
+  "adsSectionTitle": "광고",
+  "@adsSectionTitle": {
+    "description": "Settings section heading for advertising privacy and developer diagnostics."
+  },
+  "adsPrivacyNotRequired": "현재 이 기기에는 Google 개인정보 옵션 양식이 필요하지 않습니다",
+  "@adsPrivacyNotRequired": {
+    "description": "Feedback when UMP reports that a privacy options form is not required for the current device."
+  },
+  "externalLinkUnavailable": "링크를 열지 못했습니다. 나중에 다시 시도하세요",
+  "@externalLinkUnavailable": {
+    "description": "Feedback when the operating system cannot open an external legal or subscription management URL."
+  },
+  "currentSubscriptionPlan": "현재 요금제",
+  "@currentSubscriptionPlan": {
+    "description": "Title of the settings row showing the SDK-confirmed access tier and subscription period when known."
+  },
+  "upgradeToPremium": "Premium으로 업그레이드",
+  "@upgradeToPremium": {
+    "description": "Action opening the Premium offer for a user without active Premium access."
+  },
+  "contactSupport": "고객지원 문의",
+  "@contactSupport": {
+    "description": "Action opening the in-app support message form without exposing the recipient address"
+  },
+  "cancelSubscription": "구독 취소",
+  "@cancelSubscription": {
+    "description": "Inline action in active Premium details that opens store cancellation without Customer Center."
+  },
+  "aboutApp": "앱 정보",
+  "@aboutApp": {
+    "description": "Settings navigation item and page title for Senfy app information, its version and legal documents."
+  },
+  "additionalSettings": "추가 설정",
+  "@additionalSettings": {
+    "description": "Settings section heading above subscription, support, app information and required advertising privacy options."
+  },
+  "supportMessageIntro": "문제나 개선이 필요한 내용을 알려 주세요",
+  "@supportMessageIntro": {
+    "description": "Introduction to the in-app support message form"
+  },
+  "supportMessageHint": "메시지",
+  "@supportMessageHint": {
+    "description": "Placeholder for the multiline support message field"
+  },
+  "supportReplyHint": "이 이메일로 답변을 보내드립니다",
+  "@supportReplyHint": {
+    "description": "Explains why the required reply email is collected with a support request"
+  },
+  "supportMessageSend": "메시지 보내기",
+  "@supportMessageSend": {
+    "description": "Button saving the email and support message directly to Firestore"
+  },
+  "supportMessageSending": "보내는 중…",
+  "@supportMessageSending": {
+    "description": "Progress label while Firestore commits a support request"
+  },
+  "supportMessageAccepted": "메시지를 보냈습니다",
+  "@supportMessageAccepted": {
+    "description": "Confirmation after Firestore acknowledges the committed support request"
+  },
+  "supportMessageInvalid": "2000자 이내로 메시지를 입력하세요",
+  "@supportMessageInvalid": {
+    "description": "Validation error for an empty support message or one exceeding 2000 characters"
+  },
+  "supportConnectionFailed": "연결하지 못했습니다",
+  "@supportConnectionFailed": {
+    "description": "Short neutral title when the initial support connection check fails"
+  },
+  "supportConnectionHint": "인터넷 연결을 확인하세요",
+  "@supportConnectionHint": {
+    "description": "Actionable suggestion to check internet access after the support connection check fails"
+  },
+  "supportConnectionRetry": "다시 시도하기",
+  "@supportConnectionRetry": {
+    "description": "Compact button that retries the support connection check without clearing the form"
+  },
+  "supportConnectionChecking": "연결 중…",
+  "@supportConnectionChecking": {
+    "description": "Progress label while retrying the support connection check"
+  },
+  "supportMessageNetwork": "전송을 확인하지 못했습니다. 입력 내용은 남아 있습니다. 다시 시도하세요",
+  "@supportMessageNetwork": {
+    "description": "Network or timeout failure; the current message remains in the editor"
+  },
+  "supportMessageRateLimited": "요청이 너무 많습니다. 잠시 후 다시 시도하세요",
+  "@supportMessageRateLimited": {
+    "description": "Error when the ten-minute support request cooldown applies"
+  },
+  "supportMessageUnavailable": "현재 고객지원을 이용할 수 없습니다. 입력 내용은 남아 있습니다. 나중에 다시 시도하세요",
+  "@supportMessageUnavailable": {
+    "description": "Error when Firebase initialization, anonymous authentication or Firestore access is unavailable"
+  },
+  "supportEmailLabel": "답변받을 이메일",
+  "@supportEmailLabel": {
+    "description": "Label for the required contact email on the support form"
+  },
+  "supportEmailHint": "you@example.com",
+  "@supportEmailHint": {
+    "description": "Example email address in the support email field"
+  },
+  "supportEmailInvalid": "올바른 이메일 주소를 입력하세요",
+  "@supportEmailInvalid": {
+    "description": "Validation error for an invalid contact email address"
+  },
+  "supportCooldownHint": "메시지는 10분에 한 번 보낼 수 있습니다",
+  "@supportCooldownHint": {
+    "description": "Explains that one support request is allowed per ten minutes"
+  },
+  "supportCooldownUntil": "다음 메시지는 {time}에 보낼 수 있습니다",
+  "@supportCooldownUntil": {
+    "description": "Shows when another support request can be sent after the ten-minute limit",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:30",
+        "description": "Localized local time at which the ten-minute cooldown ends"
+      }
+    }
+  },
+  "languageJapanese": "日本語",
+  "@languageJapanese": {
+    "description": "Native name of the Japanese interface language in the language picker."
+  },
+  "languageKorean": "한국어",
+  "@languageKorean": {
+    "description": "Native name of the Korean interface language in the language picker."
+  },
+  "languageTraditionalChinese": "繁體中文",
+  "@languageTraditionalChinese": {
+    "description": "Native name of the TraditionalChinese interface language in the language picker."
+  },
+  "languageDutch": "Nederlands",
+  "@languageDutch": {
+    "description": "Native name of the Dutch interface language in the language picker."
+  },
+  "languageSwedish": "Svenska",
+  "@languageSwedish": {
+    "description": "Native name of the Swedish interface language in the language picker."
+  },
+  "languageDanish": "Dansk",
+  "@languageDanish": {
+    "description": "Native name of the Danish interface language in the language picker."
+  },
+  "languageCzech": "Čeština",
+  "@languageCzech": {
+    "description": "Native name of the Czech interface language in the language picker."
+  },
+  "languageRomanian": "Română",
+  "@languageRomanian": {
+    "description": "Native name of the Romanian interface language in the language picker."
+  },
+  "languageIndonesian": "Bahasa Indonesia",
+  "@languageIndonesian": {
+    "description": "Native name of the Indonesian interface language in the language picker."
+  },
+  "languageVietnamese": "Tiếng Việt",
+  "@languageVietnamese": {
+    "description": "Native name of the Vietnamese interface language in the language picker."
+  },
+  "languageThai": "ไทย",
+  "@languageThai": {
+    "description": "Native name of the Thai interface language in the language picker."
+  },
+  "languageHindi": "हिन्दी",
+  "@languageHindi": {
+    "description": "Native name of the Hindi interface language in the language picker."
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Native name of the Arabic interface language in the language picker."
+  },
+  "languageHebrew": "עברית",
+  "@languageHebrew": {
+    "description": "Native name of the Hebrew interface language in the language picker."
+  },
+  "languageHungarian": "Magyar",
+  "@languageHungarian": {
+    "description": "Native name of the Hungarian interface language in the language picker."
+  },
+  "languageFinnish": "Suomi",
+  "@languageFinnish": {
+    "description": "Native name of the Finnish interface language in the language picker."
+  },
+  "languageSlovak": "Slovenčina",
+  "@languageSlovak": {
+    "description": "Native name of the Slovak interface language in the language picker."
+  },
+  "languageSlovenian": "Slovenščina",
+  "@languageSlovenian": {
+    "description": "Native name of the Slovenian interface language in the language picker."
+  }
+}

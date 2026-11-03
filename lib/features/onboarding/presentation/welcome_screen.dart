@@ -7,6 +7,7 @@ import 'package:senfy/features/onboarding/presentation/theme/welcome_tokens.dart
 import 'package:senfy/features/settings/presentation/legal/legal_document_links.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/feedback/friendly_error.dart';
+import 'package:senfy/shared/localization/language_labels.dart';
 import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
 import 'package:senfy/shared/presentation/preferences/preference_dropdown_fields.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
@@ -38,7 +39,7 @@ class _WelcomeContent extends StatelessWidget {
     return BlocBuilder<OnboardingBloc, OnboardingState>(
       builder: (context, state) => Localizations.override(
         context: context,
-        locale: Locale(state.language.code),
+        locale: state.language.locale,
         child: Builder(
           builder: (context) => BlocListener<OnboardingBloc, OnboardingState>(
             listenWhen: (previous, current) =>

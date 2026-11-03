@@ -24,6 +24,7 @@ import 'package:senfy/features/support/domain/support_repository.dart';
 import 'package:senfy/l10n/generated/app_localizations.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/feedback/friendly_error.dart';
+import 'package:senfy/shared/localization/language_labels.dart';
 import 'package:senfy/shared/presentation/effects/presentation_effect.dart';
 import 'package:senfy/shared/theme/foundations/app_theme.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
@@ -239,7 +240,7 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
           scaffoldMessengerKey: messenger,
           onGenerateTitle: (context) => context.l10n.appName,
           debugShowCheckedModeBanner: false,
-          locale: Locale((settings?.language ?? widget.initialLanguage).code),
+          locale: (settings?.language ?? widget.initialLanguage).locale,
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           theme: AppTheme.build(.light),

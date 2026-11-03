@@ -76,7 +76,7 @@ class AppBootstrap {
     registerAppFontLicenses();
     FlutterNativeSplash.preserve(widgetsBinding: binding);
     _initialLanguage = AppLanguage.fromSystemCode(
-      PlatformDispatcher.instance.locale.languageCode,
+      PlatformDispatcher.instance.locale.toLanguageTag(),
     );
   }
 

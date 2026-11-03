@@ -1,94 +1,94 @@
 {
-  "@@locale": "bg",
-  "developmentAccessIsActive": "Достъпът за разработка е активен",
+  "@@locale": "hi",
+  "developmentAccessIsActive": "विकास के लिए पहुँच चालू है",
   "@developmentAccessIsActive": {
     "description": "Premium card status when debug-only Premium access is enabled."
   },
-  "moreInsightIntoYourEveryday": "Повече контрол · Без реклами",
+  "moreInsightIntoYourEveryday": "बेहतर नियंत्रण · कोई विज्ञापन नहीं",
   "@moreInsightIntoYourEveryday": {
     "description": "Premium settings card summary highlighting detailed analytics and an ad-free application."
   },
-  "preferences": "Предпочитания",
+  "preferences": "पसंद",
   "@preferences": {
     "description": "Settings section heading for language, appearance, currency and categories."
   },
-  "language": "Език",
+  "language": "भाषा",
   "@language": {
     "description": "Settings row or form label for the interface language."
   },
-  "appearance": "Външен вид",
+  "appearance": "दिखावट",
   "@appearance": {
     "description": "Settings label: Appearance."
   },
-  "light": "Светла",
+  "light": "हल्की",
   "@light": {
     "description": "Label of the light appearance preference."
   },
-  "dark": "Тъмна",
+  "dark": "गहरी",
   "@dark": {
     "description": "Label of the dark appearance preference."
   },
-  "system": "Системна",
+  "system": "सिस्टम के अनुसार",
   "@system": {
     "description": "Appearance preference that follows the device theme."
   },
-  "currency": "Валута",
+  "currency": "मुद्रा",
   "@currency": {
     "description": "Settings row label for the single accounting currency."
   },
-  "categories": "Категории",
+  "categories": "श्रेणियाँ",
   "@categories": {
     "description": "Title of the screen for managing transaction categories."
   },
-  "personalizeYourTracker": "Персонализирайте своя тракер",
+  "personalizeYourTracker": "अपना हिसाब अपने ढंग से",
   "@personalizeYourTracker": {
     "description": "Supporting text for the category management row in settings."
   },
-  "yourData": "Вашите данни",
+  "yourData": "आपका डेटा",
   "@yourData": {
     "description": "Settings section heading for backup and restore actions."
   },
-  "backupCopyLabel": "Резервно копие",
+  "backupCopyLabel": "बैकअप",
   "@backupCopyLabel": {
     "description": "Small label above the save-copy action in a settings preference card."
   },
-  "backupRestoreLabel": "Възстановяване",
+  "backupRestoreLabel": "बहाल करें",
   "@backupRestoreLabel": {
     "description": "Small label above the restore-data action in a settings preference card."
   },
-  "backupStorageWarning": "Преди да изтриете приложението, преместете копието на друго място",
+  "backupStorageWarning": "ऐप हटाने से पहले बैकअप दूसरी जगह ले जाएँ",
   "@backupStorageWarning": {
     "description": "Reminder to move exported backups elsewhere before uninstalling the app."
   },
-  "backupStorageHelpTitle": "Къде се съхранява копието?",
+  "backupStorageHelpTitle": "बैकअप कहाँ सहेजा जाता है?",
   "@backupStorageHelpTitle": {
     "description": "Link and sheet title for information about where local backups are saved."
   },
-  "backupStorageIosTitle": "На iOS",
+  "backupStorageIosTitle": "iOS पर",
   "@backupStorageIosTitle": {
     "description": "Heading for where financial backup files are saved on iOS."
   },
-  "backupStorageIphoneLocation": "Файлове → На моя iPhone → Senfy",
+  "backupStorageIphoneLocation": "फ़ाइलें → मेरे iPhone पर → Senfy",
   "@backupStorageIphoneLocation": {
     "description": "Path in the iPhone Files app to the Senfy documents folder."
   },
-  "backupStorageAndroidTitle": "На Android",
+  "backupStorageAndroidTitle": "Android पर",
   "@backupStorageAndroidTitle": {
     "description": "Heading for where financial backup files are saved on Android."
   },
-  "backupStorageAndroidLocation": "Избирате папка при запазване на копието",
+  "backupStorageAndroidLocation": "बैकअप सहेजते समय फ़ोल्डर चुनें",
   "@backupStorageAndroidLocation": {
     "description": "Explains that the user selects a destination folder when exporting on Android."
   },
-  "backupStorageRemovalTitle": "Запазете резервното си копие",
+  "backupStorageRemovalTitle": "अपना बैकअप सुरक्षित रखें",
   "@backupStorageRemovalTitle": {
     "description": "Prominent heading of the warning about protecting backups before uninstalling Senfy on iPhone."
   },
-  "backupStorageRemovalHint": "На iPhone изтриването на Senfy изтрива и резервните копия в папката на приложението\n\nПреди изтриване отворете Файлове и преместете копието в iCloud Drive или друга папка извън Senfy",
+  "backupStorageRemovalHint": "iPhone से Senfy हटाने पर ऐप के फ़ोल्डर में रखे बैकअप भी मिट जाते हैं\n\nऐप हटाने से पहले फ़ाइलें खोलें और बैकअप को iCloud Drive या Senfy से बाहर किसी फ़ोल्डर में ले जाएँ",
   "@backupStorageRemovalHint": {
     "description": "Explains that uninstalling on iPhone removes the Senfy folder and recommends moving backups outside it first."
   },
-  "settingsAppVersion": "Версия {version}",
+  "settingsAppVersion": "संस्करण {version}",
   "@settingsAppVersion": {
     "description": "App version badge displayed separately from the brand and tagline in the settings footer.",
     "placeholders": {
@@ -98,227 +98,227 @@
       }
     }
   },
-  "saveBackup": "Запази копие",
+  "saveBackup": "एक प्रति सहेजें",
   "@saveBackup": {
     "description": "Settings label: Save backup."
   },
-  "keepACopyOutsideTheDatabase": "Съхранявайте копие извън базата данни",
+  "keepACopyOutsideTheDatabase": "डेटाबेस से बाहर एक प्रति रखें",
   "@keepACopyOutsideTheDatabase": {
     "description": "Supporting text for the save-backup settings action."
   },
-  "restoreBackup": "Възстанови данни",
+  "restoreBackup": "डेटा बहाल करें",
   "@restoreBackup": {
     "description": "Settings label: Restore backup."
   },
-  "replaceDataFromASenfyFile": "Замяна на данни от Senfy файл",
+  "replaceDataFromASenfyFile": "Senfy फ़ाइल के डेटा से बदलें",
   "@replaceDataFromASenfyFile": {
     "description": "Supporting text for the restore-backup settings action."
   },
-  "onIphoneSavedBackupsAreInFiles": "На iPhone запазените резервни копия са във Файлове → На моя iPhone → Senfy. Копирайте ги другаде, преди да изтриете приложението. На Android изберете дестинация, когато запазвате",
+  "onIphoneSavedBackupsAreInFiles": "iPhone पर बैकअप फ़ाइलें → मेरे iPhone पर → Senfy में होते हैं। ऐप हटाने से पहले उन्हें दूसरी जगह रखें। Android पर सहेजते समय जगह चुनें",
   "@onIphoneSavedBackupsAreInFiles": {
     "description": "Explains where platform backup files are saved and that iPhone backups should be copied elsewhere before uninstalling."
   },
-  "subscription": "Абонамент",
+  "subscription": "सदस्यता",
   "@subscription": {
     "description": "Settings section heading for Premium and purchase management."
   },
-  "demoModeNoCharges": "Демо режим · Без такси",
+  "demoModeNoCharges": "डेमो मोड · कोई शुल्क नहीं",
   "@demoModeNoCharges": {
     "description": "Short subscription status emphasizing demo mode and the absence of charges."
   },
-  "restorePurchases": "Възстановяване на покупки",
+  "restorePurchases": "खरीदारी बहाल करें",
   "@restorePurchases": {
     "description": "Settings label: Restore purchases."
   },
-  "availableAfterStoreSetup": "Наличен след настройка на магазина",
+  "availableAfterStoreSetup": "स्टोर सेटअप के बाद उपलब्ध",
   "@availableAfterStoreSetup": {
     "description": "Supporting text explaining that purchase restoration needs store integration."
   },
-  "demoModeRealPurchasesAreNotConnected": "Демо режим: реалните покупки не са свързани",
+  "demoModeRealPurchasesAreNotConnected": "डेमो मोड: असली खरीदारी जुड़ी नहीं है",
   "@demoModeRealPurchasesAreNotConnected": {
     "description": "Explains that actual store purchases are not connected in this demo."
   },
-  "manageSubscription": "Управление на абонамент",
+  "manageSubscription": "सदस्यता प्रबंधित करें",
   "@manageSubscription": {
     "description": "Settings label: Manage subscription."
   },
-  "noActiveStoreSubscription": "Няма активен абонамент в магазина",
+  "noActiveStoreSubscription": "स्टोर की कोई सक्रिय सदस्यता नहीं",
   "@noActiveStoreSubscription": {
     "description": "Supporting text when no actual store subscription exists."
   },
-  "thereIsNoStoreSubscriptionToManage": "В демо режим няма абонамент в магазина за управление",
+  "thereIsNoStoreSubscriptionToManage": "डेमो मोड में प्रबंधित करने के लिए स्टोर सदस्यता नहीं है",
   "@thereIsNoStoreSubscriptionToManage": {
     "description": "Feedback when subscription management is selected in demo mode."
   },
-  "developmentTools": "Инструменти за разработка",
+  "developmentTools": "विकास उपकरण",
   "@developmentTools": {
     "description": "Heading for controls visible only in debug builds."
   },
-  "testPremiumAccess": "Тестов достъп до Premium",
+  "testPremiumAccess": "Premium पहुँच की जाँच करें",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
-  "onlyVisibleInDebugBuildsDoesNot": "Вижда се само в компилации за отстраняване на грешки. Не симулира реална покупка и не е включен в архивите",
+  "onlyVisibleInDebugBuildsDoesNot": "केवल डीबग संस्करण में दिखता है। असली खरीदारी की नकल नहीं करता और बैकअप में शामिल नहीं होता",
   "@onlyVisibleInDebugBuildsDoesNot": {
     "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
   },
-  "free": "Безплатен",
+  "free": "मुफ़्त",
   "@free": {
     "description": "Label for the free access tier in development controls."
   },
-  "premiumActive": "Premium активен",
+  "premiumActive": "Premium सक्रिय है",
   "@premiumActive": {
     "description": "Settings label: Premium active."
   },
-  "premiumExpired": "Premium изтекъл",
+  "premiumExpired": "Premium समाप्त हो गया",
   "@premiumExpired": {
     "description": "Settings label: Premium expired."
   },
-  "madeForAMoreMindfulEverydayV1": "Създаден за по-внимателно ежедневие",
+  "madeForAMoreMindfulEverydayV1": "रोज़मर्रा में सोच-समझकर खर्च करने के लिए",
   "@madeForAMoreMindfulEverydayV1": {
     "description": "Brand tagline displayed below the app name and separate version badge in settings."
   },
-  "backupSaved": "Резервно копие запазено",
+  "backupSaved": "बैकअप सहेजा गया",
   "@backupSaved": {
     "description": "Settings label: Backup saved."
   },
-  "savingCancelled": "Запазването е отменено",
+  "savingCancelled": "सहेजना रद्द किया गया",
   "@savingCancelled": {
     "description": "Settings label: Saving cancelled."
   },
-  "replaceYourData": "Замяна на вашите данни?",
+  "replaceYourData": "अपना डेटा बदलें?",
   "@replaceYourData": {
     "description": "Settings label: Replace your data."
   },
-  "theBackupWillReplaceAllTransactionsCategories": "Всички операции, категории, бюджети и настройки ще бъдат заменени",
+  "theBackupWillReplaceAllTransactionsCategories": "सभी लेन-देन, श्रेणियाँ, बजट और सेटिंग बदल जाएँगे",
   "@theBackupWillReplaceAllTransactionsCategories": {
     "description": "Emphasized warning listing the data replaced when restoring a financial backup."
   },
-  "backupRestoreSaveHint": "Запазете копие на текущите данни, за да можете да ги възстановите по-късно",
+  "backupRestoreSaveHint": "बाद में बहाल करने के लिए मौजूदा डेटा की एक प्रति सहेजें",
   "@backupRestoreSaveHint": {
     "description": "Explains that saving the current financial data first allows it to be restored later."
   },
-  "cancel": "Отказ",
+  "cancel": "रद्द करें",
   "@cancel": {
     "description": "Action to close a dialog without applying changes."
   },
-  "replaceWithoutSaving": "Замени без запазване",
+  "replaceWithoutSaving": "बिना सहेजे बदलें",
   "@replaceWithoutSaving": {
     "description": "Settings label: Replace without saving."
   },
-  "saveAndRestore": "Запази и възстанови",
+  "saveAndRestore": "सहेजें और बहाल करें",
   "@saveAndRestore": {
     "description": "Settings label: Save and restore."
   },
-  "backupRestored": "Резервно копие възстановено",
+  "backupRestored": "बैकअप बहाल किया गया",
   "@backupRestored": {
     "description": "Settings label: Backup restored."
   },
-  "newCategory": "Нова категория",
+  "newCategory": "नई श्रेणी",
   "@newCategory": {
     "description": "Category editor label: New category."
   },
-  "expenses": "Разходи",
+  "expenses": "खर्च",
   "@expenses": {
     "description": "Label for expense totals and the expense-only filter."
   },
-  "income": "Приходи",
+  "income": "आय",
   "@income": {
     "description": "Label for income totals, transactions and category type."
   },
-  "freeIncludes3ActiveCustomCategoriesArchived": "Free включва 3 активни персонализирани категории. Архивираните категории остават във вашите отчети",
+  "freeIncludes3ActiveCustomCategoriesArchived": "मुफ़्त संस्करण में 3 सक्रिय कस्टम श्रेणियाँ हैं। संग्रहित श्रेणियाँ रिपोर्ट में बनी रहती हैं",
   "@freeIncludes3ActiveCustomCategoriesArchived": {
     "description": "Explains the free limit of three active custom categories and retention of archived history."
   },
-  "archived": "Архивиран",
+  "archived": "संग्रहित",
   "@archived": {
     "description": "Heading or status label for an archived category that remains in history."
   },
-  "builtIn": "Вграден",
+  "builtIn": "पहले से उपलब्ध",
   "@builtIn": {
     "description": "Category status label for a predefined category."
   },
-  "custom": "Собствена",
+  "custom": "कस्टम",
   "@custom": {
     "description": "Category status label for a user-created category."
   },
-  "restoreCategory": "Възстанови категорията",
+  "restoreCategory": "श्रेणी बहाल करें",
   "@restoreCategory": {
     "description": "Category editor label: Restore category."
   },
-  "archiveCategory": "Архивирай категорията",
+  "archiveCategory": "श्रेणी संग्रहित करें",
   "@archiveCategory": {
     "description": "Category editor label: Archive category."
   },
-  "editCategory": "Редактиране на категория",
+  "editCategory": "श्रेणी संपादित करें",
   "@editCategory": {
     "description": "Category editor label: Edit category."
   },
-  "name": "Име",
+  "name": "नाम",
   "@name": {
     "description": "Input label for a custom category name."
   },
-  "expense": "Разход",
+  "expense": "खर्च",
   "@expense": {
     "description": "Label for a single expense transaction or category type."
   },
-  "icon": "ИКОНА",
+  "icon": "आइकन",
   "@icon": {
     "description": "Section heading above the category icon palette."
   },
-  "color": "ЦВЯТ",
+  "color": "रंग",
   "@color": {
     "description": "Section heading above the category color palette."
   },
-  "color2": "Цвят",
+  "color2": "रंग",
   "@color2": {
     "description": "Accessible label for a category color."
   },
-  "enterACategoryName": "Въведете име на категория",
+  "enterACategoryName": "श्रेणी का नाम लिखें",
   "@enterACategoryName": {
     "description": "Validation error for an empty custom category name."
   },
-  "saveCategory": "Запази категорията",
+  "saveCategory": "श्रेणी सहेजें",
   "@saveCategory": {
     "description": "Category editor label: Save category."
   },
-  "changeCurrency": "Промяна на валутата",
+  "changeCurrency": "मुद्रा बदलें",
   "@changeCurrency": {
     "description": "Currency conversion label: Change currency."
   },
-  "oneCurrencyAClearPicture": "Една валута. Ясна картина",
+  "oneCurrencyAClearPicture": "एक मुद्रा, स्पष्ट तस्वीर",
   "@oneCurrencyAClearPicture": {
     "description": "Currency conversion label: One currency. A clear picture."
   },
-  "allTransactionsAndBudgetsWillBeConverted": "Всички транзакции и бюджети ще бъдат преобразувани с един курс, който предоставяте. Това не е преобразуване на исторически курс",
+  "allTransactionsAndBudgetsWillBeConverted": "सभी लेन-देन और बजट आपके द्वारा बताई गई एक ही विनिमय दर से बदले जाएँगे। पुरानी तारीखों की दरें लागू नहीं होंगी",
   "@allTransactionsAndBudgetsWillBeConverted": {
     "description": "Explains that all history and budgets use a single manually supplied conversion rate, not historical rates."
   },
-  "chooseTheCurrencyForYourTransactionsAnd": "Изберете валутата за вашите транзакции и отчети",
+  "chooseTheCurrencyForYourTransactionsAnd": "लेन-देन और रिपोर्ट की मुद्रा चुनें",
   "@chooseTheCurrencyForYourTransactionsAnd": {
     "description": "Explains that one currency applies to all transactions and reports."
   },
-  "newCurrency": "Нова валута",
+  "newCurrency": "नई मुद्रा",
   "@newCurrency": {
     "description": "Currency conversion label: New currency."
   },
-  "exchangeRate": "Обменен курс",
+  "exchangeRate": "विनिमय दर",
   "@exchangeRate": {
     "description": "Currency conversion label: Exchange rate."
   },
-  "previewConversion": "Преглед на преобразуването",
+  "previewConversion": "बदलाव का पूर्वावलोकन",
   "@previewConversion": {
     "description": "Currency conversion label: Preview conversion."
   },
-  "saveCurrency": "Запазете валута",
+  "saveCurrency": "मुद्रा सहेजें",
   "@saveCurrency": {
     "description": "Currency conversion label: Save currency."
   },
-  "beforeAfter": "Преди → След",
+  "beforeAfter": "पहले → बाद में",
   "@beforeAfter": {
     "description": "Heading for original and converted money values in the currency preview."
   },
-  "transactionsBudgets": "Транзакции: {value1} · Бюджети: {value2}",
+  "transactionsBudgets": "लेन-देन: {value1} · बजट: {value2}",
   "@transactionsBudgets": {
     "placeholders": {
       "value1": {
@@ -332,163 +332,163 @@
     },
     "description": "Currency conversion preview summary with transaction and budget counts."
   },
-  "budget": "Бюджет",
+  "budget": "बजट",
   "@budget": {
     "description": "Label for a monthly category spending limit."
   },
-  "eachAmountIsRoundedToTheNew": "Всяка сума се закръгля до най-малката единица на новата валута. Трябва да се запази резервно копие преди преобразуването",
+  "eachAmountIsRoundedToTheNew": "हर रकम नई मुद्रा की सबसे छोटी इकाई तक पूर्णांकित होगी। बदलने से पहले बैकअप सहेजना ज़रूरी है",
   "@eachAmountIsRoundedToTheNew": {
     "description": "Explains conversion rounding and the requirement to save a backup first."
   },
-  "saveBackupConvert": "Запазете резервно копие и конвертирайте",
+  "saveBackupConvert": "बैकअप सहेजें और बदलें",
   "@saveBackupConvert": {
     "description": "Currency conversion label: Save backup & convert."
   },
-  "convertAllYourData": "Да конвертирате всичките си данни?",
+  "convertAllYourData": "सारा डेटा नई मुद्रा में बदलें?",
   "@convertAllYourData": {
     "description": "Currency conversion label: Convert all your data."
   },
-  "transactionsAndBudgetsWillChangeToUndo": "Транзакциите и бюджетите ще се променят. За да отмените това по-късно, възстановете резервното копие. Изисква се запазване на резервно копие",
+  "transactionsAndBudgetsWillChangeToUndo": "लेन-देन और बजट बदलेंगे। बाद में वापस करने के लिए बैकअप बहाल करें। बैकअप सहेजना अनिवार्य है",
   "@transactionsAndBudgetsWillChangeToUndo": {
     "description": "Confirmation warning that undoing a currency conversion requires restoring its mandatory backup."
   },
-  "currencyConvertedBackupSaved": "Преобразувана валута. Резервно копие запазено",
+  "currencyConvertedBackupSaved": "मुद्रा बदली गई और बैकअप सहेजा गया",
   "@currencyConvertedBackupSaved": {
     "description": "Currency conversion label: Currency converted. Backup saved."
   },
-  "backupCancelledNothingWasChanged": "Архивирането е отменено. Нищо не е променено",
+  "backupCancelledNothingWasChanged": "बैकअप रद्द हुआ। कोई बदलाव नहीं हुआ",
   "@backupCancelledNothingWasChanged": {
     "description": "Feedback when cancelling the mandatory backup prevents currency conversion."
   },
-  "premiumCategoriesShortTitle": "Категории без ограничения",
+  "premiumCategoriesShortTitle": "असीमित श्रेणियाँ",
   "@premiumCategoriesShortTitle": {
     "description": "Concise Premium benefit label for unlimited user-created categories in the analytics preview."
   },
-  "analyticsPremiumTitle": "Повече контрол",
+  "analyticsPremiumTitle": "अपने पैसों पर",
   "@analyticsPremiumTitle": {
     "description": "Opening line of the Premium analytics headline, followed by analyticsPremiumTitleAccent on the next line."
   },
-  "analyticsPremiumTitleAccent": "над финансите ви",
+  "analyticsPremiumTitleAccent": "बेहतर नियंत्रण",
   "@analyticsPremiumTitleAccent": {
     "description": "Accented continuation of analyticsPremiumTitle, displayed on the next line in a theme-appropriate gold accent."
   },
-  "analyticsPremiumDescription": "Premium отключва подробни отчети и месечни планове за разходи. Ето какво ще получите:",
+  "analyticsPremiumDescription": "Premium से विस्तृत रिपोर्ट और मासिक खर्च योजना पाएँ:",
   "@analyticsPremiumDescription": {
     "description": "Explains that the following analytics features require Premium, without interactive locked controls."
   },
-  "analyticsComparisonTitle": "Сравнете периоди",
+  "analyticsComparisonTitle": "अवधियों की तुलना",
   "@analyticsComparisonTitle": {
     "description": "Feature heading for month and year comparisons in the Premium analytics introduction."
   },
-  "analyticsComparisonDescription": "Вижте как се променят приходите и разходите по месец, година и категория",
+  "analyticsComparisonDescription": "महीने, साल और श्रेणी के अनुसार आय और खर्च के बदलाव देखें",
   "@analyticsComparisonDescription": {
     "description": "Brief explanation of the paid period comparison feature."
   },
-  "analyticsTrendsTitle": "Годишни тенденции",
+  "analyticsTrendsTitle": "सालाना रुझान",
   "@analyticsTrendsTitle": {
     "description": "Feature heading for the annual chart in the Premium analytics introduction."
   },
-  "analyticsTrendsDescription": "Открийте месеците си с най-много разходи в една диаграма",
+  "analyticsTrendsDescription": "एक चार्ट में सबसे ज़्यादा खर्च वाले महीने देखें",
   "@analyticsTrendsDescription": {
     "description": "Brief explanation of the paid monthly breakdown chart for a year."
   },
-  "savedBudgets": "Запазени бюджети",
+  "savedBudgets": "सहेजे गए बजट",
   "@savedBudgets": {
     "description": "Heading for previously created budgets that remain visible without active Premium."
   },
-  "savedBudgetsReadOnly": "Вашите бюджети са все още тук. Създаването и редактирането на бюджети изисква Premium",
+  "savedBudgetsReadOnly": "आपके बजट सुरक्षित हैं। बजट बनाने और संपादित करने के लिए Premium चाहिए",
   "@savedBudgetsReadOnly": {
     "description": "Explains read-only access to all saved budgets after Premium ends."
   },
-  "thisPeriodIsStillInProgress": "Този период все още е в ход",
+  "thisPeriodIsStillInProgress": "यह अवधि अभी चल रही है",
   "@thisPeriodIsStillInProgress": {
     "description": "Notice that the selected current calendar period is incomplete."
   },
-  "aBiggerPicture": "По-голяма снимка",
+  "aBiggerPicture": "पूरी तस्वीर देखें",
   "@aBiggerPicture": {
     "description": "Analytics label: A bigger picture."
   },
-  "compareMonthsAndYearsSpotChangesBy": "Сравнете месеци и години, забележете промените по категория и проучете годишните си тенденции",
+  "compareMonthsAndYearsSpotChangesBy": "महीनों और सालों की तुलना करें, श्रेणी के बदलाव और सालाना रुझान देखें",
   "@compareMonthsAndYearsSpotChangesBy": {
     "description": "Premium comparison description covering periods, categories and yearly trends."
   },
-  "yearAtAGlance": "Годината с един поглед",
+  "yearAtAGlance": "एक नज़र में पूरा साल",
   "@yearAtAGlance": {
     "description": "Analytics label: Year at a glance."
   },
-  "categoryBudgets": "Категория бюджети",
+  "categoryBudgets": "श्रेणीवार बजट",
   "@categoryBudgets": {
     "description": "Analytics label: Category budgets."
   },
-  "addBudgetShort": "Добавяне",
+  "addBudgetShort": "जोड़ें",
   "@addBudgetShort": {
     "description": "Compact add action beside the category budgets section heading; opens the budget editor."
   },
-  "addBudget": "Добавете бюджет",
+  "addBudget": "बजट जोड़ें",
   "@addBudget": {
     "description": "Analytics label: Add budget."
   },
-  "previousMonth": "Предишния месец",
+  "previousMonth": "पिछला महीना",
   "@previousMonth": {
     "description": "Analytics label: Previous month."
   },
-  "nextMonth": "Следващия месец",
+  "nextMonth": "अगला महीना",
   "@nextMonth": {
     "description": "Analytics label: Next month."
   },
-  "spendWithAPlan": "Похарчете с план",
+  "spendWithAPlan": "योजना के साथ खर्च करें",
   "@spendWithAPlan": {
     "description": "Analytics label: Spend with a plan."
   },
-  "setMonthlyCategoryLimitsSeeWhatS": "Задайте месечни лимити за категории. Вижте какво остава преди следващата ви покупка",
+  "setMonthlyCategoryLimitsSeeWhatS": "श्रेणीवार मासिक सीमा तय करें और अगली खरीदारी से पहले बची रकम देखें",
   "@setMonthlyCategoryLimitsSeeWhatS": {
     "description": "Premium budget description about category limits and remaining amounts."
   },
-  "aPlanStartsHere": "Планът започва тук",
+  "aPlanStartsHere": "योजना की शुरुआत यहाँ से",
   "@aPlanStartsHere": {
     "description": "Analytics label: A plan starts here."
   },
-  "chooseACategoryAndAMonthlySpending": "Изберете категория и месечен лимит на разходите",
+  "chooseACategoryAndAMonthlySpending": "श्रेणी और मासिक खर्च सीमा चुनें",
   "@chooseACategoryAndAMonthlySpending": {
     "description": "Empty-budget guidance to choose a category and a monthly limit."
   },
-  "createBudget": "Създайте бюджет",
+  "createBudget": "बजट बनाएँ",
   "@createBudget": {
     "description": "Analytics label: Create budget."
   },
-  "previousMonthCopiedExistingLimitsWereKept": "Предходният месец е копиран. Съществуващите ограничения бяха запазени",
+  "previousMonthCopiedExistingLimitsWereKept": "पिछला महीना कॉपी हुआ। मौजूदा सीमाएँ बरकरार हैं",
   "@previousMonthCopiedExistingLimitsWereKept": {
     "description": "Feedback after copying previous-month budgets without replacing existing limits."
   },
-  "copyPreviousMonth": "Копиране на предишния месец",
+  "copyPreviousMonth": "पिछला महीना कॉपी करें",
   "@copyPreviousMonth": {
     "description": "Analytics label: Copy previous month."
   },
-  "illustrationYourReportsUnlockWithPremium": "Илюстрация · Вашите отчети се отключват с Premium",
+  "illustrationYourReportsUnlockWithPremium": "उदाहरण · Premium से रिपोर्ट खोलें",
   "@illustrationYourReportsUnlockWithPremium": {
     "description": "Caption distinguishing an illustrative Premium preview from actual user reports."
   },
-  "explorePremium": "Отвори Premium",
+  "explorePremium": "Premium खोलें",
   "@explorePremium": {
     "description": "Analytics label: Explore Premium."
   },
-  "comparedWithThePreviousPeriod": "Сравнение на периоди",
+  "comparedWithThePreviousPeriod": "अवधियों की तुलना",
   "@comparedWithThePreviousPeriod": {
     "description": "Heading for the summary comparing the selected period with the preceding period."
   },
-  "byCategory": "По категория",
+  "byCategory": "श्रेणी के अनुसार",
   "@byCategory": {
     "description": "Section heading for the previous-period comparison by expense category."
   },
-  "analyticsNoPreviousExpenses": "Няма разходи през предходния период",
+  "analyticsNoPreviousExpenses": "पिछली अवधि में कोई खर्च नहीं",
   "@analyticsNoPreviousExpenses": {
     "description": "Explains that expense amounts were zero in the previous comparison period; no percentage change is shown"
   },
-  "analyticsNoPreviousIncome": "Няма приходи през предходния период",
+  "analyticsNoPreviousIncome": "पिछली अवधि में कोई आय नहीं",
   "@analyticsNoPreviousIncome": {
     "description": "Explains that income amounts were zero in the previous comparison period; no percentage change is shown"
   },
-  "analyticsAmountIncreased": "С {amount} повече",
+  "analyticsAmountIncreased": "{amount} अधिक",
   "@analyticsAmountIncreased": {
     "description": "Describes the absolute increase compared with the previous period, followed in the UI by the localized percentage",
     "placeholders": {
@@ -498,7 +498,7 @@
       }
     }
   },
-  "analyticsAmountDecreased": "С {amount} по-малко",
+  "analyticsAmountDecreased": "{amount} कम",
   "@analyticsAmountDecreased": {
     "description": "Describes the absolute decrease compared with the previous period, followed in the UI by the localized percentage",
     "placeholders": {
@@ -508,15 +508,15 @@
       }
     }
   },
-  "analyticsAmountUnchanged": "Без промяна",
+  "analyticsAmountUnchanged": "कोई बदलाव नहीं",
   "@analyticsAmountUnchanged": {
     "description": "Comparison status when current and previous amounts are equal, including two zero amounts"
   },
-  "noPreviousAmount": "Няма предишна сума",
+  "noPreviousAmount": "पिछली रकम नहीं है",
   "@noPreviousAmount": {
     "description": "Explanation shown when a percentage change cannot be calculated because the previous amount is zero."
   },
-  "overBudgetBy": "Над бюджета с {value1}",
+  "overBudgetBy": "बजट से {value1} अधिक",
   "@overBudgetBy": {
     "placeholders": {
       "value1": {
@@ -526,7 +526,7 @@
     },
     "description": "Budget status showing the formatted monetary excess above its limit."
   },
-  "left": "Остават {value1}",
+  "left": "{value1} शेष",
   "@left": {
     "placeholders": {
       "value1": {
@@ -536,111 +536,111 @@
     },
     "description": "Budget status showing the formatted remaining monetary amount."
   },
-  "monthlyBudget": "Месечен бюджет",
+  "monthlyBudget": "मासिक बजट",
   "@monthlyBudget": {
     "description": "Budget editor label: Monthly budget."
   },
-  "category": "Категория",
+  "category": "श्रेणी",
   "@category": {
     "description": "Label or title for choosing a transaction category."
   },
-  "spendingLimit": "Лимит на разходите",
+  "spendingLimit": "खर्च सीमा",
   "@spendingLimit": {
     "description": "Amount input label for a monthly category budget."
   },
-  "saveBudget": "Спестете бюджет",
+  "saveBudget": "बजट सहेजें",
   "@saveBudget": {
     "description": "Budget editor label: Save budget."
   },
-  "budgetActions": "Действия с бюджета",
+  "budgetActions": "बजट के विकल्प",
   "@budgetActions": {
     "description": "Tooltip for the budget editor actions menu."
   },
-  "deleteBudget": "Изтриване на бюджет",
+  "deleteBudget": "बजट मिटाएँ",
   "@deleteBudget": {
     "description": "Budget editor label: Delete budget."
   },
-  "overview": "Обзор",
+  "overview": "अवलोकन",
   "@overview": {
     "description": "Bottom navigation label for the financial overview."
   },
-  "transactions": "Транзакции",
+  "transactions": "लेन-देन",
   "@transactions": {
     "description": "Heading of the transaction history page."
   },
-  "insights": "Анализи",
+  "insights": "विश्लेषण",
   "@insights": {
     "description": "Bottom navigation label and heading for financial analytics."
   },
-  "settings": "Настройки",
+  "settings": "सेटिंग",
   "@settings": {
     "description": "Bottom navigation label and heading for app settings."
   },
-  "storedOnYourDevice": "Съхранява се на вашето устройство",
+  "storedOnYourDevice": "आपके डिवाइस पर सहेजा गया",
   "@storedOnYourDevice": {
     "description": "Tracker navigation and reports label: Stored on your device."
   },
-  "makeRoomForWhatMatters": "Направете място за това, което има значение",
+  "makeRoomForWhatMatters": "ज़रूरी चीज़ों के लिए जगह बनाएँ",
   "@makeRoomForWhatMatters": {
     "description": "Short introductory subtitle on the overview page."
   },
-  "everyLittleDetailInOnePlace": "Всеки малък детайл, на едно място",
+  "everyLittleDetailInOnePlace": "हर छोटी जानकारी, एक जगह",
   "@everyLittleDetailInOnePlace": {
     "description": "Introductory subtitle on the transaction history page."
   },
-  "understandYourMoneyALittleBetter": "Разберете парите си малко по-добре",
+  "understandYourMoneyALittleBetter": "अपने पैसों को बेहतर समझें",
   "@understandYourMoneyALittleBetter": {
     "description": "Introductory subtitle on the analytics page."
   },
-  "yourMoneyYourPreferences": "Вашите пари. Вашите предпочитания",
+  "yourMoneyYourPreferences": "आपके पैसे, आपकी पसंद",
   "@yourMoneyYourPreferences": {
     "description": "Introductory subtitle on the settings page."
   },
-  "recentTransactions": "Последни транзакции",
+  "recentTransactions": "हाल के लेन-देन",
   "@recentTransactions": {
     "description": "Tracker navigation and reports label: Recent transactions."
   },
-  "seeAll": "Вижте всички",
+  "seeAll": "सभी देखें",
   "@seeAll": {
     "description": "Tracker navigation and reports label: See all."
   },
-  "aFreshStart": "Ново начало",
+  "aFreshStart": "एक नई शुरुआत",
   "@aFreshStart": {
     "description": "Tracker navigation and reports label: A fresh start."
   },
-  "addYourFirstExpenseOrIncomeTo": "Добавете първия си разход или доход, за да видите парите си с един поглед",
+  "addYourFirstExpenseOrIncomeTo": "पैसों की तस्वीर देखने के लिए पहली आय या खर्च जोड़ें",
   "@addYourFirstExpenseOrIncomeTo": {
     "description": "Empty-overview guidance to record the first transaction."
   },
-  "addTransaction": "Добавете транзакция",
+  "addTransaction": "लेन-देन जोड़ें",
   "@addTransaction": {
     "description": "Tracker navigation and reports label: Add transaction."
   },
-  "addExpense": "Добавете разход",
+  "addExpense": "खर्च जोड़ें",
   "@addExpense": {
     "description": "Tracker navigation and reports label: Add expense."
   },
-  "history": "История",
+  "history": "इतिहास",
   "@history": {
     "description": "Bottom navigation label for transaction history."
   },
-  "searchNotes": "Бележки за търсене",
+  "searchNotes": "नोट खोजें",
   "@searchNotes": {
     "description": "Tracker navigation and reports label: Search notes."
   },
-  "all": "Всички",
+  "all": "सभी",
   "@all": {
     "description": "History type filter that includes both income and expenses."
   },
-  "allCategories": "Всички категории",
+  "allCategories": "सभी श्रेणियाँ",
   "@allCategories": {
     "description": "Tracker navigation and reports label: All categories."
   },
-  "applyFilters": "Приложете",
+  "applyFilters": "लागू करें",
   "@applyFilters": {
     "description": "Button that applies the draft category multiselection and closes the history filter sheet."
   },
-  "selectedCategoriesCount": "{count, plural, one{{count} избрана категория} other{{count} избрани категории}}",
+  "selectedCategoriesCount": "{count, plural, one{{count} श्रेणी चुनी गई} other{{count} श्रेणियाँ चुनी गईं}}",
   "@selectedCategoriesCount": {
     "description": "Number of categories selected in the history filter button and category sheet.",
     "placeholders": {
@@ -650,55 +650,55 @@
       }
     }
   },
-  "clearCategory": "Изчистване на категориите",
+  "clearCategory": "श्रेणियों का चयन हटाएँ",
   "@clearCategory": {
     "description": "Action to clear all selected history categories while keeping the other filters."
   },
-  "nothingHereYet": "Тук все още няма нищо",
+  "nothingHereYet": "अभी कुछ नहीं है",
   "@nothingHereYet": {
     "description": "Tracker navigation and reports label: Nothing here yet."
   },
-  "tryAnotherPeriodOrFilterOrAdd": "Опитайте друг период или филтър, или добавете транзакция",
+  "tryAnotherPeriodOrFilterOrAdd": "दूसरी अवधि या फ़िल्टर चुनें, या कोई लेन-देन जोड़ें",
   "@tryAnotherPeriodOrFilterOrAdd": {
     "description": "Empty-history guidance to adjust filters or period, or add a transaction."
   },
-  "month": "Месец",
+  "month": "महीना",
   "@month": {
     "description": "Period selector option for a calendar month."
   },
-  "year": "Година",
+  "year": "साल",
   "@year": {
     "description": "Period selector option for a calendar year."
   },
-  "previousPeriod": "Предишен период",
+  "previousPeriod": "पिछली अवधि",
   "@previousPeriod": {
     "description": "Tracker navigation and reports label: Previous period."
   },
-  "chooseAYear": "Изберете година",
+  "chooseAYear": "साल चुनें",
   "@chooseAYear": {
     "description": "Tracker navigation and reports label: Choose a year."
   },
-  "nextPeriod": "Следващ период",
+  "nextPeriod": "अगली अवधि",
   "@nextPeriod": {
     "description": "Tracker navigation and reports label: Next period."
   },
-  "currentPeriod": "Текущ период",
+  "currentPeriod": "मौजूदा अवधि",
   "@currentPeriod": {
     "description": "Tracker navigation and reports label: Current period."
   },
-  "remainingThisPeriod": "Остатък за периода",
+  "remainingThisPeriod": "इस अवधि में शेष",
   "@remainingThisPeriod": {
     "description": "Income minus expenses for the selected period; this is not a bank balance."
   },
-  "whereItAllGoes": "За какво харчите",
+  "whereItAllGoes": "पैसे कहाँ जाते हैं",
   "@whereItAllGoes": {
     "description": "Heading of the chart showing expenses by category."
   },
-  "totalSpent": "ОБЩО ПОХАРЧЕНО",
+  "totalSpent": "कुल खर्च",
   "@totalSpent": {
     "description": "Caption for the total expense amount inside the spending donut chart."
   },
-  "categories2": "{value1} категории",
+  "categories2": "{value1} श्रेणियाँ",
   "@categories2": {
     "placeholders": {
       "value1": {
@@ -708,135 +708,135 @@
     },
     "description": "Legacy chart caption containing a preformatted category count."
   },
-  "yourFirstExpenseWillBringThisChart": "Първият ви разход ще даде живот на тази диаграма",
+  "yourFirstExpenseWillBringThisChart": "आपका पहला खर्च इस चार्ट में जान डाल देगा",
   "@yourFirstExpenseWillBringThisChart": {
     "description": "Empty-chart guidance that an expense is required to display category spending."
   },
-  "newTransaction": "Нова транзакция",
+  "newTransaction": "नया लेन-देन",
   "@newTransaction": {
     "description": "Transaction editor label: New transaction."
   },
-  "editTransaction": "Редактиране на транзакция",
+  "editTransaction": "लेन-देन संपादित करें",
   "@editTransaction": {
     "description": "Transaction editor label: Edit transaction."
   },
-  "amount": "Сума",
+  "amount": "रकम",
   "@amount": {
     "description": "Input label for the transaction amount in the accounting currency."
   },
-  "category2": "КАТЕГОРИЯ",
+  "category2": "श्रेणी",
   "@category2": {
     "description": "Compact section heading above the category picker in the transaction form."
   },
-  "date": "Дата",
+  "date": "तारीख",
   "@date": {
     "description": "Input label for the calendar date of a transaction."
   },
-  "noteOptional": "Забележка (по избор)",
+  "noteOptional": "नोट (वैकल्पिक)",
   "@noteOptional": {
     "description": "Label for the optional transaction comment."
   },
-  "saveTransaction": "Запазване на транзакцията",
+  "saveTransaction": "लेन-देन सहेजें",
   "@saveTransaction": {
     "description": "Transaction editor label: Save transaction."
   },
-  "deleteTransaction": "Изтриване на транзакция",
-  "deleteAction": "Изтриване на",
+  "deleteTransaction": "लेन-देन मिटाएँ",
+  "deleteAction": "मिटाएँ",
   "@deleteAction": {
     "description": "Short neutral action label in a transaction deletion confirmation dialog."
   },
   "@deleteTransaction": {
     "description": "Transaction editor label: Delete transaction."
   },
-  "deleteTransactionConfirmation": "Операцията ще бъде премахната от историята, а сумите за периода ще бъдат преизчислени",
+  "deleteTransactionConfirmation": "लेन-देन इतिहास से हटेगा और उस अवधि के कुल की फिर से गणना होगी",
   "@deleteTransactionConfirmation": {
     "description": "Explains that deleting a transaction removes it from history and recalculates the totals for the period."
   },
-  "chooseACategory": "Изберете категория",
+  "chooseACategory": "श्रेणी चुनें",
   "@chooseACategory": {
     "description": "Validation hint requiring a category selection."
   },
-  "transactionDeleted": "Транзакцията е изтрита",
+  "transactionDeleted": "लेन-देन मिटाया गया",
   "@transactionDeleted": {
     "description": "Transaction editor label: Transaction deleted."
   },
-  "undo": "Отмяна на",
+  "undo": "पहले जैसा करें",
   "@undo": {
     "description": "Snackbar action that restores a deleted transaction."
   },
-  "close": "Затворете",
+  "close": "बंद करें",
   "@close": {
     "description": "Tooltip and accessibility label for closing a screen or panel."
   },
-  "makeSpaceForEveryPartOfYour": "Направете място за всяка част от живота си",
+  "makeSpaceForEveryPartOfYour": "ज़िंदगी के हर हिस्से के लिए जगह",
   "@makeSpaceForEveryPartOfYour": {
     "description": "Premium offer subtitle when opened for additional custom categories."
   },
-  "seeHowYourHabitsChangeOverTime": "Вижте как вашите навици се променят с времето",
+  "seeHowYourHabitsChangeOverTime": "समय के साथ आदतों के बदलाव देखें",
   "@seeHowYourHabitsChangeOverTime": {
     "description": "Premium offer subtitle when opened for period comparisons."
   },
-  "giveEveryCategoryALittleDirection": "Дайте малко насока на всяка категория",
+  "giveEveryCategoryALittleDirection": "हर श्रेणी को दिशा दें",
   "@giveEveryCategoryALittleDirection": {
     "description": "Premium offer subtitle when opened for category budgets."
   },
-  "moreClarityMorePossibilities": "Повече яснота. Повече възможности",
+  "moreClarityMorePossibilities": "अधिक स्पष्टता, अधिक संभावनाएँ",
   "@moreClarityMorePossibilities": {
     "description": "Default Premium offer subtitle when no specific paid feature prompted it."
   },
-  "unlimitedCustomCategories": "Неограничени персонализирани категории",
+  "unlimitedCustomCategories": "असीमित कस्टम श्रेणियाँ",
   "@unlimitedCustomCategories": {
     "description": "Premium offer label: Unlimited custom categories."
   },
-  "periodComparisonsYearlyTrends": "Сравнения на периоди и годишни тенденции",
+  "periodComparisonsYearlyTrends": "अवधियों की तुलना और सालाना रुझान",
   "@periodComparisonsYearlyTrends": {
     "description": "Premium offer label: Period comparisons & yearly trends."
   },
-  "monthlyCategoryBudgets": "Месечни бюджети за категории",
+  "monthlyCategoryBudgets": "श्रेणीवार मासिक बजट",
   "@monthlyCategoryBudgets": {
     "description": "Premium offer label: Monthly category budgets."
   },
-  "yearly": "Годишен",
+  "yearly": "सालाना",
   "@yearly": {
     "description": "Label of the annual subscription plan."
   },
-  "monthly": "Месечен",
+  "monthly": "मासिक",
   "@monthly": {
     "description": "Label of the monthly subscription plan."
   },
-  "demo": "Демо",
+  "demo": "डेमो",
   "@demo": {
     "description": "Badge identifying a demonstration subscription plan."
   },
-  "demoModeNoChargesStorePurchasesAre": "ДЕМО РЕЖИМ · Без такси\nПокупките в магазина не са свързани. Цените ще се покажат след настройката на магазина",
+  "demoModeNoChargesStorePurchasesAre": "डेमो मोड · कोई शुल्क नहीं\nस्टोर खरीदारी जुड़ी नहीं है। सेटअप के बाद कीमतें दिखेंगी",
   "@demoModeNoChargesStorePurchasesAre": {
     "description": "Prominent paywall notice that billing is a demo and store prices are not configured."
   },
-  "demoOnlyNoPaymentWasMadeAnd": "Само демо. Не е извършено плащане и не е активиран абонамент",
+  "demoOnlyNoPaymentWasMadeAnd": "केवल डेमो है। कोई भुगतान नहीं हुआ और कोई सदस्यता सक्रिय नहीं हुई",
   "@demoOnlyNoPaymentWasMadeAnd": {
     "description": "Demo purchase feedback; it must not imply a successful payment or activated subscription."
   },
-  "previewSubscription": "Преглед на абонамент",
+  "previewSubscription": "सदस्यता का पूर्वावलोकन",
   "@previewSubscription": {
     "description": "Premium offer label: Preview subscription."
   },
-  "demoModeStoreRestorationIsNotConnected": "Демо режим: възстановяването на магазина не е свързано",
+  "demoModeStoreRestorationIsNotConnected": "डेमो मोड: स्टोर खरीदारी बहाल करना जुड़ा नहीं है",
   "@demoModeStoreRestorationIsNotConnected": {
     "description": "Demo restoration feedback explaining that store restoration is not connected."
   },
-  "noTrialPeriodRealSubscriptionManagementWill": "Без пробен период. Истинското управление на абонамента ще бъде достъпно, когато плащанията в магазина са свързани",
+  "noTrialPeriodRealSubscriptionManagementWill": "कोई मुफ़्त परीक्षण अवधि नहीं। स्टोर भुगतान जुड़ने पर असली सदस्यता प्रबंधित कर सकेंगे",
   "@noTrialPeriodRealSubscriptionManagementWill": {
     "description": "Paywall footer explaining the absence of a trial and future store subscription management."
   },
-  "yourCurrency": "Вашата валута",
+  "yourCurrency": "आपकी मुद्रा",
   "@yourCurrency": {
     "description": "Onboarding label: Your currency."
   },
-  "letSGetStarted": "Да започваме",
+  "letSGetStarted": "शुरू करें",
   "@letSGetStarted": {
     "description": "Onboarding label: Let’s get started."
   },
-  "noRegistrationRequired": "Без регистрация",
+  "noRegistrationRequired": "पंजीकरण की ज़रूरत नहीं",
   "@noRegistrationRequired": {
     "description": "Onboarding footer stating that registration is not required, without promising an ad-free app."
   },
@@ -844,83 +844,83 @@
   "@appName": {
     "description": "Application brand name. Keep Senfy unchanged in every locale."
   },
-  "continueFree": "Продължете безплатно",
+  "continueFree": "मुफ़्त जारी रखें",
   "@continueFree": {
     "description": "Action to dismiss the Premium offer immediately and continue using free features."
   },
-  "categoryRequired": "Изберете категория",
+  "categoryRequired": "श्रेणी चुनें",
   "@categoryRequired": {
     "description": "Validation error requiring a category selection."
   },
-  "errorAmount": "Въведете сума",
+  "errorAmount": "रकम दर्ज करें",
   "@errorAmount": {
     "description": "Validation error for a non-positive or unsupported transaction amount."
   },
-  "errorPrecision": "Използвайте броя десетични знаци, поддържан от тази валута",
+  "errorPrecision": "इस मुद्रा द्वारा समर्थित दशमलव स्थानों का उपयोग करें",
   "@errorPrecision": {
     "description": "Validation error when a value has more fractional digits than the currency supports."
   },
-  "errorRate": "Въведете положителен обменен курс (до 12 знака след десетичната запетая)",
+  "errorRate": "धनात्मक विनिमय दर दर्ज करें (दशमलव के बाद अधिकतम 12 अंक)",
   "@errorRate": {
     "description": "Validation error for a non-positive or excessively precise manual exchange rate."
   },
-  "errorBackup": "Този архив е повреден или използва неподдържан формат",
+  "errorBackup": "यह बैकअप क्षतिग्रस्त है या इसका प्रारूप समर्थित नहीं है",
   "@errorBackup": {
     "description": "Error shown when a backup is corrupt or uses an unsupported format."
   },
-  "errorStaleConversion": "Вашите данни са променени. Моля, прегледайте преобразуването отново",
+  "errorStaleConversion": "डेटा बदल गया है। मुद्रा बदलाव का पूर्वावलोकन फिर देखें",
   "@errorStaleConversion": {
     "description": "Error when data changed after previewing a currency conversion; the preview must be refreshed."
   },
-  "errorConversion": "Проверете вашите данни. Преобразуваните суми трябва да останат над нулата и в диапазона",
+  "errorConversion": "डेटा जाँचें। बदली हुई रकम 0 से अधिक और अनुमत सीमा में होनी चाहिए",
   "@errorConversion": {
     "description": "Validation error when conversion yields zero or an out-of-range amount."
   },
-  "errorBudgetExists": "За тази категория вече има бюджет за избрания месец",
+  "errorBudgetExists": "चुने गए महीने में इस श्रेणी का बजट पहले से है",
   "@errorBudgetExists": {
     "description": "Moving the budget would overwrite an existing budget in the selected month; neither budget is changed"
   },
-  "errorBudgetChanged": "Бюджетът е променен — отворете го отново",
+  "errorBudgetChanged": "बजट बदल गया है — दोबारा खोलकर कोशिश करें",
   "@errorBudgetChanged": {
     "description": "The original budget changed or was removed after opening the editor; saving is rejected to preserve current data"
   },
-  "errorGeneric": "Не може да завърши това действие. Вашите запазени данни са в безопасност. Моля, опитайте отново",
+  "errorGeneric": "काम पूरा नहीं हुआ। सहेजा हुआ डेटा सुरक्षित है। फिर कोशिश करें",
   "@errorGeneric": {
     "description": "General operation failure message reassuring that saved data remains safe."
   },
-  "errorUndo": "Не може да се отмени след промяна на валутата. Възстановете резервно копие, ако е необходимо",
+  "errorUndo": "मुद्रा बदलने के बाद पहले जैसा नहीं कर सकते। ज़रूरत हो तो बैकअप बहाल करें",
   "@errorUndo": {
     "description": "Error when a deleted transaction cannot be restored after a currency change."
   },
-  "uiKit": "UI комплект",
+  "uiKit": "UI किट",
   "@uiKit": {
     "description": "Shared components label: UI kit."
   },
-  "uiKitDescription": "Споделени компоненти и жетони за дизайн",
+  "uiKitDescription": "साझा घटक और डिज़ाइन टोकन",
   "@uiKitDescription": {
     "description": "Description of the shared component and design-token catalog."
   },
-  "primaryAction": "Основно действие",
+  "primaryAction": "मुख्य क्रिया",
   "@primaryAction": {
     "description": "Shared components label: Primary action."
   },
-  "secondaryAction": "Второстепенно действие",
+  "secondaryAction": "दूसरी क्रिया",
   "@secondaryAction": {
     "description": "Shared components label: Secondary action."
   },
-  "inputExample": "Примерен вход",
+  "inputExample": "इनपुट का उदाहरण",
   "@inputExample": {
     "description": "Shared components label: Example input."
   },
-  "loadingData": "Отваряне на вашия тракер…",
+  "loadingData": "आपका हिसाब खुल रहा है…",
   "@loadingData": {
     "description": "Accessible loading text while the local tracker is initialized."
   },
-  "noActiveCategories": "Възстановете категория в Настройки, за да добавите транзакция",
+  "noActiveCategories": "लेन-देन जोड़ने के लिए सेटिंग में कोई श्रेणी बहाल करें",
   "@noActiveCategories": {
     "description": "Guidance to restore an archived category before recording a transaction."
   },
-  "iconColor": "Цвят {number}",
+  "iconColor": "रंग {number}",
   "@iconColor": {
     "placeholders": {
       "number": {
@@ -930,107 +930,107 @@
     },
     "description": "Accessibility label identifying a color swatch by its one-based palette number."
   },
-  "demoPurchaseResult": "Само демо. Не е извършено плащане и не е активиран абонамент",
+  "demoPurchaseResult": "केवल डेमो है। कोई भुगतान नहीं हुआ और कोई सदस्यता सक्रिय नहीं हुई",
   "@demoPurchaseResult": {
     "description": "Demo purchase feedback; no payment is made and Premium is not activated."
   },
-  "demoRestoreResult": "Демо режим: възстановяването на магазина не е свързано",
+  "demoRestoreResult": "डेमो मोड: स्टोर खरीदारी बहाल करना जुड़ा नहीं है",
   "@demoRestoreResult": {
     "description": "Demo restore feedback indicating that real store restoration is unavailable."
   },
-  "backupSavedResult": "Резервно копие запазено",
+  "backupSavedResult": "बैकअप सहेजा गया",
   "@backupSavedResult": {
     "description": "Action feedback label: Backup saved."
   },
-  "backupCancelledResult": "Запазването е отменено",
+  "backupCancelledResult": "सहेजना रद्द किया गया",
   "@backupCancelledResult": {
     "description": "Feedback that saving a backup was cancelled."
   },
-  "backupRestoredResult": "Резервно копие възстановено",
+  "backupRestoredResult": "बैकअप बहाल किया गया",
   "@backupRestoredResult": {
     "description": "Action feedback label: Backup restored."
   },
-  "conversionSavedResult": "Преобразувана валута. Резервно копие запазено",
+  "conversionSavedResult": "मुद्रा बदली गई और बैकअप सहेजा गया",
   "@conversionSavedResult": {
     "description": "Action feedback label: Currency converted. Backup saved."
   },
-  "conversionCancelledResult": "Архивирането е отменено. Нищо не е променено",
+  "conversionCancelledResult": "बैकअप रद्द हुआ। कोई बदलाव नहीं हुआ",
   "@conversionCancelledResult": {
     "description": "Feedback that currency conversion did not change data because the mandatory backup was cancelled."
   },
-  "copiedBudgetsTitle": "Бюджетите са копирани",
+  "copiedBudgetsTitle": "बजट कॉपी किए गए",
   "@copiedBudgetsTitle": {
     "description": "Success notification title after copying the previous month’s budgets"
   },
-  "copiedBudgetsDescription": "Зададените лимити са запазени",
+  "copiedBudgetsDescription": "मौजूदा सीमाएँ बरकरार रखीं",
   "@copiedBudgetsDescription": {
     "description": "Success notification detail confirming that existing budget limits were preserved during copying"
   },
-  "copiedBudgetsResult": "Предходният месец е копиран. Съществуващите ограничения бяха запазени",
+  "copiedBudgetsResult": "पिछला महीना कॉपी हुआ। मौजूदा सीमाएँ बरकरार हैं",
   "@copiedBudgetsResult": {
     "description": "Feedback that previous-month budgets were copied and existing limits retained."
   },
-  "categoryExpenseGroceries": "Хранителни стоки",
+  "categoryExpenseGroceries": "किराना",
   "@categoryExpenseGroceries": {
     "description": "Localized name of the built-in expense category: Groceries."
   },
-  "categoryExpenseCafe": "Кафенета и заведения за хранене",
+  "categoryExpenseCafe": "कैफ़े और बाहर खाना",
   "@categoryExpenseCafe": {
     "description": "Localized name of the built-in expense category: Cafés & dining."
   },
-  "categoryExpenseTransport": "Транспорт",
+  "categoryExpenseTransport": "परिवहन",
   "@categoryExpenseTransport": {
     "description": "Localized name of the built-in expense category: Transport."
   },
-  "categoryExpenseHome": "Дом и сметки",
+  "categoryExpenseHome": "घर और बिल",
   "@categoryExpenseHome": {
     "description": "Localized name of the built-in expense category: Home & bills."
   },
-  "categoryExpenseShopping": "Пазаруване",
+  "categoryExpenseShopping": "खरीदारी",
   "@categoryExpenseShopping": {
     "description": "Localized name of the built-in expense category: Shopping."
   },
-  "categoryExpenseHealth": "Здраве",
+  "categoryExpenseHealth": "स्वास्थ्य",
   "@categoryExpenseHealth": {
     "description": "Localized name of the built-in expense category: Health."
   },
-  "categoryExpenseFun": "Развлечение",
+  "categoryExpenseFun": "मनोरंजन",
   "@categoryExpenseFun": {
     "description": "Localized name of the built-in expense category: Entertainment."
   },
-  "categoryExpenseEducation": "Образование",
+  "categoryExpenseEducation": "शिक्षा",
   "@categoryExpenseEducation": {
     "description": "Localized name of the built-in expense category: Education."
   },
-  "categoryExpenseTravel": "Пътувания",
+  "categoryExpenseTravel": "यात्रा",
   "@categoryExpenseTravel": {
     "description": "Localized name of the built-in expense category: Travel."
   },
-  "categoryExpenseOther": "Други",
+  "categoryExpenseOther": "अन्य",
   "@categoryExpenseOther": {
     "description": "Localized name of the built-in expense category: Other."
   },
-  "categoryIncomeSalary": "Заплата",
+  "categoryIncomeSalary": "वेतन",
   "@categoryIncomeSalary": {
     "description": "Localized name of the built-in income category: Salary."
   },
-  "categoryIncomeFreelance": "Свободна практика",
+  "categoryIncomeFreelance": "फ़्रीलांस",
   "@categoryIncomeFreelance": {
     "description": "Localized name of the built-in income category: Freelance."
   },
-  "categoryIncomeGift": "Подаръци",
+  "categoryIncomeGift": "उपहार",
   "@categoryIncomeGift": {
     "description": "Localized name of the built-in income category: Gifts."
   },
-  "categoryIncomeInvestments": "Инвестиции",
+  "categoryIncomeInvestments": "निवेश",
   "@categoryIncomeInvestments": {
     "description": "Localized name of the built-in income category: Investments."
   },
-  "categoryIncomeOther": "Други приходи",
+  "categoryIncomeOther": "अन्य आय",
   "@categoryIncomeOther": {
     "description": "Localized name of the built-in income category: Other income."
   },
-  "categoriesCount": "{count, plural, =0{Няма категории} one{{count} категория} other{{count} категории}}",
+  "categoriesCount": "{count, plural, =0{कोई श्रेणी नहीं} one{{count} श्रेणी} other{{count} श्रेणियाँ}}",
   "@categoriesCount": {
     "placeholders": {
       "count": {
@@ -1040,7 +1040,7 @@
     },
     "description": "Pluralized number of expense categories displayed in the spending chart."
   },
-  "continueAction": "Продължете",
+  "continueAction": "जारी रखें",
   "@continueAction": {
     "description": "Generic confirmation button used to continue an action."
   },
@@ -1048,15 +1048,15 @@
   "@senfyPremium": {
     "description": "Name of the paid subscription tier. Keep the Senfy brand unchanged."
   },
-  "couldNotOpenYourData": "Не можах да отворя вашите данни",
+  "couldNotOpenYourData": "डेटा नहीं खुल सका",
   "@couldNotOpenYourData": {
     "description": "Heading on the recoverable database initialization error screen."
   },
-  "yourDatabaseHasNotBeenResetRetry": "Вашата база данни не е нулирана. Опитайте да го отворите отново",
+  "yourDatabaseHasNotBeenResetRetry": "डेटाबेस रीसेट नहीं किया गया है। दोबारा खोलकर देखें",
   "@yourDatabaseHasNotBeenResetRetry": {
     "description": "Database-error reassurance that data was not reset and opening can be retried."
   },
-  "retry": "Опитайте отново",
+  "retry": "फिर कोशिश करें",
   "@retry": {
     "description": "Action to retry opening the local database after initialization failed."
   },
@@ -1074,7 +1074,7 @@
     },
     "description": "Manual-rate equation showing old and new ISO currency codes."
   },
-  "budgetCategory": "Бюджет · {category}",
+  "budgetCategory": "बजट · {category}",
   "@budgetCategory": {
     "placeholders": {
       "category": {
@@ -1084,7 +1084,7 @@
     },
     "description": "Conversion preview label for a particular category budget."
   },
-  "searchCategories": "Категории за търсене",
+  "searchCategories": "श्रेणियाँ खोजें",
   "@searchCategories": {
     "description": "Search field hint in the history category selection panel."
   },
@@ -1096,23 +1096,23 @@
   "@proBadgeLabel": {
     "description": "Compact outlined badge indicating active Premium access, including development access."
   },
-  "clearSearch": "Изчистване на търсенето",
+  "clearSearch": "खोज साफ़ करें",
   "@clearSearch": {
     "description": "Tooltip and accessibility label for clearing a search field."
   },
-  "noMatchingCategories": "Няма съответстващи категории",
+  "noMatchingCategories": "कोई मेल खाती श्रेणी नहीं",
   "@noMatchingCategories": {
     "description": "Empty result message when category search finds no matches."
   },
-  "tryAnotherCategoryQuery": "Опитайте с друго име или изчистете търсенето",
+  "tryAnotherCategoryQuery": "दूसरा नाम लिखें या खोज साफ़ करें",
   "@tryAnotherCategoryQuery": {
     "description": "Supporting guidance in the category search empty-state card."
   },
-  "resetFilters": "Нулирайте",
+  "resetFilters": "रीसेट करें",
   "@resetFilters": {
     "description": "Action to reset history type, category and comment search while retaining the period."
   },
-  "transactionsFound": "{count, plural, =0{Няма операции} one{{count} операция} other{{count} операции}}",
+  "transactionsFound": "{count, plural, =0{कोई लेन-देन नहीं} one{{count} लेन-देन} other{{count} लेन-देन}}",
   "@transactionsFound": {
     "placeholders": {
       "count": {
@@ -1122,71 +1122,71 @@
     },
     "description": "Pluralized number of transactions matching the history filters for the selected period."
   },
-  "subscriptionTestMode": "Тестов режим · Без реални такси",
+  "subscriptionTestMode": "टेस्ट मोड · कोई असली शुल्क नहीं",
   "@subscriptionTestMode": {
     "description": "Visible notice identifying RevenueCat Test Store purchases and the absence of real charges."
   },
-  "subscriptionUnknown": "Състоянието на абонамента е недостъпно",
+  "subscriptionUnknown": "सदस्यता की स्थिति उपलब्ध नहीं",
   "@subscriptionUnknown": {
     "description": "Status before customer information can be retrieved, without claiming the user is Free."
   },
-  "subscriptionNetwork": "Неуспешно свързване с услугата за абонаменти — проверете връзката си и опитайте отново",
+  "subscriptionNetwork": "सदस्यता सेवा से कनेक्ट नहीं हो सका — कनेक्शन जाँचकर फिर कोशिश करें",
   "@subscriptionNetwork": {
     "description": "Subscription network failure with a retry suggestion."
   },
-  "subscriptionConfiguration": "Покупките не са конфигурирани за тази версия на приложението",
+  "subscriptionConfiguration": "ऐप के इस संस्करण में खरीदारी सेट नहीं की गई है",
   "@subscriptionConfiguration": {
     "description": "Billing is unavailable because the API key or environment configuration is missing or invalid."
   },
-  "subscriptionUnavailable": "Абонаментните планове не са налични — моля, опитайте отново по-късно",
+  "subscriptionUnavailable": "सदस्यता योजनाएँ उपलब्ध नहीं — बाद में कोशिश करें",
   "@subscriptionUnavailable": {
     "description": "Current offering or selected product is unavailable."
   },
-  "subscriptionNotAllowed": "Магазинът не можа да завърши покупката — проверете акаунта и настройките си за плащане",
+  "subscriptionNotAllowed": "स्टोर खरीदारी पूरी नहीं कर सका — खाता और भुगतान सेटिंग जाँचें",
   "@subscriptionNotAllowed": {
     "description": "Store or purchase permission error."
   },
-  "subscriptionUnsupported": "Абонаментите са налични в приложенията за iOS и Android",
+  "subscriptionUnsupported": "सदस्यता iOS और Android ऐप में उपलब्ध है",
   "@subscriptionUnsupported": {
     "description": "Billing operations are unsupported on the current platform."
   },
-  "subscriptionBusy": "Операция по абонамент вече е в ход",
+  "subscriptionBusy": "सदस्यता से जुड़ा काम पहले से चल रहा है",
   "@subscriptionBusy": {
     "description": "Repeated billing operation was blocked."
   },
-  "subscriptionError": "Действието с абонамента не можа да бъде завършено — опитайте отново",
+  "subscriptionError": "सदस्यता का काम पूरा नहीं हुआ — फिर कोशिश करें",
   "@subscriptionError": {
     "description": "Fallback subscription error without exposing technical SDK messages."
   },
-  "subscriptionPurchased": "Достъпът до Premium е активиран",
+  "subscriptionPurchased": "Premium पहुँच सक्रिय हुई",
   "@subscriptionPurchased": {
     "description": "Purchase completed and the required Premium entitlement is active; does not imply a real charge in Test Store."
   },
-  "subscriptionPurchaseThankYou": "Благодарим ви, че се абонирахте!\nВинаги можете да пишете на екипа за поддръжка със забележки за приложението или идеи за подобрения",
+  "subscriptionPurchaseThankYou": "सदस्यता लेने के लिए धन्यवाद!\nऐप के बारे में राय या सुधार के सुझाव देने के लिए आप हमेशा सहायता से संपर्क कर सकते हैं",
   "@subscriptionPurchaseThankYou": {
     "description": "Thank-you notice shown only after a completed purchase grants Premium access, inviting app feedback and improvement ideas through support; also used for Test Store purchases without real charges. A line break separates the gratitude sentence from the support invitation."
   },
-  "subscriptionRestored": "Достъпът до Premium е възстановен",
+  "subscriptionRestored": "Premium पहुँच बहाल हुई",
   "@subscriptionRestored": {
     "description": "Restore completed with an active Premium entitlement."
   },
-  "subscriptionNothingToRestore": "Не беше открита активна Premium покупка",
+  "subscriptionNothingToRestore": "कोई सक्रिय Premium खरीदारी नहीं मिली",
   "@subscriptionNothingToRestore": {
     "description": "Restore completed but did not grant the Premium entitlement."
   },
-  "subscriptionPending": "Плащането чака одобрение — Premium ще се активира след потвърждение",
+  "subscriptionPending": "भुगतान की मंज़ूरी बाकी है — पुष्टि के बाद Premium सक्रिय होगा",
   "@subscriptionPending": {
     "description": "Purchase is pending and access has not been granted."
   },
-  "subscriptionEntitlementMissing": "Покупката е завършена, но достъпът до Premium не е наличен — опитайте да възстановите покупките",
+  "subscriptionEntitlementMissing": "खरीदारी पूरी हुई, लेकिन Premium उपलब्ध नहीं — खरीदारी बहाल करके देखें",
   "@subscriptionEntitlementMissing": {
     "description": "Store transaction completed without granting the required entitlement."
   },
-  "subscriptionRestoreDescription": "Възстановяване на достъпа от предишни покупки",
+  "subscriptionRestoreDescription": "पिछली खरीदारी से पहुँच बहाल करें",
   "@subscriptionRestoreDescription": {
     "description": "Settings subtitle for user-initiated restore."
   },
-  "subscriptionRenewsOn": "Подновяване на {date}",
+  "subscriptionRenewsOn": "{date} को नवीनीकरण",
   "@subscriptionRenewsOn": {
     "description": "Subscription renewal date, formatted for the current app locale.",
     "placeholders": {
@@ -1196,7 +1196,7 @@
       }
     }
   },
-  "subscriptionEndsOn": "Достъп до {date}",
+  "subscriptionEndsOn": "{date} तक पहुँच",
   "@subscriptionEndsOn": {
     "description": "Access expiration date when automatic renewal is off, formatted for the current app locale.",
     "placeholders": {
@@ -1206,17 +1206,13 @@
       }
     }
   },
-  "weekly": "Седмичен",
+  "weekly": "साप्ताहिक",
   "@weekly": {
     "description": "Label of the weekly subscription plan."
   },
   "languageEnglish": "English",
   "@languageEnglish": {
     "description": "Native name of English in the language selector; keep this autonym in every locale."
-  },
-  "languageBulgarian": "Български",
-  "@languageBulgarian": {
-    "description": "Native name of Bulgarian in the language selector; keep this autonym in every locale."
   },
   "languageCroatian": "Hrvatski",
   "@languageCroatian": {
@@ -1274,35 +1270,35 @@
   "@languageUkrainian": {
     "description": "Native name of Ukrainian in the language selector; keep this autonym in every locale."
   },
-  "historyFiltersTitle": "Филтри",
+  "historyFiltersTitle": "फ़िल्टर",
   "@historyFiltersTitle": {
     "description": "Heading of the history search and filters card, next to the reset action."
   },
-  "currentLanguage": "Текущ език",
+  "currentLanguage": "मौजूदा भाषा",
   "@currentLanguage": {
     "description": "Caption identifying the currently selected application language, including the onboarding draft before it is saved."
   },
-  "searchLanguages": "Търсене на език",
+  "searchLanguages": "भाषाएँ खोजें",
   "@searchLanguages": {
     "description": "Search field hint for filtering languages by native name, English name or language code."
   },
-  "noMatchingLanguages": "Няма намерени езици",
+  "noMatchingLanguages": "कोई भाषा नहीं मिली",
   "@noMatchingLanguages": {
     "description": "Empty search result title on the language selection screen."
   },
-  "tryAnotherLanguageQuery": "Опитайте друго име или код на език",
+  "tryAnotherLanguageQuery": "दूसरा नाम या भाषा कोड आज़माएँ",
   "@tryAnotherLanguageQuery": {
     "description": "Suggestion to search using a different language name or language code."
   },
-  "chooseAMonth": "Изберете месец",
+  "chooseAMonth": "महीना चुनें",
   "@chooseAMonth": {
     "description": "Title of the month-and-year picker, with no day selection."
   },
-  "pickerDone": "Готово",
+  "pickerDone": "हो गया",
   "@pickerDone": {
     "description": "Action confirming the draft date or period chosen in a picker."
   },
-  "undoSecondsRemaining": "Остават {seconds} сек за отмяна",
+  "undoSecondsRemaining": "{seconds} सेकंड तक पहले जैसा कर सकते हैं",
   "@undoSecondsRemaining": {
     "description": "Accessibility label for the remaining undo time in the transaction-deletion snackbar.",
     "placeholders": {
@@ -1312,51 +1308,51 @@
       }
     }
   },
-  "currentMonth": "Текущ месец",
+  "currentMonth": "यह महीना",
   "@currentMonth": {
     "description": "Noninteractive status indicating that the displayed monthly period is the current calendar month."
   },
-  "currentYear": "Текуща година",
+  "currentYear": "यह साल",
   "@currentYear": {
     "description": "Noninteractive status indicating that the displayed yearly period is the current calendar year."
   },
-  "returnToCurrentMonth": "Към текущия месец",
+  "returnToCurrentMonth": "इस महीने पर लौटें",
   "@returnToCurrentMonth": {
     "description": "Enabled action returning the selected period to the current calendar month."
   },
-  "returnToCurrentYear": "Към текущата година",
+  "returnToCurrentYear": "इस साल पर लौटें",
   "@returnToCurrentYear": {
     "description": "Enabled action returning the selected period to the current calendar year."
   },
-  "searchCurrencies": "Код или символ на валутата",
+  "searchCurrencies": "मुद्रा कोड या चिह्न",
   "@searchCurrencies": {
     "description": "Search field hint for filtering currencies by ISO code or currency symbol."
   },
-  "noMatchingCurrencies": "Няма намерени валути",
+  "noMatchingCurrencies": "कोई मुद्रा नहीं मिली",
   "@noMatchingCurrencies": {
     "description": "Empty search result title on the currency selection screen."
   },
-  "tryAnotherCurrencyQuery": "Опитайте друг код или символ на валутата",
+  "tryAnotherCurrencyQuery": "दूसरा मुद्रा कोड या चिह्न आज़माएँ",
   "@tryAnotherCurrencyQuery": {
     "description": "Suggestion to search using a different currency ISO code or currency symbol."
   },
-  "premiumAdFreeTitle": "Без реклами",
+  "premiumAdFreeTitle": "विज्ञापन-मुक्त",
   "@premiumAdFreeTitle": {
     "description": "Title of the Premium benefit that removes advertising."
   },
-  "premiumAdFreeDescription": "Premium премахва рекламите в цялото приложение",
+  "premiumAdFreeDescription": "Premium पूरे ऐप से विज्ञापन हटाता है",
   "@premiumAdFreeDescription": {
     "description": "Premium benefit explaining that ads are removed throughout the application while Premium is active."
   },
-  "addTransactionDiscoveryMessage": "Разход или приход? Запишете го с няколко докосвания",
+  "addTransactionDiscoveryMessage": "खर्च या आय? बस कुछ टैप में दर्ज करें",
   "@addTransactionDiscoveryMessage": {
     "description": "Informational explanation of the central plus button in the navigation tour; advancing the tour never opens the transaction editor."
   },
-  "onboardingQuickStartTitle": "Първата операция в 3 стъпки",
+  "onboardingQuickStartTitle": "3 चरणों में पहला लेन-देन",
   "@onboardingQuickStartTitle": {
     "description": "Heading of the three numbered onboarding instructions for adding the first financial transaction."
   },
-  "onboardingStartStep": "Натиснете «{buttonLabel}» по-долу",
+  "onboardingStartStep": "नीचे “{buttonLabel}” पर टैप करें",
   "@onboardingStartStep": {
     "description": "First onboarding instruction pointing to the real start button below the instructions card.",
     "placeholders": {
@@ -1366,7 +1362,7 @@
       }
     }
   },
-  "onboardingAddStep": "На екрана «{overviewLabel}» натиснете «+» долу в средата",
+  "onboardingAddStep": "“{overviewLabel}” स्क्रीन पर नीचे बीच में + पर टैप करें",
   "@onboardingAddStep": {
     "description": "Second onboarding instruction locating the central plus button on the overview screen that appears after starting the app.",
     "placeholders": {
@@ -1376,43 +1372,43 @@
       }
     }
   },
-  "onboardingSaveStep": "Въведете сума, изберете категория и запазете операцията",
+  "onboardingSaveStep": "रकम दर्ज करें, श्रेणी चुनें और लेन-देन सहेजें",
   "@onboardingSaveStep": {
     "description": "Third onboarding instruction explaining the amount, category and save action in the transaction form."
   },
-  "discoveryOverviewMessage": "Вижте колко остава и къде отиват парите ви",
+  "discoveryOverviewMessage": "बची रकम और पैसों का इस्तेमाल देखें",
   "@discoveryOverviewMessage": {
     "description": "Short explanation of the Overview tab during the one-time navigation tour."
   },
-  "discoveryHistoryMessage": "Всяка операция е подръка — с търсене и филтри",
+  "discoveryHistoryMessage": "खोज और फ़िल्टर के साथ हर लेन-देन आपकी पहुँच में",
   "@discoveryHistoryMessage": {
     "description": "Short explanation of transaction search and filters in the History tab during the tour."
   },
-  "discoveryAnalyticsMessage": "Следете разходите и планирайте бюджета с Premium",
+  "discoveryAnalyticsMessage": "Premium से खर्च पर नज़र रखें और बजट बनाएँ",
   "@discoveryAnalyticsMessage": {
     "description": "Short explanation of the Premium reports and budgets in the Analytics tab during the tour."
   },
-  "discoverySettingsMessage": "Настройте Senfy по свой вкус и запазете резервно копие",
+  "discoverySettingsMessage": "Senfy को अपना बनाएँ और डेटा का बैकअप रखें",
   "@discoverySettingsMessage": {
     "description": "Short explanation of preferences, categories and backups in the Settings tab during the tour."
   },
-  "discoveryNext": "Напред",
+  "discoveryNext": "आगे",
   "@discoveryNext": {
     "description": "Button advancing to the next informational step without activating the highlighted navigation control."
   },
-  "discoveryBack": "Назад",
+  "discoveryBack": "पीछे",
   "@discoveryBack": {
     "description": "Button returning to the previous informational step of the navigation tour."
   },
-  "discoverySkip": "Пропускане",
+  "discoverySkip": "छोड़ें",
   "@discoverySkip": {
     "description": "Button dismissing the entire navigation tour and recording its acknowledgement."
   },
-  "discoveryDone": "Готово",
+  "discoveryDone": "हो गया",
   "@discoveryDone": {
     "description": "Button completing and closing the last step of the navigation tour."
   },
-  "discoveryStepProgress": "{current} от {total}",
+  "discoveryStepProgress": "{total} में से {current}",
   "@discoveryStepProgress": {
     "description": "Current position in the one-time navigation tour.",
     "placeholders": {
@@ -1426,7 +1422,7 @@
       }
     }
   },
-  "categoryFilterCount": "{count, plural, one{{count} категория} other{{count} категории}}",
+  "categoryFilterCount": "{count, plural, one{{count} श्रेणी} other{{count} श्रेणियाँ}}",
   "@categoryFilterCount": {
     "description": "Compact category count in the history filter; omits the word selected to leave room for the clear button.",
     "placeholders": {
@@ -1436,11 +1432,11 @@
       }
     }
   },
-  "categoryArchiveTitle": "Архив на категориите",
+  "categoryArchiveTitle": "श्रेणी संग्रह",
   "@categoryArchiveTitle": {
     "description": "Title of the separate screen for archived categories."
   },
-  "categoryArchiveCount": "Архив ({count})",
+  "categoryArchiveCount": "संग्रह ({count})",
   "@categoryArchiveCount": {
     "description": "Always-visible action in the category screen app bar opening the archive, with the total count of archived categories of all types.",
     "placeholders": {
@@ -1450,39 +1446,39 @@
       }
     }
   },
-  "categoryArchiveDescription": "Тези категории са скрити при добавяне на операции, но остават в историята и отчетите",
+  "categoryArchiveDescription": "ये श्रेणियाँ नया लेन-देन जोड़ते समय छिपती हैं, लेकिन इतिहास और रिपोर्ट में रहती हैं",
   "@categoryArchiveDescription": {
     "description": "Explains that archived categories are hidden from new transaction forms while historical entries and reports remain available."
   },
-  "categoryArchiveEmpty": "Архивът е празен",
+  "categoryArchiveEmpty": "अभी कोई संग्रहित श्रेणी नहीं",
   "@categoryArchiveEmpty": {
     "description": "Empty state title for the currently selected transaction type in the category archive."
   },
-  "categoryArchiveEmptyDescription": "Тук ще се появят категориите от този тип, които архивирате",
+  "categoryArchiveEmptyDescription": "इस तरह की श्रेणियाँ संग्रहित करने पर यहाँ दिखेंगी",
   "@categoryArchiveEmptyDescription": {
     "description": "Explains where archived categories of the selected transaction type will appear."
   },
-  "categoryListEmptyDescription": "Добавете категория с «+» или върнете някоя от архива",
+  "categoryListEmptyDescription": "+ से श्रेणी जोड़ें या संग्रह से बहाल करें",
   "@categoryListEmptyDescription": {
     "description": "Suggests adding a category with the plus button or restoring a category from the archive when the active list is empty."
   },
-  "categoryArchivedResult": "Категорията е преместена в архива",
+  "categoryArchivedResult": "श्रेणी संग्रहित की गई",
   "@categoryArchivedResult": {
     "description": "Confirmation after a category has successfully been moved to the archive."
   },
-  "categoryRestoredResult": "Категорията е върната в списъка",
+  "categoryRestoredResult": "श्रेणी सूची में बहाल की गई",
   "@categoryRestoredResult": {
     "description": "Confirmation after an archived category has successfully been restored to the active list."
   },
-  "premiumUnlimitedCategoriesTitle": "Свои категории без ограничения",
+  "premiumUnlimitedCategoriesTitle": "असीमित कस्टम श्रेणियाँ",
   "@premiumUnlimitedCategoriesTitle": {
     "description": "Premium benefit title stating that custom categories are unlimited."
   },
-  "premiumUnlimitedCategoriesDescription": "Създавайте колкото категории за разходи и приходи ви трябват",
+  "premiumUnlimitedCategoriesDescription": "ज़रूरत के अनुसार आय और खर्च की श्रेणियाँ बनाएँ",
   "@premiumUnlimitedCategoriesDescription": {
     "description": "Premium benefit explaining that users can create as many expense and income categories as needed."
   },
-  "freeCustomCategoryLimitTitle": "{limit, plural, one{До {limit} персонализирана категория} other{До {limit} персонализирани категории}}",
+  "freeCustomCategoryLimitTitle": "{limit, plural, one{अधिकतम {limit} कस्टम श्रेणी} other{अधिकतम {limit} कस्टम श्रेणियाँ}}",
   "@freeCustomCategoryLimitTitle": {
     "description": "Prominent title showing how many personalized categories are available in the basic version; used in category management and creation.",
     "placeholders": {
@@ -1492,7 +1488,7 @@
       }
     }
   },
-  "customCategoryUsage": "Използвани: {used} от {limit}",
+  "customCategoryUsage": "उपयोग: {limit} में से {used}",
   "@customCategoryUsage": {
     "description": "Number of currently active custom categories used across both expense and income types, compared with the free limit.",
     "placeholders": {
@@ -1506,47 +1502,47 @@
       }
     }
   },
-  "customCategoryLimitDescription": "Общ лимит в базовата версия за разходи и приходи; архивираните категории не се броят",
+  "customCategoryLimitDescription": "मूल संस्करण: आय और खर्च की साझा सीमा है; संग्रहित श्रेणियाँ नहीं गिनी जातीं",
   "@customCategoryLimitDescription": {
     "description": "Explains that the basic version shares the active custom category allowance across expenses and income and excludes archived categories."
   },
-  "expenseAdded": "Разходът е добавен",
+  "expenseAdded": "खर्च जोड़ा गया",
   "@expenseAdded": {
     "description": "Confirmation that a new expense was saved successfully; displayed after the transaction form has fully closed."
   },
-  "incomeAdded": "Приходът е добавен",
+  "incomeAdded": "आय जोड़ी गई",
   "@incomeAdded": {
     "description": "Confirmation that a new income was saved successfully; displayed after the transaction form has fully closed."
   },
-  "keepTransaction": "Остави",
+  "keepTransaction": "रखें",
   "@keepTransaction": {
     "description": "Non-destructive action that cancels transaction deletion and keeps the transaction and current editor draft unchanged."
   },
-  "categoryAdded": "Категорията е добавена",
+  "categoryAdded": "श्रेणी जोड़ी गई",
   "@categoryAdded": {
     "description": "Confirmation shown after a new category has been saved successfully and the category editor has fully closed."
   },
-  "transactionUpdated": "Операцията е променена",
+  "transactionUpdated": "लेन-देन अपडेट हुआ",
   "@transactionUpdated": {
     "description": "Confirmation shown after successfully saving changes to an existing transaction and fully closing the editor."
   },
-  "transactionNoteLabel": "Бележка",
+  "transactionNoteLabel": "नोट",
   "@transactionNoteLabel": {
     "description": "Label for the transaction note row and the separate note editor."
   },
-  "optionalFieldHint": "Незадължително",
+  "optionalFieldHint": "वैकल्पिक",
   "@optionalFieldHint": {
     "description": "Placeholder for an optional transaction note that has not been entered."
   },
-  "deleteAmountDigit": "Изтриване на последния символ",
+  "deleteAmountDigit": "अंतिम अक्षर मिटाएँ",
   "@deleteAmountDigit": {
     "description": "Accessibility label for the custom amount keypad backspace key, which deletes the final character."
   },
-  "clearAmount": "Задръжте, за да изчистите сумата",
+  "clearAmount": "रकम साफ़ करने के लिए दबाकर रखें",
   "@clearAmount": {
     "description": "Tooltip explaining that holding the custom keypad backspace key clears the entire amount."
   },
-  "transactionDateToday": "Днес, {date}",
+  "transactionDateToday": "आज, {date}",
   "@transactionDateToday": {
     "description": "Transaction date display when the selected date is today, followed by a localized month and day.",
     "placeholders": {
@@ -1556,167 +1552,167 @@
       }
     }
   },
-  "noAvailableCategories": "Няма налични категории",
+  "noAvailableCategories": "कोई श्रेणी उपलब्ध नहीं",
   "@noAvailableCategories": {
     "description": "Empty state title when there are no categories available for the selected transaction type."
   },
-  "manageCategoriesHint": "Добавете категория или възстановете архивирана категория от настройките",
+  "manageCategoriesHint": "सेटिंग में श्रेणी जोड़ें या संग्रह से बहाल करें",
   "@manageCategoriesHint": {
     "description": "Explains how to add or restore a category in Settings when no categories are available for transaction entry."
   },
-  "saveNote": "Запазване на бележката",
+  "saveNote": "नोट सहेजें",
   "@saveNote": {
     "description": "Tooltip for saving the edited note back to the transaction draft without saving the transaction itself."
   },
-  "welcomeHeadline": "Вижте къде\nотиват парите ви",
+  "welcomeHeadline": "जानें आपके पैसे\nकहाँ जाते हैं",
   "@welcomeHeadline": {
     "description": "Main welcome headline expressing that Senfy helps users understand where their money goes. Preserve the intentional line break; allow additional natural wrapping in narrow layouts."
   },
-  "welcomeDescription": "Приходи, разходи и баланс на едно място",
+  "welcomeDescription": "आय, खर्च और शेष रकम एक जगह",
   "@welcomeDescription": {
     "description": "Short welcome description listing income, expenses and remaining balance in one place."
   },
-  "welcomePrivacy": "Записите се съхраняват на устройството",
+  "welcomePrivacy": "आपके रिकॉर्ड आपके डिवाइस पर सहेजे जाते हैं",
   "@welcomePrivacy": {
     "description": "Concise reassurance that financial transaction records are stored on the device; this does not claim that analytics or diagnostics stay on the device."
   },
-  "addTransactionNote": "Добавяне на бележка",
+  "addTransactionNote": "नोट जोड़ें",
   "@addTransactionNote": {
     "description": "Action label in the compact transaction date and note bar when no note has been entered."
   },
-  "transactionActions": "Действия с операцията",
+  "transactionActions": "लेन-देन के विकल्प",
   "@transactionActions": {
     "description": "Tooltip and accessibility label for the overflow menu of an existing transaction, containing the delete action."
   },
-  "adsPrivacySubtitle": "Поверителност",
+  "adsPrivacySubtitle": "निजता",
   "@adsPrivacySubtitle": {
     "description": "Settings row label for advertising privacy options required by UMP."
   },
-  "adsPrivacyTitle": "Настройки за реклами",
+  "adsPrivacyTitle": "विज्ञापन की पसंद",
   "@adsPrivacyTitle": {
     "description": "Action that opens the advertising privacy options form."
   },
-  "adsPrivacyUnavailable": "Настройките за реклами не могат да се отворят. Опитайте отново по-късно",
+  "adsPrivacyUnavailable": "विज्ञापन की पसंद नहीं खुल सकी। बाद में कोशिश करें",
   "@adsPrivacyUnavailable": {
     "description": "Notice when the advertising privacy options form cannot be presented."
   },
-  "privacyPolicy": "Политика за поверителност",
+  "privacyPolicy": "निजता नीति",
   "@privacyPolicy": {
     "description": "Title of the privacy policy document and its link."
   },
-  "termsOfUse": "Условия за ползване",
+  "termsOfUse": "उपयोग की शर्तें",
   "@termsOfUse": {
     "description": "Title of the terms of use document and its link."
   },
-  "legalSectionTitle": "Правна информация",
+  "legalSectionTitle": "कानूनी जानकारी",
   "@legalSectionTitle": {
     "description": "Settings section heading for legal documents."
   },
-  "legalDocumentPendingTitle": "Документът се подготвя",
+  "legalDocumentPendingTitle": "दस्तावेज़ तैयार हो रहा है",
   "@legalDocumentPendingTitle": {
     "description": "Title on the explicit placeholder screen used until a public legal document is configured."
   },
-  "legalDocumentPendingBody": "Публичният документ ще бъде достъпен тук преди пускането. Това е временен екран за тестване на интерфейса",
+  "legalDocumentPendingBody": "रिलीज़ से पहले सार्वजनिक दस्तावेज़ यहाँ उपलब्ध होगा। अभी यह इंटरफ़ेस जाँचने के लिए अस्थायी सामग्री है",
   "@legalDocumentPendingBody": {
     "description": "Explains that the legal document is a testing placeholder and will be published before release."
   },
-  "subscriptionBillingDisclosure": "Абонаментът се подновява автоматично, докато не го прекратите в настройките на магазина. Изтриването на приложението не прекратява абонамента",
+  "subscriptionBillingDisclosure": "स्टोर सेटिंग में रद्द करने तक सदस्यता अपने आप नवीनीकृत होती है। ऐप हटाने से सदस्यता रद्द नहीं होती",
   "@subscriptionBillingDisclosure": {
     "description": "Paywall disclosure explaining automatic renewal, cancellation in the store and that uninstalling does not cancel a subscription."
   },
-  "adsSectionTitle": "Реклами",
+  "adsSectionTitle": "विज्ञापन",
   "@adsSectionTitle": {
     "description": "Settings section heading for advertising privacy and developer diagnostics."
   },
-  "adsPrivacyNotRequired": "В момента Google не изисква формуляр за настройки за поверителност за това устройство",
+  "adsPrivacyNotRequired": "Google अभी इस डिवाइस के लिए निजता विकल्प फ़ॉर्म अनिवार्य नहीं करता",
   "@adsPrivacyNotRequired": {
     "description": "Feedback when UMP reports that a privacy options form is not required for the current device."
   },
-  "externalLinkUnavailable": "Връзката не може да се отвори. Опитайте отново по-късно",
+  "externalLinkUnavailable": "लिंक नहीं खुल सका। बाद में कोशिश करें",
   "@externalLinkUnavailable": {
     "description": "Feedback when the operating system cannot open an external legal or subscription management URL."
   },
-  "currentSubscriptionPlan": "Текущ план",
+  "currentSubscriptionPlan": "मौजूदा योजना",
   "@currentSubscriptionPlan": {
     "description": "Title of the settings row showing the SDK-confirmed access tier and subscription period when known."
   },
-  "upgradeToPremium": "Преминаване към Premium",
+  "upgradeToPremium": "Premium में अपग्रेड करें",
   "@upgradeToPremium": {
     "description": "Action opening the Premium offer for a user without active Premium access."
   },
-  "contactSupport": "Свържете се с поддръжката",
+  "contactSupport": "सहायता से संपर्क करें",
   "@contactSupport": {
     "description": "Action opening the in-app support message form without exposing the recipient address"
   },
-  "cancelSubscription": "Прекратяване на абонамента",
+  "cancelSubscription": "सदस्यता रद्द करें",
   "@cancelSubscription": {
     "description": "Inline action in active Premium details that opens store cancellation without Customer Center."
   },
-  "aboutApp": "За приложението",
+  "aboutApp": "ऐप के बारे में",
   "@aboutApp": {
     "description": "Settings navigation item and page title for Senfy app information, its version and legal documents."
   },
-  "additionalSettings": "Допълнително",
+  "additionalSettings": "अतिरिक्त",
   "@additionalSettings": {
     "description": "Settings section heading above subscription, support, app information and required advertising privacy options."
   },
-  "supportMessageIntro": "Разкажете ни какво се е случило или какво можем да подобрим",
+  "supportMessageIntro": "बताएँ कि क्या हुआ या हम क्या बेहतर कर सकते हैं",
   "@supportMessageIntro": {
     "description": "Introduction to the in-app support message form"
   },
-  "supportMessageHint": "Вашето съобщение",
+  "supportMessageHint": "आपका संदेश",
   "@supportMessageHint": {
     "description": "Placeholder for the multiline support message field"
   },
-  "supportReplyHint": "Ще използваме този имейл, за да ви отговорим",
+  "supportReplyHint": "हम इसी ईमेल पर जवाब देंगे",
   "@supportReplyHint": {
     "description": "Explains why the required reply email is collected with a support request"
   },
-  "supportMessageSend": "Изпращане",
+  "supportMessageSend": "संदेश भेजें",
   "@supportMessageSend": {
     "description": "Button saving the email and support message directly to Firestore"
   },
-  "supportMessageSending": "Изпращане…",
+  "supportMessageSending": "भेजा जा रहा है…",
   "@supportMessageSending": {
     "description": "Progress label while Firestore commits a support request"
   },
-  "supportMessageAccepted": "Съобщението е изпратено",
+  "supportMessageAccepted": "संदेश भेजा गया",
   "@supportMessageAccepted": {
     "description": "Confirmation after Firestore acknowledges the committed support request"
   },
-  "supportMessageInvalid": "Въведете съобщение до 2000 знака",
+  "supportMessageInvalid": "अधिकतम 2000 अक्षरों में संदेश लिखें",
   "@supportMessageInvalid": {
     "description": "Validation error for an empty support message or one exceeding 2000 characters"
   },
-  "supportConnectionFailed": "Неуспешно свързване",
+  "supportConnectionFailed": "कनेक्ट नहीं हो सका",
   "@supportConnectionFailed": {
     "description": "Short neutral title when the initial support connection check fails"
   },
-  "supportConnectionHint": "Проверете интернет връзката си",
+  "supportConnectionHint": "इंटरनेट कनेक्शन जाँचें",
   "@supportConnectionHint": {
     "description": "Actionable suggestion to check internet access after the support connection check fails"
   },
-  "supportConnectionRetry": "Опитайте отново",
+  "supportConnectionRetry": "फिर कोशिश करें",
   "@supportConnectionRetry": {
     "description": "Compact button that retries the support connection check without clearing the form"
   },
-  "supportConnectionChecking": "Свързване…",
+  "supportConnectionChecking": "कनेक्ट हो रहा है…",
   "@supportConnectionChecking": {
     "description": "Progress label while retrying the support connection check"
   },
-  "supportMessageNetwork": "Изпращането не е потвърдено. Текстът е запазен — опитайте отново",
+  "supportMessageNetwork": "भेजने की पुष्टि नहीं हुई। आपका संदेश मौजूद है — फिर कोशिश करें",
   "@supportMessageNetwork": {
     "description": "Network or timeout failure; the current message remains in the editor"
   },
-  "supportMessageRateLimited": "Твърде много заявки. Опитайте малко по-късно",
+  "supportMessageRateLimited": "बहुत अधिक अनुरोध हैं। थोड़ी देर बाद कोशिश करें",
   "@supportMessageRateLimited": {
     "description": "Error when the ten-minute support request cooldown applies"
   },
-  "supportMessageUnavailable": "Поддръжката временно е недостъпна. Текстът е запазен — опитайте по-късно",
+  "supportMessageUnavailable": "सहायता अभी उपलब्ध नहीं है। आपका संदेश मौजूद है — बाद में कोशिश करें",
   "@supportMessageUnavailable": {
     "description": "Error when Firebase initialization, anonymous authentication or Firestore access is unavailable"
   },
-  "supportEmailLabel": "Имейл за отговор",
+  "supportEmailLabel": "जवाब के लिए ईमेल",
   "@supportEmailLabel": {
     "description": "Label for the required contact email on the support form"
   },
@@ -1724,15 +1720,15 @@
   "@supportEmailHint": {
     "description": "Example email address in the support email field"
   },
-  "supportEmailInvalid": "Въведете валиден имейл адрес",
+  "supportEmailInvalid": "मान्य ईमेल पता दर्ज करें",
   "@supportEmailInvalid": {
     "description": "Validation error for an invalid contact email address"
   },
-  "supportCooldownHint": "Можете да изпращате съобщение веднъж на 10 минути",
+  "supportCooldownHint": "आप हर 10 मिनट में एक संदेश भेज सकते हैं",
   "@supportCooldownHint": {
     "description": "Explains that one support request is allowed per ten minutes"
   },
-  "supportCooldownUntil": "Следващо съобщение можете да изпратите в {time}",
+  "supportCooldownUntil": "अगला संदेश {time} पर भेज सकते हैं",
   "@supportCooldownUntil": {
     "description": "Shows when another support request can be sent after the ten-minute limit",
     "placeholders": {
@@ -1742,5 +1738,77 @@
         "description": "Localized local time at which the ten-minute cooldown ends"
       }
     }
+  },
+  "languageJapanese": "日本語",
+  "@languageJapanese": {
+    "description": "Native name of the Japanese interface language in the language picker."
+  },
+  "languageKorean": "한국어",
+  "@languageKorean": {
+    "description": "Native name of the Korean interface language in the language picker."
+  },
+  "languageTraditionalChinese": "繁體中文",
+  "@languageTraditionalChinese": {
+    "description": "Native name of the TraditionalChinese interface language in the language picker."
+  },
+  "languageDutch": "Nederlands",
+  "@languageDutch": {
+    "description": "Native name of the Dutch interface language in the language picker."
+  },
+  "languageSwedish": "Svenska",
+  "@languageSwedish": {
+    "description": "Native name of the Swedish interface language in the language picker."
+  },
+  "languageDanish": "Dansk",
+  "@languageDanish": {
+    "description": "Native name of the Danish interface language in the language picker."
+  },
+  "languageCzech": "Čeština",
+  "@languageCzech": {
+    "description": "Native name of the Czech interface language in the language picker."
+  },
+  "languageRomanian": "Română",
+  "@languageRomanian": {
+    "description": "Native name of the Romanian interface language in the language picker."
+  },
+  "languageIndonesian": "Bahasa Indonesia",
+  "@languageIndonesian": {
+    "description": "Native name of the Indonesian interface language in the language picker."
+  },
+  "languageVietnamese": "Tiếng Việt",
+  "@languageVietnamese": {
+    "description": "Native name of the Vietnamese interface language in the language picker."
+  },
+  "languageThai": "ไทย",
+  "@languageThai": {
+    "description": "Native name of the Thai interface language in the language picker."
+  },
+  "languageHindi": "हिन्दी",
+  "@languageHindi": {
+    "description": "Native name of the Hindi interface language in the language picker."
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Native name of the Arabic interface language in the language picker."
+  },
+  "languageHebrew": "עברית",
+  "@languageHebrew": {
+    "description": "Native name of the Hebrew interface language in the language picker."
+  },
+  "languageHungarian": "Magyar",
+  "@languageHungarian": {
+    "description": "Native name of the Hungarian interface language in the language picker."
+  },
+  "languageFinnish": "Suomi",
+  "@languageFinnish": {
+    "description": "Native name of the Finnish interface language in the language picker."
+  },
+  "languageSlovak": "Slovenčina",
+  "@languageSlovak": {
+    "description": "Native name of the Slovak interface language in the language picker."
+  },
+  "languageSlovenian": "Slovenščina",
+  "@languageSlovenian": {
+    "description": "Native name of the Slovenian interface language in the language picker."
   }
 }

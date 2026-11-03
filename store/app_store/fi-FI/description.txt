@@ -1,0 +1,44 @@
+Senfy auttaa seuraamaan menoja ja tuloja, ymmärtämään rahankäyttöä ja suunnittelemaan kuukausibudjetteja Premiumilla. Kirjaa ostos muutamalla napautuksella ja katso, mihin rahat kuluvat. Aloita ilman rekisteröintiä tai pankkiyhteyttä
+
+HELPPO TULOJEN JA MENOJEN SEURANTA
+Anna summa, valitse luokka ja päiväys sekä lisää halutessasi muistiinpano. Kirjaa ruokaostokset, liikenne, kahvit, asuminen, palkka ja muut tulot. Syötät käteis- ja korttiostokset itse ja päätät, mitkä tapahtumat kuuluvat omaan talouspäiväkirjaasi
+
+NÄE RAHANKÄYTTÖSI KOKONAISKUVA
+Paljonko ansaitsit tässä kuussa? Mihin luokkaan rahaa kului eniten? Yleiskuva näyttää valitun ajanjakson kirjatut tulot, menot ja kulujen jakautumisen. Selkeä kaavio auttaa näkemään suurten hankintojen lisäksi pienet arkiostokset, joista kertyy kuukaudessa merkittävä summa
+
+HISTORIA, HAKU JA SUODATTIMET
+Kaikki kirjaukset löytyvät samasta tapahtumahistoriasta. Hae muistiinpanoista, suodata tulot tai menot, valitse luokat ja vaihda ajanjaksoa. Etsi aiempi ostos, tarkista päiväys tai käy läpi edellinen kuukausi. Virheellisen tapahtuman voit muokata tai poistaa
+
+OMAAN ARKEEN SOPIVAT LUOKAT
+Käytä valmiita luokkia tai luo omat luokat nimellä, kuvakkeella ja värillä. Erottele ruoka, asuminen, matkat ja muut menot sekä järjestä tulosi haluamallasi tavalla. Maksuton versio sisältää enintään kolme aktiivista omaa luokkaa. Arkistoidut luokat säilyvät raporteissa. Premium poistaa omien luokkien määrärajan
+
+ARKINEN TALOUS MYÖS ILMAN VERKKOA
+Et tarvitse käyttäjätiliä eikä sinun tarvitse jakaa pankkisi käyttöoikeuksia. Perusseuranta toimii ilman internetyhteyttä ja talouskirjaukset tallennetaan laitteellesi. Lisää ostos matkalla tai kirjaa päivän menot kotona. Kokoa hajallaan olevat rahamuistiinpanot helposti selattavaksi historiaksi
+
+VARMUUSKOPIOI TALOUSKIRJAUKSESI
+Tallenna tiedot tiedostoon ja palauta ne varmuuskopiosta. Säilytä erillinen kopio ennen muutoksia tai siirrä kirjaukset kopion avulla toiselle laitteelle. Vienti ja palautus löytyvät asetuksista. Siirrä tiedosto sovelluksen oman kansion ulkopuolelle, jos haluat säilyttää sen Senfyn poistamisen jälkeen
+
+VALUUTTA, KIELI JA ULKOASU
+Valitse 51 valuutasta, kuten EUR, USD, GBP, SEK ja NOK. Kirjanpito käyttää yhtä valittua valuuttaa. Vaihtaessasi valuuttaa annat itse vaihtokurssin ja tarkistat muunnetut summat esikatselusta ennen vahvistamista. Varmuuskopio on pakollinen ennen muunnosta. Valitse vaalea tai tumma teema ja yksi 33 käyttöliittymäkielestä
+
+ENEMMÄN HALLINTAA PREMIUMILLA
+• Aseta kuukausittaiset menorajat eri luokille
+• Näe, paljonko luokan budjetista on käytetty ja jäljellä
+• Vertaa tuloja ja menoja kuukausien ja vuosien välillä
+• Tutki vuositrendejä ja muutoksia luokkien kuluissa
+• Luo rajattomasti omia luokkia
+• Käytä sovellusta ilman mainoksia
+
+Tulojen ja menojen peruskirjaaminen on maksutonta. Premium tuo luokkabudjetit, laajemmat vertailut, rajattomat omat luokat ja mainoksettoman käyttökokemuksen
+
+KOKONAISKUVASTA YKSITYISKOHTIIN
+Tarkastele ruoan, asumisen ja matkojen kuluja erikseen ja etsi summien taustalla olevat tapahtumat omasta historiastasi
+
+ALOITA YHDESTÄ OSTOKSESTA
+Kirjaa tämän päivän meno ja lisää sitten tulosi. Palaa historiaan ja yleiskuvaan, jotta opit tuntemaan rahankäyttötapasi paremmin. Säännölliset kirjaukset kokoavat ostoksista selkeän kuvan kotitaloutesi menoista. Onko sinulla palautetta tai kehitysidea? Ota yhteyttä tukeen suoraan sovelluksesta
+
+TILAUKSEN TIEDOT
+Premium on automaattisesti uusiutuva viikkotilaus. Hinta ja mahdollisen kokeilujakson ehdot näytetään ennen ostoa. Maksu veloitetaan Apple-tililtäsi. Hallitse tai peru tilaus Applen tilausasetuksissa. Poista uusiminen käytöstä vähintään 24 tuntia ennen nykyisen jakson päättymistä. Mahdollisen kokeilujakson jälkeen alkaa maksullinen tilaus. Sovelluksen poistaminen ei peru tilausta
+
+Tietosuojakäytäntö: https://sites.google.com/view/senfy/privacy-policy
+Käyttöehdot: https://sites.google.com/view/senfy/terms-conditions

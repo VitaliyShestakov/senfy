@@ -79,6 +79,7 @@ class _SupportMessageSheetState extends State<SupportMessageSheet> {
                         controller: _email,
                         enabled: !sending,
                         keyboardType: TextInputType.emailAddress,
+                        textDirection: .ltr,
                         textInputAction: .next,
                         autocorrect: false,
                         maxLength: SupportReplyEmail.maxLength,
@@ -241,7 +242,7 @@ class _SupportConnectionNotice extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           Align(
-            alignment: .centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: AppSecondaryButton.icon(
               onPressed: checking ? null : onRetry,
               style: AppSupportMessageTokens.retryStyleFor(context),

@@ -18,5 +18,6 @@ class AppTextField extends TextField {
     super.minLines,
     super.maxLines,
     super.textAlignVertical,
+    super.textDirection,
   });
 }

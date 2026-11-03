@@ -1,0 +1,41 @@
+Senfy là sổ thu chi cá nhân giúp bạn quản lý chi tiêu, ghi thu nhập và hiểu rõ tiền đã đi đâu. Nhập khoản mua sắm trong vài lần chạm, xem chi tiêu theo danh mục và lập ngân sách tháng với Premium. Bắt đầu mà không cần đăng ký tài khoản hay liên kết ngân hàng
+
+GHI THU CHI NHANH, DỄ DUY TRÌ
+Chọn khoản thu hoặc chi, nhập số tiền, danh mục và ngày. Thêm ghi chú nếu cần để nhớ lý do chi tiêu. Ghi lại tiền ăn, cà phê, đi lại, mua sắm, tiền nhà, lương và thu nhập tự do. Các khoản tiền mặt hay thanh toán thẻ đều do bạn nhập thủ công; bạn quyết định nội dung trong sổ
+
+NHÌN RÕ BỨC TRANH TÀI CHÍNH
+Tháng này đã thu bao nhiêu, đã chi bao nhiêu và chênh lệch thế nào? Màn hình tổng quan hiển thị số liệu từ các giao dịch bạn ghi, cùng biểu đồ chi tiêu theo danh mục. Nhìn lại khoản chi lớn và những khoản nhỏ tích lũy để hiểu thói quen, thay vì đoán tiền đã đi đâu
+
+LỊCH SỬ, TÌM KIẾM VÀ BỘ LỌC
+Tìm giao dịch qua ghi chú, lọc khoản thu hoặc khoản chi và chọn danh mục. Đổi kỳ để xem lại tháng trước hay kiểm tra một lần mua sắm. Khi ghi nhầm số tiền hoặc ngày, bạn có thể sửa giao dịch. Lịch sử rõ ràng giúp bạn xem lại các quyết định chi tiêu trong cuộc sống hằng ngày
+
+DANH MỤC THEO CÁCH CỦA BẠN
+Dùng danh mục có sẵn hoặc tạo danh mục riêng với tên, biểu tượng và màu sắc. Tách thực phẩm, đi lại và mua sắm để dễ đọc báo cáo. Bản miễn phí có tối đa 3 danh mục tùy chỉnh đang hoạt động, dùng chung cho thu và chi. Danh mục đã lưu trữ không tính vào hạn mức và vẫn có trong lịch sử, báo cáo. Premium bỏ giới hạn số danh mục tùy chỉnh
+
+DỮ LIỆU TÀI CHÍNH TRÊN THIẾT BỊ
+Không cần tạo tài khoản hay cung cấp quyền truy cập ứng dụng ngân hàng để ghi sổ. Các chức năng ghi thu chi cơ bản dùng được khi không có internet. Dữ liệu tài chính được lưu trên thiết bị. Ghi lại khoản chi sau bữa trưa, trên đường đi hoặc khi tổng kết ngày, lúc nào thuận tiện với bạn
+
+SAO LƯU VÀ KHÔI PHỤC
+Lưu dữ liệu tài chính thành tệp và khôi phục từ bản sao lưu trong Cài đặt. Bạn có thể giữ một bản riêng trước khi thay đổi hoặc chuyển sổ ghi chép. Trên iPhone, xóa ứng dụng cũng có thể xóa tệp trong thư mục Senfy, vì vậy hãy chuyển bản sao lưu ra ngoài thư mục ứng dụng trước khi xóa. Bản sao lưu nằm ở nơi bạn chủ động giữ lại
+
+TIỀN TỆ VÀ GIAO DIỆN
+Chọn trong 51 loại tiền tệ, có VND, USD, EUR, JPY, KRW, THB và nhiều loại khác. Sổ dùng một tiền tệ được chọn. Khi đổi, bạn tự nhập tỷ giá, xem trước kết quả rồi xác nhận; phải lưu bản sao lưu trước khi quy đổi. Senfy không tự lấy tỷ giá lịch sử. Chọn giao diện sáng hoặc tối và một trong 33 ngôn ngữ
+
+LẬP KẾ HOẠCH VỚI PREMIUM
+• Đặt hạn mức chi tiêu hằng tháng cho từng danh mục
+• Xem đã dùng bao nhiêu ngân sách và còn lại bao nhiêu
+• So sánh thu nhập và chi tiêu giữa các tháng, các năm
+• Xem xu hướng cả năm và thay đổi theo danh mục
+• Tạo danh mục tùy chỉnh không giới hạn
+• Dùng ứng dụng không có quảng cáo
+
+Ghi thu chi cơ bản miễn phí. Premium dành cho ngân sách theo danh mục, so sánh nâng cao, danh mục tùy chỉnh không giới hạn và trải nghiệm không quảng cáo. Bắt đầu từ một khoản chi hôm nay, sau đó thêm thu nhập để sổ phản ánh những gì bạn đã ghi
+
+BẮT ĐẦU TỪ CHI TIÊU QUEN THUỘC
+Dùng Senfy để ghi tiền ăn trong tháng, tách mua sắm khỏi đi lại hoặc theo dõi chi phí sinh hoạt. Cuối ngày, thêm những khoản chưa ghi và xem lại danh mục. Các số tổng hợp phản ánh giao dịch bạn đã nhập, không tự lấy số dư từ ngân hàng. Bạn có thể bắt đầu với phần ghi sổ miễn phí rồi chọn Premium khi cần lập kế hoạch chi tiết hơn
+
+THÔNG TIN ĐĂNG KÝ
+Premium là gói theo tuần, tự động gia hạn. Giá và điều kiện dùng thử, nếu đủ điều kiện, hiển thị trước khi mua. Thanh toán qua tài khoản Apple. Quản lý hoặc hủy trong phần đăng ký của Apple; tắt gia hạn ít nhất 24 giờ trước khi kỳ hiện tại kết thúc. Sau dùng thử, nếu có, gói trả phí bắt đầu. Xóa ứng dụng không hủy gói đăng ký
+
+Quyền riêng tư: https://sites.google.com/view/senfy/privacy-policy
+Điều khoản: https://sites.google.com/view/senfy/terms-conditions

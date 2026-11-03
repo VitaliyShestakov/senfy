@@ -1,0 +1,1 @@
+spending,offline,cash,personal,household,ledger,categories,monthly,limits,diary,analysis,bookkeeping

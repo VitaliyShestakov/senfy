@@ -33,6 +33,7 @@ class AppAmountKeypad extends StatelessWidget {
       return SizedBox(
         height: keyHeight,
         child: Row(
+          textDirection: .ltr,
           children: List<Widget>.generate(5, (slot) {
             if (slot.isOdd) {
               return const SizedBox(width: AppAmountKeypadTokens.keypadGap);

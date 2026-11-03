@@ -19,14 +19,40 @@ enum AmountInputKey {
   final String character;
 
   static AmountInputKey? fromCharacter(String? value) {
-    if (value == ',' || value == '.') {
-      return .decimal;
-    }
     if (value == null || value.isEmpty) {
       return null;
     }
-    return values.where((key) => key.character == value).firstOrNull;
+    final character = normalizeDecimalInput(value);
+    return values.where((key) => key.character == character).firstOrNull;
   }
+}
+
+/// Normalizes decimal input without parsing or rounding financial values.
+String normalizeDecimalInput(String text) {
+  const asciiZero = 0x30;
+  const digitZeros = <int>[
+    asciiZero,
+    0x0660, // Arabic-Indic.
+    0x06f0, // Extended Arabic-Indic.
+    0x0966, // Devanagari.
+    0x0e50, // Thai.
+    0xff10, // Full-width digits.
+  ];
+  const separators = <int>{0x2c, 0x2e, 0x066b, 0xff0c, 0xff0e};
+  final normalized = StringBuffer();
+  for (final rune in text.runes) {
+    final zero = digitZeros
+        .where((zero) => rune >= zero && rune <= zero + 9)
+        .firstOrNull;
+    if (zero != null) {
+      normalized.writeCharCode(asciiZero + rune - zero);
+    } else if (separators.contains(rune)) {
+      normalized.write(AmountInputKey.decimal.character);
+    } else {
+      normalized.writeCharCode(rune);
+    }
+  }
+  return normalized.toString();
 }
 
 /// Edits a decimal string without converting money through floating point.

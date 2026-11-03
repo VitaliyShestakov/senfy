@@ -74,7 +74,7 @@ class TransactionTile extends StatelessWidget {
         constraints: BoxConstraints(maxWidth: context.screenSize.width * .38),
         child: AppMoneyText(
           '$sign$amount',
-          textAlign: .right,
+          textAlign: .end,
           style: AppTypography.amountStyleFor(context).copyWith(
             color: entry.type == .income
                 ? context.colors.income

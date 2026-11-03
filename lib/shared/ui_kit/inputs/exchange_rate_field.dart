@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:senfy/core/amount_input.dart';
 import 'package:senfy/core/money.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/theme/components/exchange_rate_tokens.dart';
@@ -56,7 +58,10 @@ class _CurrencyUnit extends StatelessWidget {
       const SizedBox(width: AppSpacing.md),
       Expanded(
         child: Text(
-          showUnit ? '1 ${currency.code}' : currency.code,
+          showUnit
+              ? '${NumberFormat.decimalPattern(context.localeName).format(1)} '
+                    '${currency.code}'
+              : currency.code,
           style: context.textTheme.titleMedium,
         ),
       ),
@@ -116,7 +121,10 @@ class _ExchangeRateContent extends StatelessWidget {
                       from,
                       Padding(
                         padding: const .symmetric(vertical: AppSpacing.sm),
-                        child: Align(alignment: .centerLeft, child: arrow),
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: arrow,
+                        ),
                       ),
                       to,
                     ],
@@ -138,6 +146,7 @@ class _ExchangeRateContent extends StatelessWidget {
           controller: controller,
           enabled: enabled,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          textDirection: .ltr,
           textInputAction: .done,
           style: AppExchangeRateTokens.inputStyleFor(context),
           decoration: AppInputDecorations.panel(
@@ -145,7 +154,7 @@ class _ExchangeRateContent extends StatelessWidget {
             InputDecoration(
               labelText: context.l10n.exchangeRate,
               floatingLabelBehavior: .always,
-              hintText: '0.00',
+              hintText: NumberFormat('0.00', context.localeName).format(0),
               suffixText: target.code,
               suffixStyle: context.textTheme.titleMedium?.copyWith(
                 color: context.colorScheme.onSurfaceVariant,
@@ -156,7 +165,7 @@ class _ExchangeRateContent extends StatelessWidget {
               ),
             ),
           ),
-          onChanged: onChanged,
+          onChanged: (value) => onChanged(normalizeDecimalInput(value)),
         ),
       ],
     ),

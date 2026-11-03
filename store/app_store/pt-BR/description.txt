@@ -1,0 +1,44 @@
+Senfy é seu controle de gastos, registro de receitas e aliado no orçamento pessoal. Anote compras, entenda para onde vai seu dinheiro e tome decisões com base nos seus registros. Comece sem criar uma conta nem conectar seu banco
+
+REGISTRE GASTOS E RECEITAS RAPIDAMENTE
+Informe o valor, escolha a categoria e a data e adicione uma observação se precisar. Anote compras de supermercado, transporte e café, compras para a casa, salário e outras entradas. Registre manualmente tanto dinheiro em espécie quanto pagamentos com cartão. Você escolhe quais movimentações entram no seu diário financeiro
+
+ENTENDA COMO VOCÊ GASTA
+Quanto entrou neste mês? Quais categorias tiveram mais despesas? O que sobrou depois das compras? A visão geral mostra receitas, despesas e a distribuição dos gastos no período selecionado. O gráfico mostra custos maiores e pequenas compras do dia a dia que fazem diferença no orçamento
+
+HISTÓRICO, BUSCA E FILTROS
+Mantenha as movimentações registradas em um só histórico. Pesquise por observação, filtre receitas ou despesas, selecione categorias e altere o período. Encontre uma compra, confira a data ou reveja o mês anterior. Errou ao digitar? Edite a movimentação e continue o controle
+
+CATEGORIAS DO SEU JEITO
+Use as categorias prontas ou crie as suas com nome, ícone e cor. Separe as compras de rotina dos gastos maiores e o salário das outras entradas. A versão gratuita permite adicionar até três categorias próprias. O Premium remove esse limite para que você organize seus registros com mais detalhes
+
+CONTROLE FINANCEIRO TAMBÉM OFFLINE
+Você não precisa criar uma conta nem fornecer acesso ao aplicativo do banco. O registro básico funciona sem internet e os dados financeiros ficam armazenados no dispositivo. Anote gastos em casa, no caminho ou depois das compras. Troque anotações espalhadas por um histórico que pode consultar quando precisar
+
+BACKUP E RESTAURAÇÃO
+Salve seus dados financeiros em um arquivo e restaure os registros a partir de um backup. Guarde uma cópia antes de alterações ou use o arquivo para transferir os dados. Exportação e restauração ficam nas configurações. Para manter o backup depois de excluir o aplicativo, mova o arquivo para fora da pasta dele
+
+MOEDA, IDIOMA E APARÊNCIA
+São 51 moedas disponíveis, incluindo BRL, USD, EUR, GBP, PLN, NOK, MYR e UAH. Os registros usam uma única moeda selecionada. Para mudar, informe a taxa de câmbio manualmente e confira os valores convertidos antes de confirmar. Escolha também o tema claro ou escuro e um dos 33 idiomas
+
+MAIS POSSIBILIDADES COM PREMIUM
+• Defina limites mensais de gastos por categoria
+• Veja quanto foi gasto e quanto resta do orçamento
+• Compare receitas e despesas entre meses e anos
+• Analise a evolução anual e as mudanças por categoria
+• Crie categorias próprias sem limite de quantidade
+• Use o aplicativo sem anúncios
+
+O registro básico de receitas e despesas é gratuito. O Premium acrescenta orçamentos por categoria, comparações avançadas, categorias próprias ilimitadas e remoção de anúncios
+
+COMECE COM UMA COMPRA
+Registre uma despesa de hoje e depois suas receitas. Reveja o histórico e a visão geral para entender seus hábitos e encontrar oportunidades de economizar. Anotações regulares ajudam a entender o orçamento da casa
+
+PARA O SEU DIA A DIA
+Anote gastos do mercado e do transporte. Uma observação ajuda a lembrar o contexto da compra; a revisão mostra o que você deseja repensar
+
+ASSINATURA
+O Premium é uma assinatura semanal com renovação automática. O preço e as condições de um eventual teste são exibidos antes da compra. O pagamento é feito pela sua Conta Apple. Gerencie ou cancele a assinatura nos ajustes de assinaturas da Apple. Desative a renovação pelo menos 24 horas antes do fim do período atual. Após um teste, quando disponível, começa a assinatura paga. Excluir o aplicativo não cancela a assinatura
+
+Privacidade: https://sites.google.com/view/senfy/privacy-policy
+Termos de uso: https://sites.google.com/view/senfy/terms-conditions

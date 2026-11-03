@@ -1,0 +1,1 @@
+uang,harian,bulanan,dompet,kas,keluarga,pembukuan,belanja,offline,kategori,laporan,analisis,saldo

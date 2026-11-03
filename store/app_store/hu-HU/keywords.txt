@@ -1,0 +1,1 @@
+pénz,költség,napló,háztartás,költés,kategória,elemzés,kimutatás,egyenleg,offline,havi,tervező

@@ -17,7 +17,6 @@
 		<key>CFBundleLocalizations</key>
 		<array>
 			<string>en</string>
-			<string>bg</string>
 			<string>hr</string>
 			<string>fr</string>
 			<string>de</string>
@@ -32,6 +31,24 @@
 			<string>es</string>
 			<string>tr</string>
 			<string>uk</string>
+			<string>ja</string>
+			<string>ko</string>
+			<string>zh-Hant</string>
+			<string>nl</string>
+			<string>sv</string>
+			<string>da</string>
+			<string>cs</string>
+			<string>ro</string>
+			<string>id</string>
+			<string>vi</string>
+			<string>th</string>
+			<string>hi</string>
+			<string>ar</string>
+			<string>he</string>
+			<string>hu</string>
+			<string>fi</string>
+			<string>sk</string>
+			<string>sl</string>
 		</array>
 		<key>CFBundleName</key>
 		<string>Senfy</string>

@@ -344,7 +344,7 @@ class _BudgetEditorFields extends StatelessWidget {
       crossAxisAlignment: .stretch,
       children: [
         Align(
-          alignment: .centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: Tooltip(
             message: context.l10n.chooseAMonth,
             child: AppSecondaryButton.icon(
