@@ -5,7 +5,6 @@ import 'package:senfy/app/config/legal_configuration.dart';
 import 'package:senfy/core/app_environment.dart';
 import 'package:senfy/core/diagnostics/app_logger.dart';
 import 'package:senfy/features/subscription/data/revenue_cat_configuration.dart';
-import 'package:senfy/features/subscription/domain/subscription.dart';
 
 /// Compile-time settings are read once at the application boundary.
 class AppBuildConfiguration {
@@ -19,13 +18,10 @@ class AppBuildConfiguration {
     this.legal = const LegalConfiguration(),
   });
 
-  static const _testStoreCode = 'testStore';
-  static const _storeCode = 'store';
-
   factory AppBuildConfiguration.fromEnvironment() {
     const environmentCode = String.fromEnvironment('APP_ENVIRONMENT');
     final environment = environmentCode.isEmpty
-        ? (kDebugMode ? AppEnvironment.dev : AppEnvironment.prod)
+        ? AppEnvironment.prod
         : AppEnvironment.fromCode(environmentCode);
 
     const logCode = String.fromEnvironment('LOG_LEVEL');
@@ -43,15 +39,6 @@ class AppBuildConfiguration {
       _ => throw StateError('Invalid LOG_TO_CONSOLE'),
     };
 
-    const billingCode = String.fromEnvironment('REVENUECAT_ENVIRONMENT');
-    final billingEnvironment = switch (billingCode) {
-      _testStoreCode => BillingEnvironment.testStore,
-      _storeCode => BillingEnvironment.store,
-      _ =>
-        environment == .dev && kDebugMode
-            ? BillingEnvironment.testStore
-            : BillingEnvironment.store,
-    };
     return .new(
       environment: environment,
       logLevel: logLevel,
@@ -93,16 +80,11 @@ class AppBuildConfiguration {
       ),
       revenueCat: RevenueCatConfiguration.fromBuildSettings(
         appEnvironment: environment,
-        environment: billingEnvironment,
         testApiKey: const String.fromEnvironment('REVENUECAT_TEST_API_KEY'),
         iosApiKey: const String.fromEnvironment('REVENUECAT_IOS_API_KEY'),
         androidApiKey: const String.fromEnvironment(
           'REVENUECAT_ANDROID_API_KEY',
         ),
-        validEnvironment:
-            billingCode.isEmpty ||
-            billingCode == _testStoreCode ||
-            billingCode == _storeCode,
       ),
     );
   }

@@ -29,9 +29,9 @@ ASO для 33 языков — [App Store](store/app_store/index.html) и
 `--dart-define-from-file=config/prod.env`; в VS Code есть Senfy Dev и Senfy Prod
 Используйте только клиентские параметры и публичные SDK-ключи
 
-- Dev использует RevenueCat Test Store: `REVENUECAT_ENVIRONMENT=testStore`
+- `APP_ENVIRONMENT=dev` использует RevenueCat Test Store
   и `REVENUECAT_TEST_API_KEY`. Это тестовые покупки без реальных списаний
-- Prod использует `REVENUECAT_ENVIRONMENT=store` и платформенные
+- `APP_ENVIRONMENT=prod` использует покупки магазинов и платформенные
   `REVENUECAT_IOS_API_KEY` / `REVENUECAT_ANDROID_API_KEY`
 - `PRIVACY_POLICY_URL` и `TERMS_OF_USE_URL` переопределяют ссылки на документы;
   пустые значения используют ссылки Senfy на Google Sites
@@ -98,3 +98,37 @@ flutter analyze
 Приложение и устройства проверяются вручную пользователем
 Агент не запускает тесты, сборки, эмуляторы и симуляторы без явного запроса
 Makefile содержит команды подготовки сборок для ручного использования
+
+## Android-релиз
+
+Подпись настраивается в локальном `android/key.properties`: `storeFile`,
+`storePassword`, `keyAlias`, `keyPassword`. Относительный `storeFile` считается
+от `android/app`, например `../senfy.jks` для ключа в `android/senfy.jks`
+Ключи и пароли исключены из Git
+
+Перед сборкой заполните `config/prod.env`, включая публичный Android SDK-ключ
+RevenueCat `REVENUECAT_ANDROID_API_KEY` для покупок Google Play
+
+```sh
+make android_prod
+# Или отдельно
+make aab_prod
+make apk_prod
+# Переопределить версию из pubspec.yaml
+make android_prod BUILD_NAME=1.0.0 BUILD_NUMBER=2
+```
+
+`android_prod` последовательно собирает подписанные release-артефакты:
+
+- Google Play: `build/app/outputs/bundle/release/app-release.aab`
+- Универсальный APK: `build/app/outputs/flutter-apk/app-release.apk`
+
+Оба используют `config/prod.env`. APK подходит для магазинов, принимающих APK;
+интеграции платежей других магазинов настраиваются отдельно
+Загрузка в магазины выполняется вручную
+
+`make android_dev` собирает release APK с `config/dev.env` и релизной подписью
+из `android/key.properties`: `build/app/outputs/flutter-apk/app-release.apk`
+RevenueCat Test Store выбирается по `APP_ENVIRONMENT=dev` независимо от режима
+сборки, в prod используются покупки магазинов
+Обычный `make apk_dev` использует стандартную debug-подпись

@@ -14,25 +14,40 @@ BUILD_ARGS = $(if $(strip $(BUILD_NAME)),--build-name="$(BUILD_NAME)") \
 	$(if $(strip $(BUILD_NUMBER)),--build-number="$(BUILD_NUMBER)") \
 	$(EXTRA_ARGS)
 
-BUILD_TARGETS := apk_dev apk_prod ios_dev ios_prod ipa_dev ipa_prod
+BUILD_TARGETS := android_dev apk_dev apk_prod aab_prod \
+	ios_dev ios_prod ipa_dev ipa_prod
 
-.PHONY: help $(BUILD_TARGETS)
+.PHONY: help android_prod check_android_signing $(BUILD_TARGETS)
 
 help:
 	@printf '%s\n' \
 		'apk_dev / apk_prod  Android APK' \
+		'android_dev         Dev release APK with release signing' \
+		'aab_prod            Android App Bundle for Google Play' \
+		'android_prod        Release AAB + universal APK' \
 		'ios_dev / ios_prod  iOS .app' \
 		'ipa_dev / ipa_prod  iOS IPA | docs: README.md'
 
 apk_dev ios_dev ipa_dev: MODE = debug
-apk_dev ios_dev ipa_dev: ENV_FILE = $(DEV_ENV)
-apk_prod ios_prod ipa_prod: MODE = release
-apk_prod ios_prod ipa_prod: ENV_FILE = $(PROD_ENV)
+android_dev apk_dev ios_dev ipa_dev: ENV_FILE = $(DEV_ENV)
+android_dev apk_prod aab_prod ios_prod ipa_prod: MODE = release
+apk_prod aab_prod ios_prod ipa_prod: ENV_FILE = $(PROD_ENV)
 
-apk_dev apk_prod: PLATFORM = apk
+android_dev apk_dev apk_prod: PLATFORM = apk
+aab_prod: PLATFORM = appbundle
 ios_dev ios_prod: PLATFORM = ios
 ipa_dev ipa_prod: PLATFORM = ipa
 ipa_dev: EXPORT_ARGS = --export-method=development
+
+android_prod: aab_prod apk_prod
+
+android_dev apk_prod aab_prod: check_android_signing
+
+check_android_signing:
+	@test -f android/key.properties || { \
+		printf '%s\n' 'Missing release signing config: android/key.properties' >&2; \
+		exit 1; \
+	}
 
 $(BUILD_TARGETS):
 	@test -f "$(ENV_FILE)" || { \

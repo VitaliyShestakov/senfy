@@ -101,7 +101,9 @@ class RevenueCatSubscriptionRepository implements SubscriptionRepository {
 
   Future<void> _configure() async {
     configuration.validate();
-    await Purchases.setLogLevel(configuration.debug ? .debug : .error);
+    await Purchases.setLogLevel(
+      configuration.appEnvironment == .dev ? .debug : .error,
+    );
     if (!await Purchases.isConfigured) {
       await Purchases.configure(PurchasesConfiguration(configuration.apiKey));
     }

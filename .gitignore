@@ -61,3 +61,5 @@ app.*.map.json
 # Firebase CLI local logs
 /firebase-debug.log*
 /firestore-debug.log*
+
+key.properties

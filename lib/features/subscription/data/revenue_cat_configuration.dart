@@ -5,46 +5,43 @@ import 'package:senfy/features/subscription/domain/subscription.dart';
 
 class RevenueCatConfiguration {
   const RevenueCatConfiguration({
-    required this.environment,
+    required this.appEnvironment,
     required this.apiKey,
     required this.supported,
-    required this.debug,
-    this.validEnvironment = true,
   });
 
   factory RevenueCatConfiguration.fromBuildSettings({
     required AppEnvironment appEnvironment,
-    required BillingEnvironment environment,
     required String testApiKey,
     required String iosApiKey,
     required String androidApiKey,
-    bool validEnvironment = true,
   }) {
     final supported =
         !kIsWeb &&
         (defaultTargetPlatform == .iOS || defaultTargetPlatform == .android);
-    final apiKey = switch (environment) {
-      .testStore => testApiKey,
-      .store => switch (defaultTargetPlatform) {
+    final apiKey = switch (appEnvironment) {
+      .dev => testApiKey,
+      .prod => switch (defaultTargetPlatform) {
         .iOS => iosApiKey,
         .android => androidApiKey,
         _ => '',
       },
     };
     return .new(
-      environment: environment,
+      appEnvironment: appEnvironment,
       apiKey: apiKey,
       supported: supported,
-      debug: kDebugMode && appEnvironment == .dev,
-      validEnvironment: validEnvironment,
     );
   }
 
-  final BillingEnvironment environment;
+  final AppEnvironment appEnvironment;
   final String apiKey;
   final bool supported;
-  final bool debug;
-  final bool validEnvironment;
+
+  BillingEnvironment get environment => switch (appEnvironment) {
+    .dev => .testStore,
+    .prod => .store,
+  };
 
   void validate() {
     if (!supported) {
@@ -54,11 +51,9 @@ class RevenueCatConfiguration {
       .testStore => 'test_',
       .store => defaultTargetPlatform == .iOS ? 'appl_' : 'goog_',
     };
-    if (!validEnvironment ||
-        apiKey.trim() != apiKey ||
+    if (apiKey.trim() != apiKey ||
         !apiKey.startsWith(expectedPrefix) ||
-        apiKey.length <= expectedPrefix.length ||
-        (environment == .testStore && !debug)) {
+        apiKey.length <= expectedPrefix.length) {
       throw const DomainFailure(.subscriptionConfiguration);
     }
   }
