@@ -7,7 +7,10 @@
       "type": "dart",
       "program": "lib/main.dart",
       "flutterMode": "debug",
-      "toolArgs": ["--dart-define-from-file=config/dev.env"]
+      "toolArgs": [
+        "--flavor=dev",
+        "--dart-define-from-file=config/dev.env"
+      ]
     },
     {
       "name": "[PROD] Senfy",
@@ -15,7 +18,10 @@
       "type": "dart",
       "program": "lib/main.dart",
       "flutterMode": "debug",
-      "toolArgs": ["--dart-define-from-file=config/prod.env"]
+      "toolArgs": [
+        "--flavor=prod",
+        "--dart-define-from-file=config/prod.env"
+      ]
     }
   ]
 }

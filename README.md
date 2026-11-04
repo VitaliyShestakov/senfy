@@ -25,8 +25,10 @@ ASO для 33 языков — [App Store](store/app_store/index.html) и
 
 Скопируйте `config/dev.env.example` и `config/prod.env.example` в
 `config/dev.env` и `config/prod.env`. Локальные env-файлы исключены из Git
-Параметры передаются через `--dart-define-from-file=config/dev.env` или
-`--dart-define-from-file=config/prod.env`; в VS Code есть Senfy Dev и Senfy Prod
+На iOS и Android выбирайте `--flavor=dev` вместе с
+`--dart-define-from-file=config/dev.env` или `--flavor=prod` вместе с
+`--dart-define-from-file=config/prod.env`. В VS Code обе конфигурации Senfy
+уже передают соответствующий flavor и env-файл
 Используйте только клиентские параметры и публичные SDK-ключи
 
 - `APP_ENVIRONMENT=dev` использует RevenueCat Test Store
@@ -115,6 +117,10 @@ Makefile содержит команды подготовки сборок дл�
 
 ## Android-релиз
 
+Flavors `dev` и `prod` объявлены в dimension `environment`
+Оба используют текущий application ID `com.company.senfy`, Firebase-конфигурацию
+и настройку подписи; поведение приложения выбирается через `APP_ENVIRONMENT`
+
 Подпись настраивается в локальном `android/key.properties`: `storeFile`,
 `storePassword`, `keyAlias`, `keyPassword`. Относительный `storeFile` считается
 от `android/app`, например `../senfy.jks` для ключа в `android/senfy.jks`
@@ -134,15 +140,15 @@ make android_prod BUILD_NAME=1.0.0 BUILD_NUMBER=2
 
 `android_prod` последовательно собирает подписанные release-артефакты:
 
-- Google Play: `build/app/outputs/bundle/release/app-release.aab`
-- Универсальный APK: `build/app/outputs/flutter-apk/app-release.apk`
+- Google Play: `build/app/outputs/bundle/prodRelease/app-prod-release.aab`
+- Универсальный APK: `build/app/outputs/flutter-apk/app-prod-release.apk`
 
 Оба используют `config/prod.env`. APK подходит для магазинов, принимающих APK;
 интеграции платежей других магазинов настраиваются отдельно
 Загрузка в магазины выполняется вручную
 
 `make android_dev` собирает release APK с `config/dev.env` и релизной подписью
-из `android/key.properties`: `build/app/outputs/flutter-apk/app-release.apk`
+из `android/key.properties`: `build/app/outputs/flutter-apk/app-dev-release.apk`
 RevenueCat Test Store выбирается по `APP_ENVIRONMENT=dev` независимо от режима
 сборки, в prod используются покупки магазинов
 Обычный `make apk_dev` использует стандартную debug-подпись

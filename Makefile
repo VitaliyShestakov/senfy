@@ -21,7 +21,7 @@ BUILD_TARGETS := android_dev apk_dev apk_prod aab_prod \
 
 help:
 	@printf '%s\n' \
-		'apk_dev / apk_prod  Android APK' \
+		'apk_dev / apk_prod  Android APK (dev / prod flavor)' \
 		'android_dev         Dev release APK with release signing' \
 		'aab_prod            Android App Bundle for Google Play' \
 		'android_prod        Release AAB + universal APK' \
@@ -37,8 +37,8 @@ android_dev apk_dev apk_prod: PLATFORM = apk
 aab_prod: PLATFORM = appbundle
 ios_dev ios_prod: PLATFORM = ios
 ipa_dev ipa_prod: PLATFORM = ipa
-ios_dev ipa_dev: FLAVOR_ARGS = --flavor=dev
-ios_prod ipa_prod: FLAVOR_ARGS = --flavor=prod
+android_dev apk_dev ios_dev ipa_dev: FLAVOR_ARGS = --flavor=dev
+apk_prod aab_prod ios_prod ipa_prod: FLAVOR_ARGS = --flavor=prod
 ipa_dev: EXPORT_ARGS = --export-method=development
 
 android_prod: aab_prod apk_prod

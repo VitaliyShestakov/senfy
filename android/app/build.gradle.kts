@@ -107,6 +107,18 @@ android {
         versionName = flutter.versionName
     }
 
+    val environmentDimension = "environment"
+    flavorDimensions += environmentDimension
+
+    productFlavors {
+        create("dev") {
+            dimension = environmentDimension
+        }
+        create("prod") {
+            dimension = environmentDimension
+        }
+    }
+
     signingConfigs {
         create("release") {
             keyAlias = keystoreProperties.getProperty("keyAlias")
