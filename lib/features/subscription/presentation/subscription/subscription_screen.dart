@@ -103,7 +103,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         AppCard(
                           color: context.colorScheme.surfaceContainerLow,
                           child: Text(
-                            context.l10n.onlyVisibleInDebugBuildsDoesNot,
+                            context.l10n.developmentAccessNotice,
                             style: context.textTheme.bodySmall,
                           ),
                         ),

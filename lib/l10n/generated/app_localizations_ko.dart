@@ -128,8 +128,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get testPremiumAccess => 'Premium 이용 권한 테스트';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      '디버그 버전에서만 표시됩니다. 실제 구매를 재현하지 않으며 백업에도 포함되지 않습니다';
+  String get developmentAccessNotice =>
+      'DEV 환경에서만 표시됩니다. 실제 구매를 재현하지 않으며 백업에도 포함되지 않습니다';
 
   @override
   String get free => '무료';

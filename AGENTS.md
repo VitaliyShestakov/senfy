@@ -6,6 +6,7 @@
 - Earlier plans and build/test checklists are historical and do not grant permission to run those actions. Do not start them in the background or as a follow-up to a code fix.
 - If tests are explicitly requested, keep them minimal: money arithmetic, data preservation/backup/conversion, Premium access and startup routing. Avoid golden tests and large UI/integration suites.
 - Use feature-first Clean Architecture: pure Dart domain, adapters/DTOs in data, Bloc<Event, State> in presentation; never introduce Cubit. Inject dependencies through constructors at app composition.
+- Select dev/prod application behavior only through `APP_ENVIRONMENT`, independently of Flutter debug/profile/release mode. Pass the typed environment through constructors. UI invariants use ordinary runtime validation rather than build-mode-dependent assertions.
 - Shared UI must use the UI kit and theme tokens; user-visible copy belongs in ARB/gen_l10n.
 - Every ARB message must have matching `@messageKey` metadata with a description in both locales. Preserve placeholder names and types, describe their meaning, and keep plural parameters consistent across languages. Keep `required-resource-attributes` enabled.
 - Do not end user-visible localized labels, hints, validation errors, notifications or standalone display lines with a full stop. Preserve meaningful punctuation within sentences, questions, abbreviations, numbers and URLs. This applies to both Russian and English; ARB metadata descriptions are not user-visible copy.

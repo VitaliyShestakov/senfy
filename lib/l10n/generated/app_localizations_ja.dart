@@ -129,8 +129,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get testPremiumAccess => 'Premiumアクセスをテスト';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'デバッグ版のみ表示されます。実際の購入は再現されず、バックアップにも含まれません';
+  String get developmentAccessNotice =>
+      'DEV環境でのみ表示されます。実際の購入は再現されず、バックアップにも含まれません';
 
   @override
   String get free => '無料';

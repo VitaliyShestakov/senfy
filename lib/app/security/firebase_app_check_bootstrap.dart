@@ -3,17 +3,23 @@ import 'dart:async';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:senfy/core/app_environment.dart';
 import 'package:senfy/core/diagnostics/app_logger.dart';
 
 /// Installs the provider after Firebase Core and before Auth/Firestore use.
 /// Enforcement remains a separate Firebase Console setting.
 class FirebaseAppCheckBootstrap {
-  FirebaseAppCheckBootstrap({required this.enabled, required this.logger});
+  FirebaseAppCheckBootstrap({
+    required this.enabled,
+    required this.environment,
+    required this.logger,
+  });
 
   static const _timeout = Duration(seconds: 10);
   static const _control = MethodChannel('senfy/firebase_app_check');
 
   final bool enabled;
+  final AppEnvironment environment;
   final AppLogger logger;
   Future<void>? _preparing;
   Future<void>? _initializing;
@@ -46,22 +52,17 @@ class FirebaseAppCheckBootstrap {
     }
     try {
       final appCheck = FirebaseAppCheck.instance;
-      // Build mode controls providers. A dev env must not make profile/release
-      // use debug attestation or embed a reusable debug secret in the binary.
       await appCheck
           .activate(
-            providerAndroid: kDebugMode
+            providerAndroid: environment == .dev
                 ? const AndroidDebugProvider()
                 : const AndroidPlayIntegrityProvider(),
-            providerApple: kDebugMode
+            providerApple: environment == .dev
                 ? const AppleDebugProvider()
                 : const AppleAppAttestWithDeviceCheckFallbackProvider(),
           )
           .timeout(_timeout);
-      logger.log(
-        .info,
-        'Firebase App Check activated (${kDebugMode ? 'debug' : 'attested'})',
-      );
+      logger.log(.info, 'Firebase App Check activated (${environment.code})');
       // SDK token refresh is enabled by default. Warm up once without delaying
       // telemetry or waiting for a network round trip before the UI is ready.
       unawaited(_warmUpToken(appCheck));

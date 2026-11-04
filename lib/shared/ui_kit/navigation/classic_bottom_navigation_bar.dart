@@ -15,7 +15,7 @@ class ClassicBottomNavigationBar<T extends Enum> extends StatelessWidget {
     required this.actionLabel,
     required this.onAction,
     this.actionKey,
-  }) : assert(items.length >= 2 && items.length % 2 == 0);
+  });
 
   final List<AppNavigationItem<T>> items;
   final T selected;
@@ -26,6 +26,14 @@ class ClassicBottomNavigationBar<T extends Enum> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (items.length < 2 || items.length.isOdd) {
+      throw ArgumentError.value(
+        items.length,
+        'items.length',
+        'Navigation requires an even number of destinations, at least two',
+      );
+    }
+
     final scheme = context.colorScheme;
     final navigationTheme = context.theme.navigationBarTheme;
     final labelStyle = context.textTheme.labelSmall?.copyWith(

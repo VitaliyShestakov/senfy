@@ -137,8 +137,8 @@ class AppLocalizationsRo extends AppLocalizations {
   String get testPremiumAccess => 'Testează accesul Premium';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Vizibil doar în versiunile de depanare. Nu simulează o achiziție reală și nu este inclus în copii';
+  String get developmentAccessNotice =>
+      'Vizibil doar în mediul DEV. Nu simulează o achiziție reală și nu este inclus în copii';
 
   @override
   String get free => 'Gratuit';

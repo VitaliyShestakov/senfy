@@ -159,7 +159,7 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
-  /// Premium card status when debug-only Premium access is enabled.
+  /// Premium card status when development access is enabled in the dev environment.
   ///
   /// In en, this message translates to:
   /// **'Development access is active'**
@@ -375,7 +375,7 @@ abstract class AppLocalizations {
   /// **'There is no store subscription to manage in demo mode'**
   String get thereIsNoStoreSubscriptionToManage;
 
-  /// Heading for controls visible only in debug builds.
+  /// Heading for controls visible only in the dev environment, regardless of Flutter build mode.
   ///
   /// In en, this message translates to:
   /// **'Development tools'**
@@ -387,11 +387,11 @@ abstract class AppLocalizations {
   /// **'Test Premium access'**
   String get testPremiumAccess;
 
-  /// Explains that development access is debug-only, is not a purchase and is excluded from backups.
+  /// Explains that access is available only in the dev environment, is not a purchase and is excluded from backups.
   ///
   /// In en, this message translates to:
-  /// **'Only visible in debug builds. Does not simulate a real purchase and is not included in backups'**
-  String get onlyVisibleInDebugBuildsDoesNot;
+  /// **'Only visible in the DEV environment. Does not simulate a real purchase and is not included in backups'**
+  String get developmentAccessNotice;
 
   /// Label for the free access tier in development controls.
   ///

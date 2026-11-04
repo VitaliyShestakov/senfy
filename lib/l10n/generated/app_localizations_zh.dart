@@ -128,7 +128,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get testPremiumAccess => '测试 Premium 权限';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot => '仅在调试版本中可见。不模拟真实购买，也不包含在备份中';
+  String get developmentAccessNotice => '仅在DEV环境中可见。不模拟真实购买，也不包含在备份中';
 
   @override
   String get free => '免费';
@@ -1443,7 +1443,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get testPremiumAccess => '測試 Premium 權限';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot => '僅在調試版本中可見。不模擬真實購買，也不包含在備份中';
+  String get developmentAccessNotice => '僅在DEV環境中可見。不模擬真實購買，也不包含在備份中';
 
   @override
   String get free => '免費';

@@ -34,7 +34,7 @@ class AppFeatureDiscovery<T extends State<StatefulWidget>>
     required this.onDismissed,
     required this.onInterrupted,
     this.logger = const NoopAppLogger(),
-  }) : assert(steps.length > 0);
+  });
 
   final Widget child;
   final List<AppFeatureDiscoveryStep<T>> steps;
@@ -64,6 +64,7 @@ class _AppFeatureDiscoveryState<T extends State<StatefulWidget>>
   @override
   void initState() {
     super.initState();
+    _validateSteps();
     WidgetsBinding.instance.addObserver(this);
   }
 
@@ -83,6 +84,7 @@ class _AppFeatureDiscoveryState<T extends State<StatefulWidget>>
   @override
   void didUpdateWidget(AppFeatureDiscovery<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _validateSteps();
     _stepIndex = _stepIndex.clamp(0, widget.steps.length - 1);
     if (widget.enabled && !oldWidget.enabled && _finished) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -106,6 +108,12 @@ class _AppFeatureDiscoveryState<T extends State<StatefulWidget>>
 
   @override
   void didChangeMetrics() => _scheduleMeasurement();
+
+  void _validateSteps() {
+    if (widget.steps.isEmpty) {
+      throw ArgumentError('Feature discovery requires at least one step');
+    }
+  }
 
   @override
   void didChangeTextScaleFactor() => _scheduleMeasurement();

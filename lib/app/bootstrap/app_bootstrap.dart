@@ -21,7 +21,7 @@ import 'package:senfy/shared/theme/foundations/font_licenses.dart';
 class AppBootstrap {
   AppLogger _logger = const DeveloperAppLogger(
     minimumLevel: .warning,
-    consoleOutput: true,
+    consoleOutput: false,
   );
   AppCrashReporter _crashReporter = const NoopAppCrashReporter();
   late final FirebaseTelemetry _telemetry;
@@ -47,6 +47,7 @@ class AppBootstrap {
 
     final appCheck = FirebaseAppCheckBootstrap(
       enabled: configuration.firebase.appCheckEnabled,
+      environment: configuration.environment,
       logger: _logger,
     );
     _telemetry = FirebaseTelemetry(
@@ -58,7 +59,11 @@ class AppBootstrap {
     );
     _crashReporter = _telemetry;
 
-    AppErrorHandlers(_logger, crashReporter: _crashReporter).install();
+    AppErrorHandlers(
+      _logger,
+      environment: configuration.environment,
+      crashReporter: _crashReporter,
+    ).install();
     Bloc.observer = AppBlocObserver(_logger, analytics: _telemetry);
 
     final binding = WidgetsFlutterBinding.ensureInitialized();

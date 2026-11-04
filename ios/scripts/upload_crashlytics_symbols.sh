@@ -1,9 +1,13 @@
 #!/bin/sh
 set -eu
 
-# Development and simulator builds do not need production symbol uploads.
-case "${CONFIGURATION:-}" in
-  Debug*) exit 0 ;;
+# Upload prod symbols according to APP_ENVIRONMENT in any Flutter build mode.
+senfy_environment=$(
+  PYTHONDONTWRITEBYTECODE=1 python3 "$PROJECT_DIR/scripts/app_environment.py"
+)
+case "$senfy_environment" in
+  dev) exit 0 ;;
+  prod) ;;
 esac
 case "${PLATFORM_NAME:-}" in
   *simulator) exit 0 ;;

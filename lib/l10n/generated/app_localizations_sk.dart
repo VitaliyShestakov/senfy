@@ -132,8 +132,8 @@ class AppLocalizationsSk extends AppLocalizations {
   String get testPremiumAccess => 'Testovať prístup Premium';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Len v ladiacich verziách. Nesimuluje skutočný nákup a nie je súčasťou záloh';
+  String get developmentAccessNotice =>
+      'Len v prostredí DEV. Nesimuluje skutočný nákup a nie je súčasťou záloh';
 
   @override
   String get free => 'Zadarmo';

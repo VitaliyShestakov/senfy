@@ -1,5 +1,5 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:senfy/core/app_environment.dart';
 import 'package:senfy/core/money.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/formatting/formatters.dart';
@@ -18,11 +18,13 @@ import 'package:senfy/shared/ui_kit/layout/tinted_icon.dart';
 import 'package:senfy/shared/ui_kit/selection/settings_tile.dart';
 
 class UiKitCatalogScreen extends StatelessWidget {
-  const UiKitCatalogScreen({super.key});
+  const UiKitCatalogScreen({super.key, required this.environment});
+
+  final AppEnvironment environment;
 
   @override
   Widget build(BuildContext context) {
-    if (!kDebugMode) {
+    if (environment != .dev) {
       return const SizedBox.shrink();
     }
     return Scaffold(

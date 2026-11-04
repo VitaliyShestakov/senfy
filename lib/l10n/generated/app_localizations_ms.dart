@@ -133,8 +133,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get testPremiumAccess => 'Akses Premium percubaan';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Hanya kelihatan dalam binaan nyahpepijat. Tidak mensimulasikan pembelian sebenar dan tidak termasuk dalam sandaran';
+  String get developmentAccessNotice =>
+      'Hanya kelihatan dalam persekitaran DEV. Tidak mensimulasikan pembelian sebenar dan tidak termasuk dalam sandaran';
 
   @override
   String get free => 'Percuma';

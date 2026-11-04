@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Kept separate from flutter_native_splash-generated LaunchTheme. -->
+    <style name="SenfyLaunchTheme" parent="@style/LaunchTheme">
+        <item name="android:windowBackground">@drawable/senfy_launch_background</item>
+    </style>
+</resources>

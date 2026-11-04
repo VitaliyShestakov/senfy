@@ -2,7 +2,7 @@
   "@@locale": "vi",
   "developmentAccessIsActive": "Quyền truy cập phát triển đang bật",
   "@developmentAccessIsActive": {
-    "description": "Premium card status when debug-only Premium access is enabled."
+    "description": "Premium card status when development access is enabled in the dev environment."
   },
   "moreInsightIntoYourEveryday": "Kiểm soát tốt hơn · Không quảng cáo",
   "@moreInsightIntoYourEveryday": {
@@ -152,15 +152,15 @@
   },
   "developmentTools": "Công cụ phát triển",
   "@developmentTools": {
-    "description": "Heading for controls visible only in debug builds."
+    "description": "Heading for controls visible only in the dev environment, regardless of Flutter build mode."
   },
   "testPremiumAccess": "Thử quyền truy cập Premium",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
-  "onlyVisibleInDebugBuildsDoesNot": "Chỉ hiển thị trong bản gỡ lỗi. Không mô phỏng giao dịch mua thật và không nằm trong bản sao lưu",
-  "@onlyVisibleInDebugBuildsDoesNot": {
-    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  "developmentAccessNotice": "Chỉ hiển thị trong môi trường DEV. Không mô phỏng giao dịch mua thật và không nằm trong bản sao lưu",
+  "@developmentAccessNotice": {
+    "description": "Explains that access is available only in the dev environment, is not a purchase and is excluded from backups."
   },
   "free": "Miễn phí",
   "@free": {

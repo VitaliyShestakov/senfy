@@ -131,8 +131,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get testPremiumAccess => 'Premium पहुँच की जाँच करें';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'केवल डीबग संस्करण में दिखता है। असली खरीदारी की नकल नहीं करता और बैकअप में शामिल नहीं होता';
+  String get developmentAccessNotice =>
+      'केवल DEV परिवेश में दिखता है। असली खरीदारी की नकल नहीं करता और बैकअप में शामिल नहीं होता';
 
   @override
   String get free => 'मुफ़्त';

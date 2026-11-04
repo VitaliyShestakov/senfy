@@ -2,7 +2,7 @@
   "@@locale": "hi",
   "developmentAccessIsActive": "विकास के लिए पहुँच चालू है",
   "@developmentAccessIsActive": {
-    "description": "Premium card status when debug-only Premium access is enabled."
+    "description": "Premium card status when development access is enabled in the dev environment."
   },
   "moreInsightIntoYourEveryday": "बेहतर नियंत्रण · कोई विज्ञापन नहीं",
   "@moreInsightIntoYourEveryday": {
@@ -152,15 +152,15 @@
   },
   "developmentTools": "विकास उपकरण",
   "@developmentTools": {
-    "description": "Heading for controls visible only in debug builds."
+    "description": "Heading for controls visible only in the dev environment, regardless of Flutter build mode."
   },
   "testPremiumAccess": "Premium पहुँच की जाँच करें",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
-  "onlyVisibleInDebugBuildsDoesNot": "केवल डीबग संस्करण में दिखता है। असली खरीदारी की नकल नहीं करता और बैकअप में शामिल नहीं होता",
-  "@onlyVisibleInDebugBuildsDoesNot": {
-    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  "developmentAccessNotice": "केवल DEV परिवेश में दिखता है। असली खरीदारी की नकल नहीं करता और बैकअप में शामिल नहीं होता",
+  "@developmentAccessNotice": {
+    "description": "Explains that access is available only in the dev environment, is not a purchase and is excluded from backups."
   },
   "free": "मुफ़्त",
   "@free": {

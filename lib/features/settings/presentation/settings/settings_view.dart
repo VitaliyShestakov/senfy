@@ -420,7 +420,7 @@ class _SettingsPremiumPreview extends StatelessWidget {
             AppSpacing.lg,
           ),
           child: Text(
-            context.l10n.onlyVisibleInDebugBuildsDoesNot,
+            context.l10n.developmentAccessNotice,
             style: context.textTheme.bodySmall,
           ),
         ),

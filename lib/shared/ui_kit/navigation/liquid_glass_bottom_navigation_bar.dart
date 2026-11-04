@@ -18,7 +18,7 @@ class LiquidGlassBottomNavigationBar<T extends Enum> extends StatefulWidget {
     required this.actionLabel,
     required this.onAction,
     this.actionKey,
-  }) : assert(items.length >= 2 && items.length % 2 == 0);
+  });
 
   final List<AppNavigationItem<T>> items;
   final T selected;
@@ -161,6 +161,14 @@ class _LiquidGlassBottomNavigationBarState<T extends Enum>
 
   @override
   Widget build(BuildContext context) {
+    if (widget.items.length < 2 || widget.items.length.isOdd) {
+      throw ArgumentError.value(
+        widget.items.length,
+        'items.length',
+        'Navigation requires an even number of destinations, at least two',
+      );
+    }
+
     final height = AppGlassNavigationTokens.heightFor(context);
     final radius = BorderRadius.circular(height / 2);
     return SafeArea(

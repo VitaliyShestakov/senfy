@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:senfy/app/config/admob_configuration.dart';
 import 'package:senfy/app/config/firebase_configuration.dart';
 import 'package:senfy/app/config/legal_configuration.dart';
@@ -33,7 +32,7 @@ class AppBuildConfiguration {
           );
     const consoleCode = String.fromEnvironment('LOG_TO_CONSOLE');
     final consoleOutput = switch (consoleCode) {
-      '' => !kDebugMode,
+      '' => environment == .dev,
       'true' => true,
       'false' => false,
       _ => throw StateError('Invalid LOG_TO_CONSOLE'),
@@ -53,7 +52,7 @@ class AppBuildConfiguration {
           true,
           'ADMOB_ENABLED',
         ),
-        deliveryMode: kDebugMode || environment == .dev ? .test : .production,
+        deliveryMode: environment == .dev ? .test : .production,
         iosInterstitialId: const String.fromEnvironment(
           'ADMOB_IOS_INTERSTITIAL_ID',
         ),

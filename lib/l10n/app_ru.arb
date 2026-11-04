@@ -2,7 +2,7 @@
   "@@locale": "ru",
   "developmentAccessIsActive": "Тестовый доступ активен",
   "@developmentAccessIsActive": {
-    "description": "Premium card status when debug-only Premium access is enabled."
+    "description": "Premium card status when development access is enabled in the dev environment."
   },
   "moreInsightIntoYourEveryday": "Больше контроля · Без рекламы",
   "@moreInsightIntoYourEveryday": {
@@ -152,15 +152,15 @@
   },
   "developmentTools": "Инструменты разработки",
   "@developmentTools": {
-    "description": "Heading for controls visible only in debug builds."
+    "description": "Heading for controls visible only in the dev environment, regardless of Flutter build mode."
   },
   "testPremiumAccess": "Тестирование Premium",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
-  "onlyVisibleInDebugBuildsDoesNot": "Доступно только в debug-сборке. Не является покупкой и не переносится в резервной копии",
-  "@onlyVisibleInDebugBuildsDoesNot": {
-    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  "developmentAccessNotice": "Доступно только в окружении DEV. Не является покупкой и не переносится в резервной копии",
+  "@developmentAccessNotice": {
+    "description": "Explains that access is available only in the dev environment, is not a purchase and is excluded from backups."
   },
   "free": "Бесплатный",
   "@free": {

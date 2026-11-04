@@ -133,8 +133,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get testPremiumAccess => 'اختبار وصول Premium';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'يظهر في نسخ التطوير فقط. لا يحاكي شراءً فعليًا ولا يُضمّن في النسخ الاحتياطية';
+  String get developmentAccessNotice =>
+      'يظهر في بيئة DEV فقط. لا يحاكي شراءً فعليًا ولا يُضمّن في النسخ الاحتياطية';
 
   @override
   String get free => 'مجاني';

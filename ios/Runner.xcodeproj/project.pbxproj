@@ -15,7 +15,6 @@
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
-		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		C45F10012EC8000000000001 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = C45F10022EC8000000000001 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
@@ -163,6 +162,7 @@
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
+				C45F10052EC8000000000001 /* Prepare Native Splash */,
 				C45F10032EC8000000000001 /* Crashlytics Upload Symbols */,
 			);
 			buildRules = (
@@ -233,7 +233,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				C45F10012EC8000000000001 /* GoogleService-Info.plist in Resources */,
-				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
@@ -243,6 +242,29 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		C45F10052EC8000000000001 /* Prepare Native Splash */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/scripts/prepare_launch_screen.py",
+				"$(PROJECT_DIR)/scripts/app_environment.py",
+				"$(PROJECT_DIR)/Runner/Base.lproj/LaunchScreen.storyboard",
+				"$(PROJECT_DIR)/Runner/SplashLabel.xml",
+				"$(PROJECT_DIR)/Flutter/Generated.xcconfig",
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Prepare Native Splash";
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/SenfySplash/LaunchScreen.storyboard",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Base.lproj/LaunchScreen.storyboardc",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "PYTHONDONTWRITEBYTECODE=1 python3 \"$PROJECT_DIR/scripts/prepare_launch_screen.py\"";
+		};
 		3B06AD1E1E4923F5004D2608 /* Thin Binary */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -281,6 +303,9 @@
 			files = (
 			);
 			inputPaths = (
+				"$(PROJECT_DIR)/scripts/upload_crashlytics_symbols.sh",
+				"$(PROJECT_DIR)/scripts/app_environment.py",
+				"$(PROJECT_DIR)/Flutter/Generated.xcconfig",
 				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}",
 				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}",
 				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist",

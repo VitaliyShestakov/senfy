@@ -40,6 +40,20 @@ ASO для 33 языков — [App Store](store/app_store/index.html) и
 - `FIREBASE_APP_CHECK_ENABLED` пока выключен. При выключенном клиентском
   флаге Enforce в Firebase Console также должен быть выключен
 
+Поведение определяется `APP_ENVIRONMENT`, независимо от Flutter debug/profile/release:
+
+| Настройка | dev | prod |
+| --- | --- | --- |
+| Premium | Test Store и ручной preview | Покупки магазина, без preview |
+| AdMob | Тестовая реклама | Рабочие рекламные блоки |
+| App Check, если включён | Debug-провайдеры | Play Integrity / App Attest с DeviceCheck fallback |
+| Диагностика по умолчанию | Debug-логи, вывод в консоль и подробные ошибки Flutter | Warning-логи, без вывода в консоль |
+| Каталог UI kit | Разрешён | Скрыт |
+| Символы Crashlytics iOS | Загрузка пропускается | Загружаются при наличии dSYM на устройстве |
+
+`LOG_LEVEL` и `LOG_TO_CONSOLE` явно переопределяют настройки логирования
+Проверки корректности UI выполняются одинаково во всех окружениях
+
 Нативные Firebase-конфигурации для проекта `senfy-4fbb4` не входят в Git:
 `android/app/google-services.json` и `ios/Runner/GoogleService-Info.plist`
 Восстановите их из Firebase Console после клонирования
@@ -150,3 +164,22 @@ Makefile передаёт `--flavor=dev` / `--flavor=prod` и соответст
 Окружение RevenueCat определяется `APP_ENVIRONMENT`, независимо от режима сборки
 Для сборки из Xcode используйте соответствующую схему после подготовки
 конфигурации через Makefile с тем же окружением
+
+## Нативный splash
+
+Внизу отображается версия без номера билда: `1.0.0 · DEV` для
+`APP_ENVIRONMENT=dev`, `1.0.0` для prod. Подпись не зависит от debug/release
+и поддерживает светлую и тёмную темы, цвета соответствуют `AppColors.muted*`
+
+Версия берётся из итоговых `versionName` / `CFBundleShortVersionString`,
+включая `BUILD_NAME`. Gradle генерирует PNG в `build/app/generated/splash`,
+на Android 12+ подпись использует системную область branding
+На iOS build script добавляет `Runner/SplashLabel.xml` к копии базового
+storyboard в DerivedData и компилирует его через `ibtool` до подписания
+Дополнительного Flutter-экрана или задержки запуска нет
+
+`flutter_native_splash:create` обновляет базовый фон, логотип и storyboard
+Подпись добавляется отдельно при каждой сборке; сгенерированные PNG и
+скомпилированный storyboard не нужно копировать в исходники или коммитить
+На Android сохраняйте `SenfyLaunchTheme` в манифесте, на iOS компиляцией
+launch storyboard управляет фаза `Prepare Native Splash`

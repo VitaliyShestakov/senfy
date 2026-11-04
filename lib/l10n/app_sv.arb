@@ -2,7 +2,7 @@
   "@@locale": "sv",
   "developmentAccessIsActive": "Utvecklaråtkomst är aktiv",
   "@developmentAccessIsActive": {
-    "description": "Premium card status when debug-only Premium access is enabled."
+    "description": "Premium card status when development access is enabled in the dev environment."
   },
   "moreInsightIntoYourEveryday": "Mer kontroll · Ingen reklam",
   "@moreInsightIntoYourEveryday": {
@@ -152,15 +152,15 @@
   },
   "developmentTools": "Utvecklarverktyg",
   "@developmentTools": {
-    "description": "Heading for controls visible only in debug builds."
+    "description": "Heading for controls visible only in the dev environment, regardless of Flutter build mode."
   },
   "testPremiumAccess": "Testa Premium-åtkomst",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
-  "onlyVisibleInDebugBuildsDoesNot": "Visas bara i felsökningsversioner. Simulerar inget riktigt köp och ingår inte i säkerhetskopior",
-  "@onlyVisibleInDebugBuildsDoesNot": {
-    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  "developmentAccessNotice": "Visas bara i DEV-miljön. Simulerar inget riktigt köp och ingår inte i säkerhetskopior",
+  "@developmentAccessNotice": {
+    "description": "Explains that access is available only in the dev environment, is not a purchase and is excluded from backups."
   },
   "free": "Gratis",
   "@free": {

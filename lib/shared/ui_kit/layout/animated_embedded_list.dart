@@ -51,7 +51,9 @@ class _AppAnimatedEmbeddedListState<T, K extends Object>
     final next = List<T>.of(widget.items);
     final nextKeys = Set<K>.of(next.map(widget.itemKey));
     final oldKeys = Set<K>.of(_items.map(oldWidget.itemKey));
-    assert(nextKeys.length == next.length, 'List item keys must be unique');
+    if (nextKeys.length != next.length) {
+      throw StateError('List item keys must be unique');
+    }
     final changes =
         nextKeys.difference(oldKeys).length +
         oldKeys.difference(nextKeys).length;

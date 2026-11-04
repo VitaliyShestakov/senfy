@@ -136,8 +136,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get testPremiumAccess => 'Premium-Zugang testen';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Nur in Debug-Builds sichtbar. Simuliert keinen echten Kauf und ist nicht in den -Backups enthalten';
+  String get developmentAccessNotice =>
+      'Nur in der DEV-Umgebung sichtbar. Simuliert keinen echten Kauf und ist nicht in den -Backups enthalten';
 
   @override
   String get free => 'Kostenlos';

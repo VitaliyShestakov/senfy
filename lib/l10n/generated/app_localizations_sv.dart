@@ -133,8 +133,8 @@ class AppLocalizationsSv extends AppLocalizations {
   String get testPremiumAccess => 'Testa Premium-åtkomst';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Visas bara i felsökningsversioner. Simulerar inget riktigt köp och ingår inte i säkerhetskopior';
+  String get developmentAccessNotice =>
+      'Visas bara i DEV-miljön. Simulerar inget riktigt köp och ingår inte i säkerhetskopior';
 
   @override
   String get free => 'Gratis';

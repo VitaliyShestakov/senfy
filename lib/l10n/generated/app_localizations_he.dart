@@ -131,8 +131,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get testPremiumAccess => 'בדיקת גישת Premium';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'מוצג רק בגרסאות פיתוח. אינו מדמה רכישה אמיתית ואינו נכלל בגיבויים';
+  String get developmentAccessNotice =>
+      'מוצג רק בסביבת DEV. אינו מדמה רכישה אמיתית ואינו נכלל בגיבויים';
 
   @override
   String get free => 'חינם';

@@ -2,7 +2,7 @@
   "@@locale": "ms",
   "developmentAccessIsActive": "Akses pembangunan aktif",
   "@developmentAccessIsActive": {
-    "description": "Premium card status when debug-only Premium access is enabled."
+    "description": "Premium card status when development access is enabled in the dev environment."
   },
   "moreInsightIntoYourEveryday": "Lebih kawalan · Tanpa iklan",
   "@moreInsightIntoYourEveryday": {
@@ -152,15 +152,15 @@
   },
   "developmentTools": "Alat pembangunan",
   "@developmentTools": {
-    "description": "Heading for controls visible only in debug builds."
+    "description": "Heading for controls visible only in the dev environment, regardless of Flutter build mode."
   },
   "testPremiumAccess": "Akses Premium percubaan",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
-  "onlyVisibleInDebugBuildsDoesNot": "Hanya kelihatan dalam binaan nyahpepijat. Tidak mensimulasikan pembelian sebenar dan tidak termasuk dalam sandaran",
-  "@onlyVisibleInDebugBuildsDoesNot": {
-    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  "developmentAccessNotice": "Hanya kelihatan dalam persekitaran DEV. Tidak mensimulasikan pembelian sebenar dan tidak termasuk dalam sandaran",
+  "@developmentAccessNotice": {
+    "description": "Explains that access is available only in the dev environment, is not a purchase and is excluded from backups."
   },
   "free": "Percuma",
   "@free": {

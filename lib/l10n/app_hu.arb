@@ -2,7 +2,7 @@
   "@@locale": "hu",
   "developmentAccessIsActive": "A fejlesztői hozzáférés aktív",
   "@developmentAccessIsActive": {
-    "description": "Premium card status when debug-only Premium access is enabled."
+    "description": "Premium card status when development access is enabled in the dev environment."
   },
   "moreInsightIntoYourEveryday": "Több kontroll · Reklámok nélkül",
   "@moreInsightIntoYourEveryday": {
@@ -152,15 +152,15 @@
   },
   "developmentTools": "Fejlesztői eszközök",
   "@developmentTools": {
-    "description": "Heading for controls visible only in debug builds."
+    "description": "Heading for controls visible only in the dev environment, regardless of Flutter build mode."
   },
   "testPremiumAccess": "Premium-hozzáférés tesztelése",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
-  "onlyVisibleInDebugBuildsDoesNot": "Csak hibakeresési verzióban látható. Nem utánoz valódi vásárlást, és nem kerül a biztonsági másolatba",
-  "@onlyVisibleInDebugBuildsDoesNot": {
-    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  "developmentAccessNotice": "Csak a DEV környezetben látható. Nem utánoz valódi vásárlást, és nem kerül a biztonsági másolatba",
+  "@developmentAccessNotice": {
+    "description": "Explains that access is available only in the dev environment, is not a purchase and is excluded from backups."
   },
   "free": "Ingyenes",
   "@free": {

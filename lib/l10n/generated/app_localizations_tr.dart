@@ -135,8 +135,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get testPremiumAccess => 'Premium erişimini test edin';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Yalnızca hata ayıklama yapılarında görünür. Gerçek bir satın alma işlemini simüle etmez ve yedeklemelerine dahil edilmez';
+  String get developmentAccessNotice =>
+      'Yalnızca DEV ortamında görünür. Gerçek bir satın alma işlemini simüle etmez ve yedeklemelerine dahil edilmez';
 
   @override
   String get free => 'Ücretsiz';

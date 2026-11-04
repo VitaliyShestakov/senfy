@@ -14,7 +14,7 @@
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
-      "flutterMode": "release",
+      "flutterMode": "debug",
       "toolArgs": ["--dart-define-from-file=config/prod.env"]
     }
   ]

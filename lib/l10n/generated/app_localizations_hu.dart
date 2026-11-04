@@ -133,8 +133,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get testPremiumAccess => 'Premium-hozzáférés tesztelése';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Csak hibakeresési verzióban látható. Nem utánoz valódi vásárlást, és nem kerül a biztonsági másolatba';
+  String get developmentAccessNotice =>
+      'Csak a DEV környezetben látható. Nem utánoz valódi vásárlást, és nem kerül a biztonsági másolatba';
 
   @override
   String get free => 'Ingyenes';

@@ -133,8 +133,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get testPremiumAccess => 'Тестовий доступ до Premium';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Відображається лише в збірках для налагодження. Не імітує реальну покупку та не входить до резервних копій';
+  String get developmentAccessNotice =>
+      'Доступно лише в середовищі DEV. Не імітує реальну покупку та не входить до резервних копій';
 
   @override
   String get free => 'Безкоштовний';

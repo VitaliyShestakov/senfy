@@ -132,8 +132,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get testPremiumAccess => 'Тестирование Premium';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Доступно только в debug-сборке. Не является покупкой и не переносится в резервной копии';
+  String get developmentAccessNotice =>
+      'Доступно только в окружении DEV. Не является покупкой и не переносится в резервной копии';
 
   @override
   String get free => 'Бесплатный';

@@ -133,8 +133,8 @@ class AppLocalizationsHr extends AppLocalizations {
   String get testPremiumAccess => 'Probni pristup Premiumu';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Vidljivo samo u verzijama za otklanjanje pogrešaka. Ne simulira pravu kupnju i nije uključen u sigurnosne kopije';
+  String get developmentAccessNotice =>
+      'Vidljivo samo u DEV okruženju. Ne simulira pravu kupnju i nije uključen u sigurnosne kopije';
 
   @override
   String get free => 'Besplatno';

@@ -132,8 +132,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get testPremiumAccess => 'Uji akses Premium';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Hanya terlihat dalam versi debug. Tidak menyimulasikan pembelian sungguhan dan tidak masuk cadangan';
+  String get developmentAccessNotice =>
+      'Hanya terlihat di lingkungan DEV. Tidak menyimulasikan pembelian sungguhan dan tidak masuk cadangan';
 
   @override
   String get free => 'Gratis';

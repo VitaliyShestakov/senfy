@@ -132,8 +132,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get testPremiumAccess => 'Thử quyền truy cập Premium';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Chỉ hiển thị trong bản gỡ lỗi. Không mô phỏng giao dịch mua thật và không nằm trong bản sao lưu';
+  String get developmentAccessNotice =>
+      'Chỉ hiển thị trong môi trường DEV. Không mô phỏng giao dịch mua thật và không nằm trong bản sao lưu';
 
   @override
   String get free => 'Miễn phí';

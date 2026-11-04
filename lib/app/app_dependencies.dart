@@ -1,8 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:senfy/app/advertising/google_mobile_ads_bootstrap.dart';
 import 'package:senfy/app/config/app_build_configuration.dart';
 import 'package:senfy/app/data/device_launch_preferences.dart';
-import 'package:senfy/core/app_environment.dart';
 import 'package:senfy/core/diagnostics/app_logger.dart';
 import 'package:senfy/core/platform/feature_discovery_preferences.dart';
 import 'package:senfy/core/platform/launch_preferences.dart';
@@ -57,8 +55,7 @@ class AppDependencies {
     final storeSubscriptions = RevenueCatSubscriptionRepository(
       configuration.revenueCat,
     );
-    final preview =
-        kDebugMode && configuration.environment == AppEnvironment.dev
+    final preview = configuration.environment == .dev
         ? PreviewSubscriptionRepository(storeSubscriptions)
         : null;
     final SubscriptionRepository subscriptions = preview ?? storeSubscriptions;

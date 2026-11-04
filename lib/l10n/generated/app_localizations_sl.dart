@@ -134,8 +134,8 @@ class AppLocalizationsSl extends AppLocalizations {
   String get testPremiumAccess => 'Preizkusi dostop Premium';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Vidno le v razvojnih različicah. Ne posnema pravega nakupa in ni del varnostnih kopij';
+  String get developmentAccessNotice =>
+      'Vidno le v okolju DEV. Ne posnema pravega nakupa in ni del varnostnih kopij';
 
   @override
   String get free => 'Brezplačno';

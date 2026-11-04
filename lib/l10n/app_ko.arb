@@ -2,7 +2,7 @@
   "@@locale": "ko",
   "developmentAccessIsActive": "개발용 이용 권한이 활성화되었습니다",
   "@developmentAccessIsActive": {
-    "description": "Premium card status when debug-only Premium access is enabled."
+    "description": "Premium card status when development access is enabled in the dev environment."
   },
   "moreInsightIntoYourEveryday": "더 꼼꼼한 관리 · 광고 없음",
   "@moreInsightIntoYourEveryday": {
@@ -152,15 +152,15 @@
   },
   "developmentTools": "개발 도구",
   "@developmentTools": {
-    "description": "Heading for controls visible only in debug builds."
+    "description": "Heading for controls visible only in the dev environment, regardless of Flutter build mode."
   },
   "testPremiumAccess": "Premium 이용 권한 테스트",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
-  "onlyVisibleInDebugBuildsDoesNot": "디버그 버전에서만 표시됩니다. 실제 구매를 재현하지 않으며 백업에도 포함되지 않습니다",
-  "@onlyVisibleInDebugBuildsDoesNot": {
-    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  "developmentAccessNotice": "DEV 환경에서만 표시됩니다. 실제 구매를 재현하지 않으며 백업에도 포함되지 않습니다",
+  "@developmentAccessNotice": {
+    "description": "Explains that access is available only in the dev environment, is not a purchase and is excluded from backups."
   },
   "free": "무료",
   "@free": {

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:senfy/features/subscription/domain/premium_preview.dart';
 import 'package:senfy/features/subscription/domain/subscription.dart';
 
-/// Session-only UI access override, injected exclusively in debug development.
+/// Session-only UI access override, injected exclusively in the dev environment.
 class PreviewSubscriptionRepository
     implements SubscriptionRepository, PremiumPreviewController {
   PreviewSubscriptionRepository(this._repository) {

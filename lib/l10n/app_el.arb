@@ -2,7 +2,7 @@
   "@@locale": "el",
   "developmentAccessIsActive": "Η πρόσβαση ανάπτυξης είναι ενεργή",
   "@developmentAccessIsActive": {
-    "description": "Premium card status when debug-only Premium access is enabled."
+    "description": "Premium card status when development access is enabled in the dev environment."
   },
   "moreInsightIntoYourEveryday": "Περισσότερος έλεγχος · Χωρίς διαφημίσεις",
   "@moreInsightIntoYourEveryday": {
@@ -152,15 +152,15 @@
   },
   "developmentTools": "Εργαλεία ανάπτυξης",
   "@developmentTools": {
-    "description": "Heading for controls visible only in debug builds."
+    "description": "Heading for controls visible only in the dev environment, regardless of Flutter build mode."
   },
   "testPremiumAccess": "Δοκιμαστική πρόσβαση Premium",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
-  "onlyVisibleInDebugBuildsDoesNot": "Ορατό μόνο σε εκδόσεις εντοπισμού σφαλμάτων. Δεν προσομοιώνει πραγματική αγορά και δεν περιλαμβάνεται στα αντίγραφα ασφαλείας",
-  "@onlyVisibleInDebugBuildsDoesNot": {
-    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  "developmentAccessNotice": "Ορατό μόνο στο περιβάλλον DEV. Δεν προσομοιώνει πραγματική αγορά και δεν περιλαμβάνεται στα αντίγραφα ασφαλείας",
+  "@developmentAccessNotice": {
+    "description": "Explains that access is available only in the dev environment, is not a purchase and is excluded from backups."
   },
   "free": "Δωρεάν",
   "@free": {

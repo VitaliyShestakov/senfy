@@ -137,8 +137,8 @@ class AppLocalizationsEl extends AppLocalizations {
   String get testPremiumAccess => 'Δοκιμαστική πρόσβαση Premium';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Ορατό μόνο σε εκδόσεις εντοπισμού σφαλμάτων. Δεν προσομοιώνει πραγματική αγορά και δεν περιλαμβάνεται στα αντίγραφα ασφαλείας';
+  String get developmentAccessNotice =>
+      'Ορατό μόνο στο περιβάλλον DEV. Δεν προσομοιώνει πραγματική αγορά και δεν περιλαμβάνεται στα αντίγραφα ασφαλείας';
 
   @override
   String get free => 'Δωρεάν';

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Build-time footer template; flutter_native_splash owns the base storyboard. -->
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left"
+       horizontalHuggingPriority="251" verticalHuggingPriority="251"
+       text="SENFY_SPLASH_LABEL" textAlignment="center"
+       lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO"
+       id="SVL-vr-snf">
+    <fontDescription key="fontDescription" type="system" pointSize="12"/>
+    <color key="textColor" name="SplashLabel"/>
+    <nil key="highlightedColor"/>
+</label>

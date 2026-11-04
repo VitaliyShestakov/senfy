@@ -136,8 +136,8 @@ class AppLocalizationsFi extends AppLocalizations {
   String get testPremiumAccess => 'Testaa Premium-käyttöoikeutta';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Näkyy vain kehitysversioissa. Ei jäljittele oikeaa ostoa eikä sisälly varmuuskopioihin';
+  String get developmentAccessNotice =>
+      'Näkyy vain DEV-ympäristössä. Ei jäljittele oikeaa ostoa eikä sisälly varmuuskopioihin';
 
   @override
   String get free => 'Maksuton';

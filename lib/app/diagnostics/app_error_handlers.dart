@@ -1,14 +1,17 @@
 import 'package:flutter/foundation.dart';
+import 'package:senfy/core/app_environment.dart';
 import 'package:senfy/core/diagnostics/app_logger.dart';
 import 'package:senfy/core/telemetry/app_crash_reporter.dart';
 
 class AppErrorHandlers {
   const AppErrorHandlers(
     this.logger, {
+    required this.environment,
     this.crashReporter = const NoopAppCrashReporter(),
   });
 
   final AppLogger logger;
+  final AppEnvironment environment;
   final AppCrashReporter crashReporter;
 
   void install() {
@@ -26,7 +29,7 @@ class AppErrorHandlers {
         details.stack,
         source: .framework,
       );
-      if (kDebugMode) {
+      if (environment == .dev) {
         (previousFrameworkHandler ?? FlutterError.presentError)(details);
       }
     };

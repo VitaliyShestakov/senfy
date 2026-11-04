@@ -135,8 +135,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get testPremiumAccess => 'Acesso Premium de teste';
 
   @override
-  String get onlyVisibleInDebugBuildsDoesNot =>
-      'Visível apenas em compilações de depuração. Não simula uma compra real e não está incluído nos backups';
+  String get developmentAccessNotice =>
+      'Visível apenas no ambiente DEV. Não simula uma compra real e não está incluído nos backups';
 
   @override
   String get free => 'grátis';

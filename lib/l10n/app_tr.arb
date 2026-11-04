@@ -2,7 +2,7 @@
   "@@locale": "tr",
   "developmentAccessIsActive": "Geliştirme erişimi etkin",
   "@developmentAccessIsActive": {
-    "description": "Premium card status when debug-only Premium access is enabled."
+    "description": "Premium card status when development access is enabled in the dev environment."
   },
   "moreInsightIntoYourEveryday": "Daha fazla kontrol · Reklamsız",
   "@moreInsightIntoYourEveryday": {
@@ -152,15 +152,15 @@
   },
   "developmentTools": "Geliştirme araçları",
   "@developmentTools": {
-    "description": "Heading for controls visible only in debug builds."
+    "description": "Heading for controls visible only in the dev environment, regardless of Flutter build mode."
   },
   "testPremiumAccess": "Premium erişimini test edin",
   "@testPremiumAccess": {
     "description": "Settings label: Test Premium access."
   },
-  "onlyVisibleInDebugBuildsDoesNot": "Yalnızca hata ayıklama yapılarında görünür. Gerçek bir satın alma işlemini simüle etmez ve yedeklemelerine dahil edilmez",
-  "@onlyVisibleInDebugBuildsDoesNot": {
-    "description": "Explains that development access is debug-only, is not a purchase and is excluded from backups."
+  "developmentAccessNotice": "Yalnızca DEV ortamında görünür. Gerçek bir satın alma işlemini simüle etmez ve yedeklemelerine dahil edilmez",
+  "@developmentAccessNotice": {
+    "description": "Explains that access is available only in the dev environment, is not a purchase and is excluded from backups."
   },
   "free": "Ücretsiz",
   "@free": {

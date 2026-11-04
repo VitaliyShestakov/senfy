@@ -18,7 +18,7 @@ class AppBottomNavigationBar<T extends Enum> extends StatelessWidget {
     required this.onAction,
     this.style = AppBottomNavigationStyle.current,
     this.actionKey,
-  }) : assert(items.length >= 2 && items.length % 2 == 0);
+  });
 
   final List<AppNavigationItem<T>> items;
   final T selected;
