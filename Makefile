@@ -25,18 +25,20 @@ help:
 		'android_dev         Dev release APK with release signing' \
 		'aab_prod            Android App Bundle for Google Play' \
 		'android_prod        Release AAB + universal APK' \
-		'ios_dev / ios_prod  iOS .app' \
-		'ipa_dev / ipa_prod  iOS IPA | docs: README.md'
+		'ios_dev / ios_prod  iOS release .app (dev / prod flavor)' \
+		'ipa_dev / ipa_prod  iOS release IPA (dev / prod flavor)'
 
-apk_dev ios_dev ipa_dev: MODE = debug
+apk_dev: MODE = debug
 android_dev apk_dev ios_dev ipa_dev: ENV_FILE = $(DEV_ENV)
-android_dev apk_prod aab_prod ios_prod ipa_prod: MODE = release
+android_dev apk_prod aab_prod ios_dev ios_prod ipa_dev ipa_prod: MODE = release
 apk_prod aab_prod ios_prod ipa_prod: ENV_FILE = $(PROD_ENV)
 
 android_dev apk_dev apk_prod: PLATFORM = apk
 aab_prod: PLATFORM = appbundle
 ios_dev ios_prod: PLATFORM = ios
 ipa_dev ipa_prod: PLATFORM = ipa
+ios_dev ipa_dev: FLAVOR_ARGS = --flavor=dev
+ios_prod ipa_prod: FLAVOR_ARGS = --flavor=prod
 ipa_dev: EXPORT_ARGS = --export-method=development
 
 android_prod: aab_prod apk_prod
@@ -55,4 +57,5 @@ $(BUILD_TARGETS):
 		exit 1; \
 	}
 	$(FLUTTER) build $(PLATFORM) --$(MODE) \
-		--dart-define-from-file="$(ENV_FILE)" $(EXPORT_ARGS) $(BUILD_ARGS)
+		--dart-define-from-file="$(ENV_FILE)" $(FLAVOR_ARGS) \
+		$(EXPORT_ARGS) $(BUILD_ARGS)

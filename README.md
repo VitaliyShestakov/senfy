@@ -132,3 +132,21 @@ make android_prod BUILD_NAME=1.0.0 BUILD_NUMBER=2
 RevenueCat Test Store выбирается по `APP_ENVIRONMENT=dev` независимо от режима
 сборки, в prod используются покупки магазинов
 Обычный `make apk_dev` использует стандартную debug-подпись
+
+## iOS flavors
+
+Shared-схемы Xcode `dev` и `prod` используют конфигурации
+`Debug-dev` / `Profile-dev` / `Release-dev` и соответствующие `*-prod`
+Bundle ID у обоих — `com.company.senfy`, используется текущая настройка подписи
+
+```sh
+make ios_dev   # Release .app, config/dev.env, RevenueCat Test Store
+make ios_prod  # Release .app, config/prod.env, покупки App Store
+make ipa_dev   # Release IPA с development export
+make ipa_prod  # Release IPA для App Store / TestFlight
+```
+
+Makefile передаёт `--flavor=dev` / `--flavor=prod` и соответствующий env-файл
+Окружение RevenueCat определяется `APP_ENVIRONMENT`, независимо от режима сборки
+Для сборки из Xcode используйте соответствующую схему после подготовки
+конфигурации через Makefile с тем же окружением
