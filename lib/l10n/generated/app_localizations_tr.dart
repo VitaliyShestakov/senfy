@@ -1403,4 +1403,36 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Erişim kodu';
+
+  @override
+  String get reviewAccessActivate => 'Etkinleştir';
+
+  @override
+  String get reviewAccessCheck => 'Erişimi kontrol et';
+
+  @override
+  String get reviewAccessDisconnect => 'Erişimi kapat';
+
+  @override
+  String get reviewAccessMissing =>
+      'Premium erişimi henüz verilmedi — daha sonra tekrar kontrol edin';
+
+  @override
+  String get reviewAccessGranted => 'Premium erişimi etkinleştirildi';
+
+  @override
+  String get reviewAccessDisconnected => 'Erişim kapatıldı';
+
+  @override
+  String get reviewAccessInvalidCode => 'Geçerli bir erişim kodu girin';
+
+  @override
+  String get reviewAccessUnavailable => 'Erişim kodları şu anda kullanılamıyor';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium zaten etkin — erişim kodu gerekmiyor';
 }

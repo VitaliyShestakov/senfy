@@ -1431,4 +1431,37 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Code d’accès';
+
+  @override
+  String get reviewAccessActivate => 'Activer';
+
+  @override
+  String get reviewAccessCheck => 'Vérifier l’accès';
+
+  @override
+  String get reviewAccessDisconnect => 'Désactiver l’accès';
+
+  @override
+  String get reviewAccessMissing =>
+      'L’accès à Premium n’a pas encore été accordé — réessayez plus tard';
+
+  @override
+  String get reviewAccessGranted => 'Accès à Premium activé';
+
+  @override
+  String get reviewAccessDisconnected => 'Accès désactivé';
+
+  @override
+  String get reviewAccessInvalidCode => 'Saisissez un code d’accès valide';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'Les codes d’accès sont indisponibles pour le moment';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium est déjà actif — aucun code d’accès n’est nécessaire';
 }

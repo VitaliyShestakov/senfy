@@ -1414,4 +1414,37 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Hozzáférési kód';
+
+  @override
+  String get reviewAccessActivate => 'Aktiválás';
+
+  @override
+  String get reviewAccessCheck => 'Hozzáférés ellenőrzése';
+
+  @override
+  String get reviewAccessDisconnect => 'Hozzáférés kikapcsolása';
+
+  @override
+  String get reviewAccessMissing =>
+      'A Premium-hozzáférés még nincs megadva — ellenőrizd újra később';
+
+  @override
+  String get reviewAccessGranted => 'A Premium-hozzáférés aktiválva';
+
+  @override
+  String get reviewAccessDisconnected => 'A hozzáférés kikapcsolva';
+
+  @override
+  String get reviewAccessInvalidCode => 'Adj meg érvényes hozzáférési kódot';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'A hozzáférési kódok jelenleg nem használhatók';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'A Premium már aktív — nincs szükség hozzáférési kódra';
 }

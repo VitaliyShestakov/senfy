@@ -1399,4 +1399,36 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Mã truy cập';
+
+  @override
+  String get reviewAccessActivate => 'Kích hoạt';
+
+  @override
+  String get reviewAccessCheck => 'Kiểm tra quyền truy cập';
+
+  @override
+  String get reviewAccessDisconnect => 'Tắt quyền truy cập';
+
+  @override
+  String get reviewAccessMissing =>
+      'Quyền truy cập Premium chưa được cấp — hãy kiểm tra lại sau';
+
+  @override
+  String get reviewAccessGranted => 'Đã kích hoạt quyền truy cập Premium';
+
+  @override
+  String get reviewAccessDisconnected => 'Đã tắt quyền truy cập';
+
+  @override
+  String get reviewAccessInvalidCode => 'Nhập mã truy cập hợp lệ';
+
+  @override
+  String get reviewAccessUnavailable => 'Hiện không thể sử dụng mã truy cập';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium đã được kích hoạt — không cần mã truy cập';
 }

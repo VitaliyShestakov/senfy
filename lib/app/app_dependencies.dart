@@ -18,9 +18,11 @@ import 'package:senfy/features/settings/data/device_settings_information.dart';
 import 'package:senfy/features/settings/data/platform_native_app_appearance.dart';
 import 'package:senfy/features/settings/domain/native_app_appearance.dart';
 import 'package:senfy/features/settings/domain/settings_information.dart';
+import 'package:senfy/features/subscription/data/device_review_access_preferences.dart';
 import 'package:senfy/features/subscription/data/preview_subscription_repository.dart';
 import 'package:senfy/features/subscription/data/revenue_cat_subscription_repository.dart';
 import 'package:senfy/features/subscription/domain/premium_preview.dart';
+import 'package:senfy/features/subscription/domain/review_access.dart';
 import 'package:senfy/features/subscription/domain/subscription.dart';
 import 'package:senfy/features/subscription/presentation/platform/revenue_cat_subscription_ui.dart';
 import 'package:senfy/features/subscription/presentation/platform/subscription_ui.dart';
@@ -39,6 +41,7 @@ class AppDependencies {
     this.database,
     this.subscriptionUi = const UnavailableSubscriptionUi(),
     this.premiumPreview,
+    this.reviewAccess,
     this.advertising = const DisabledInterstitialAdvertising(),
     this.settingsInformation = const UnavailableSettingsInformation(),
     this.nativeAppearance = const NoopNativeAppAppearance(),
@@ -54,6 +57,7 @@ class AppDependencies {
     final preferences = DeviceLaunchPreferences();
     final storeSubscriptions = RevenueCatSubscriptionRepository(
       configuration.revenueCat,
+      reviewPreferences: DeviceReviewAccessPreferences(),
     );
     final preview = configuration.environment == .dev
         ? PreviewSubscriptionRepository(storeSubscriptions)
@@ -73,6 +77,9 @@ class AppDependencies {
       subscriptions: subscriptions,
       subscriptionUi: RevenueCatSubscriptionUi(storeSubscriptions),
       premiumPreview: preview,
+      reviewAccess: configuration.revenueCat.reviewAccessEnabled
+          ? storeSubscriptions
+          : null,
       launchPreferences: preferences,
       discoveryPreferences: preferences,
       logger: logger,
@@ -104,6 +111,7 @@ class AppDependencies {
   final SubscriptionRepository subscriptions;
   final SubscriptionUi subscriptionUi;
   final PremiumPreviewController? premiumPreview;
+  final ReviewAccessController? reviewAccess;
   final LaunchPreferences launchPreferences;
   final FeatureDiscoveryPreferences discoveryPreferences;
   final AppLogger logger;

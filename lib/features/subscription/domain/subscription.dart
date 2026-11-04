@@ -17,6 +17,10 @@ enum SubscriptionPlan { weekly, monthly, annual }
 
 enum BillingEnvironment { testStore, store }
 
+enum SubscriptionAccessSource { none, store, promotional, preview }
+
+enum ReviewAccessSession { unavailable, disconnected, connected }
+
 class SubscriptionDetails {
   const SubscriptionDetails({
     required this.status,
@@ -24,6 +28,8 @@ class SubscriptionDetails {
     this.expiresAt,
     this.willRenew = false,
     this.plan,
+    this.source = .none,
+    this.reviewAccess = .unavailable,
   });
 
   final PremiumStatus status;
@@ -31,6 +37,14 @@ class SubscriptionDetails {
   final DateTime? expiresAt;
   final bool willRenew;
   final SubscriptionPlan? plan;
+  final SubscriptionAccessSource source;
+  final ReviewAccessSession reviewAccess;
+
+  bool get canManageStoreSubscription =>
+      status == .active &&
+      environment == .store &&
+      source == .store &&
+      reviewAccess != .connected;
 }
 
 class SubscriptionOption {

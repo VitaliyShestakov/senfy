@@ -1405,4 +1405,36 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'رمز الوصول';
+
+  @override
+  String get reviewAccessActivate => 'تفعيل';
+
+  @override
+  String get reviewAccessCheck => 'التحقق من الوصول';
+
+  @override
+  String get reviewAccessDisconnect => 'إيقاف الوصول';
+
+  @override
+  String get reviewAccessMissing =>
+      'لم يُمنح الوصول إلى Premium بعد — تحقق مرة أخرى لاحقًا';
+
+  @override
+  String get reviewAccessGranted => 'تم تفعيل الوصول إلى Premium';
+
+  @override
+  String get reviewAccessDisconnected => 'تم إيقاف الوصول';
+
+  @override
+  String get reviewAccessInvalidCode => 'أدخل رمز وصول صالحًا';
+
+  @override
+  String get reviewAccessUnavailable => 'رموز الوصول غير متاحة حاليًا';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium مفعّل بالفعل — لا حاجة إلى رمز وصول';
 }

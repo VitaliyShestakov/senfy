@@ -24,6 +24,10 @@ String friendlyError(BuildContext context, Object error) {
       .subscriptionUnsupported => l10n.subscriptionUnsupported,
       .subscriptionBusy => l10n.subscriptionBusy,
       .subscription => l10n.subscriptionError,
+      .reviewAccessInvalidCode => l10n.reviewAccessInvalidCode,
+      .reviewAccessUnavailable => l10n.reviewAccessUnavailable,
+      .reviewAccessAlreadyPremium => l10n.reviewAccessAlreadyPremium,
+      .reviewAccessNotGranted => l10n.reviewAccessMissing,
       _ => l10n.errorGeneric,
     };
   }

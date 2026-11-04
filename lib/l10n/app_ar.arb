@@ -1810,5 +1810,45 @@
   "languageSlovenian": "Slovenščina",
   "@languageSlovenian": {
     "description": "Native name of the Slovenian interface language in the language picker."
+  },
+  "reviewAccessCode": "رمز الوصول",
+  "@reviewAccessCode": {
+    "description": "Label of the reusable access code field and the subscription row opening its dialog."
+  },
+  "reviewAccessActivate": "تفعيل",
+  "@reviewAccessActivate": {
+    "description": "Button activating access with the entered code."
+  },
+  "reviewAccessCheck": "التحقق من الوصول",
+  "@reviewAccessCheck": {
+    "description": "Button fetching the current access status again."
+  },
+  "reviewAccessDisconnect": "إيقاف الوصول",
+  "@reviewAccessDisconnect": {
+    "description": "Button leaving the code-based access session and returning to the previous RevenueCat identity."
+  },
+  "reviewAccessMissing": "لم يُمنح الوصول إلى Premium بعد — تحقق مرة أخرى لاحقًا",
+  "@reviewAccessMissing": {
+    "description": "Message when an access code is accepted but Premium has not been granted."
+  },
+  "reviewAccessGranted": "تم تفعيل الوصول إلى Premium",
+  "@reviewAccessGranted": {
+    "description": "Confirmation shown only after RevenueCat confirms active Premium access through a code."
+  },
+  "reviewAccessDisconnected": "تم إيقاف الوصول",
+  "@reviewAccessDisconnected": {
+    "description": "Confirmation after disconnecting access granted through a code."
+  },
+  "reviewAccessInvalidCode": "أدخل رمز وصول صالحًا",
+  "@reviewAccessInvalidCode": {
+    "description": "Validation error for an empty or incorrect access code."
+  },
+  "reviewAccessUnavailable": "رموز الوصول غير متاحة حاليًا",
+  "@reviewAccessUnavailable": {
+    "description": "Error when code-based access is unavailable or a store operation is attempted in that session."
+  },
+  "reviewAccessAlreadyPremium": "Premium مفعّل بالفعل — لا حاجة إلى رمز وصول",
+  "@reviewAccessAlreadyPremium": {
+    "description": "Message preventing an existing Premium user from switching to code-based access."
   }
 }

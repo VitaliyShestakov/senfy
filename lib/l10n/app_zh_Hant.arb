@@ -1810,5 +1810,45 @@
   "languageSlovenian": "Slovenščina",
   "@languageSlovenian": {
     "description": "Native name of the Slovenian interface language in the language picker."
+  },
+  "reviewAccessCode": "存取碼",
+  "@reviewAccessCode": {
+    "description": "Label of the reusable access code field and the subscription row opening its dialog."
+  },
+  "reviewAccessActivate": "啟用",
+  "@reviewAccessActivate": {
+    "description": "Button activating access with the entered code."
+  },
+  "reviewAccessCheck": "檢查存取權限",
+  "@reviewAccessCheck": {
+    "description": "Button fetching the current access status again."
+  },
+  "reviewAccessDisconnect": "停用示範存取",
+  "@reviewAccessDisconnect": {
+    "description": "Button leaving the code-based access session and returning to the previous RevenueCat identity."
+  },
+  "reviewAccessMissing": "尚未授予 Premium 存取權限，請稍後再次檢查",
+  "@reviewAccessMissing": {
+    "description": "Message when an access code is accepted but Premium has not been granted."
+  },
+  "reviewAccessGranted": "Premium 存取權限已啟用",
+  "@reviewAccessGranted": {
+    "description": "Confirmation shown only after RevenueCat confirms active Premium access through a code."
+  },
+  "reviewAccessDisconnected": "存取權限已停用",
+  "@reviewAccessDisconnected": {
+    "description": "Confirmation after disconnecting access granted through a code."
+  },
+  "reviewAccessInvalidCode": "請輸入有效的存取碼",
+  "@reviewAccessInvalidCode": {
+    "description": "Validation error for an empty or incorrect access code."
+  },
+  "reviewAccessUnavailable": "存取碼暫時無法使用",
+  "@reviewAccessUnavailable": {
+    "description": "Error when code-based access is unavailable or a store operation is attempted in that session."
+  },
+  "reviewAccessAlreadyPremium": "Premium 已啟用，無需存取碼",
+  "@reviewAccessAlreadyPremium": {
+    "description": "Message preventing an existing Premium user from switching to code-based access."
   }
 }

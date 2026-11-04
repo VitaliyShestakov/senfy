@@ -1387,4 +1387,37 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'รหัสเข้าใช้งาน';
+
+  @override
+  String get reviewAccessActivate => 'เปิดใช้งาน';
+
+  @override
+  String get reviewAccessCheck => 'ตรวจสอบสิทธิ์';
+
+  @override
+  String get reviewAccessDisconnect => 'ปิดสิทธิ์สาธิต';
+
+  @override
+  String get reviewAccessMissing =>
+      'ยังไม่ได้รับสิทธิ์ Premium — โปรดตรวจสอบอีกครั้งภายหลัง';
+
+  @override
+  String get reviewAccessGranted => 'เปิดสิทธิ์ Premium แล้ว';
+
+  @override
+  String get reviewAccessDisconnected => 'ปิดสิทธิ์แล้ว';
+
+  @override
+  String get reviewAccessInvalidCode => 'กรุณากรอกรหัสเข้าใช้งานที่ถูกต้อง';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'รหัสเข้าใช้งานยังไม่พร้อมใช้งานในขณะนี้';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium เปิดใช้งานอยู่แล้ว — ไม่ต้องใช้รหัสเข้าใช้งาน';
 }

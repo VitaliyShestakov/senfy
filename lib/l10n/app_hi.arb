@@ -1810,5 +1810,45 @@
   "languageSlovenian": "Slovenščina",
   "@languageSlovenian": {
     "description": "Native name of the Slovenian interface language in the language picker."
+  },
+  "reviewAccessCode": "एक्सेस कोड",
+  "@reviewAccessCode": {
+    "description": "Label of the reusable access code field and the subscription row opening its dialog."
+  },
+  "reviewAccessActivate": "सक्रिय करें",
+  "@reviewAccessActivate": {
+    "description": "Button activating access with the entered code."
+  },
+  "reviewAccessCheck": "एक्सेस जाँचें",
+  "@reviewAccessCheck": {
+    "description": "Button fetching the current access status again."
+  },
+  "reviewAccessDisconnect": "डेमो एक्सेस बंद करें",
+  "@reviewAccessDisconnect": {
+    "description": "Button leaving the code-based access session and returning to the previous RevenueCat identity."
+  },
+  "reviewAccessMissing": "Premium एक्सेस अभी नहीं दिया गया है — बाद में फिर जाँचें",
+  "@reviewAccessMissing": {
+    "description": "Message when an access code is accepted but Premium has not been granted."
+  },
+  "reviewAccessGranted": "Premium एक्सेस सक्रिय हो गया है",
+  "@reviewAccessGranted": {
+    "description": "Confirmation shown only after RevenueCat confirms active Premium access through a code."
+  },
+  "reviewAccessDisconnected": "एक्सेस बंद कर दिया गया है",
+  "@reviewAccessDisconnected": {
+    "description": "Confirmation after disconnecting access granted through a code."
+  },
+  "reviewAccessInvalidCode": "मान्य एक्सेस कोड दर्ज करें",
+  "@reviewAccessInvalidCode": {
+    "description": "Validation error for an empty or incorrect access code."
+  },
+  "reviewAccessUnavailable": "एक्सेस कोड अभी उपलब्ध नहीं हैं",
+  "@reviewAccessUnavailable": {
+    "description": "Error when code-based access is unavailable or a store operation is attempted in that session."
+  },
+  "reviewAccessAlreadyPremium": "Premium पहले से सक्रिय है — एक्सेस कोड की ज़रूरत नहीं है",
+  "@reviewAccessAlreadyPremium": {
+    "description": "Message preventing an existing Premium user from switching to code-based access."
   }
 }

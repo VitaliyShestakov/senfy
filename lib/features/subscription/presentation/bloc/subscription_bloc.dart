@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:senfy/core/failures.dart';
 import 'package:senfy/features/subscription/domain/premium_preview.dart';
+import 'package:senfy/features/subscription/domain/review_access.dart';
 import 'package:senfy/features/subscription/domain/subscription.dart';
 import 'package:senfy/features/subscription/presentation/bloc/subscription_event.dart';
 import 'package:senfy/features/subscription/presentation/bloc/subscription_state.dart';
@@ -19,6 +20,7 @@ final class SubscriptionBloc
     this.repository, {
     this.ui = const UnavailableSubscriptionUi(),
     this.preview,
+    this.reviewAccess,
   }) : super(
          SubscriptionState(
            details: repository.details,
@@ -37,6 +39,9 @@ final class SubscriptionBloc
     on<SubscriptionUiFailed>(_onUiFailed);
     on<SubscriptionEffectHandled>(_onEffectHandled);
     on<SubscriptionPreviewSelected>(_onPreviewSelected);
+    on<SubscriptionReviewAccessActivated>(_onReviewAccessActivated);
+    on<SubscriptionReviewAccessChecked>(_onReviewAccessChecked);
+    on<SubscriptionReviewAccessDisconnected>(_onReviewAccessDisconnected);
 
     _subscription = repository.watchDetails().listen(_detailsChanged);
     add(const SubscriptionRefreshRequested());
@@ -45,6 +50,7 @@ final class SubscriptionBloc
   final SubscriptionRepository repository;
   final SubscriptionUi ui;
   final PremiumPreviewController? preview;
+  final ReviewAccessController? reviewAccess;
   late final StreamSubscription<SubscriptionDetails> _subscription;
   int _nextEffectId = 0;
   bool _refreshing = false;
@@ -78,11 +84,8 @@ final class SubscriptionBloc
     SubscriptionDetailsChanged event,
     Emitter<SubscriptionState> emit,
   ) {
-    emit(
-      state.copyWith(
-        details: preview == null ? event.details : repository.details,
-      ),
-    );
+    // Repository state may already be newer than a queued identity event.
+    emit(state.copyWith(details: repository.details));
   }
 
   Future<void> _onRefreshRequested(
@@ -157,7 +160,7 @@ final class SubscriptionBloc
     SubscriptionPurchaseRequested event,
     Emitter<SubscriptionState> emit,
   ) async {
-    if (state.busy) {
+    if (state.busy || state.isReviewSession) {
       return;
     }
     emit(state.copyWith(busy: true, clearError: true));
@@ -172,7 +175,7 @@ final class SubscriptionBloc
     SubscriptionRestoreRequested event,
     Emitter<SubscriptionState> emit,
   ) async {
-    if (state.busy) {
+    if (state.busy || state.isReviewSession) {
       return;
     }
     emit(state.copyWith(busy: true, clearError: true));
@@ -187,6 +190,9 @@ final class SubscriptionBloc
     SubscriptionUiStarted event,
     Emitter<SubscriptionState> emit,
   ) {
+    if (state.isReviewSession || state.reviewOperation != .idle) {
+      return;
+    }
     emit(state.copyWith(busy: true, clearError: true));
   }
 
@@ -194,6 +200,9 @@ final class SubscriptionBloc
     SubscriptionUiFinished event,
     Emitter<SubscriptionState> emit,
   ) {
+    if (state.isReviewSession || state.reviewOperation != .idle) {
+      return;
+    }
     _finish(event.result, emit);
   }
 
@@ -201,6 +210,9 @@ final class SubscriptionBloc
     SubscriptionUiFailed event,
     Emitter<SubscriptionState> emit,
   ) {
+    if (state.isReviewSession || state.reviewOperation != .idle) {
+      return;
+    }
     _emitFailure(event.failure, emit);
   }
 
@@ -226,16 +238,105 @@ final class SubscriptionBloc
   static DomainFailure _failure(Object error) =>
       error is DomainFailure ? error : const DomainFailure(.subscription);
 
+  Future<void> _onReviewAccessActivated(
+    SubscriptionReviewAccessActivated event,
+    Emitter<SubscriptionState> emit,
+  ) => _runReviewOperation(
+    .activating,
+    emit,
+    (controller) => controller.activateReviewAccess(event.code),
+  );
+
+  Future<void> _onReviewAccessChecked(
+    SubscriptionReviewAccessChecked event,
+    Emitter<SubscriptionState> emit,
+  ) => _runReviewOperation(
+    .checking,
+    emit,
+    (controller) => controller.checkReviewAccess(),
+  );
+
+  Future<void> _onReviewAccessDisconnected(
+    SubscriptionReviewAccessDisconnected event,
+    Emitter<SubscriptionState> emit,
+  ) => _runReviewOperation(
+    .disconnecting,
+    emit,
+    (controller) => controller.disconnectReviewAccess(),
+    feedback: .disconnected,
+  );
+
+  Future<void> _runReviewOperation(
+    ReviewAccessOperation operation,
+    Emitter<SubscriptionState> emit,
+    Future<void> Function(ReviewAccessController controller) action, {
+    ReviewAccessFeedback? feedback,
+  }) async {
+    final controller = reviewAccess;
+    if (controller == null ||
+        state.busy ||
+        state.loadingOffering ||
+        (operation != .activating && !state.isReviewSession)) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        busy: true,
+        reviewOperation: operation,
+        clearError: true,
+        clearEffect: true,
+      ),
+    );
+    try {
+      await action(controller);
+      _finishReviewAccess(emit, feedback: feedback);
+    } catch (error) {
+      _emitFailure(error, emit);
+    }
+  }
+
+  void _finishReviewAccess(
+    Emitter<SubscriptionState> emit, {
+    ReviewAccessFeedback? feedback,
+  }) {
+    if (emit.isDone) {
+      return;
+    }
+    final details = repository.details;
+    if (feedback != .disconnected &&
+        (details.status != .active || details.reviewAccess != .connected)) {
+      _emitFailure(const DomainFailure(.reviewAccessNotGranted), emit);
+      return;
+    }
+    emit(
+      state.copyWith(
+        details: details,
+        busy: false,
+        reviewOperation: .idle,
+        clearError: true,
+        effect: ReviewAccessFeedbackEffect(
+          ++_nextEffectId,
+          feedback ?? .granted,
+        ),
+      ),
+    );
+  }
+
   void _emitFailure(Object error, Emitter<SubscriptionState> emit) {
     if (emit.isDone) {
       return;
     }
     final failure = _failure(error);
+    // The access-code dialog renders activation errors beside its input.
+    final notify = state.reviewOperation != .activating;
     emit(
       state.copyWith(
         busy: false,
+        reviewOperation: .idle,
+        details: repository.details,
         error: failure,
-        effect: FailureEffect(++_nextEffectId, failure),
+        clearEffect: !notify,
+        effect: notify ? FailureEffect(++_nextEffectId, failure) : null,
       ),
     );
   }

@@ -12,3 +12,11 @@ final class SubscriptionFeedbackEffect extends PresentationEffect {
 
   final SubscriptionActionResult result;
 }
+
+enum ReviewAccessFeedback { granted, disconnected }
+
+final class ReviewAccessFeedbackEffect extends PresentationEffect {
+  const ReviewAccessFeedbackEffect(super.id, this.feedback);
+
+  final ReviewAccessFeedback feedback;
+}

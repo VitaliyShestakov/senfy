@@ -1410,4 +1410,37 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Adgangskode';
+
+  @override
+  String get reviewAccessActivate => 'Aktivér';
+
+  @override
+  String get reviewAccessCheck => 'Kontrollér adgang';
+
+  @override
+  String get reviewAccessDisconnect => 'Afslut demoadgang';
+
+  @override
+  String get reviewAccessMissing =>
+      'Premium-adgang er endnu ikke tildelt — prøv igen senere';
+
+  @override
+  String get reviewAccessGranted => 'Premium-adgang aktiveret';
+
+  @override
+  String get reviewAccessDisconnected => 'Adgang afsluttet';
+
+  @override
+  String get reviewAccessInvalidCode => 'Indtast en gyldig adgangskode';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'Adgangskoder er ikke tilgængelige lige nu';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium er allerede aktivt — en adgangskode er ikke nødvendig';
 }

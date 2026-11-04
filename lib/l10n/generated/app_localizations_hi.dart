@@ -1401,4 +1401,36 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'एक्सेस कोड';
+
+  @override
+  String get reviewAccessActivate => 'सक्रिय करें';
+
+  @override
+  String get reviewAccessCheck => 'एक्सेस जाँचें';
+
+  @override
+  String get reviewAccessDisconnect => 'डेमो एक्सेस बंद करें';
+
+  @override
+  String get reviewAccessMissing =>
+      'Premium एक्सेस अभी नहीं दिया गया है — बाद में फिर जाँचें';
+
+  @override
+  String get reviewAccessGranted => 'Premium एक्सेस सक्रिय हो गया है';
+
+  @override
+  String get reviewAccessDisconnected => 'एक्सेस बंद कर दिया गया है';
+
+  @override
+  String get reviewAccessInvalidCode => 'मान्य एक्सेस कोड दर्ज करें';
+
+  @override
+  String get reviewAccessUnavailable => 'एक्सेस कोड अभी उपलब्ध नहीं हैं';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium पहले से सक्रिय है — एक्सेस कोड की ज़रूरत नहीं है';
 }

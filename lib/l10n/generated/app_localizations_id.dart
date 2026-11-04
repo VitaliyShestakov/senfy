@@ -1406,4 +1406,36 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Kode akses';
+
+  @override
+  String get reviewAccessActivate => 'Aktifkan';
+
+  @override
+  String get reviewAccessCheck => 'Periksa akses';
+
+  @override
+  String get reviewAccessDisconnect => 'Nonaktifkan akses';
+
+  @override
+  String get reviewAccessMissing =>
+      'Akses Premium belum diberikan — periksa lagi nanti';
+
+  @override
+  String get reviewAccessGranted => 'Akses Premium diaktifkan';
+
+  @override
+  String get reviewAccessDisconnected => 'Akses dinonaktifkan';
+
+  @override
+  String get reviewAccessInvalidCode => 'Masukkan kode akses yang valid';
+
+  @override
+  String get reviewAccessUnavailable => 'Kode akses sedang tidak tersedia';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium sudah aktif — kode akses tidak diperlukan';
 }

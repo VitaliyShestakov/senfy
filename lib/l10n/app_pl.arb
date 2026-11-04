@@ -1810,5 +1810,45 @@
   "languageSlovenian": "Slovenščina",
   "@languageSlovenian": {
     "description": "Native name of the Slovenian interface language in the language picker."
+  },
+  "reviewAccessCode": "Kod dostępu",
+  "@reviewAccessCode": {
+    "description": "Label of the reusable access code field and the subscription row opening its dialog."
+  },
+  "reviewAccessActivate": "Aktywuj",
+  "@reviewAccessActivate": {
+    "description": "Button activating access with the entered code."
+  },
+  "reviewAccessCheck": "Sprawdź dostęp",
+  "@reviewAccessCheck": {
+    "description": "Button fetching the current access status again."
+  },
+  "reviewAccessDisconnect": "Wyłącz dostęp",
+  "@reviewAccessDisconnect": {
+    "description": "Button leaving the code-based access session and returning to the previous RevenueCat identity."
+  },
+  "reviewAccessMissing": "Dostęp do Premium nie został jeszcze przyznany — sprawdź ponownie później",
+  "@reviewAccessMissing": {
+    "description": "Message when an access code is accepted but Premium has not been granted."
+  },
+  "reviewAccessGranted": "Dostęp do Premium został aktywowany",
+  "@reviewAccessGranted": {
+    "description": "Confirmation shown only after RevenueCat confirms active Premium access through a code."
+  },
+  "reviewAccessDisconnected": "Dostęp został wyłączony",
+  "@reviewAccessDisconnected": {
+    "description": "Confirmation after disconnecting access granted through a code."
+  },
+  "reviewAccessInvalidCode": "Wpisz prawidłowy kod dostępu",
+  "@reviewAccessInvalidCode": {
+    "description": "Validation error for an empty or incorrect access code."
+  },
+  "reviewAccessUnavailable": "Kody dostępu są obecnie niedostępne",
+  "@reviewAccessUnavailable": {
+    "description": "Error when code-based access is unavailable or a store operation is attempted in that session."
+  },
+  "reviewAccessAlreadyPremium": "Premium jest już aktywne — kod dostępu nie jest potrzebny",
+  "@reviewAccessAlreadyPremium": {
+    "description": "Message preventing an existing Premium user from switching to code-based access."
   }
 }

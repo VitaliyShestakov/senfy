@@ -46,7 +46,7 @@ ASO для 33 языков — [App Store](store/app_store/index.html) и
 
 | Настройка | dev | prod |
 | --- | --- | --- |
-| Premium | Test Store и ручной preview | Покупки магазина, без preview |
+| Premium | Test Store и ручной preview | Покупки магазина; выданный доступ для проверки Android |
 | AdMob | Тестовая реклама | Рабочие рекламные блоки |
 | App Check, если включён | Debug-провайдеры | Play Integrity / App Attest с DeviceCheck fallback |
 | Диагностика по умолчанию | Debug-логи, вывод в консоль и подробные ошибки Flutter | Warning-логи, без вывода в консоль |
@@ -67,6 +67,36 @@ Premium использует entitlement `senfy_premium`. Такой же иде
 Реальные платежи требуют настройки продуктов App Store / Google Play
 Продукт App Store `senfy_weekly_premium` определяется как недельный тариф
 даже до загрузки offering
+
+Доступ проверяющего включается на Android в `APP_ENVIRONMENT=prod`, если
+в `config/prod.env` задан `REVENUECAT_REVIEW_APP_USER_ID` — случайный UUID v4,
+одновременно служащий общим кодом пользователя RevenueCat
+В шаблонах значение пустое; после клонирования задайте свой UUID
+
+Один раз введите код в «Настройки → Подписка → Код доступа» и нажмите
+«Активировать», чтобы создать профиль. Пока Premium не выдан, активация
+отклоняется с возвратом к прежнему профилю. В RevenueCat найдите UUID через
+**Customers → Entitlements → Grant → senfy_premium → Lifetime**, затем
+повторите активацию в приложении
+
+Подключение сохраняется только после подтверждения активного entitlement
+Ошибка откатывает профиль, прерванный откат повторяется перед следующей
+операцией или при запуске. Выданный доступ не оформляет подписку и не списывает
+деньги. Покупки и восстановление в этом профиле недоступны;
+«Отключить доступ» возвращает предыдущего пользователя
+Служебные настройки не входят в финансовые резервные копии, код не логируется
+
+В Play Console укажите наличие закрытых разделов, оставьте логин и пароль
+пустыми и добавьте инструкцию, подставив действующий код:
+
+> No registration or sign-in is required. Open Settings > Subscription >
+> Access code, enter the provided code and tap Activate to access all Premium
+> features for free without making a purchase or starting a subscription.
+> Access code: [REVENUECAT_REVIEW_APP_USER_ID]
+> To return to the regular app experience, tap Disconnect access.
+
+Это общий профиль для обладателей кода, без серверной проверки личности
+Сохраняйте выданный доступ действующим для последующих проверок
 
 Если статус подписки ещё неизвестен, главный экран открывается сразу
 Поздний ответ без Premium показывает стартовый paywall один раз;

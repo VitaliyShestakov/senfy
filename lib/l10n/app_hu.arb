@@ -1810,5 +1810,45 @@
   "languageSlovenian": "Slovenščina",
   "@languageSlovenian": {
     "description": "Native name of the Slovenian interface language in the language picker."
+  },
+  "reviewAccessCode": "Hozzáférési kód",
+  "@reviewAccessCode": {
+    "description": "Label of the reusable access code field and the subscription row opening its dialog."
+  },
+  "reviewAccessActivate": "Aktiválás",
+  "@reviewAccessActivate": {
+    "description": "Button activating access with the entered code."
+  },
+  "reviewAccessCheck": "Hozzáférés ellenőrzése",
+  "@reviewAccessCheck": {
+    "description": "Button fetching the current access status again."
+  },
+  "reviewAccessDisconnect": "Hozzáférés kikapcsolása",
+  "@reviewAccessDisconnect": {
+    "description": "Button leaving the code-based access session and returning to the previous RevenueCat identity."
+  },
+  "reviewAccessMissing": "A Premium-hozzáférés még nincs megadva — ellenőrizd újra később",
+  "@reviewAccessMissing": {
+    "description": "Message when an access code is accepted but Premium has not been granted."
+  },
+  "reviewAccessGranted": "A Premium-hozzáférés aktiválva",
+  "@reviewAccessGranted": {
+    "description": "Confirmation shown only after RevenueCat confirms active Premium access through a code."
+  },
+  "reviewAccessDisconnected": "A hozzáférés kikapcsolva",
+  "@reviewAccessDisconnected": {
+    "description": "Confirmation after disconnecting access granted through a code."
+  },
+  "reviewAccessInvalidCode": "Adj meg érvényes hozzáférési kódot",
+  "@reviewAccessInvalidCode": {
+    "description": "Validation error for an empty or incorrect access code."
+  },
+  "reviewAccessUnavailable": "A hozzáférési kódok jelenleg nem használhatók",
+  "@reviewAccessUnavailable": {
+    "description": "Error when code-based access is unavailable or a store operation is attempted in that session."
+  },
+  "reviewAccessAlreadyPremium": "A Premium már aktív — nincs szükség hozzáférési kódra",
+  "@reviewAccessAlreadyPremium": {
+    "description": "Message preventing an existing Premium user from switching to code-based access."
   }
 }

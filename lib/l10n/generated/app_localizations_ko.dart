@@ -1346,4 +1346,36 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => '접근 코드';
+
+  @override
+  String get reviewAccessActivate => '활성화';
+
+  @override
+  String get reviewAccessCheck => '이용 권한 확인';
+
+  @override
+  String get reviewAccessDisconnect => '데모 이용 해제';
+
+  @override
+  String get reviewAccessMissing =>
+      'Premium 이용 권한이 아직 부여되지 않았습니다. 나중에 다시 확인하세요';
+
+  @override
+  String get reviewAccessGranted => 'Premium 이용 권한이 활성화되었습니다';
+
+  @override
+  String get reviewAccessDisconnected => '이용 권한이 해제되었습니다';
+
+  @override
+  String get reviewAccessInvalidCode => '유효한 접근 코드를 입력하세요';
+
+  @override
+  String get reviewAccessUnavailable => '현재 접근 코드를 사용할 수 없습니다';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium이 이미 활성화되어 있어 접근 코드가 필요하지 않습니다';
 }

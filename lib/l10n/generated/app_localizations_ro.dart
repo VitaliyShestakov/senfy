@@ -1428,4 +1428,37 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Cod de acces';
+
+  @override
+  String get reviewAccessActivate => 'Activează';
+
+  @override
+  String get reviewAccessCheck => 'Verifică accesul';
+
+  @override
+  String get reviewAccessDisconnect => 'Dezactivează accesul';
+
+  @override
+  String get reviewAccessMissing =>
+      'Accesul la Premium nu a fost încă acordat — verifică din nou mai târziu';
+
+  @override
+  String get reviewAccessGranted => 'Accesul la Premium a fost activat';
+
+  @override
+  String get reviewAccessDisconnected => 'Accesul a fost dezactivat';
+
+  @override
+  String get reviewAccessInvalidCode => 'Introdu un cod de acces valid';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'Codurile de acces nu sunt disponibile momentan';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium este deja activ — nu este necesar un cod de acces';
 }

@@ -1425,4 +1425,36 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Код доступа';
+
+  @override
+  String get reviewAccessActivate => 'Активировать';
+
+  @override
+  String get reviewAccessCheck => 'Проверить доступ';
+
+  @override
+  String get reviewAccessDisconnect => 'Отключить доступ';
+
+  @override
+  String get reviewAccessMissing =>
+      'Доступ к Premium ещё не выдан — проверьте позже';
+
+  @override
+  String get reviewAccessGranted => 'Доступ к Premium активирован';
+
+  @override
+  String get reviewAccessDisconnected => 'Доступ отключён';
+
+  @override
+  String get reviewAccessInvalidCode => 'Введите действующий код доступа';
+
+  @override
+  String get reviewAccessUnavailable => 'Коды доступа сейчас недоступны';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium уже активен — код доступа не нужен';
 }

@@ -25,6 +25,10 @@ enum FailureCode {
   subscriptionUnsupported,
   subscriptionBusy,
   subscription,
+  reviewAccessInvalidCode,
+  reviewAccessUnavailable,
+  reviewAccessAlreadyPremium,
+  reviewAccessNotGranted,
 }
 
 /// Machine-readable failures. Presentation owns all user-facing messages.

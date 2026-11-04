@@ -1340,4 +1340,34 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'アクセスコード';
+
+  @override
+  String get reviewAccessActivate => '有効にする';
+
+  @override
+  String get reviewAccessCheck => 'アクセスを確認';
+
+  @override
+  String get reviewAccessDisconnect => 'デモアクセスを解除';
+
+  @override
+  String get reviewAccessMissing => 'Premiumへのアクセスはまだ付与されていません。後でもう一度確認してください';
+
+  @override
+  String get reviewAccessGranted => 'Premiumへのアクセスを有効にしました';
+
+  @override
+  String get reviewAccessDisconnected => 'アクセスを解除しました';
+
+  @override
+  String get reviewAccessInvalidCode => '有効なアクセスコードを入力してください';
+
+  @override
+  String get reviewAccessUnavailable => '現在アクセスコードは利用できません';
+
+  @override
+  String get reviewAccessAlreadyPremium => 'Premiumはすでに有効です。アクセスコードは不要です';
 }

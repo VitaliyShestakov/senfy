@@ -1431,4 +1431,38 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Κωδικός πρόσβασης';
+
+  @override
+  String get reviewAccessActivate => 'Ενεργοποίηση';
+
+  @override
+  String get reviewAccessCheck => 'Έλεγχος πρόσβασης';
+
+  @override
+  String get reviewAccessDisconnect => 'Απενεργοποίηση πρόσβασης';
+
+  @override
+  String get reviewAccessMissing =>
+      'Η πρόσβαση στο Premium δεν έχει παραχωρηθεί ακόμη — ελέγξτε ξανά αργότερα';
+
+  @override
+  String get reviewAccessGranted => 'Η πρόσβαση στο Premium ενεργοποιήθηκε';
+
+  @override
+  String get reviewAccessDisconnected => 'Η πρόσβαση απενεργοποιήθηκε';
+
+  @override
+  String get reviewAccessInvalidCode =>
+      'Εισαγάγετε έναν έγκυρο κωδικό πρόσβασης';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'Οι κωδικοί πρόσβασης δεν είναι διαθέσιμοι αυτή τη στιγμή';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Το Premium είναι ήδη ενεργό — δεν χρειάζεται κωδικός πρόσβασης';
 }

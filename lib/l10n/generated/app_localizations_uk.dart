@@ -1426,4 +1426,36 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Код доступу';
+
+  @override
+  String get reviewAccessActivate => 'Активувати';
+
+  @override
+  String get reviewAccessCheck => 'Перевірити доступ';
+
+  @override
+  String get reviewAccessDisconnect => 'Вимкнути доступ';
+
+  @override
+  String get reviewAccessMissing =>
+      'Доступ до Premium ще не надано — перевірте пізніше';
+
+  @override
+  String get reviewAccessGranted => 'Доступ до Premium активовано';
+
+  @override
+  String get reviewAccessDisconnected => 'Доступ вимкнено';
+
+  @override
+  String get reviewAccessInvalidCode => 'Введіть дійсний код доступу';
+
+  @override
+  String get reviewAccessUnavailable => 'Коди доступу зараз недоступні';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium уже активний — код доступу не потрібен';
 }

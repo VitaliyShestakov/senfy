@@ -1412,4 +1412,37 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Tilgangskode';
+
+  @override
+  String get reviewAccessActivate => 'Aktiver';
+
+  @override
+  String get reviewAccessCheck => 'Sjekk tilgang';
+
+  @override
+  String get reviewAccessDisconnect => 'Avslutt demotilgang';
+
+  @override
+  String get reviewAccessMissing =>
+      'Premium-tilgang er ikke gitt ennå — sjekk igjen senere';
+
+  @override
+  String get reviewAccessGranted => 'Premium-tilgang aktivert';
+
+  @override
+  String get reviewAccessDisconnected => 'Tilgang avsluttet';
+
+  @override
+  String get reviewAccessInvalidCode => 'Skriv inn en gyldig tilgangskode';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'Tilgangskoder er ikke tilgjengelige akkurat nå';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium er allerede aktivt — ingen tilgangskode er nødvendig';
 }

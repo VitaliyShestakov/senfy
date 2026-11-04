@@ -1421,4 +1421,37 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Pääsykoodi';
+
+  @override
+  String get reviewAccessActivate => 'Aktivoi';
+
+  @override
+  String get reviewAccessCheck => 'Tarkista käyttöoikeus';
+
+  @override
+  String get reviewAccessDisconnect => 'Lopeta demokäyttö';
+
+  @override
+  String get reviewAccessMissing =>
+      'Premium-käyttöoikeutta ei ole vielä myönnetty — tarkista myöhemmin uudelleen';
+
+  @override
+  String get reviewAccessGranted => 'Premium-käyttöoikeus on aktivoitu';
+
+  @override
+  String get reviewAccessDisconnected => 'Käyttöoikeus on poistettu';
+
+  @override
+  String get reviewAccessInvalidCode => 'Anna kelvollinen pääsykoodi';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'Pääsykoodit eivät ole tällä hetkellä käytettävissä';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium on jo aktiivinen — pääsykoodia ei tarvita';
 }

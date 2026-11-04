@@ -1414,4 +1414,37 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Åtkomstkod';
+
+  @override
+  String get reviewAccessActivate => 'Aktivera';
+
+  @override
+  String get reviewAccessCheck => 'Kontrollera åtkomst';
+
+  @override
+  String get reviewAccessDisconnect => 'Avsluta demoåtkomst';
+
+  @override
+  String get reviewAccessMissing =>
+      'Premium-åtkomst har inte beviljats ännu — kontrollera igen senare';
+
+  @override
+  String get reviewAccessGranted => 'Premium-åtkomst aktiverad';
+
+  @override
+  String get reviewAccessDisconnected => 'Åtkomst avslutad';
+
+  @override
+  String get reviewAccessInvalidCode => 'Ange en giltig åtkomstkod';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'Åtkomstkoder är inte tillgängliga just nu';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium är redan aktivt — ingen åtkomstkod behövs';
 }

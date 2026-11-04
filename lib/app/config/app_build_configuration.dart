@@ -84,6 +84,9 @@ class AppBuildConfiguration {
         androidApiKey: const String.fromEnvironment(
           'REVENUECAT_ANDROID_API_KEY',
         ),
+        reviewAppUserId: const String.fromEnvironment(
+          'REVENUECAT_REVIEW_APP_USER_ID',
+        ),
       ),
     );
   }

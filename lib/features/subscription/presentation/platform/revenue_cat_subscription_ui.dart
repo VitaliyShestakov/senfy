@@ -34,44 +34,97 @@ class RevenueCatSubscriptionUi implements SubscriptionUi {
     required VoidCallback onDismiss,
   }) {
     final offering = repository.nativeOffering;
-    if (offering == null || offering.identifier != offeringId) {
+    if (offering == null ||
+        offering.identifier != offeringId ||
+        repository.details.reviewAccess == .connected) {
       return const SizedBox.shrink();
     }
+    final identityVersion = repository.identityVersion;
+
+    bool isCurrent() => identityVersion == repository.identityVersion;
+
+    void finish(SubscriptionActionResult result) {
+      if (isCurrent()) {
+        onFinished(result);
+      }
+    }
+
+    void complete(
+      CustomerInfo info,
+      SubscriptionActionResult success,
+      SubscriptionActionResult missing,
+    ) {
+      if (!isCurrent()) {
+        return;
+      }
+      repository.acceptCustomerInfo(info, identityVersion: identityVersion);
+      finish(repository.status == .active ? success : missing);
+    }
+
     void handleError(PurchasesError error) {
+      if (!isCurrent()) {
+        return;
+      }
       final outcome = revenueCatOutcome(error.code);
       if (outcome != null) {
-        onFinished(outcome);
+        finish(outcome);
       } else {
         onFailure(revenueCatFailure(error));
       }
     }
 
-    return PaywallView(
-      key: ValueKey((offering, _language)),
-      offering: offering,
-      displayCloseButton: false,
-      onPurchaseStarted: (_) {
-        // The native paywall and SDK serialize their own store operations.
-        onStarted();
-      },
-      onPurchaseCompleted: (info, transaction) {
-        repository.acceptCustomerInfo(info);
-        onFinished(
-          repository.status == .active ? .purchased : .entitlementMissing,
-        );
-      },
-      onPurchaseCancelled: () {
-        onFinished(.cancelled);
-      },
-      onPurchaseError: handleError,
-      onRestoreCompleted: (info) {
-        repository.acceptCustomerInfo(info);
-        onFinished(
-          repository.status == .active ? .restored : .nothingToRestore,
-        );
-      },
-      onRestoreError: handleError,
-      onDismiss: onDismiss,
+    return _StorePaywallSession(
+      repository: repository,
+      child: PaywallView(
+        key: ValueKey((offering, _language)),
+        offering: offering,
+        displayCloseButton: false,
+        onPurchaseStarted: (_) {
+          if (isCurrent()) {
+            onStarted();
+          }
+        },
+        onPurchaseCompleted: (info, transaction) =>
+            complete(info, .purchased, .entitlementMissing),
+        onPurchaseCancelled: () => finish(.cancelled),
+        onPurchaseError: handleError,
+        onRestoreCompleted: (info) =>
+            complete(info, .restored, .nothingToRestore),
+        onRestoreError: handleError,
+        onDismiss: () {
+          if (isCurrent()) {
+            onDismiss();
+          }
+        },
+      ),
     );
   }
+}
+
+/// Keep identity changes out of the complete native purchase/restore UI session.
+class _StorePaywallSession extends StatefulWidget {
+  const _StorePaywallSession({required this.repository, required this.child});
+
+  final RevenueCatSubscriptionRepository repository;
+  final Widget child;
+
+  @override
+  State<_StorePaywallSession> createState() => _StorePaywallSessionState();
+}
+
+class _StorePaywallSessionState extends State<_StorePaywallSession> {
+  @override
+  void initState() {
+    super.initState();
+    widget.repository.reservePaywall();
+  }
+
+  @override
+  void dispose() {
+    widget.repository.releasePaywall();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

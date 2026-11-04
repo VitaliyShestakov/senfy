@@ -1424,4 +1424,37 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Pristupni kod';
+
+  @override
+  String get reviewAccessActivate => 'Aktiviraj';
+
+  @override
+  String get reviewAccessCheck => 'Provjeri pristup';
+
+  @override
+  String get reviewAccessDisconnect => 'Isključi pristup';
+
+  @override
+  String get reviewAccessMissing =>
+      'Pristup Premiumu još nije odobren — provjerite kasnije';
+
+  @override
+  String get reviewAccessGranted => 'Pristup Premiumu je aktiviran';
+
+  @override
+  String get reviewAccessDisconnected => 'Pristup je isključen';
+
+  @override
+  String get reviewAccessInvalidCode => 'Unesite valjan pristupni kod';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'Pristupni kodovi trenutačno nisu dostupni';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium je već aktivan — pristupni kod nije potreban';
 }

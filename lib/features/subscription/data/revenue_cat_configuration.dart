@@ -8,6 +8,7 @@ class RevenueCatConfiguration {
     required this.appEnvironment,
     required this.apiKey,
     required this.supported,
+    this.reviewAppUserId = '',
   });
 
   factory RevenueCatConfiguration.fromBuildSettings({
@@ -15,6 +16,7 @@ class RevenueCatConfiguration {
     required String testApiKey,
     required String iosApiKey,
     required String androidApiKey,
+    String reviewAppUserId = '',
   }) {
     final supported =
         !kIsWeb &&
@@ -31,12 +33,21 @@ class RevenueCatConfiguration {
       appEnvironment: appEnvironment,
       apiKey: apiKey,
       supported: supported,
+      reviewAppUserId: reviewAppUserId,
     );
   }
 
   final AppEnvironment appEnvironment;
   final String apiKey;
   final bool supported;
+  final String reviewAppUserId;
+
+  bool get reviewAccessEnabled =>
+      supported &&
+      appEnvironment == .prod &&
+      !kIsWeb &&
+      defaultTargetPlatform == .android &&
+      reviewAppUserId.isNotEmpty;
 
   BillingEnvironment get environment => switch (appEnvironment) {
     .dev => .testStore,
@@ -46,6 +57,12 @@ class RevenueCatConfiguration {
   void validate() {
     if (!supported) {
       throw const DomainFailure(.subscriptionUnsupported);
+    }
+    if (reviewAccessEnabled &&
+        !RegExp(
+          r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
+        ).hasMatch(reviewAppUserId)) {
+      throw const DomainFailure(.subscriptionConfiguration);
     }
     final expectedPrefix = switch (environment) {
       .testStore => 'test_',

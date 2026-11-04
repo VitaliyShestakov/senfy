@@ -38,6 +38,7 @@ class PreviewSubscriptionRepository
     .free || .premium => SubscriptionDetails(
       status: _mode == .premium ? .active : .free,
       environment: _repository.details.environment,
+      source: .preview,
     ),
   };
 

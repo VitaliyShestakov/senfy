@@ -7,6 +7,20 @@ sealed class SubscriptionEvent {
   const SubscriptionEvent();
 }
 
+final class SubscriptionReviewAccessActivated extends SubscriptionEvent {
+  const SubscriptionReviewAccessActivated(this.code);
+
+  final String code;
+}
+
+final class SubscriptionReviewAccessChecked extends SubscriptionEvent {
+  const SubscriptionReviewAccessChecked();
+}
+
+final class SubscriptionReviewAccessDisconnected extends SubscriptionEvent {
+  const SubscriptionReviewAccessDisconnected();
+}
+
 final class SubscriptionPreviewSelected extends SubscriptionEvent {
   const SubscriptionPreviewSelected(this.mode);
 

@@ -1422,4 +1422,37 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Codice di accesso';
+
+  @override
+  String get reviewAccessActivate => 'Attiva';
+
+  @override
+  String get reviewAccessCheck => 'Verifica accesso';
+
+  @override
+  String get reviewAccessDisconnect => 'Disattiva accesso';
+
+  @override
+  String get reviewAccessMissing =>
+      'L’accesso a Premium non è ancora stato concesso — riprova più tardi';
+
+  @override
+  String get reviewAccessGranted => 'Accesso a Premium attivato';
+
+  @override
+  String get reviewAccessDisconnected => 'Accesso disattivato';
+
+  @override
+  String get reviewAccessInvalidCode => 'Inserisci un codice di accesso valido';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'I codici di accesso non sono al momento disponibili';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium è già attivo — non serve un codice di accesso';
 }

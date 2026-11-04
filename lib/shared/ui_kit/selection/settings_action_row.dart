@@ -73,7 +73,13 @@ class AppSettingsActionRow extends StatelessWidget {
             ),
             if (trailing case final value?) ...[
               const SizedBox(width: AppSpacing.md),
-              Flexible(flex: 2, child: value),
+              Flexible(
+                flex: 2,
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: value,
+                ),
+              ),
             ] else if (interactive) ...[
               const SizedBox(width: AppSpacing.sm),
               ExcludeSemantics(

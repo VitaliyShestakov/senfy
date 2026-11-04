@@ -1318,6 +1318,36 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => '访问码';
+
+  @override
+  String get reviewAccessActivate => '激活';
+
+  @override
+  String get reviewAccessCheck => '检查访问权限';
+
+  @override
+  String get reviewAccessDisconnect => '关闭演示访问';
+
+  @override
+  String get reviewAccessMissing => '尚未授予 Premium 访问权限，请稍后再次检查';
+
+  @override
+  String get reviewAccessGranted => 'Premium 访问权限已激活';
+
+  @override
+  String get reviewAccessDisconnected => '访问权限已关闭';
+
+  @override
+  String get reviewAccessInvalidCode => '请输入有效的访问码';
+
+  @override
+  String get reviewAccessUnavailable => '访问码暂时不可用';
+
+  @override
+  String get reviewAccessAlreadyPremium => 'Premium 已激活，无需访问码';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2639,4 +2669,34 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => '存取碼';
+
+  @override
+  String get reviewAccessActivate => '啟用';
+
+  @override
+  String get reviewAccessCheck => '檢查存取權限';
+
+  @override
+  String get reviewAccessDisconnect => '停用示範存取';
+
+  @override
+  String get reviewAccessMissing => '尚未授予 Premium 存取權限，請稍後再次檢查';
+
+  @override
+  String get reviewAccessGranted => 'Premium 存取權限已啟用';
+
+  @override
+  String get reviewAccessDisconnected => '存取權限已停用';
+
+  @override
+  String get reviewAccessInvalidCode => '請輸入有效的存取碼';
+
+  @override
+  String get reviewAccessUnavailable => '存取碼暫時無法使用';
+
+  @override
+  String get reviewAccessAlreadyPremium => 'Premium 已啟用，無需存取碼';
 }

@@ -75,6 +75,7 @@ class SenfyApp extends StatelessWidget {
             dependencies.subscriptions,
             ui: dependencies.subscriptionUi,
             preview: dependencies.premiumPreview,
+            reviewAccess: dependencies.reviewAccess,
           ),
         ),
         BlocProvider(
@@ -206,25 +207,37 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
           .entitlementMissing => target.l10n.subscriptionEntitlementMissing,
           .purchased || .cancelled => null,
         },
+        ReviewAccessFeedbackEffect(:final feedback) => switch (feedback) {
+          .granted => target.l10n.reviewAccessGranted,
+          .disconnected => target.l10n.reviewAccessDisconnected,
+        },
         FailureEffect(:final failure) => friendlyError(target, failure),
         _ => null,
       };
       if (text != null) {
-        final feedback = effect is SubscriptionFeedbackEffect
-            ? effect.result
-            : null;
-        final nothingToRestore = feedback == .nothingToRestore;
         showAppNoticeSnackBar(
           target,
           text,
-          icon: switch (feedback) {
-            .restored => Icons.check_circle_rounded,
-            .nothingToRestore => Icons.search_off_rounded,
-            _ => effect is FailureEffect ? Icons.error_outline_rounded : null,
+          icon: switch (effect) {
+            ReviewAccessFeedbackEffect(:final feedback) => switch (feedback) {
+              .granted => Icons.check_circle_rounded,
+              .disconnected => Icons.key_off_rounded,
+            },
+            SubscriptionFeedbackEffect(:final result) => switch (result) {
+              .restored => Icons.check_circle_rounded,
+              .nothingToRestore => Icons.search_off_rounded,
+              _ => null,
+            },
+            FailureEffect() => Icons.error_outline_rounded,
+            _ => null,
           },
-          accentColor: nothingToRestore
-              ? target.colorScheme.onSurfaceVariant
-              : null,
+          accentColor: switch (effect) {
+            ReviewAccessFeedbackEffect(feedback: .disconnected) ||
+            SubscriptionFeedbackEffect(
+              result: .nothingToRestore,
+            ) => target.colorScheme.onSurfaceVariant,
+            _ => null,
+          },
         );
       }
     },

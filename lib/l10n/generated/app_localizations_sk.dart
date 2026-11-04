@@ -1415,4 +1415,37 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'Prístupový kód';
+
+  @override
+  String get reviewAccessActivate => 'Aktivovať';
+
+  @override
+  String get reviewAccessCheck => 'Overiť prístup';
+
+  @override
+  String get reviewAccessDisconnect => 'Ukončiť prístup';
+
+  @override
+  String get reviewAccessMissing =>
+      'Prístup k Premium zatiaľ nebol udelený — skúste to neskôr';
+
+  @override
+  String get reviewAccessGranted => 'Prístup k Premium bol aktivovaný';
+
+  @override
+  String get reviewAccessDisconnected => 'Prístup bol ukončený';
+
+  @override
+  String get reviewAccessInvalidCode => 'Zadajte platný prístupový kód';
+
+  @override
+  String get reviewAccessUnavailable =>
+      'Prístupové kódy teraz nie sú k dispozícii';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium je už aktívne — prístupový kód nie je potrebný';
 }

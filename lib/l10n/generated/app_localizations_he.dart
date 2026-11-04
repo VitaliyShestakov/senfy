@@ -1388,4 +1388,36 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get languageSlovenian => 'Slovenščina';
+
+  @override
+  String get reviewAccessCode => 'קוד גישה';
+
+  @override
+  String get reviewAccessActivate => 'הפעלה';
+
+  @override
+  String get reviewAccessCheck => 'בדיקת גישה';
+
+  @override
+  String get reviewAccessDisconnect => 'ביטול גישת ההדגמה';
+
+  @override
+  String get reviewAccessMissing =>
+      'הגישה ל-Premium עדיין לא הוענקה — נסו לבדוק שוב מאוחר יותר';
+
+  @override
+  String get reviewAccessGranted => 'הגישה ל-Premium הופעלה';
+
+  @override
+  String get reviewAccessDisconnected => 'הגישה בוטלה';
+
+  @override
+  String get reviewAccessInvalidCode => 'יש להזין קוד גישה תקף';
+
+  @override
+  String get reviewAccessUnavailable => 'קודי גישה אינם זמינים כרגע';
+
+  @override
+  String get reviewAccessAlreadyPremium =>
+      'Premium כבר פעיל — אין צורך בקוד גישה';
 }

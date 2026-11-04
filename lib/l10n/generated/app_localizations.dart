@@ -2624,6 +2624,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Slovenščina'**
   String get languageSlovenian;
+
+  /// Label of the reusable access code field and the subscription row opening its dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Access code'**
+  String get reviewAccessCode;
+
+  /// Button activating access with the entered code.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate'**
+  String get reviewAccessActivate;
+
+  /// Button fetching the current access status again.
+  ///
+  /// In en, this message translates to:
+  /// **'Check access'**
+  String get reviewAccessCheck;
+
+  /// Button leaving the code-based access session and returning to the previous RevenueCat identity.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect access'**
+  String get reviewAccessDisconnect;
+
+  /// Message when an access code is accepted but Premium has not been granted.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium access has not been granted yet — check again later'**
+  String get reviewAccessMissing;
+
+  /// Confirmation shown only after RevenueCat confirms active Premium access through a code.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium access activated'**
+  String get reviewAccessGranted;
+
+  /// Confirmation after disconnecting access granted through a code.
+  ///
+  /// In en, this message translates to:
+  /// **'Access disconnected'**
+  String get reviewAccessDisconnected;
+
+  /// Validation error for an empty or incorrect access code.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid access code'**
+  String get reviewAccessInvalidCode;
+
+  /// Error when code-based access is unavailable or a store operation is attempted in that session.
+  ///
+  /// In en, this message translates to:
+  /// **'Access codes are unavailable right now'**
+  String get reviewAccessUnavailable;
+
+  /// Message preventing an existing Premium user from switching to code-based access.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is already active — no access code is needed'**
+  String get reviewAccessAlreadyPremium;
 }
 
 class _AppLocalizationsDelegate
