@@ -36,7 +36,8 @@ li { margin: 10px 0; line-height: 1.5; }
 <body>
 <main>
 <h1>Senfy · Тексты App Store</h1>
-<p class="muted">33 языка приложения, отдельный английский вариант для Великобритании и пять полей для каждой локализации</p>
+<p class="muted">33 языка приложения, отдельный английский вариант для Великобритании и пять полей для каждой локализации — с двумя запасными названиями</p>
+<p class="reference">Все названия содержат ровно 30 символов с учётом Senfy, пробелов и знаков. Если App Store Connect отклонит основное название, попробуйте один из запасных вариантов ниже. Доступность названий в аккаунте Apple не подтверждена</p>
 <p><a href="../google_play/index.html">Тексты для Google Play</a></p>
 <div class="toolbar">
 <label for="locale">Выберите язык</label>
@@ -62,7 +63,7 @@ li { margin: 10px 0; line-height: 1.5; }
 </details>
 </main>
 <script id="catalog" type="application/json">{
-  "prepared_on": "2026-11-03",
+  "prepared_on": "2026-11-06",
   "platform": "App Store",
   "primary_category": "Finance",
   "character_limits": {
@@ -73,7 +74,8 @@ li { margin: 10px 0; line-height: 1.5; }
     "description": 4000
   },
   "notes": [
-    "Names and subtitles prioritise grammatical, accurate wording within the limits; unused characters are intentional when a longer label would be unnatural",
+    "All primary names and both alternatives per localization are exactly 30 Unicode characters including the Senfy prefix, spaces and punctuation; each full name is distinct within this catalog",
+    "Name alternatives are editorial candidates, not confirmed available names. Public search cannot confirm reservation status; save the selected name in the matching App Store Connect localization to check availability",
     "Copy reflects manual income and expense tracking; Premium is weekly auto-renewing, trial eligibility is conditional, currency conversion uses a rate entered by the user",
     "Folder names identify copy variants; select the corresponding App Store language manually, not an inferred API locale code",
     "Public listing research informs keyword hypotheses; per-query search volume, difficulty, ranking and customer acquisition were not measured or guaranteed",
@@ -271,6 +273,10 @@ li { margin: 10px 0; line-height: 1.5; }
     {
       "title": "Google: Store listing limits and policies",
       "url": "https://support.google.com/googleplay/android-developer/answer/13393723?hl=en"
+    },
+    {
+      "title": "Apple: App name availability and one app per localization",
+      "url": "https://developer.apple.com/help/app-store-connect/create-an-app-record/add-a-new-app/"
     }
   ],
   "localizations": [
@@ -288,7 +294,7 @@ li { margin: 10px 0; line-height: 1.5; }
         "description": 3991
       },
       "fields": {
-        "name": "Senfy: учет расходов и доходов",
+        "name": "Senfy: Деньги обретают порядок",
         "subtitle": "Бюджет, контроль трат и лимиты",
         "promotional_text": "Записывайте доходы и расходы за пару касаний, следите за бюджетом и понимайте, куда уходят деньги. Без регистрации и подключения банка. Начните с первой траты уже сегодня",
         "keywords": "трекер,деньги,личные,семейный,домашняя,бухгалтерия,дневник,офлайн,категории,анализ,журнал,статистика",
@@ -300,7 +306,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Добавлен точный список валют и ручной ввод курса"
       ],
       "google_play_locale": "ru-RU",
-      "google_play_short_description": "Учет расходов и доходов, история операций и бюджет по категориям с Premium"
+      "google_play_short_description": "Учет расходов и доходов, история операций и бюджет по категориям с Premium",
+      "name_alternatives": [
+        "Senfy: Каждой трате своё место",
+        "Senfy: Деньги любят ясный счёт"
+      ]
     },
     {
       "folder": "en-US",
@@ -316,7 +326,7 @@ li { margin: 10px 0; line-height: 1.5; }
         "description": 3976
       },
       "fields": {
-        "name": "Senfy: Money & Expense Tracker",
+        "name": "Senfy: Every Penny Has a Story",
         "subtitle": "Income Log and Budget Planner",
         "promotional_text": "Track expenses and income in a few taps. See where your money goes, review spending and keep your budget clear. No sign-up or bank connection needed. Start tracking today",
         "keywords": "spending,offline,cash,personal,household,ledger,categories,monthly,limits,diary,analysis,bookkeeping",
@@ -328,7 +338,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Уточнены доступные валюты, ручной курс и происхождение сумм в обзоре"
       ],
       "google_play_locale": "en-US",
-      "google_play_short_description": "Track income and expenses, review spending and plan budgets with Premium"
+      "google_play_short_description": "Track income and expenses, review spending and plan budgets with Premium",
+      "name_alternatives": [
+        "Senfy: Give Each Dollar a Home",
+        "Senfy: Your Money in Full View"
+      ]
     },
     {
       "folder": "en-GB",
@@ -344,7 +358,7 @@ li { margin: 10px 0; line-height: 1.5; }
         "description": 3976
       },
       "fields": {
-        "name": "Senfy: Money & Expense Tracker",
+        "name": "Senfy: Give Each Pound a Place",
         "subtitle": "Income Log and Budget Planner",
         "promotional_text": "Track expenses and income in a few taps. See where your money goes, review spending and keep your budget clear. No sign-up or bank connection needed. Start tracking today",
         "keywords": "spending,offline,cash,personal,household,ledger,categories,monthly,limits,diary,analysis,bookkeeping",
@@ -355,7 +369,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Уточнены доступные валюты и ручной курс"
       ],
       "google_play_locale": "en-GB",
-      "google_play_short_description": "Track income and expenses, review spending and plan budgets with Premium"
+      "google_play_short_description": "Track income and expenses, review spending and plan budgets with Premium",
+      "name_alternatives": [
+        "Senfy: Your Cash, Your Compass",
+        "Senfy: Your Budget Has a Story"
+      ]
     },
     {
       "folder": "de-DE",
@@ -364,14 +382,14 @@ li { margin: 10px 0; line-height: 1.5; }
       "app_store_language": "German",
       "fallback_copy": null,
       "characters": {
-        "name": 29,
+        "name": 30,
         "subtitle": 30,
         "promotional_text": 170,
         "keywords": 100,
         "description": 3982
       },
       "fields": {
-        "name": "Senfy: Haushaltsbuch & Budget",
+        "name": "Senfy: Dein Geld, dein Kompass",
         "subtitle": "Ausgaben & Einnahmen im Alltag",
         "promotional_text": "Erfassen Sie Einnahmen und Ausgaben mit wenigen Fingertipps. Sehen Sie, wohin Ihr Geld fließt, und behalten Sie Ihre Budgets im Blick — ohne Anmeldung oder Bankverbindung",
         "keywords": "geld,kassenbuch,finanzplaner,kosten,privat,familie,übersicht,offline,kategorien,monatlich,auswertung",
@@ -383,7 +401,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Уточнены доступные валюты и ручной курс"
       ],
       "google_play_locale": "de-DE",
-      "google_play_short_description": "Einnahmen und Ausgaben erfassen, mit Premium Monatsbudgets planen"
+      "google_play_short_description": "Einnahmen und Ausgaben erfassen, mit Premium Monatsbudgets planen",
+      "name_alternatives": [
+        "Senfy: Jeder Cent erzählt mehr",
+        "Senfy: Dein Geld wird sichtbar"
+      ]
     },
     {
       "folder": "fr-FR",
@@ -392,14 +414,14 @@ li { margin: 10px 0; line-height: 1.5; }
       "app_store_language": "French",
       "fallback_copy": null,
       "characters": {
-        "name": 26,
+        "name": 30,
         "subtitle": 27,
         "promotional_text": 170,
         "keywords": 100,
         "description": 3965
       },
       "fields": {
-        "name": "Senfy: Dépenses et revenus",
+        "name": "Senfy: Votre argent en lumière",
         "subtitle": "Budget, catégories et suivi",
         "promotional_text": "Notez vos dépenses et revenus en quelques gestes. Voyez où va votre argent, retrouvez vos achats et gérez votre budget chaque jour, sans inscription ni connexion bancaire",
         "keywords": "argent,personnel,ménage,gestion,hors ligne,limites,analyse,journal,quotidien,historique,comptabilité",
@@ -411,7 +433,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Исправлены фразы об оплате и поиске; уточнены валюты и ручной курс"
       ],
       "google_play_locale": "fr-FR",
-      "google_play_short_description": "Suivez vos revenus et dépenses, planifiez votre budget mensuel avec Premium"
+      "google_play_short_description": "Suivez vos revenus et dépenses, planifiez votre budget mensuel avec Premium",
+      "name_alternatives": [
+        "Senfy: Vos dépenses à la loupe",
+        "Senfy: Chaque dépense éclairée"
+      ]
     },
     {
       "folder": "it-IT",
@@ -427,7 +453,7 @@ li { margin: 10px 0; line-height: 1.5; }
         "description": 3966
       },
       "fields": {
-        "name": "Senfy: Entrate, spese e budget",
+        "name": "Senfy: Il filo delle tue spese",
         "subtitle": "Controllo e diario dei soldi",
         "promotional_text": "Registra spese ed entrate in pochi tocchi. Scopri dove vanno i tuoi soldi e organizza il budget quotidiano, senza registrazione né collegamento alla banca. Inizia da oggi",
         "keywords": "gestione,personale,familiare,denaro,contabilità,offline,limiti,analisi,storico,mensile,registro,casa",
@@ -439,7 +465,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Уточнены доступные валюты и ручной курс"
       ],
       "google_play_locale": "it-IT",
-      "google_play_short_description": "Registra entrate e uscite, pianifica il budget mensile con Premium"
+      "google_play_short_description": "Registra entrate e uscite, pianifica il budget mensile con Premium",
+      "name_alternatives": [
+        "Senfy: Ogni spesa trova spazio",
+        "Senfy: Ogni spesa ha un perché"
+      ]
     },
     {
       "folder": "es-ES",
@@ -448,14 +478,14 @@ li { margin: 10px 0; line-height: 1.5; }
       "app_store_language": "Spanish (Spain)",
       "fallback_copy": null,
       "characters": {
-        "name": 24,
+        "name": 30,
         "subtitle": 30,
         "promotional_text": 170,
         "keywords": 100,
         "description": 3954
       },
       "fields": {
-        "name": "Senfy: Gastos e ingresos",
+        "name": "Senfy: Tus gastos tienen sitio",
         "subtitle": "Presupuesto y control personal",
         "promotional_text": "Registra gastos e ingresos en pocos toques. Entiende en qué gastas y organiza tu propio presupuesto mensual. Sin registro ni conexión bancaria. Añade tu primer movimiento",
         "keywords": "dinero,familiar,hogar,planificador,contabilidad,diario,offline,categorías,límites,registro,historial",
@@ -467,7 +497,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Уточнены месячный бюджет, доступные валюты и ручной курс"
       ],
       "google_play_locale": "es-ES",
-      "google_play_short_description": "Registra ingresos y gastos y planifica tu presupuesto mensual con Premium"
+      "google_play_short_description": "Registra ingresos y gastos y planifica tu presupuesto mensual con Premium",
+      "name_alternatives": [
+        "Senfy: Tus cuentas cobran vida",
+        "Senfy: Un mapa para tus gastos"
+      ]
     },
     {
       "folder": "pt-BR",
@@ -476,14 +510,14 @@ li { margin: 10px 0; line-height: 1.5; }
       "app_store_language": "Portuguese (Brazil)",
       "fallback_copy": null,
       "characters": {
-        "name": 25,
+        "name": 30,
         "subtitle": 30,
         "promotional_text": 170,
         "keywords": 100,
         "description": 3988
       },
       "fields": {
-        "name": "Senfy: Controle de gastos",
+        "name": "Senfy: Cada gasto no seu lugar",
         "subtitle": "Despesas, receitas e orçamento",
         "promotional_text": "Registre gastos e receitas em poucos toques. Veja para onde vai seu dinheiro e organize seu orçamento, sem cadastro nem conexão com o banco. Comece com sua próxima compra",
         "keywords": "dinheiro,pessoal,familiar,planejamento,offline,limites,registro,análise,mensal,histórico,diário,casa",
@@ -495,7 +529,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Добавлен BRL; описание отражает 24 доступные валюты и ручной ввод курса"
       ],
       "google_play_locale": "pt-BR",
-      "google_play_short_description": "Registre receitas e despesas e planeje o orçamento mensal com Premium"
+      "google_play_short_description": "Registre receitas e despesas e planeje o orçamento mensal com Premium",
+      "name_alternatives": [
+        "Senfy: Seu dinheiro ganha rumo",
+        "Senfy: Suas contas ganham vida"
+      ]
     },
     {
       "folder": "pl-PL",
@@ -504,14 +542,14 @@ li { margin: 10px 0; line-height: 1.5; }
       "app_store_language": "Polish",
       "fallback_copy": null,
       "characters": {
-        "name": 24,
+        "name": 30,
         "subtitle": 26,
         "promotional_text": 170,
         "keywords": 100,
         "description": 3954
       },
       "fields": {
-        "name": "Senfy: Wydatki i dochody",
+        "name": "Senfy: Twój budżet ma kierunek",
         "subtitle": "Budżet domowy i planowanie",
         "promotional_text": "Zapisuj wydatki i dochody kilkoma dotknięciami. Sprawdzaj, na co wydajesz pieniądze, i planuj miesięczny budżet. Bez rejestracji i łączenia z bankiem. Dodaj pierwszy wpis",
         "keywords": "pieniądze,rodzinny,przychody,dziennik,offline,limity,wykresy,miesiąc,zapis,kategorie,koszty,rachunki",
@@ -523,7 +561,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Добавлен PLN; описание отражает 24 доступные валюты и ручной ввод курса"
       ],
       "google_play_locale": "pl-PL",
-      "google_play_short_description": "Zapisuj przychody i wydatki, planuj miesięczny budżet z Premium"
+      "google_play_short_description": "Zapisuj przychody i wydatki, planuj miesięczny budżet z Premium",
+      "name_alternatives": [
+        "Senfy: Wydatki mają swój adres",
+        "Senfy: Twoje pieniądze i plany"
+      ]
     },
     {
       "folder": "hr-HR",
@@ -532,14 +574,14 @@ li { margin: 10px 0; line-height: 1.5; }
       "app_store_language": "Croatian",
       "fallback_copy": null,
       "characters": {
-        "name": 25,
+        "name": 30,
         "subtitle": 22,
         "promotional_text": 170,
         "keywords": 100,
         "description": 3981
       },
       "fields": {
-        "name": "Senfy: Troškovi i prihodi",
+        "name": "Senfy: Svaki trošak ima mjesto",
         "subtitle": "Kućni budžet i analiza",
         "promotional_text": "Zabilježite troškove i prihode u nekoliko dodira. Pogledajte kamo odlazi novac i isplanirajte mjesečni budžet, bez registracije i povezivanja s bankom. Dodajte prvi zapis",
         "keywords": "osobni,obitelj,planer,evidencija,dnevnik,offline,kategorije,saldo,mjesečno,statistika,povijest,novac",
@@ -551,7 +593,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Указаны месячный бюджет и доступные валюты"
       ],
       "google_play_locale": "hr",
-      "google_play_short_description": "Pratite prihode i rashode te planirajte mjesečni proračun uz Premium"
+      "google_play_short_description": "Pratite prihode i rashode te planirajte mjesečni proračun uz Premium",
+      "name_alternatives": [
+        "Senfy: Tvoj novac ima svoj put",
+        "Senfy: Novac dobiva svoj smjer"
+      ]
     },
     {
       "folder": "el-GR",
@@ -560,14 +606,14 @@ li { margin: 10px 0; line-height: 1.5; }
       "app_store_language": "Greek",
       "fallback_copy": null,
       "characters": {
-        "name": 22,
+        "name": 30,
         "subtitle": 26,
         "promotional_text": 170,
         "keywords": 100,
         "description": 3972
       },
       "fields": {
-        "name": "Senfy: Έξοδα και έσοδα",
+        "name": "Senfy: Κάθε έξοδο έχει ιστορία",
         "subtitle": "Προϋπολογισμός και ανάλυση",
         "promotional_text": "Καταγράψτε έξοδα και έσοδα με λίγα αγγίγματα. Δείτε πού πηγαίνουν τα χρήματά σας και οργανώστε τον προϋπολογισμό σας, χωρίς εγγραφή ή σύνδεση με τράπεζα. Ξεκινήστε σήμερα",
         "keywords": "χρήματα,προσωπικά,οικογενειακός,ημερολόγιο,εκτός σύνδεσης,κατηγορίες,όρια,υπόλοιπο,μηνιαία,διάγραμμα",
@@ -579,7 +625,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Унифицированы повелительные формы; уточнены валюты и ручной курс"
       ],
       "google_play_locale": "el-GR",
-      "google_play_short_description": "Καταγράψτε έσοδα και έξοδα, σχεδιάστε μηνιαίο προϋπολογισμό με Premium"
+      "google_play_short_description": "Καταγράψτε έσοδα και έξοδα, σχεδιάστε μηνιαίο προϋπολογισμό με Premium",
+      "name_alternatives": [
+        "Senfy: Βάλε τα χρήματα σε τάξη",
+        "Senfy: Ο χάρτης των εξόδων σου"
+      ]
     },
     {
       "folder": "ms-MY",
@@ -588,14 +638,14 @@ li { margin: 10px 0; line-height: 1.5; }
       "app_store_language": "Malay",
       "fallback_copy": null,
       "characters": {
-        "name": 29,
+        "name": 30,
         "subtitle": 30,
         "promotional_text": 170,
         "keywords": 100,
         "description": 3981
       },
       "fields": {
-        "name": "Senfy: Belanja dan Pendapatan",
+        "name": "Senfy: Tiap belanja ada cerita",
         "subtitle": "Rekod harian dan bajet bulanan",
         "promotional_text": "Catat belanja dan pendapatan dengan beberapa ketikan. Semak perbelanjaan harian dan rancang bajet bulanan sendiri, tanpa pendaftaran atau sambungan bank. Mulakan hari ini",
         "keywords": "perbelanjaan,belanjawan,peribadi,keluarga,penjejak,perancang,luar talian,kategori,wang,diari,catatan",
@@ -607,7 +657,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Исправлены Temukan и pembelian rumah; добавлен MYR, описание валют обновлено"
       ],
       "google_play_locale": "ms-MY",
-      "google_play_short_description": "Catat pendapatan dan perbelanjaan, rancang bajet bulanan dengan Premium"
+      "google_play_short_description": "Catat pendapatan dan perbelanjaan, rancang bajet bulanan dengan Premium",
+      "name_alternatives": [
+        "Senfy: Wang anda kini tersusun",
+        "Senfy: Setiap ringgit ada arah"
+      ]
     },
     {
       "folder": "nb-NO",
@@ -616,14 +670,14 @@ li { margin: 10px 0; line-height: 1.5; }
       "app_store_language": "Norwegian",
       "fallback_copy": null,
       "characters": {
-        "name": 28,
+        "name": 30,
         "subtitle": 28,
         "promotional_text": 170,
         "keywords": 100,
         "description": 3978
       },
       "fields": {
-        "name": "Senfy: Utgifter og inntekter",
+        "name": "Senfy: Hver krone har en plass",
         "subtitle": "Budsjett og forbruksoversikt",
         "promotional_text": "Registrer utgifter og inntekter med få trykk. Se hvor pengene går, finn igjen kjøpene dine og planlegg månedsbudsjettet. Uten registrering og banktilkobling. Begynn i dag",
         "keywords": "penger,privat,husholdning,planlegger,regnskap,dagbok,offline,kategorier,grenser,diagram,registrering",
@@ -635,7 +689,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Добавлен NOK; описание отражает 24 доступные валюты и ручной ввод курса"
       ],
       "google_play_locale": "no-NO",
-      "google_play_short_description": "Før inntekter og utgifter, og planlegg månedsbudsjett med Premium"
+      "google_play_short_description": "Før inntekter og utgifter, og planlegg månedsbudsjett med Premium",
+      "name_alternatives": [
+        "Senfy: Dine penger får retning",
+        "Senfy: Finn rytmen i forbruket"
+      ]
     },
     {
       "folder": "tr-TR",
@@ -644,14 +702,14 @@ li { margin: 10px 0; line-height: 1.5; }
       "app_store_language": "Turkish",
       "fallback_copy": null,
       "characters": {
-        "name": 25,
+        "name": 30,
         "subtitle": 29,
         "promotional_text": 170,
         "keywords": 100,
         "description": 3980
       },
       "fields": {
-        "name": "Senfy: Gelir Gider Takibi",
+        "name": "Senfy: Her harcamanın hikâyesi",
         "subtitle": "Aylık bütçe, harcama kontrolü",
         "promotional_text": "Gelir ve giderlerinizi birkaç dokunuşla kaydedin. Harcamalarınızı izleyin ve aylık bütçenizi planlayın. Üyelik veya banka bağlantısı gerekmez. Bugün ilk kaydınızı ekleyin",
         "keywords": "kişisel,aile,planlayıcı,muhasebe,günlük,çevrimdışı,limit,bakiye,analiz,para,kayıt,rapor,defter,liste",
@@ -663,7 +721,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Уточнены доступные валюты и ручной курс"
       ],
       "google_play_locale": "tr-TR",
-      "google_play_short_description": "Gelir ve giderleri kaydedin, Premium ile aylık bütçenizi planlayın"
+      "google_play_short_description": "Gelir ve giderleri kaydedin, Premium ile aylık bütçenizi planlayın",
+      "name_alternatives": [
+        "Senfy: Paranın rotasını keşfet",
+        "Senfy: Her kuruşa bir yer ayır"
+      ]
     },
     {
       "folder": "uk-UA",
@@ -672,14 +734,14 @@ li { margin: 10px 0; line-height: 1.5; }
       "app_store_language": "Ukrainian",
       "fallback_copy": null,
       "characters": {
-        "name": 29,
+        "name": 30,
         "subtitle": 27,
         "promotional_text": 170,
         "keywords": 100,
         "description": 3991
       },
       "fields": {
-        "name": "Senfy: облік витрат і доходів",
+        "name": "Senfy: Гроші знаходять порядок",
         "subtitle": "Бюджет, діаграми та історія",
         "promotional_text": "Записуйте витрати й доходи кількома дотиками. Дивіться, куди йдуть гроші, знаходьте операції та плануйте місячний бюджет без реєстрації й підключення банку. Додайте запис",
         "keywords": "трекер,гроші,особистий,сімейний,домашня,бухгалтерія,аналіз,офлайн,ліміти,категорії,планування,журнал",
@@ -691,7 +753,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Добавлен UAH; описание отражает 24 доступные валюты и ручной ввод курса"
       ],
       "google_play_locale": "uk",
-      "google_play_short_description": "Облік витрат і доходів, історія операцій і планування бюджету з Premium"
+      "google_play_short_description": "Облік витрат і доходів, історія операцій і планування бюджету з Premium",
+      "name_alternatives": [
+        "Senfy: Кожна витрата має місце",
+        "Senfy: Твій бюджет має історію"
+      ]
     },
     {
       "folder": "zh-Hans",
@@ -700,14 +766,14 @@ li { margin: 10px 0; line-height: 1.5; }
       "app_store_language": "Chinese (Simplified)",
       "fallback_copy": null,
       "characters": {
-        "name": 23,
+        "name": 30,
         "subtitle": 30,
         "promotional_text": 170,
         "keywords": 100,
         "description": 3973
       },
       "fields": {
-        "name": "Senfy: 收支记账、家庭预算与日常开支管理",
+        "name": "Senfy: 每一笔花费都有故事，让你的日常收支变得清晰有序",
         "subtitle": "免注册、不连银行，离线记录，支持分类图表、搜索筛选和手动备份",
         "promotional_text": "轻点几下，记下一笔收入或支出。无需注册，也不用连接银行，基础记账离线可用。用直观的分类图表了解开销，按备注搜索历史，随时检查并编辑记录。免费使用基础收支功能，并可创建三个自定义分类；Premium 提供分类月度预算、跨月跨年对比、年度趋势、无限自定义分类和无广告体验。支持手动保存与恢复财务备份，从今天的第一笔记录开始，让日常消费记录更清楚",
         "keywords": "消费日记,个人财务,生活账单,现金花费,月度统计,工资记录,账目明细,交易备注,开销分析,收入明细,分类限额,支出流水,记帐工具,零钱记录,收支对比,花费查询,手动记录,本地存储,日常采购,自定义分类",
@@ -719,7 +785,11 @@ li { margin: 10px 0; line-height: 1.5; }
         "Повторяющиеся блоки заменены конкретными сведениями о фильтрах, замене данных при восстановлении, смене валюты и подписке"
       ],
       "google_play_locale": "zh-CN",
-      "google_play_short_description": "记录收入与支出，查看分类花费，用 Premium 规划每月预算，无需注册或连接银行"
+      "google_play_short_description": "记录收入与支出，查看分类花费，用 Premium 规划每月预算，无需注册或连接银行",
+      "name_alternatives": [
+        "Senfy: 为每一笔收支找到位置，记录属于你自己的财务日常",
+        "Senfy: 把零散花费连成生活地图，轻松看懂自己的日常账本"
+      ]
     },
     {
       "folder": "nl-NL",
@@ -729,7 +799,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "nl-NL",
       "google_play_short_description": "Houd inkomsten en uitgaven bij en plan categoriebudgetten met Premium",
       "fields": {
-        "name": "Senfy: Uitgaven & Inkomsten",
+        "name": "Senfy: Geef elke euro een plek",
         "subtitle": "Huishoudboekje en budget",
         "promotional_text": "Houd inkomsten en uitgaven bij, ontdek je bestedingspatroon en plan categoriebudgetten met Premium. Zonder registratie of bankkoppeling. Begin met je eerste aankoop",
         "keywords": "geld,financiën,kosten,kasboek,bijhouden,overzicht,offline,dagboek,categorieën,maand,analyse,saldo",
@@ -737,7 +807,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 27,
+        "name": 30,
         "subtitle": 24,
         "promotional_text": 164,
         "keywords": 97,
@@ -747,6 +817,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: Je geld krijgt richting",
+        "Senfy: Elke cent krijgt ruimte"
       ]
     },
     {
@@ -757,7 +831,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "sv-SE",
       "google_play_short_description": "Håll koll på inkomster och utgifter och planera kategoribudgetar med Premium",
       "fields": {
-        "name": "Senfy: Utgifter & Inkomster",
+        "name": "Senfy: Varje krona har ett hem",
         "subtitle": "Budget och privatekonomi",
         "promotional_text": "Håll koll på inkomster och utgifter, se vart pengarna går och planera kategoribudgetar med Premium. Ingen registrering eller bankkoppling. Börja med ett köp idag",
         "keywords": "pengar,hushållskassa,kassabok,kostnader,ekonomi,översikt,offline,dagbok,kategorier,analys,saldo",
@@ -765,7 +839,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 27,
+        "name": 30,
         "subtitle": 24,
         "promotional_text": 161,
         "keywords": 95,
@@ -775,6 +849,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: Dina pengar i nytt ljus",
+        "Senfy: Hitta rytmen i dina köp"
       ]
     },
     {
@@ -785,7 +863,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "da-DK",
       "google_play_short_description": "Følg dine udgifter og indtægter, og planlæg kategoribudgetter med Premium",
       "fields": {
-        "name": "Senfy: Udgifter & Indtægter",
+        "name": "Senfy: Hver krone finder plads",
         "subtitle": "Budget og privatøkonomi",
         "promotional_text": "Følg indtægter og udgifter, se hvor pengene går hen, og planlæg kategoribudgetter med Premium. Uden registrering eller bankforbindelse. Start med dit første køb",
         "keywords": "penge,husholdning,forbrug,regnskab,overblik,offline,dagbog,kategorier,analyse,saldo,måned,økonomi",
@@ -793,7 +871,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 27,
+        "name": 30,
         "subtitle": 23,
         "promotional_text": 160,
         "keywords": 97,
@@ -803,6 +881,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: Dine penge i perspektiv",
+        "Senfy: Find rytmen i forbruget"
       ]
     },
     {
@@ -813,7 +895,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "fi-FI",
       "google_play_short_description": "Kirjaa tulot ja menot ja suunnittele kuukausibudjetit Premiumilla",
       "fields": {
-        "name": "Senfy: Menot & Tulot",
+        "name": "Senfy: Joka eurolla oma tarina",
         "subtitle": "Budjetti ja oma talous",
         "promotional_text": "Kirjaa tulot ja menot, ymmärrä rahankäyttöäsi ja suunnittele luokkabudjetit Premiumilla. Ei rekisteröintiä tai pankkiliitäntää. Aloita ensimmäisestä ostoksesta",
         "keywords": "raha,kulut,seuranta,kotitalous,tilikirja,kassakirja,kirjanpito,offline,luokat,raportit,saldo,säästö",
@@ -821,7 +903,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 20,
+        "name": 30,
         "subtitle": 22,
         "promotional_text": 159,
         "keywords": 99,
@@ -831,6 +913,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: Rahasi löytävät suunnan",
+        "Senfy: Löydä kulutuksesi rytmi"
       ]
     },
     {
@@ -841,7 +927,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "hu-HU",
       "google_play_short_description": "Bevétel- és kiadáskövetés, havi kategóriakeretek tervezése Premiummal",
       "fields": {
-        "name": "Senfy: Kiadások és bevételek",
+        "name": "Senfy: Pénzed útja jól látszik",
         "subtitle": "Költségvetés és pénzügyek",
         "promotional_text": "Rögzítsd a bevételeket és kiadásokat, lásd mire megy el a pénzed, és tervezz kategóriakereteket Premiummal. Regisztráció és bankkapcsolat nélkül. Kezdd egy vásárlással",
         "keywords": "pénz,költség,napló,háztartás,költés,kategória,elemzés,kimutatás,egyenleg,offline,havi,tervező",
@@ -849,7 +935,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 28,
+        "name": 30,
         "subtitle": 25,
         "promotional_text": 167,
         "keywords": 93,
@@ -859,6 +945,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: Pénzed már irányt talál",
+        "Senfy: Saját pénzügyi iránytűd"
       ]
     },
     {
@@ -869,7 +959,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "ro",
       "google_play_short_description": "Urmărește veniturile și cheltuielile și planifică bugete pe categorii cu Premium",
       "fields": {
-        "name": "Senfy: Cheltuieli și venituri",
+        "name": "Senfy: Un loc pentru banii tăi",
         "subtitle": "Buget și finanțe personale",
         "promotional_text": "Notează veniturile și cheltuielile, vezi unde se duc banii și planifică bugete pe categorii cu Premium. Fără cont sau conectare la bancă. Începe cu prima cumpărătură",
         "keywords": "bani,evidență,contabilitate,jurnal,portofel,offline,rapoarte,categorii,sold,economie,lunar,urmărire",
@@ -877,7 +967,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 29,
+        "name": 30,
         "subtitle": 26,
         "promotional_text": 165,
         "keywords": 99,
@@ -887,6 +977,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: Banii tăi capătă contur",
+        "Senfy: Povestea fiecărui bănuț"
       ]
     },
     {
@@ -897,7 +991,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "cs-CZ",
       "google_play_short_description": "Zapisujte příjmy a výdaje, sledujte útraty a plánujte rozpočty s Premium",
       "fields": {
-        "name": "Senfy: Výdaje a příjmy",
+        "name": "Senfy: Tvůj rozpočet má příběh",
         "subtitle": "Osobní finance a rozpočet",
         "promotional_text": "Mějte přehled o příjmech a výdajích. Zapisujte nákupy, sledujte kategorie a plánujte rozpočty s Premium. Bez registrace a propojení banky, s vlastní zálohou dat",
         "keywords": "peníze,peněženka,domácnost,evidence,deník,offline,kategorie,přehled,útraty,statistiky,limity,měna",
@@ -905,7 +999,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 22,
+        "name": 30,
         "subtitle": 25,
         "promotional_text": 160,
         "keywords": 97,
@@ -915,6 +1009,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: Každý výdaj má svůj cíl",
+        "Senfy: Peníze už mají svůj řád"
       ]
     },
     {
@@ -925,7 +1023,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "sk",
       "google_play_short_description": "Zapisujte príjmy a výdavky, sledujte útraty a plánujte rozpočty s Premium",
       "fields": {
-        "name": "Senfy: Výdavky a príjmy",
+        "name": "Senfy: Každý výdavok má príbeh",
         "subtitle": "Osobné financie a rozpočet",
         "promotional_text": "Zapisujte príjmy a výdavky, sledujte nákupy podľa kategórií a plánujte rozpočty s Premium. Bez registrácie a pripojenia banky, s vlastnou zálohou vašich údajov",
         "keywords": "peniaze,peňaženka,domácnosť,evidencia,denník,offline,kategórie,prehľad,útraty,štatistiky,limity,mena",
@@ -933,7 +1031,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 23,
+        "name": 30,
         "subtitle": 26,
         "promotional_text": 159,
         "keywords": 100,
@@ -943,6 +1041,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: Tvoj rozpočet má príbeh",
+        "Senfy: Objavte rytmus výdavkov"
       ]
     },
     {
@@ -953,7 +1055,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "sl",
       "google_play_short_description": "Beležite prihodke in odhodke ter načrtujte proračune s Premium",
       "fields": {
-        "name": "Senfy: Odhodki in prihodki",
+        "name": "Senfy: Vsak strošek ima zgodbo",
         "subtitle": "Osebne finance in proračun",
         "promotional_text": "Zapisujte prihodke in odhodke, preglejte porabo po kategorijah in načrtujte proračune s Premium. Brez registracije in povezave z banko, z lastno varnostno kopijo",
         "keywords": "denar,denarnica,gospodinjstvo,zapis,dnevnik,offline,kategorije,pregled,stroški,statistika,omejitve",
@@ -961,7 +1063,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 26,
+        "name": 30,
         "subtitle": 26,
         "promotional_text": 161,
         "keywords": 98,
@@ -971,6 +1073,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: Tvoj denar v jasni luči",
+        "Senfy: Pri tebi ima denar smer"
       ]
     },
     {
@@ -981,7 +1087,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "id",
       "google_play_short_description": "Catat pemasukan dan pengeluaran. Susun anggaran bulanan dengan Premium",
       "fields": {
-        "name": "Senfy: Catatan Keuangan",
+        "name": "Senfy: Setiap rupiah bercerita",
         "subtitle": "Pemasukan, Pengeluaran, Budget",
         "promotional_text": "Catat uang masuk dan keluar, cek belanja per kategori, lalu susun anggaran dengan Premium. Tanpa registrasi atau menghubungkan bank, dengan cadangan data sendiri",
         "keywords": "uang,harian,bulanan,dompet,kas,keluarga,pembukuan,belanja,offline,kategori,laporan,analisis,saldo",
@@ -989,7 +1095,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 23,
+        "name": 30,
         "subtitle": 30,
         "promotional_text": 161,
         "keywords": 97,
@@ -999,6 +1105,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: Uangmu mulai punya arah",
+        "Senfy: Beri ruang tiap belanja"
       ]
     },
     {
@@ -1009,7 +1119,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "ar",
       "google_play_short_description": "سجّل الدخل والمصروفات وتابع الإنفاق وخطّط الميزانية مع Premium",
       "fields": {
-        "name": "Senfy: مصاريف ودخل",
+        "name": "Senfy: أموالك تحكي تفاصيل يومك",
         "subtitle": "ميزانية شهرية وإدارة الأموال",
         "promotional_text": "سجّل الدخل والمصروفات، وافهم إنفاقك حسب الفئة، وخطّط ميزانيتك مع Premium. ابدأ دون تسجيل أو ربط حساب بنكي، واحفظ نسخة من بياناتك المالية في ملف تختاره",
         "keywords": "محفظة,نفقات,دفتر,يومي,سجل,تخطيط,راتب,فئات,تقارير,إحصائيات,إنفاق,مال,بدون إنترنت,تحليل,مراجعة",
@@ -1017,7 +1127,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 18,
+        "name": 30,
         "subtitle": 28,
         "promotional_text": 150,
         "keywords": 92,
@@ -1027,6 +1137,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: لكل مصروف مكان في دفترك",
+        "Senfy: طريق أموالك يبدأ من هنا"
       ]
     },
     {
@@ -1037,7 +1151,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "iw-IL",
       "google_play_short_description": "רישום הכנסות והוצאות, מעקב קניות ותכנון תקציבים עם Premium",
       "fields": {
-        "name": "Senfy: הוצאות והכנסות",
+        "name": "Senfy: לכל שקל מקום בסיפור שלך",
         "subtitle": "תקציב חודשי ופיננסים אישיים",
         "promotional_text": "רושמים הכנסות והוצאות, רואים לאן הכסף הולך ומתכננים תקציב עם Premium. מתחילים בלי הרשמה ובלי חיבור לבנק, ושומרים עותק של הנתונים הכספיים בקובץ לבחירתכם",
         "keywords": "ארנק,כסף,מעקב,יומן,ניהול,משכורת,קניות,קטגוריות,דוחות,גרפים,יתרה,חיסכון,רישום,תכנון,סטטיסטיקה",
@@ -1045,7 +1159,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 21,
+        "name": 30,
         "subtitle": 27,
         "promotional_text": 151,
         "keywords": 92,
@@ -1055,6 +1169,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: הכסף שלך מקבל כיוון חדש",
+        "Senfy: נותנים מקום לכל שקל שלך"
       ]
     },
     {
@@ -1065,7 +1183,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "vi",
       "google_play_short_description": "Ghi thu chi, xem lịch sử và lập ngân sách theo danh mục với Premium",
       "fields": {
-        "name": "Senfy: Quản Lý Chi Tiêu",
+        "name": "Senfy: Mỗi khoản chi kể chuyện",
         "subtitle": "Sổ thu chi, ngân sách cá nhân",
         "promotional_text": "Ghi thu nhập và chi tiêu chỉ với vài lần chạm. Xem tiền đã đi đâu, tìm lại giao dịch và bắt đầu thói quen quản lý tiền mỗi ngày. Không cần đăng ký hay liên kết ngân hàng",
         "keywords": "tiền,ví,kế hoạch,nhật ký,tiết kiệm,thống kê,ngoại tuyến,gia đình,danh mục,ghi chép,báo cáo,tài chính",
@@ -1073,7 +1191,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 23,
+        "name": 30,
         "subtitle": 29,
         "promotional_text": 169,
         "keywords": 100,
@@ -1083,6 +1201,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: Cho tiền bạn một lối đi",
+        "Senfy: Đặt từng khoản đúng chỗ"
       ]
     },
     {
@@ -1093,7 +1215,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "th",
       "google_play_short_description": "บันทึกรายรับรายจ่าย ดูสถิติ และวางงบประมาณด้วย Premium",
       "fields": {
-        "name": "Senfy: บันทึกรายรับรายจ่าย",
+        "name": "Senfy: บันทึกเส้นทางเงินของคุณ",
         "subtitle": "งบประมาณและบัญชีส่วนตัว",
         "promotional_text": "จดรายรับรายจ่ายในไม่กี่ครั้งที่แตะ ดูว่าเงินไปไหน ค้นหารายการย้อนหลัง และเริ่มดูแลเงินทุกวัน ไม่ต้องสมัครบัญชีหรือเชื่อมต่อธนาคาร เริ่มจากรายจ่ายแรกได้เลย",
         "keywords": "ค่าใช้จ่าย,การเงิน,เงินเดือน,ออฟไลน์,สถิติ,หมวดหมู่,ประวัติ,ยอดคงเหลือ,ออมเงิน,บ้าน,วิเคราะห์,กราฟ",
@@ -1101,7 +1223,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 26,
+        "name": 30,
         "subtitle": 23,
         "promotional_text": 154,
         "keywords": 98,
@@ -1111,6 +1233,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: ให้เงินของคุณมีทางไปต่อ",
+        "Senfy: เห็นเรื่องราวของเงินคุณ"
       ]
     },
     {
@@ -1121,7 +1247,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "hi-IN",
       "google_play_short_description": "रोज़ का खर्च और आय दर्ज करें, Premium से मासिक बजट बनाएँ",
       "fields": {
-        "name": "Senfy: खर्च और आय",
+        "name": "Senfy: हर रुपये की कहानी जानें",
         "subtitle": "बजट और पैसों का हिसाब",
         "promotional_text": "आय और खर्च कुछ टैप में लिखें, देखें पैसा कहाँ गया और पुराने लेन-देन खोजें। बिना पंजीकरण या बैंक कनेक्शन के रोज़मर्रा का हिसाब शुरू करें। पहली खरीदारी आज ही दर्ज करें",
         "keywords": "वित्त,डायरी,रोजाना,बचत,ऑफ़लाइन,श्रेणी,वेतन,नकदी,रिकॉर्ड,विश्लेषण,रिपोर्ट,मासिक,घरेलू,तुलना,चार्ट",
@@ -1129,7 +1255,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 17,
+        "name": 30,
         "subtitle": 21,
         "promotional_text": 165,
         "keywords": 96,
@@ -1139,6 +1265,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: अपने पैसों की राह जानें",
+        "Senfy: हर खर्च का किस्सा जानें"
       ]
     },
     {
@@ -1149,7 +1279,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "zh-TW",
       "google_play_short_description": "隨手記錄收入與支出、查看消費分類；用 Premium 規劃每月預算，掌握花費方向",
       "fields": {
-        "name": "Senfy: 記帳本・收支與預算管理",
+        "name": "Senfy: 每一筆花費都有故事，讓你的日常收支變得清晰有序",
         "subtitle": "收入支出隨手記，離線掌握日常花費",
         "promotional_text": "想知道錢都花在哪裡？用 Senfy 隨手記錄收入與支出，依分類查看消費，逐步建立記帳習慣。不必註冊帳號或連結銀行，基本記帳可離線使用。Premium 提供每月分類預算、年度趨勢、期間比較與無廣告體驗；支援 51 種記帳幣別，換幣時可自行輸入匯率並預覽結果，讓日常財務更有條理。先從今天的一筆消費開始，建立適合自己的記帳習慣",
         "keywords": "家庭,生活,現金,薪資,消費,日記,帳簿,分類,分析,報表,統計,存錢,月度,年度,明細,備份,貨幣,開銷,個人,金錢,歷史,搜尋,餘額,理財,習慣,花費,記錄,離線,整理,計畫,日常,追蹤,日誌",
@@ -1157,7 +1287,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 18,
+        "name": 30,
         "subtitle": 16,
         "promotional_text": 161,
         "keywords": 98,
@@ -1167,6 +1297,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: 為每一筆收支找到位置，記錄屬於你自己的財務日常",
+        "Senfy: 把零散花費連成生活地圖，輕鬆看懂自己的日常帳本"
       ]
     },
     {
@@ -1177,7 +1311,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "ja-JP",
       "google_play_short_description": "支出と収入を手軽に記録。カテゴリ別に振り返り、Premiumで月間予算を管理する家計簿",
       "fields": {
-        "name": "Senfy: 家計簿・収支管理と予算",
+        "name": "Senfy: お金の流れを暮らしの地図に、毎日の収支を残そう",
         "subtitle": "支出と収入をかんたん記録・お金の見える化",
         "promotional_text": "毎日の買い物や収入を数タップで記録。カテゴリ別のグラフで使い道を確認し、Premiumの月間予算や年間推移で家計を振り返りましょう。登録や銀行連携は不要で、基本の記帳はオフラインでも使えます。51通貨、バックアップ、検索・絞り込みにも対応。まずは今日の支出をひとつ記録するところから、自分に合う家計管理を始めてみませんか",
         "keywords": "家計,生活費,出費,貯金,節約,財布,現金,日記,給料,月次,年次,グラフ,分類,履歴,検索,分析,統計,残高,買い物,経費,オフライン,バックアップ,個人,明細,習慣,家族,通貨,月額,支払い,記帳",
@@ -1185,7 +1319,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 18,
+        "name": 30,
         "subtitle": 20,
         "promotional_text": 160,
         "keywords": 100,
@@ -1195,6 +1329,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: 一つひとつの出費に居場所を、私らしい家計の記録",
+        "Senfy: 日々のお金に物語を、収入と支出から暮らしを知る"
       ]
     },
     {
@@ -1205,7 +1343,7 @@ li { margin: 10px 0; line-height: 1.5; }
       "google_play_locale": "ko-KR",
       "google_play_short_description": "수입과 지출을 간편하게 기록하는 가계부. 카테고리별 소비를 보고 Premium으로 예산을 계획하세요",
       "fields": {
-        "name": "Senfy: 가계부・수입 지출 관리",
+        "name": "Senfy: 지출마다 이야기가 담긴 나만의 가계부 일기",
         "subtitle": "매일 쓰는 소비 기록과 월별 예산 계획",
         "promotional_text": "돈이 어디로 나가는지 궁금한가요? Senfy에 수입과 지출을 기록하고 카테고리별 차트로 소비를 살펴보세요. 회원가입이나 은행 연결 없이 기본 가계부를 오프라인으로 사용할 수 있어요. Premium으로 월별 예산, 기간 비교, 연간 추세와 광고 없는 기록을 시작하세요. 오늘 한 건부터 시작해 보세요",
         "keywords": "용돈,생활비,가족,개인,금전,현금,월급,가계,재무,분류,분석,통계,잔액,내역,일기,절약,저축,오프라인,백업,월간,연간,내돈,지갑,금액,습관,보고서,검색,필터,통화,장부,정리,일상",
@@ -1213,7 +1351,7 @@ li { margin: 10px 0; line-height: 1.5; }
       },
       "fallback_copy": null,
       "characters": {
-        "name": 19,
+        "name": 30,
         "subtitle": 21,
         "promotional_text": 166,
         "keywords": 99,
@@ -1223,6 +1361,10 @@ li { margin: 10px 0; line-height: 1.5; }
         "Полный перевод интерфейса и семантика местного рынка",
         "Подтверждены 33 языка, 51 валюта, ручной ввод курса и границы Premium",
         "Проверены лимиты полей; независимая вычитка носителями не выполнялась"
+      ],
+      "name_alternatives": [
+        "Senfy: 흩어진 지출을 모아 내 돈의 흐름을 살피다",
+        "Senfy: 내 돈이 가는 길을 담는 나만의 소비 일기"
       ]
     }
   ],
@@ -1326,7 +1468,26 @@ function showLocale() {
   }
   document.getElementById('store-language').textContent = 'В App Store Connect выберите: ' + entry.app_store_language;
   fields.replaceChildren();
-  for (const [key, label] of Object.entries(labels)) {
+  const displayFields = Object.entries(labels).flatMap(([key, label]) => {
+    const items = [{
+      key,
+      label,
+      value: entry.fields[key],
+      characters: entry.characters[key],
+      file: key + '.txt',
+    }];
+    if (key === 'name') {
+      items.push(...entry.name_alternatives.map((value, index) => ({
+        key: 'name-alternative-' + (index + 1),
+        label: 'Запасное название ' + (index + 1),
+        value,
+        characters: Array.from(value).length,
+        file: 'name_alternatives.txt',
+      })));
+    }
+    return items;
+  });
+  for (const { key, label, value, characters, file } of displayFields) {
     const section = document.createElement('section');
     section.className = 'field';
     const header = document.createElement('div');
@@ -1335,14 +1496,17 @@ function showLocale() {
     title.textContent = label;
     const count = document.createElement('span');
     count.className = 'count';
-    count.textContent = entry.characters[key] + ' / ' + catalog.character_limits[key];
+    const limit = key.startsWith('name-alternative-')
+      ? catalog.character_limits.name
+      : catalog.character_limits[key];
+    count.textContent = characters + ' / ' + limit;
     title.append(count);
     const textarea = document.createElement('textarea');
     textarea.id = 'field-' + key;
     textarea.className = key;
     textarea.lang = entry.app_language;
     textarea.dir = ['ar', 'he'].includes(entry.app_language) ? 'rtl' : 'ltr';
-    textarea.value = entry.fields[key];
+    textarea.value = value;
     textarea.readOnly = true;
     textarea.spellcheck = false;
     textarea.setAttribute('aria-label', label);
@@ -1362,7 +1526,7 @@ function showLocale() {
     });
     const raw = document.createElement('a');
     raw.className = 'raw';
-    raw.href = entry.folder + '/' + key + '.txt';
+    raw.href = entry.folder + '/' + file;
     raw.textContent = 'Открыть TXT';
     header.append(title, copy);
     section.append(header, textarea, raw);

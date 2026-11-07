@@ -1,0 +1,26 @@
+{
+  "tool": "built-in image_gen",
+  "selection": "Card-centered phones with larger Manrope headings, no sphere, USD in English settings",
+  "assets": [
+    {
+      "locale": "ru-RU",
+      "prompt": "Use case: precise-object-edit\nEdit the attached existing four-phone emerald app-marketing panorama. Make ONLY the specified local changes. Preserve the exact canvas ratio, four phone positions and scale, full phone containment inside each quarter, actual app UI layout, continuous mint ribbon, glass loops, clean emerald headline background, typography and lighting.\n\nREMOVE THE CORAL/RED SPHERE near the lower center of the panorama, together with its small contact shadow and reflection. Reconstruct the matching mint floor and continuation of the background cleanly. Leave NO red object, red speck, red glow or replacement decoration at the bottom or at the cuts between cards. Do not introduce any new ornaments.\n\nAll four phones must stay upright and fully inside their own quarter, with clear side margins. No phone or display can cross the25%,50%,75%cut lines. Only background/ribbon may continue between quarters.\nDo not shift, rescale or tilt any device. Preserve the real app appearance and all other monetary values. Do not invent features or new interface controls.\nNo feature pills outside the phones, no external branding, no shadows behind marketing headline text.\nOutput the same one-piece panorama at the highest available native detail.\nRUSSIAN VERSION: removal of the small red sphere is the ONLY image edit. Preserve all Russian text and the RUB currency row in the settings phone. Keep all amounts and headers unchanged."
+    },
+    {
+      "locale": "en-US",
+      "prompt": "Use case: precise-object-edit\nEdit the attached existing four-phone emerald app-marketing panorama. Make ONLY the specified local changes. Preserve the exact canvas ratio, four phone positions and scale, full phone containment inside each quarter, actual app UI layout, continuous mint ribbon, glass loops, clean emerald headline background, typography and lighting.\n\nREMOVE THE CORAL/RED SPHERE near the lower center of the panorama, together with its small contact shadow and reflection. Reconstruct the matching mint floor and continuation of the background cleanly. Leave NO red object, red speck, red glow or replacement decoration at the bottom or at the cuts between cards. Do not introduce any new ornaments.\n\nAll four phones must stay upright and fully inside their own quarter, with clear side margins. No phone or display can cross the25%,50%,75%cut lines. Only background/ribbon may continue between quarters.\nDo not shift, rescale or tilt any device. Preserve the real app appearance and all other monetary values. Do not invent features or new interface controls.\nNo feature pills outside the phones, no external branding, no shadows behind marketing headline text.\nOutput the same one-piece panorama at the highest available native detail.\nENGLISH VERSION: in addition to removing the small red sphere, change ONLY the currency setting inside the FOURTH/RIGHTMOST phone:\n- Keep the small label \"Currency\"\n- Change its current value \"RUB ₽\" to EXACTLY \"USD $\"\n- Replace the small Russian flag icon in this currency row with a clean tiny United States flag icon in the same pale rounded square\nKeep \"Language / English\" with its globe icon, \"Appearance / System\", and all other settings unchanged.\nDo NOT change any currency symbol or numeric amount in the first three phones. Their ₽ examples should remain as in the input; only the settings screen's currency selection changes toUSD.\nKeep every English heading and other UI label unchanged."
+    }
+  ],
+  "headings": {
+    "renderer": "tool/render_store_headings.swift",
+    "font": "store/graphics/fonts/Manrope.ttf",
+    "font_license": "store/graphics/fonts/Manrope-OFL.txt",
+    "weight": 700,
+    "background": "#064C3E",
+    "master_width": 4824,
+    "master_height": 2622,
+    "alignment": "Phones and headline lines share the exact card center; common baselines and consistent font size across both locales",
+    "style": "Larger native CoreText typography without shadows or texture",
+    "phone_layout": "Rigid phone strips preserve device and UI proportions; side background strips are resized while cut-edge pixels are preserved"
+  }
+}
