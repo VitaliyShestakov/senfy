@@ -18,24 +18,51 @@ import 'package:senfy/core/telemetry/app_crash_reporter.dart';
 import 'package:senfy/shared/theme/foundations/font_licenses.dart';
 
 /// Initializes and launches one application instance in a shared error zone.
-class AppBootstrap {
-  AppLogger _logger = const DeveloperAppLogger(
+final class AppBootstrap {
+  AppBootstrap._();
+
+  static const _fallbackLogger = DeveloperAppLogger(
     minimumLevel: .warning,
     consoleOutput: false,
   );
+
+  AppLogger _logger = _fallbackLogger;
   AppCrashReporter _crashReporter = const NoopAppCrashReporter();
   late final FirebaseTelemetry _telemetry;
   late final AppDependencies _dependencies;
   late final AppLanguage _initialLanguage;
 
-  void run() {
-    runZonedGuarded<void>(_startApplication, _onUnhandledError);
-  }
+  static Future<void> run() async {
+    AppBootstrap? application;
 
-  void _startApplication() {
-    _initialize();
+    void handleError(Object error, StackTrace stackTrace) {
+      final current = application;
+      if (current != null) {
+        current._onUnhandledError(error, stackTrace);
+        return;
+      }
+      _fallbackLogger.log(
+        .error,
+        'Application construction failed',
+        source: .zone,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
 
-    _runApplication();
+    await runZonedGuarded<Future<void>>(() async {
+      try {
+        final bootstrap = AppBootstrap._();
+        application = bootstrap;
+        // The constructor, binding, handlers and runApp share this error zone.
+        bootstrap._initialize();
+        bootstrap._runApplication();
+      } catch (error, stackTrace) {
+        // Handle startup failures before crossing the error-zone boundary:
+        // an errored Future cannot propagate to an awaiting parent error zone.
+        handleError(error, stackTrace);
+      }
+    }, handleError);
   }
 
   void _initialize() {

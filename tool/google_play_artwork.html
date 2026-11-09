@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senfy · Графика Google Play</title>
+<style>
+@font-face{font-family:Manrope;src:url('../shared/fonts/Manrope.ttf');font-weight:200 800;font-display:swap}
+:root{font-family:Manrope,system-ui,sans-serif;color:#143d33;background:#eff6f2;color-scheme:light}*{box-sizing:border-box}body{margin:0}main{max-width:1440px;margin:auto;padding:34px 24px 60px}a{color:#14765e;text-underline-offset:3px}.hero{display:flex;align-items:center;gap:16px;margin-bottom:22px}.hero img{width:54px;height:54px;border-radius:12px}.hero h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.045em;margin:0}.hero p{margin:5px 0;color:#5b776b}.topnav{display:flex;gap:18px;margin-bottom:22px;font-size:13px}.toolbar{border-radius:20px;background:#064c3e;padding:20px;color:#f6fcf8;position:sticky;top:10px;z-index:2;box-shadow:0 12px 30px #002c1c12}.toolbar-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}label{display:grid;gap:7px;font-size:12px}select,button{font:inherit}select{font-size:14px;min-width:170px;padding:10px 12px;background:#f8fcfa;color:#184235;border:1px solid #9fc6b3;border-radius:10px}.actions{display:flex;gap:9px;flex-wrap:wrap}.toolbar-row .actions{margin-left:auto}.button,button{display:inline-flex;justify-content:center;align-items:center;text-align:center;border:1px solid #b5d0c1;background:white;color:#145b45;font-weight:650;font-size:13px;padding:10px 14px;border-radius:10px;text-decoration:none;cursor:pointer}.toolbar .primary{background:#b7f1d8;border-color:#b7f1d8}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.tabs button{background:transparent;color:#d5eade;border-color:#508e78}.tabs button[aria-pressed=true]{background:#f4fcf7;color:#064c3e;border-color:#f4fcf7}a[aria-disabled=true]{opacity:.45;pointer-events:none;cursor:default}.status{min-height:30px;font-size:13px;color:#527567;line-height:1.7;margin:14px 2px}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 16px}h2{font-size:24px;margin:0;letter-spacing:-.025em}.hint{padding:14px 17px;border:1px solid #cee2d5;background:#e2eee6;border-radius:12px;font-size:13px;line-height:1.7;color:#4e7160}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:20px 0}.grid.branding{grid-template-columns:repeat(2,minmax(0,1fr))}figure{margin:0;background:white;border:1px solid #d2e3d8;border-radius:16px;padding:14px;min-width:0}.preview{min-height:180px;background:#e5f0e9;border-radius:10px;overflow:hidden;display:flex;justify-content:center;align-items:center}.preview img{display:block;width:100%;height:420px;object-fit:contain}.branding img{height:300px}.missing{padding:35px 20px;text-align:center;font-size:13px;color:#667b6b}figcaption{font-size:14px;line-height:1.55;font-weight:700;margin:13px 0 6px}.dimensions{display:block;font-size:11px;font-weight:500;color:#637c6d;margin-top:5px}.path{font:11px/1.6 monospace;color:#6f8275;overflow-wrap:anywhere;margin:8px 0}.file-actions{display:flex;gap:7px;flex-wrap:wrap}.file-actions .button{font-size:12px;padding:8px 10px}.panel{background:white;border:1px solid #d2e3d8;border-radius:16px;padding:20px;margin-top:22px;font-size:13px;line-height:1.8}.panel table{border-collapse:collapse;width:100%;margin-top:15px}.panel th,.panel td{padding:9px 8px;border-bottom:1px solid #e1eae4;text-align:left}.panel th{font-size:12px;color:#5e7768}summary{font-weight:700;cursor:pointer}.footer{margin-top:28px;font-size:12px;color:#688071;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #58c49a;outline-offset:3px}[hidden]{display:none!important}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{position:static}.toolbar-row .actions{margin-left:0}}@media(max-width:550px){main{padding:20px 12px 40px}.toolbar{padding:14px}.grid{gap:10px}.grid.branding{grid-template-columns:1fr}.preview img{height:300px}figure{padding:10px}.file-actions{flex-direction:column}.tabs button{flex:1 1 40%}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><img src="../../assets/brand/icon.png" alt="Senfy"><div><h1>Графика Google Play</h1><p>Готовые материалы для загрузки · Русский / English</p></div></header>
+<nav class="topnav"><a href="../index.html">Все материалы магазинов</a><a href="index.html">Тексты Google Play</a><a href="../app_store/index.html">App Store</a><a href="artwork.json">Состав и размеры</a></nav>
+<div class="toolbar">
+<div class="toolbar-row"><label for="locale">Локализация<select id="locale"><option value="ru-RU">Русский</option><option value="en-US">English (US)</option></select></label><div class="actions"><a class="button primary" id="locale-zip" aria-disabled="true">Весь комплект RU</a><a class="button" id="all-zip" aria-disabled="true">Всё RU + EN</a></div></div>
+<nav class="tabs" aria-label="Раздел графики"><button data-group="branding" aria-pressed="true">Иконка и баннер</button><button data-group="phone" aria-pressed="false">Смартфон</button><button data-group="tablet-7" aria-pressed="false">Планшет 7″</button><button data-group="tablet-10" aria-pressed="false">Планшет 10″</button></nav>
+</div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div class="heading"><h2 id="title"></h2><a id="section-zip" class="button" aria-disabled="true" hidden>Скачать 4 PNG</a></div>
+<p id="hint" class="hint"></p><div id="gallery" class="grid branding"></div>
+<details class="panel"><summary>Куда загружать файлы и как скачать архив</summary>
+<p>Выберите язык и скачайте «Весь комплект». Распакуйте ZIP: <code>app-icon.png</code> — значок приложения, <code>feature-graphic.png</code> — картинка для описания; папки <code>phone</code>, <code>tablet-7</code> и <code>tablet-10</code> соответствуют трём разделам скриншотов в Play Console. В каждом наборе четыре кадра в порядке 01–04</p>
+<p>Иконка общая для обеих локалей. В каждом языковом комплекте она уже включена. «Всё RU + EN» содержит обе локали и один общий значок. Вкладки устройств позволяют скачать отдельные наборы по четыре PNG</p>
+<table><thead><tr><th>Поле Google Play</th><th>Размер</th><th>Ограничение файла</th></tr></thead><tbody><tr><td>Значок приложения</td><td>512 × 512 · PNG RGBA</td><td>До 1 МБ</td></tr><tr><td>Картинка для описания</td><td>1024 × 500 · PNG RGB</td><td>До 15 МБ</td></tr><tr><td>Смартфон</td><td>1080 × 1920 · 9:16</td><td>До 8 МБ · 4 кадра</td></tr><tr><td>Планшет 7″</td><td>1080 × 1920 · 9:16</td><td>До 8 МБ · 4 кадра</td></tr><tr><td>Планшет 10″</td><td>2160 × 3840 · 9:16</td><td>До 8 МБ · 4 кадра</td></tr></tbody></table>
+<p>Страница работает без сервера. Графика находится в соседней папке <code>graphics</code>, ZIP — в <code>../downloads/google_play</code>. Графика и скачиваемые файлы исключены из Git. Если файлов нет, восстановите их из локальной копии проекта. Повторная подготовка на macOS: <code>sh tool/export_store_artwork.sh --archives</code></p>
+<p>Экраны — рекламная адаптация утверждённой серии App Store, с Android-корпусами, Inter и Material Icons. Приложение и устройства для этих материалов не запускались. Источники и промпт нового фона сохранены в <code>graphics/sources</code></p>
+</details>
+<footer class="footer"><span id="availability"></span><a href="https://support.google.com/googleplay/android-developer/answer/9866151?hl=ru" target="_blank" rel="noopener">Требования Google Play</a></footer>
+<noscript>Включите JavaScript для переключения локалей и устройств</noscript>
+</main>
+<script id="artwork-data" type="application/json">__ARTWORK_JSON__</script>
+<script>
+'use strict';
+const manifest=JSON.parse(document.getElementById('artwork-data').textContent);
+const state={locale:'ru-RU',group:'branding'};
+const groups={branding:'Иконка и картинка для описания',phone:'Скриншоты для смартфона','tablet-7':'Скриншоты для планшета 7″','tablet-10':'Скриншоты для планшета 10″'};
+const ready=new Map();let revision=0;
+const localePicker=document.getElementById('locale');
+function node(tag,className,text){const element=document.createElement(tag);if(className)element.className=className;if(text!==undefined)element.textContent=text;return element;}
+function assets(){return manifest.assets.filter(a=>(a.locale===state.locale||a.locale==='shared')&&a.group===state.group);}
+function archive(link,id){const value=manifest.archives.find(a=>a.id===id);link.setAttribute('aria-disabled',String(!value));if(value){link.href=value.path;link.download=value.path.split('/').at(-1);link.title=`${value.png_count} PNG · ${(value.bytes/1048576).toFixed(1)} МБ`;}else{link.removeAttribute('href');}}
+function updateAvailability(){
+ const current=assets(),count=current.filter(a=>ready.get(a.path)===true).length;
+ document.getElementById('availability').textContent=`Доступно в разделе: ${count} / ${current.length} PNG`;
+ for(const [id,packet] of [['locale-zip',state.locale],['all-zip','all'],['section-zip',state.locale+'-'+state.group]]){
+  const link=document.getElementById(id);
+  if(count===current.length)archive(link,packet);
+  else{link.removeAttribute('href');link.setAttribute('aria-disabled','true');}
+ }
+}
+function figure(asset,generation){
+ const card=node('figure'),preview=node('div','preview'),image=document.createElement('img');
+ image.alt=asset.alt;image.width=asset.width;image.height=asset.height;image.decoding='async';image.src='graphics/'+asset.path;
+ const caption=node('figcaption','',asset.label);caption.append(node('span','dimensions',`${asset.width} × ${asset.height} · ${(asset.bytes/1048576).toFixed(2)} МБ · PNG${asset.group==='branding'?'':' · 9:16'}`));
+ const actions=node('div','file-actions'),open=node('a','button','Оригинал'),download=node('a','button','Скачать PNG');
+ open.target='_blank';open.rel='noopener';open.setAttribute('aria-disabled','true');download.setAttribute('aria-disabled','true');download.download=asset.locale+'-'+asset.path.split('/').at(-1);
+ image.addEventListener('load',()=>{if(generation!==revision)return;const valid=image.naturalWidth===asset.width&&image.naturalHeight===asset.height;ready.set(asset.path,valid);if(valid){open.href=download.href=image.src;open.setAttribute('aria-disabled','false');download.setAttribute('aria-disabled','false');}else{image.hidden=true;preview.append(node('p','missing','Размер отличается от формата — повторите экспорт'));}updateAvailability();},{once:true});
+ image.addEventListener('error',()=>{if(generation!==revision)return;ready.set(asset.path,false);image.hidden=true;preview.append(node('p','missing','Файл отсутствует — восстановите папку graphics рядом с HTML'));updateAvailability();},{once:true});
+ preview.append(image);actions.append(open,download);card.append(preview,caption,node('p','path',asset.path),actions);return card;
+}
+function render(){
+ revision++;localePicker.value=state.locale;document.querySelectorAll('[data-group]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.group===state.group)));
+ document.getElementById('title').textContent=groups[state.group];
+ document.getElementById('hint').textContent=state.group==='branding'?'Иконка общая для RU/EN, картинка для описания локализована. Загружайте PNG в соответствующие поля Play Console':state.group==='phone'?'Четыре кадра 1080 × 1920 в корпусе Android-смартфона. Загружайте в порядке 01–04':'Четыре кадра в корпусе Android-планшета. Интерфейс перекомпонован под широкий дисплей; пропорции текста и диаграммы сохранены';
+ const gallery=document.getElementById('gallery');gallery.className='grid'+(state.group==='branding'?' branding':'');gallery.replaceChildren(...assets().map(asset=>figure(asset,revision)));
+ const localeArchive=document.getElementById('locale-zip');localeArchive.textContent='Весь комплект '+(state.locale==='ru-RU'?'RU':'EN');archive(localeArchive,state.locale);
+ archive(document.getElementById('all-zip'),'all');const section=document.getElementById('section-zip');section.hidden=state.group==='branding';archive(section,state.locale+'-'+state.group);
+ document.getElementById('status').textContent=manifest.archives.length?'Все PNG проверены по размеру, формату и весу при экспорте · ZIP готовы для скачивания':'ZIP пока не подготовлены — выполните sh tool/export_store_artwork.sh --archives';
+ updateAvailability();try{history.replaceState(null,'','#'+new URLSearchParams(state));}catch{}
+}
+function readHash(){const hash=new URLSearchParams(location.hash.slice(1));if(['ru-RU','en-US'].includes(hash.get('locale')))state.locale=hash.get('locale');if(Object.hasOwn(groups,hash.get('group')))state.group=hash.get('group');}
+localePicker.addEventListener('change',()=>{state.locale=localePicker.value;render();});document.querySelectorAll('[data-group]').forEach(button=>button.addEventListener('click',()=>{state.group=button.dataset.group;render();}));window.addEventListener('hashchange',()=>{readHash();render();});readHash();render();
+</script>
+</body>
+</html>

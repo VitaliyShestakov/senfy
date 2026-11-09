@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "graphics_folder": "graphics",
+  "devices": [
+    {
+      "id": "iphone",
+      "label": "iPhone",
+      "width": 1206,
+      "height": 2622
+    },
+    {
+      "id": "ipad-13",
+      "label": "iPad 13″",
+      "width": 2064,
+      "height": 2752
+    },
+    {
+      "id": "iphone-duo-outer",
+      "label": "iPhone Duo · внешний",
+      "width": 1398,
+      "height": 2034
+    },
+    {
+      "id": "iphone-duo-inner",
+      "label": "iPhone Duo · внутренний",
+      "width": 2007,
+      "height": 2853
+    }
+  ],
+  "assets": [
+    {
+      "path": "ru-RU/screenshots/iphone/01-overview.png",
+      "label": "Обзор финансов",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "iphone",
+      "width": 1206,
+      "height": 2622
+    },
+    {
+      "path": "ru-RU/screenshots/iphone/02-new-expense.png",
+      "label": "Новая операция",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "iphone",
+      "width": 1206,
+      "height": 2622
+    },
+    {
+      "path": "ru-RU/screenshots/iphone/03-history.png",
+      "label": "История операций",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "iphone",
+      "width": 1206,
+      "height": 2622
+    },
+    {
+      "path": "ru-RU/screenshots/iphone/04-settings.png",
+      "label": "Настройки",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "iphone",
+      "width": 1206,
+      "height": 2622
+    },
+    {
+      "path": "ru-RU/screenshots/ipad-13/01-overview.png",
+      "label": "Обзор финансов",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "ipad-13",
+      "width": 2064,
+      "height": 2752
+    },
+    {
+      "path": "ru-RU/screenshots/ipad-13/02-new-expense.png",
+      "label": "Новая операция",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "ipad-13",
+      "width": 2064,
+      "height": 2752
+    },
+    {
+      "path": "ru-RU/screenshots/ipad-13/03-history.png",
+      "label": "История операций",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "ipad-13",
+      "width": 2064,
+      "height": 2752
+    },
+    {
+      "path": "ru-RU/screenshots/ipad-13/04-settings.png",
+      "label": "Настройки",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "ipad-13",
+      "width": 2064,
+      "height": 2752
+    },
+    {
+      "path": "ru-RU/screenshots/iphone-duo-outer/01-overview.png",
+      "label": "Обзор финансов",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "iphone-duo-outer",
+      "width": 1398,
+      "height": 2034
+    },
+    {
+      "path": "ru-RU/screenshots/iphone-duo-outer/02-new-expense.png",
+      "label": "Новая операция",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "iphone-duo-outer",
+      "width": 1398,
+      "height": 2034
+    },
+    {
+      "path": "ru-RU/screenshots/iphone-duo-outer/03-history.png",
+      "label": "История операций",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "iphone-duo-outer",
+      "width": 1398,
+      "height": 2034
+    },
+    {
+      "path": "ru-RU/screenshots/iphone-duo-outer/04-settings.png",
+      "label": "Настройки",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "iphone-duo-outer",
+      "width": 1398,
+      "height": 2034
+    },
+    {
+      "path": "ru-RU/screenshots/iphone-duo-inner/01-overview.png",
+      "label": "Обзор финансов",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "iphone-duo-inner",
+      "width": 2007,
+      "height": 2853
+    },
+    {
+      "path": "ru-RU/screenshots/iphone-duo-inner/02-new-expense.png",
+      "label": "Новая операция",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "iphone-duo-inner",
+      "width": 2007,
+      "height": 2853
+    },
+    {
+      "path": "ru-RU/screenshots/iphone-duo-inner/03-history.png",
+      "label": "История операций",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "iphone-duo-inner",
+      "width": 2007,
+      "height": 2853
+    },
+    {
+      "path": "ru-RU/screenshots/iphone-duo-inner/04-settings.png",
+      "label": "Настройки",
+      "locale": "ru-RU",
+      "section": "screenshots",
+      "device": "iphone-duo-inner",
+      "width": 2007,
+      "height": 2853
+    },
+    {
+      "path": "ru-RU/product-page-header.png",
+      "label": "Заголовок страницы продукта",
+      "locale": "ru-RU",
+      "section": "app",
+      "width": 3840,
+      "height": 1646
+    },
+    {
+      "path": "ru-RU/search-results.png",
+      "label": "Результат поиска",
+      "locale": "ru-RU",
+      "section": "app",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "path": "en-US/screenshots/iphone/01-overview.png",
+      "label": "Обзор финансов",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "iphone",
+      "width": 1206,
+      "height": 2622
+    },
+    {
+      "path": "en-US/screenshots/iphone/02-new-expense.png",
+      "label": "Новая операция",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "iphone",
+      "width": 1206,
+      "height": 2622
+    },
+    {
+      "path": "en-US/screenshots/iphone/03-history.png",
+      "label": "История операций",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "iphone",
+      "width": 1206,
+      "height": 2622
+    },
+    {
+      "path": "en-US/screenshots/iphone/04-settings.png",
+      "label": "Настройки",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "iphone",
+      "width": 1206,
+      "height": 2622
+    },
+    {
+      "path": "en-US/screenshots/ipad-13/01-overview.png",
+      "label": "Обзор финансов",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "ipad-13",
+      "width": 2064,
+      "height": 2752
+    },
+    {
+      "path": "en-US/screenshots/ipad-13/02-new-expense.png",
+      "label": "Новая операция",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "ipad-13",
+      "width": 2064,
+      "height": 2752
+    },
+    {
+      "path": "en-US/screenshots/ipad-13/03-history.png",
+      "label": "История операций",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "ipad-13",
+      "width": 2064,
+      "height": 2752
+    },
+    {
+      "path": "en-US/screenshots/ipad-13/04-settings.png",
+      "label": "Настройки",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "ipad-13",
+      "width": 2064,
+      "height": 2752
+    },
+    {
+      "path": "en-US/screenshots/iphone-duo-outer/01-overview.png",
+      "label": "Обзор финансов",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "iphone-duo-outer",
+      "width": 1398,
+      "height": 2034
+    },
+    {
+      "path": "en-US/screenshots/iphone-duo-outer/02-new-expense.png",
+      "label": "Новая операция",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "iphone-duo-outer",
+      "width": 1398,
+      "height": 2034
+    },
+    {
+      "path": "en-US/screenshots/iphone-duo-outer/03-history.png",
+      "label": "История операций",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "iphone-duo-outer",
+      "width": 1398,
+      "height": 2034
+    },
+    {
+      "path": "en-US/screenshots/iphone-duo-outer/04-settings.png",
+      "label": "Настройки",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "iphone-duo-outer",
+      "width": 1398,
+      "height": 2034
+    },
+    {
+      "path": "en-US/screenshots/iphone-duo-inner/01-overview.png",
+      "label": "Обзор финансов",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "iphone-duo-inner",
+      "width": 2007,
+      "height": 2853
+    },
+    {
+      "path": "en-US/screenshots/iphone-duo-inner/02-new-expense.png",
+      "label": "Новая операция",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "iphone-duo-inner",
+      "width": 2007,
+      "height": 2853
+    },
+    {
+      "path": "en-US/screenshots/iphone-duo-inner/03-history.png",
+      "label": "История операций",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "iphone-duo-inner",
+      "width": 2007,
+      "height": 2853
+    },
+    {
+      "path": "en-US/screenshots/iphone-duo-inner/04-settings.png",
+      "label": "Настройки",
+      "locale": "en-US",
+      "section": "screenshots",
+      "device": "iphone-duo-inner",
+      "width": 2007,
+      "height": 2853
+    },
+    {
+      "path": "en-US/product-page-header.png",
+      "label": "Заголовок страницы продукта",
+      "locale": "en-US",
+      "section": "app",
+      "width": 3840,
+      "height": 1646
+    },
+    {
+      "path": "en-US/search-results.png",
+      "label": "Результат поиска",
+      "locale": "en-US",
+      "section": "app",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "path": "shared/retention-message.png",
+      "label": "Сообщение для удержания · RU / EN",
+      "locale": "shared",
+      "section": "subscription",
+      "width": 3840,
+      "height": 2160
+    },
+    {
+      "path": "shared/subscription-promo.png",
+      "label": "Промо подписки · RU / EN",
+      "locale": "shared",
+      "section": "subscription",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "path": "review/paywall-review.png",
+      "label": "Снимок для проверки · $4.99 в неделю",
+      "locale": "shared",
+      "section": "review",
+      "width": 1206,
+      "height": 2622
+    }
+  ],
+  "files": [
+    "en-US/product-page-header.png",
+    "en-US/screenshots/ipad-13/01-overview.png",
+    "en-US/screenshots/ipad-13/02-new-expense.png",
+    "en-US/screenshots/ipad-13/03-history.png",
+    "en-US/screenshots/ipad-13/04-settings.png",
+    "en-US/screenshots/iphone-duo-inner/01-overview.png",
+    "en-US/screenshots/iphone-duo-inner/02-new-expense.png",
+    "en-US/screenshots/iphone-duo-inner/03-history.png",
+    "en-US/screenshots/iphone-duo-inner/04-settings.png",
+    "en-US/screenshots/iphone-duo-outer/01-overview.png",
+    "en-US/screenshots/iphone-duo-outer/02-new-expense.png",
+    "en-US/screenshots/iphone-duo-outer/03-history.png",
+    "en-US/screenshots/iphone-duo-outer/04-settings.png",
+    "en-US/screenshots/iphone/01-overview.png",
+    "en-US/screenshots/iphone/02-new-expense.png",
+    "en-US/screenshots/iphone/03-history.png",
+    "en-US/screenshots/iphone/04-settings.png",
+    "en-US/search-results.png",
+    "review/paywall-review.png",
+    "ru-RU/product-page-header.png",
+    "ru-RU/screenshots/ipad-13/01-overview.png",
+    "ru-RU/screenshots/ipad-13/02-new-expense.png",
+    "ru-RU/screenshots/ipad-13/03-history.png",
+    "ru-RU/screenshots/ipad-13/04-settings.png",
+    "ru-RU/screenshots/iphone-duo-inner/01-overview.png",
+    "ru-RU/screenshots/iphone-duo-inner/02-new-expense.png",
+    "ru-RU/screenshots/iphone-duo-inner/03-history.png",
+    "ru-RU/screenshots/iphone-duo-inner/04-settings.png",
+    "ru-RU/screenshots/iphone-duo-outer/01-overview.png",
+    "ru-RU/screenshots/iphone-duo-outer/02-new-expense.png",
+    "ru-RU/screenshots/iphone-duo-outer/03-history.png",
+    "ru-RU/screenshots/iphone-duo-outer/04-settings.png",
+    "ru-RU/screenshots/iphone/01-overview.png",
+    "ru-RU/screenshots/iphone/02-new-expense.png",
+    "ru-RU/screenshots/iphone/03-history.png",
+    "ru-RU/screenshots/iphone/04-settings.png",
+    "ru-RU/search-results.png",
+    "shared/retention-message.png",
+    "shared/subscription-promo.png",
+    "sources/backgrounds/ipad-13.png",
+    "sources/backgrounds/iphone-duo-inner.png",
+    "sources/backgrounds/iphone-duo-outer.png",
+    "sources/backgrounds/prompts.json",
+    "sources/bezels/Apple Design Resources License.rtf",
+    "sources/bezels/ipad-13.png",
+    "sources/bezels/iphone-duo-inner.png",
+    "sources/bezels/iphone-duo-outer.png",
+    "sources/bezels/provenance.json",
+    "sources/en-US/panorama.png",
+    "sources/en-US/product-page-header.png",
+    "sources/en-US/search-results.png",
+    "sources/generation-prompts.json",
+    "sources/ru-RU/panorama.png",
+    "sources/ru-RU/product-page-header.png",
+    "sources/ru-RU/search-results.png",
+    "sources/screen-copy.json",
+    "sources/shared/paywall-original.jpg",
+    "sources/shared/retention-message.png",
+    "sources/shared/subscription-promo.png"
+  ],
+  "adaptation_note": "iPad и iPhone Duo — адаптации текущей рекламной серии; интерфейс на этих устройствах не проверен"
+}

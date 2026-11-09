@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senfy · App Store</title>
+<style>
+@font-face{font-family:Manrope;src:url('../shared/fonts/Manrope.ttf');font-weight:200 800;font-display:swap}
+:root{font-family:Manrope,system-ui,sans-serif;color:#153c32;background:#eef5f1;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}a{color:#14755e;text-underline-offset:3px}main{max-width:1400px;margin:auto;padding:34px 24px 70px}.hero{display:flex;gap:18px;align-items:center;margin-bottom:24px}.hero img{width:56px;height:56px;border-radius:14px}.hero h1{font-size:clamp(25px,4vw,42px);letter-spacing:-.045em;margin:0}.hero p{margin:5px 0 0;color:#5b786c}.toolbar{background:#064c3e;color:#f4fbf7;padding:20px;border-radius:20px;position:sticky;top:10px;z-index:2;box-shadow:0 12px 30px #002c1c14}.top-row{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.toolbar label{font-size:12px;display:grid;gap:6px}.toolbar select{padding:10px 12px;border-radius:10px;border:1px solid #8db9a5;background:#f6fcf8;color:#103c31;min-width:160px}.actions{display:flex;flex-wrap:wrap;gap:9px}.top-row .actions{margin-left:auto}.button,button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #b2cec0;background:#fff;color:#165644;border-radius:10px;padding:10px 14px;text-decoration:none;font-size:13px;font-weight:650}.toolbar button{border-color:#7fb6a3}.toolbar .primary{background:#b5f2d8;border-color:#b5f2d8;color:#064c3e}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tabs button{background:transparent;color:#d1e8de;border-color:#4b8875}.tabs button[aria-pressed=true]{background:#f3fbf6;color:#064c3e;border-color:#f3fbf6}.status{min-height:30px;margin:15px 2px 0;font-size:13px;line-height:1.6;color:#446859}.status[data-error=true]{color:#a52935}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 16px}h2{font-size:23px;letter-spacing:-.025em;margin:0}h3{font-size:15px;margin:0}p{line-height:1.6}.muted,.hint{color:#5b786c;font-size:13px}.hint{padding:14px 16px;background:#e0ede5;border:1px solid #c7dfd1;border-radius:12px;margin:15px 0}.fields{display:grid;gap:14px}.field{background:#fff;border:1px solid #d4e4da;border-radius:16px;padding:18px}.field-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}.count{font-size:12px;font-weight:500;margin-left:10px;color:#5b786c}.count.over{color:#a52935}.field textarea{display:block;width:100%;min-height:64px;resize:vertical;padding:12px;border:1px solid #dbe7df;border-radius:10px;background:#f9fcfa;color:#173b30;font:15px/1.7 system-ui,sans-serif}.field textarea.long{height:400px}.field textarea.medium{height:115px}.field textarea.review{height:300px}.field-buttons{display:flex;gap:7px}.field-buttons button{font-size:12px;padding:7px 10px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 24px}.gallery.screenshots{grid-template-columns:repeat(4,minmax(0,1fr))}.art-card{background:#fff;border:1px solid #d4e4da;border-radius:16px;padding:14px;min-width:0;margin:0}.art-preview{display:flex;align-items:center;justify-content:center;background:#e1eee6;border-radius:10px;overflow:hidden;min-height:180px;position:relative}.art-preview img{display:block;width:100%;height:330px;object-fit:contain}.screenshots .art-preview img{height:420px}.missing{padding:35px 20px;text-align:center;color:#6c8376;font-size:13px}.art-card figcaption{font-size:13px;font-weight:700;line-height:1.5;margin:12px 0}.dimensions{display:block;font-size:11px;font-weight:500;color:#6c8376;margin-top:3px}.file-path{font:11px/1.6 monospace;overflow-wrap:anywhere;color:#6c8376;margin:8px 0}.art-card .actions{margin-top:10px}.art-card a[aria-disabled=true]{opacity:.45;pointer-events:none}.panel{background:#fff;border:1px solid #d4e4da;border-radius:16px;padding:20px;margin-top:18px}.footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:30px;font-size:12px;color:#5b786c}.empty{padding:30px;background:white;border:1px dashed #a7c5b5;border-radius:14px}select:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #5cc99e;outline-offset:3px}[hidden]{display:none!important}
+@media(max-width:900px){.gallery.screenshots{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{position:static}.top-row .actions{margin-left:0}.top-row{align-items:stretch}.hero img{width:45px;height:45px}}
+@media(max-width:550px){main{padding:20px 12px 40px}.toolbar{padding:14px}.gallery{grid-template-columns:1fr}.gallery.screenshots{gap:10px}.screenshots .art-preview img{height:300px}.art-card{padding:10px}.art-card .actions{flex-direction:column}.tabs button{flex:1 1 40%;padding:9px}.field{padding:14px}}
+.name-options{margin-top:18px;padding-top:15px;border-top:1px solid #e2ebe5}.name-options h4{margin:0 0 10px;color:#64756d;font-size:12px;font-weight:600}.name-option{padding:10px 0}.name-option+.name-option{border-top:1px solid #edf2ee}.name-option .field-head{margin-bottom:7px}.name-option h3{font-size:12px;font-weight:500;color:#64756d}.name-option .count{margin-left:0}.name-option textarea{min-height:44px;height:44px;padding:9px 11px;font-size:14px;color:#64756d;border-color:transparent;background:#f5f8f6}.name-option .field-buttons button{padding:5px 9px;font-size:11px;color:#64756d;border-color:#dce6df}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><img src="../../assets/brand/icon.svg" alt="Знак Senfy"><div><h1>Senfy · App Store</h1><p>Тексты и графика для публикации · RU / EN</p></div></header>
+<div class="toolbar">
+<div class="top-row">
+<label for="locale">Локализация<select id="locale"><option value="ru-RU">Русский</option><option value="en-US">English (US)</option></select></label>
+<label id="device-label" for="device" hidden>Устройство<select id="device"></select></label>
+<div class="actions"><button id="import-folder">Импорт папки</button><button id="import-zip">Импорт ZIP</button><button class="primary" id="export-selected">Скачать набор</button><button id="export-backup">Резервная копия</button></div>
+</div>
+<nav class="tabs" aria-label="Материалы App Store">
+<button data-section="app" aria-pressed="true">Приложение</button><button data-section="screenshots" aria-pressed="false">Скриншоты</button><button data-section="subscription" aria-pressed="false">Подписка и удержание</button><button data-section="review" aria-pressed="false">Для проверки</button>
+</nav>
+</div>
+<input id="folder-input" type="file" webkitdirectory multiple hidden>
+<input id="zip-input" type="file" accept=".zip,application/zip" hidden>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div id="content"></div>
+<details class="panel"><summary>Как хранить и переносить материалы</summary>
+<p class="muted">Положите папку <code>graphics</code> рядом с этим HTML — изображения появятся автоматически. Графика и локальные архивы исключены из Git</p>
+<p class="muted">«Импорт папки» открывает папку graphics, «Импорт ZIP» — резервную копию или набор. Импорт используется только в текущей вкладке; файлы проекта при этом не перезаписываются</p>
+<p class="muted">Для скачивания ZIP при открытии HTML двойным кликом сначала выберите папку graphics: браузеру нужен доступ к файлам. Отдельные PNG можно скачать сразу</p>
+<p class="muted">«Скачать набор» выгружает материалы выбранного раздела и локализации. «Резервная копия» сохраняет обе локали, все форматы, исходники и тексты. Для восстановления распакуйте папку graphics рядом с HTML; изменение текстов в проекте выполняется через catalog.json</p>
+</details>
+<footer class="footer"><span id="availability"></span><span><a href="catalog.json">Каталог JSON</a> · <a href="artwork.json">Состав графики</a> · <a href="../index.html">Все материалы магазинов</a> · <a href="../google_play/index.html">Google Play</a></span></footer>
+<noscript><p class="empty">Включите JavaScript, чтобы открыть каталог</p></noscript>
+</main>
+<script id="catalog-data" type="application/json">__CATALOG_JSON__</script>
+<script id="artwork-data" type="application/json">__ARTWORK_JSON__</script>
+<script src="zip.js"></script>
+<script>
+'use strict';
+const originalCatalog = JSON.parse(document.getElementById('catalog-data').textContent);
+const artwork = JSON.parse(document.getElementById('artwork-data').textContent);
+let catalog = originalCatalog;
+let imported = new Map();
+let urls = new Map();
+const loaded = new Map();
+let busy = false;
+let generation = 0;
+const state = { locale: 'ru-RU', section: 'app', device: 'iphone' };
+const sections = ['app', 'screenshots', 'subscription', 'review'];
+const labels = { name:'Название', subtitle:'Подзаголовок', promotional_text:'Рекламный текст', keywords:'Ключевые слова', description:'Описание' };
+const titles = { app:'Карточка приложения', screenshots:'Скриншоты', subscription:'Подписка и удержание', review:'Информация для проверки' };
+const content = document.getElementById('content');
+const status = document.getElementById('status');
+const localePicker = document.getElementById('locale');
+const devicePicker = document.getElementById('device');
+const importFolderButton = document.getElementById('import-folder');
+const importZipButton = document.getElementById('import-zip');
+const selectedButton = document.getElementById('export-selected');
+const backupButton = document.getElementById('export-backup');
+for (const device of artwork.devices) {
+  const option = document.createElement('option'); option.value = device.id;
+  option.textContent = device.label; devicePicker.append(option);
+}
+function message(text, error=false) { status.textContent=text; status.dataset.error=String(error); }
+function element(tag, className, text) {
+  const node=document.createElement(tag); if(className)node.className=className;
+  if(text!==undefined)node.textContent=text; return node;
+}
+function entry() { return catalog.localizations.find(item=>item.folder===state.locale); }
+function currentAssets() {
+  return artwork.assets.filter(asset=>asset.section===state.section &&
+    (asset.locale===state.locale || asset.locale==='shared') &&
+    (state.section!=='screenshots' || asset.device===state.device));
+}
+function fields() {
+  const value=entry(), limits=catalog.character_limits;
+  if(state.section==='app') {
+    return Object.entries(labels).flatMap(([key,label])=>{
+      const items=[{key,label,value:value.fields[key],limit:limits[key]}];
+      if(key==='name')value.name_alternatives.forEach((text,index)=>items.push({key:'name_alternative_'+(index+1),label:'Запасное название '+(index+1),value:text,limit:limits.name}));
+      return items;
+    });
+  }
+  if(state.section==='subscription')return [
+    {key:'subscription_name',label:'Отображаемое название подписки',value:value.subscription.name,limit:limits.subscription_name},
+    {key:'subscription_description',label:'Описание подписки',value:value.subscription.description,limit:limits.subscription_description},
+    {key:'product_id',label:'Product ID',value:value.subscription.product_id},
+    {key:'retention_header',label:'Заголовок сообщения для удержания',value:value.retention.header,limit:limits.retention_header},
+    {key:'retention_body',label:'Основной текст для удержания',value:value.retention.body,limit:limits.retention_body},
+  ];
+  if(state.section==='review')return [{key:'review_notes',label:'Примечания к проверке · English',value:value.review_notes,limit:limits.review_notes}];
+  return [];
+}
+function save(blob, filename) {
+  const url=URL.createObjectURL(blob), link=document.createElement('a');
+  link.href=url; link.download=filename; document.body.append(link); link.click(); link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function textBlob(text) { return new Blob([text+'\n'],{type:'text/plain;charset=utf-8'}); }
+function sourceURL(path) {
+  if(imported.has(path)) {
+    if(!urls.has(path))urls.set(path,URL.createObjectURL(imported.get(path)));
+    return urls.get(path);
+  }
+  return 'graphics/'+path;
+}
+function showField(field, alternative=false) {
+  const panel=element('section',alternative?'name-option':'field'), header=element('div','field-head');
+  const title=element('h3','',alternative?'':field.label), count=Array.from(field.value).length;
+  title.append(element('span','count'+(field.limit&&count>field.limit?' over':''),field.limit?`${count} / ${field.limit}`:`${count} символов`));
+  const textarea=document.createElement('textarea'); textarea.value=field.value; textarea.readOnly=true;
+  textarea.spellcheck=false; textarea.lang=field.key==='review_notes'?'en':entry().app_language;
+  textarea.setAttribute('aria-label',field.label);
+  if(field.key==='description')textarea.className='long';
+  else if(field.key==='review_notes')textarea.className='review';
+  else if(count>80)textarea.className='medium';
+  const buttons=element('div','field-buttons'), copy=element('button','','Копировать'), download=element('button','','TXT');
+  copy.type=download.type='button';
+  copy.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(field.value);message('Скопировано: '+field.label);}
+    catch{textarea.focus();textarea.select();message('Текст выделен — нажмите Cmd+C или Ctrl+C');}
+  });
+  download.addEventListener('click',()=>save(textBlob(field.value),state.locale+'-'+field.key+'.txt'));
+  buttons.append(copy,download);header.append(title,buttons);panel.append(header,textarea);return panel;
+}
+function showNameField(name, alternatives) {
+  const panel=showField(name);
+  if(alternatives.length){
+    const options=element('div','name-options');
+    options.append(element('h4','','Другие варианты'));
+    for(const alternative of alternatives)options.append(showField(alternative,true));
+    panel.append(options);
+  }
+  return panel;
+}
+function showAsset(asset, revision) {
+  const card=element('figure','art-card'), preview=element('div','art-preview');
+  const image=document.createElement('img');image.alt=asset.label;image.width=asset.width;image.height=asset.height;
+  image.loading='lazy';image.decoding='async';image.src=sourceURL(asset.path);
+  const caption=element('figcaption','',asset.label);
+  caption.append(element('span','dimensions',`${asset.width} × ${asset.height} · PNG`));
+  const actions=element('div','actions');
+  const open=element('a','button','Открыть'), download=element('a','button','Скачать PNG');
+  open.target='_blank';open.rel='noopener';download.download=state.locale+'-'+asset.path.split('/').at(-1);
+  open.setAttribute('aria-disabled','true');download.setAttribute('aria-disabled','true');
+  function finish(ok,description) {
+    if(revision!==generation)return;
+    loaded.set(asset.path,ok);
+    open.setAttribute('aria-disabled',String(!ok));download.setAttribute('aria-disabled',String(!ok));
+    if(ok){open.href=download.href=image.src;}else{open.removeAttribute('href');download.removeAttribute('href');}
+    if(!ok){image.hidden=true;preview.append(element('p','missing',description));}
+    updateAvailability();
+  }
+  image.addEventListener('load',()=>finish(image.naturalWidth===asset.width&&image.naturalHeight===asset.height,'Размер изображения не совпадает с форматом — повторите экспорт'),{once:true});
+  image.addEventListener('error',()=>finish(false,'Нет изображения — добавьте папку graphics или импортируйте материалы'),{once:true});
+  preview.append(image);actions.append(open,download);card.append(preview,caption,element('p','file-path',asset.path),actions);return card;
+}
+function updateAvailability() {
+  const assets=currentAssets(), count=assets.filter(a=>loaded.get(a.path)===true).length;
+  document.getElementById('availability').textContent=`Изображения раздела: ${count} / ${assets.length} · В Git хранится только каталог и инструменты`;
+}
+function updateHash() {
+  const params=new URLSearchParams(state);
+  try{history.replaceState(null,'','#'+params.toString());}catch{}
+}
+function render() {
+  generation++;
+  localePicker.value=state.locale;devicePicker.value=state.device;
+  document.getElementById('device-label').hidden=state.section!=='screenshots';
+  document.querySelectorAll('[data-section]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.section===state.section)));
+  content.replaceChildren();
+  const heading=element('div','section-heading');heading.append(element('h2','',titles[state.section]));
+  heading.append(element('span','muted','В App Store Connect: '+entry().app_store_language));content.append(heading);
+  if(state.section==='screenshots'&&state.device!=='iphone')content.append(element('p','hint',artwork.adaptation_note));
+  if(state.section==='review')content.append(element('p','hint','Этот снимок — только для проверки подписки Apple. Английская версия общая для обеих локалей'));
+  if(state.section==='subscription')content.append(element('p','hint','Иллюстрации общие для RU/EN. Названия, описания и сообщения ниже соответствуют выбранному языку'));
+  const assets=currentAssets();
+  if(assets.length){const gallery=element('div','gallery'+(state.section==='screenshots'?' screenshots':''));for(const asset of assets)gallery.append(showAsset(asset,generation));content.append(gallery);}
+  const copyFields=element('div','fields'), currentFields=fields();
+  const alternatives=currentFields.filter(field=>field.key.startsWith('name_alternative_'));
+  for(const field of currentFields){
+    if(field.key.startsWith('name_alternative_'))continue;
+    copyFields.append(field.key==='name'?showNameField(field,alternatives):showField(field));
+  }
+  content.append(copyFields);
+  updateAvailability();updateHash();
+}
+function setBusy(value) {
+  busy=value;for(const button of [importFolderButton,importZipButton,selectedButton,backupButton])button.disabled=value;
+  localePicker.disabled=devicePicker.disabled=value;
+  document.querySelectorAll('[data-section]').forEach(button=>button.disabled=value);
+}
+function normalizeImportPath(name) {
+  const parts=name.split('/').filter(Boolean);
+  const graphicsIndex=parts.indexOf('graphics');
+  if(graphicsIndex>=0)return parts.slice(graphicsIndex+1).join('/');
+  if(['ru-RU','en-US','shared','review','sources'].includes(parts[0]))return parts.join('/');
+  return null;
+}
+function validCatalog(value) {
+  if(!value||value.schema_version!==1||!Array.isArray(value.localizations)||value.localizations.length!==2)throw new Error('В архиве нужен каталог RU/EN текущего формата');
+  if(!value.character_limits||Object.keys(originalCatalog.character_limits).some(key=>value.character_limits[key]!==originalCatalog.character_limits[key]))throw new Error('Некорректные лимиты каталога');
+  for(const locale of ['ru-RU','en-US']) {
+    const item=value.localizations.find(l=>l.folder===locale);
+    if(!item||typeof item.label!=='string'||typeof item.app_store_language!=='string'||!['ru','en'].includes(item.app_language)||!item.fields||!Array.isArray(item.name_alternatives)||!item.subscription||!item.retention||typeof item.review_notes!=='string')throw new Error('Неполный каталог: '+locale);
+    const texts=[...Object.entries(originalCatalog.character_limits).filter(([key])=>key in labels).map(([key,limit])=>[item.fields[key],limit]),...item.name_alternatives.map(text=>[text,30]),[item.subscription.name,35],[item.subscription.description,55],[item.subscription.product_id,200],[item.retention.header,66],[item.retention.body,144],[item.review_notes,4000]];
+    if(texts.some(([text,limit])=>typeof text!=='string'||Array.from(text).length>limit))throw new Error('Некорректные тексты: '+locale);
+  }
+  return value;
+}
+async function commitImport(files) {
+  const accepted=new Map(), allowed=new Set(artwork.files);
+  let importedCatalog=catalog;
+  for(const [name,blob] of files) {
+    const path=normalizeImportPath(name);
+    if(path&&allowed.has(path)) {
+      if(accepted.has(path))throw new Error('Дублирующийся путь: '+path);
+      accepted.set(path,blob);
+    }
+    if(name==='catalog.json'||/^[^/]+\/catalog\.json$/.test(name)) importedCatalog=validCatalog(JSON.parse(await blob.text()));
+  }
+  if(!accepted.size)throw new Error('Не найдены файлы графики — выберите папку graphics или резервную копию App Store');
+  // Merge partial sets atomically, retaining existing imports until all paths parse.
+  const merged=new Map(imported);for(const [path,blob] of accepted)merged.set(path,blob);
+  for(const path of accepted.keys()){if(urls.has(path)){URL.revokeObjectURL(urls.get(path));urls.delete(path);}}
+  imported=merged;catalog=importedCatalog;loaded.clear();render();
+  message(`Импортировано файлов: ${accepted.size}. Используются в этой вкладке; файлы проекта не изменены`);
+}
+async function importFolder(list) {
+  const files=new Map();
+  for(const file of list){if(files.has(file.webkitRelativePath))throw new Error('Повторяющийся файл');files.set(file.webkitRelativePath,file);}
+  await commitImport(files);
+}
+async function fileBlob(path) {
+  if(imported.has(path))return imported.get(path);
+  try{const result=await fetch('graphics/'+path);if(!result.ok)throw new Error();return await result.blob();}
+  catch{throw new Error('Для ZIP выберите «Импорт папки» → graphics или импортируйте резервную копию');}
+}
+async function pngBlob(asset) {
+  const blob=await fileBlob(asset.path), buffer=await blob.arrayBuffer(), view=new DataView(buffer);
+  if(buffer.byteLength<33||view.getUint32(0)!==0x89504e47||view.getUint32(4)!==0x0d0a1a0a||view.getUint32(8)!==13||view.getUint32(12)!==0x49484452)throw new Error('Неверный PNG: '+asset.path);
+  if(view.getUint32(16)!==asset.width||view.getUint32(20)!==asset.height)throw new Error('Неверный размер PNG: '+asset.path);
+  const color=new Uint8Array(buffer)[25];if([4,6].includes(color))throw new Error('PNG содержит альфа-канал: '+asset.path);
+  for(let offset=8;offset+12<=buffer.byteLength;){const size=view.getUint32(offset),kind=view.getUint32(offset+4);if(offset+12+size>buffer.byteLength)throw new Error('Повреждён PNG');if(kind===0x74524e53)throw new Error('PNG содержит прозрачность: '+asset.path);if(kind===0x49454e44)break;offset+=12+size;}
+  return blob;
+}
+async function selectedExport() {
+  const entries=[];
+  for(const asset of currentAssets()){entries.push({name:asset.path,blob:await pngBlob(asset)});}
+  for(const field of fields())entries.push({name:`texts/${state.locale}/${field.key}.txt`,blob:textBlob(field.value)});
+  if(!entries.length)throw new Error('Нет материалов для экспорта');
+  const zip=await SenfyZip.create(entries);
+  save(zip,`senfy-app-store-${state.locale}-${state.section}${state.section==='screenshots'?'-'+state.device:''}.zip`);
+  message('Набор скачан — PNG и тексты сохранены в локальном ZIP');
+}
+async function backupExport() {
+  const entries=[{name:'catalog.json',blob:textBlob(JSON.stringify(catalog,null,2))},{name:'artwork.json',blob:textBlob(JSON.stringify(artwork,null,2))}];
+  const assets=new Map(artwork.assets.map(a=>[a.path,a]));
+  for(const path of artwork.files){entries.push({name:'graphics/'+path,blob:assets.has(path)?await pngBlob(assets.get(path)):await fileBlob(path)});}
+  for(const item of catalog.localizations) {
+    for(const [key,text] of Object.entries(item.fields))entries.push({name:`texts/${item.folder}/${key}.txt`,blob:textBlob(text)});
+    entries.push({name:`texts/${item.folder}/name_alternatives.txt`,blob:textBlob(item.name_alternatives.join('\n'))});
+    for(const [key,text] of Object.entries(item.subscription))entries.push({name:`texts/${item.folder}/subscription_${key}.txt`,blob:textBlob(text)});
+    for(const [key,text] of Object.entries(item.retention))entries.push({name:`texts/${item.folder}/retention_${key}.txt`,blob:textBlob(text)});
+    entries.push({name:`texts/${item.folder}/review_notes.txt`,blob:textBlob(item.review_notes)});
+  }
+  save(await SenfyZip.create(entries),'senfy-app-store-backup.zip');message('Резервная копия скачана: RU/EN, все устройства, исходники и тексты');
+}
+async function perform(action) {
+  if(busy)return;setBusy(true);message('Обработка файлов…');
+  try{await action();}catch(error){message(error instanceof Error?error.message:'Не удалось обработать материалы',true);}finally{setBusy(false);}
+}
+localePicker.addEventListener('change',()=>{state.locale=localePicker.value;message('');render();});
+devicePicker.addEventListener('change',()=>{state.device=devicePicker.value;message('');render();});
+document.querySelectorAll('[data-section]').forEach(button=>button.addEventListener('click',()=>{state.section=button.dataset.section;message('');render();}));
+importFolderButton.addEventListener('click',()=>document.getElementById('folder-input').click());
+importZipButton.addEventListener('click',()=>document.getElementById('zip-input').click());
+document.getElementById('folder-input').addEventListener('change',event=>{const files=Array.from(event.target.files);event.target.value='';if(files.length)perform(()=>importFolder(files));});
+document.getElementById('zip-input').addEventListener('change',event=>{const file=event.target.files[0];event.target.value='';if(file)perform(async()=>commitImport(await SenfyZip.read(file)));});
+selectedButton.addEventListener('click',()=>perform(selectedExport));backupButton.addEventListener('click',()=>perform(backupExport));
+function readHash() {
+  const params=new URLSearchParams(location.hash.slice(1));
+  if(['ru-RU','en-US'].includes(params.get('locale')))state.locale=params.get('locale');
+  if(sections.includes(params.get('section')))state.section=params.get('section');
+  if(artwork.devices.some(device=>device.id===params.get('device')))state.device=params.get('device');
+}
+window.addEventListener('hashchange',()=>{if(!busy){readHash();render();}});
+window.addEventListener('beforeunload',()=>{for(const url of urls.values())URL.revokeObjectURL(url);});
+readHash();render();
+</script>
+</body>
+</html>

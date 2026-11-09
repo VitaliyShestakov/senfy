@@ -1,3 +1,3 @@
 import 'package:senfy/app/bootstrap/app_bootstrap.dart';
 
-void main() => AppBootstrap().run();
+Future<void> main() async => await AppBootstrap.run();

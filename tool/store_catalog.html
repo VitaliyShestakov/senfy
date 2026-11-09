@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senfy · Материалы магазинов</title>
+<style>
+@font-face{font-family:Manrope;src:url('shared/fonts/Manrope.ttf');font-weight:200 800;font-display:swap}
+:root{font-family:Manrope,system-ui,sans-serif;color:#153e34;background:#f0f6f2;color-scheme:light}*{box-sizing:border-box}body{margin:0}main{max-width:1280px;margin:auto;padding:44px 24px 70px}a{color:#0c7359;text-underline-offset:4px}h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.05em;margin:0}h2{font-size:27px;letter-spacing:-.035em;margin:0}h3{font-size:17px;margin:0 0 8px}p{line-height:1.65;margin:8px 0}.muted{color:#617a6e}.hero{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-bottom:28px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;color:#188569;margin:0 0 9px}.switch{display:flex;gap:6px;flex-shrink:0;background:#e0ece4;padding:5px;border-radius:13px}button,.button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;border:1px solid #bbd5c6;border-radius:11px;background:white;color:#155d46;font-size:13px;font-weight:750;padding:11px 16px}.switch button{border:0;background:transparent}.switch [aria-pressed=true]{background:white;box-shadow:0 2px 7px #193e3310}.button.primary{background:#075340;color:white;border-color:#075340}.button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #5abf9e;outline-offset:4px}.intro{display:flex;justify-content:space-between;gap:18px;align-items:center;background:#e3efe7;border:1px solid #d0e2d6;border-radius:15px;padding:17px 20px;margin-bottom:25px}.intro p{margin:0;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.card,.downloads{border:1px solid #cfdfd5;background:white;border-radius:22px;overflow:hidden}.card-header{padding:24px 25px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px}.badge{font-size:11px;color:#527463;background:#eef5f0;padding:6px 9px;border-radius:8px;white-space:nowrap}.preview{margin:0 18px;aspect-ratio:2.1;background:#e9f1ec;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.preview img{width:100%;height:100%;object-fit:contain}.missing{color:#627b6c;padding:20px;text-align:center;font-size:13px;max-width:350px}.card-body{padding:20px 25px 25px}.name{font-size:18px;font-weight:750;line-height:1.45;margin:0 0 7px;min-height:52px}.summary{font-size:13px;min-height:43px;color:#5e776a}.formats{padding:13px 0 17px;color:#527762;font-size:12px;line-height:1.8}.actions{display:flex;gap:9px;flex-wrap:wrap}.downloads{margin-top:28px;padding:26px}.downloads-header{display:flex;align-items:center;gap:20px;justify-content:space-between}.download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:25px}.archive-list{display:grid;gap:8px;margin:14px 0 18px}.archive{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:#f0f6f2;text-decoration:none;font-size:13px;font-weight:650}.archive span:last-child{font-size:11px;font-weight:500;color:#6a8274;white-space:nowrap}.text-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px}.text-links a{font-size:12px}.empty{font-size:13px;color:#6a7e70;margin:16px 0}code{font-size:12px;overflow-wrap:anywhere}.footer{margin-top:26px;font-size:12px;color:#6c8074;line-height:1.8}.folder{font-size:12px}.noscript{padding:15px}a[aria-disabled=true]{pointer-events:none;opacity:.5}@media(max-width:760px){main{padding:26px 14px 40px}.hero,.intro,.downloads-header{align-items:flex-start;flex-direction:column}.grid,.download-grid{grid-template-columns:1fr}.hero{gap:15px}.card-header{padding:20px}.card-body{padding:18px 20px 22px}.name,.summary{min-height:0}.downloads{padding:21px}.download-grid{gap:26px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div><p class="eyebrow">SENFY / STORE</p><h1>Материалы магазинов</h1><p class="muted">Тексты, графика и готовые файлы · App Store и Google Play</p></div><nav class="switch" aria-label="Локализация"><button data-locale="ru-RU" aria-pressed="true">Русский</button><button data-locale="en-US" aria-pressed="false">English</button></nav></header>
+<div class="intro"><p>Выберите магазин и откройте каталог материалов<br>Готовые ZIP и TXT лежат рядом, в <code>store/downloads/</code></p><a class="button" href="#downloads">К скачиванию ↓</a></div>
+<div id="stores" class="grid"></div>
+<section id="downloads" class="downloads"><div class="downloads-header"><div><h2>Скачать файлы</h2><p class="muted" style="font-size:13px">Готовые архивы и тексты выбранной локали</p></div><a class="folder" href="downloads/">Открыть папку downloads ↗</a></div><div id="download-stores" class="download-grid"></div></section>
+<p class="footer">Каталоги открываются без сервера и интернета<br>PNG и исходники — в папке graphics каждого магазина, готовые файлы — в downloads, общие шрифты и панорамы — в shared<br>Графика и скачиваемые файлы исключены из Git · Тексты редактируются в catalog.json каждого магазина</p>
+<noscript><p class="noscript"><a href="app_store/index.html">Каталог App Store</a> · <a href="google_play/index.html">Тексты Google Play</a> · <a href="google_play/artwork.html">Графика Google Play</a></p></noscript>
+</main>
+<script id="stores-data" type="application/json">__STORES_JSON__</script>
+<script>
+'use strict';
+const stores=JSON.parse(document.getElementById('stores-data').textContent);
+const allowed=['ru-RU','en-US'];
+const initial=new URLSearchParams(location.hash.slice(1)).get('locale');
+let locale=allowed.includes(initial)?initial:'ru-RU';
+function element(tag,className,text){const value=document.createElement(tag);if(className)value.className=className;if(text!==undefined)value.textContent=text;return value;}
+function link(text,url,className='button'){const value=element('a',className,text);value.href=url;return value;}
+function catalogUrl(store,graphics){const url=graphics?store.graphics_url:store.text_url;return url+'#'+new URLSearchParams({locale,...(store.id==='app_store'?{section:graphics?'screenshots':'app',device:'iphone'}:{})});}
+function card(store){
+ const current=store.locales[locale],card=element('article','card'),header=element('div','card-header');
+ header.append(element('h2','',store.label),element('span','badge',store.available+' / '+store.png_count+' PNG'));
+ const preview=element('div','preview'),image=document.createElement('img');image.src=current.preview;image.alt=store.label+' · '+(locale==='ru-RU'?'Русский':'English');image.width=1024;image.height=480;
+ image.addEventListener('error',()=>{image.remove();preview.append(element('p','missing','Графика отсутствует локально — восстановите папку '+store.id+'/graphics'));},{once:true});preview.append(image);
+ const body=element('div','card-body'),actions=element('div','actions');actions.append(link('Открыть тексты',catalogUrl(store,false),'button primary'),link('Открыть графику',catalogUrl(store,true)));
+ body.append(element('p','name',current.name),element('p','summary',current.summary),element('p','formats',store.formats),actions);card.append(header,preview,body);return card;
+}
+function downloads(store){
+ const section=element('section'),archives=element('div','archive-list');section.append(element('h3','',store.label),link('Папка готовых файлов ↗',store.downloads,'folder'));
+ for(const archive of store.archives.filter(a=>a.locale===locale||a.locale==='shared')){
+  const item=link('',''+archive.path,'archive');item.download=archive.path.split('/').at(-1);item.append(element('span','',archive.label),element('span','',(archive.bytes/1048576).toFixed(1)+' МБ · ZIP'));archives.append(item);
+ }
+ if(!archives.children.length){archives.append(element('p','empty','PNG и ZIP выбранного набора можно скачать в каталоге графики'));archives.append(link('Открыть экспорт графики',catalogUrl(store,true)));}
+ const texts=element('div','text-links');for(const text of store.locales[locale].texts){const item=link(text.label,text.path,'');item.download=text.path.split('/').at(-1);texts.append(item);}
+ section.append(archives,element('h3','','Тексты · TXT'),texts);return section;
+}
+function render(){document.querySelectorAll('[data-locale]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.locale===locale)));document.getElementById('stores').replaceChildren(...stores.map(card));document.getElementById('download-stores').replaceChildren(...stores.map(downloads));}
+document.querySelectorAll('[data-locale]').forEach(button=>button.addEventListener('click',()=>{locale=button.dataset.locale;try{history.replaceState(null,'','#locale='+locale);}catch{}render();}));
+window.addEventListener('hashchange',()=>{const value=new URLSearchParams(location.hash.slice(1)).get('locale');if(allowed.includes(value)){locale=value;render();}});
+render();
+</script>
+</body>
+</html>

@@ -122,8 +122,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               child: ListView(
                 padding: AppSpacing.page,
                 children: [
-                  if (state.previewMode == .premium ||
-                      state.previewMode == .free) ...[
+                  if (!state.isReviewSession &&
+                      (state.previewMode == .premium ||
+                          state.previewMode == .free)) ...[
                     AppCard(
                       color: context.colorScheme.surfaceContainerLow,
                       child: Text(
@@ -214,6 +215,7 @@ class _SubscriptionDetailsCard extends StatelessWidget {
         ? context.l10n.subscriptionRenewsOn(date)
         : context.l10n.subscriptionEndsOn(date);
     final subtitle = <String>[
+      if (details.reviewAccess == .connected) context.l10n.reviewAccessCode,
       if (active && plan != null) plan,
       ?expiry,
     ].join(' · ');

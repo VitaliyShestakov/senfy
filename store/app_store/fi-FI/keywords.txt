@@ -1,1 +1,0 @@
-raha,kulut,seuranta,kotitalous,tilikirja,kassakirja,kirjanpito,offline,luokat,raportit,saldo,säästö

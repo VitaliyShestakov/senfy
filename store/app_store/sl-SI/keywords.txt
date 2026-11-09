@@ -1,1 +1,0 @@
-denar,denarnica,gospodinjstvo,zapis,dnevnik,offline,kategorije,pregled,stroški,statistika,omejitve

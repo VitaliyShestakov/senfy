@@ -184,7 +184,7 @@ func renderHeadings() throws {
     }
     let sourceURL = URL(fileURLWithPath: arguments[1])
     let outputURL = URL(fileURLWithPath: arguments[2])
-    let fontURL = URL(fileURLWithPath: "store/graphics/fonts/Manrope.ttf")
+    let fontURL = URL(fileURLWithPath: "store/shared/fonts/Manrope.ttf")
     guard let source = CGImageSourceCreateWithURL(sourceURL as CFURL, nil),
           let image = CGImageSourceCreateImageAtIndex(source, 0, nil),
           let provider = CGDataProvider(url: fontURL as CFURL),

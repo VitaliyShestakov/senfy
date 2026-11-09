@@ -30,6 +30,9 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
     _statusStream = subscriptions.watchStatus().listen(_subscriptionChanged);
   }
 
+  static const _preferencesTimeout = Duration(seconds: 3);
+  static const _subscriptionTimeout = Duration(seconds: 10);
+
   final LedgerRepository ledgerRepository;
   final SubscriptionRepository subscriptions;
   final LaunchPreferences launchPreferences;
@@ -50,9 +53,10 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
     try {
       await _ledgerStream?.cancel();
       // Optional presentation preferences must not block the financial database.
-      _paywallSeen = await launchPreferences.wasPaywallShown().catchError(
-        (_) => true,
-      );
+      _paywallSeen = await launchPreferences
+          .wasPaywallShown()
+          .timeout(_preferencesTimeout)
+          .catchError((_) => true);
       await ledgerRepository.initialize(initialLanguage);
       if (emit.isDone) {
         return;
@@ -96,7 +100,7 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
     }
     try {
       // The repository shares an in-flight refresh with SubscriptionBloc.
-      await subscriptions.refresh();
+      await subscriptions.refresh().timeout(_subscriptionTimeout);
     } catch (_) {
       // A failed status check must not hold back local data or the tour.
     }

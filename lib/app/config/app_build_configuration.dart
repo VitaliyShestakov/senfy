@@ -4,6 +4,7 @@ import 'package:senfy/app/config/legal_configuration.dart';
 import 'package:senfy/core/app_environment.dart';
 import 'package:senfy/core/diagnostics/app_logger.dart';
 import 'package:senfy/features/subscription/data/revenue_cat_configuration.dart';
+import 'package:senfy/features/subscription/data/review_access_configuration.dart';
 
 /// Compile-time settings are read once at the application boundary.
 class AppBuildConfiguration {
@@ -13,6 +14,7 @@ class AppBuildConfiguration {
     required this.consoleOutput,
     required this.revenueCat,
     required this.firebase,
+    this.reviewAccess = const ReviewAccessConfiguration(environment: .prod),
     this.admob = const AdMobConfiguration(enabled: true),
     this.legal = const LegalConfiguration(),
   });
@@ -84,9 +86,10 @@ class AppBuildConfiguration {
         androidApiKey: const String.fromEnvironment(
           'REVENUECAT_ANDROID_API_KEY',
         ),
-        reviewAppUserId: const String.fromEnvironment(
-          'REVENUECAT_REVIEW_APP_USER_ID',
-        ),
+      ),
+      reviewAccess: ReviewAccessConfiguration.fromBuildSettings(
+        environment: environment,
+        code: const String.fromEnvironment('REVIEW_ACCESS_CODE'),
       ),
     );
   }
@@ -95,6 +98,7 @@ class AppBuildConfiguration {
   final AppLogLevel logLevel;
   final bool consoleOutput;
   final RevenueCatConfiguration revenueCat;
+  final ReviewAccessConfiguration reviewAccess;
   final FirebaseConfiguration firebase;
   final AdMobConfiguration admob;
   final LegalConfiguration legal;

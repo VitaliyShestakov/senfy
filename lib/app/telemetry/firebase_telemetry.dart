@@ -22,6 +22,8 @@ class FirebaseTelemetry implements AppAnalytics, AppCrashReporter {
     required this.initializeAppCheck,
   });
 
+  static const _startupTimeout = Duration(seconds: 10);
+
   final FirebaseConfiguration configuration;
   final AppEnvironment environment;
   final AppLogger logger;
@@ -39,35 +41,52 @@ class FirebaseTelemetry implements AppAnalytics, AppCrashReporter {
         (defaultTargetPlatform != .android && defaultTargetPlatform != .iOS)) {
       return;
     }
-    await prepareAppCheck();
+    await _runStartupStep('App Check preparation failed', prepareAppCheck);
     try {
-      await Firebase.initializeApp();
+      await Firebase.initializeApp().timeout(_startupTimeout);
     } catch (error, stackTrace) {
       _logFailure('Firebase initialization failed', error, stackTrace);
       return;
     }
-    await initializeAppCheck();
-    await _configureAnalytics();
+    // Install crash reporting before optional App Check and analytics so their
+    // failures cannot prevent later startup errors from being reported.
     await _configureCrashlytics();
+    await _runStartupStep('App Check setup failed', initializeAppCheck);
+    await _configureAnalytics();
     logger.log(.info, 'Firebase initialization completed');
+  }
+
+  Future<void> _runStartupStep(
+    String failureMessage,
+    Future<void> Function() action,
+  ) async {
+    try {
+      await action().timeout(_startupTimeout);
+    } catch (error, stackTrace) {
+      _logFailure(failureMessage, error, stackTrace);
+    }
   }
 
   Future<void> _configureAnalytics() async {
     try {
       final analytics = FirebaseAnalytics.instance;
-      await analytics.setConsent(
-        analyticsStorageConsentGranted: configuration.analyticsEnabled,
-        adStorageConsentGranted: false,
-        adUserDataConsentGranted: false,
-        adPersonalizationSignalsConsentGranted: false,
-      );
-      await analytics.setAnalyticsCollectionEnabled(
-        configuration.analyticsEnabled,
-      );
+      await analytics
+          .setConsent(
+            analyticsStorageConsentGranted: configuration.analyticsEnabled,
+            adStorageConsentGranted: false,
+            adUserDataConsentGranted: false,
+            adPersonalizationSignalsConsentGranted: false,
+          )
+          .timeout(_startupTimeout);
+      await analytics
+          .setAnalyticsCollectionEnabled(configuration.analyticsEnabled)
+          .timeout(_startupTimeout);
       if (configuration.analyticsEnabled) {
-        await analytics.setDefaultEventParameters(<String, Object?>{
-          'app_environment': environment.code,
-        });
+        await analytics
+            .setDefaultEventParameters(<String, Object?>{
+              'app_environment': environment.code,
+            })
+            .timeout(_startupTimeout);
         _analytics = analytics;
       }
     } catch (error, stackTrace) {
@@ -78,11 +97,13 @@ class FirebaseTelemetry implements AppAnalytics, AppCrashReporter {
   Future<void> _configureCrashlytics() async {
     try {
       final crashlytics = FirebaseCrashlytics.instance;
-      await crashlytics.setCrashlyticsCollectionEnabled(
-        configuration.crashlyticsEnabled,
-      );
+      await crashlytics
+          .setCrashlyticsCollectionEnabled(configuration.crashlyticsEnabled)
+          .timeout(_startupTimeout);
       if (configuration.crashlyticsEnabled) {
-        await crashlytics.setCustomKey('app_environment', environment.code);
+        await crashlytics
+            .setCustomKey('app_environment', environment.code)
+            .timeout(_startupTimeout);
         _crashlytics = crashlytics;
       }
     } catch (error, stackTrace) {
@@ -120,12 +141,12 @@ class FirebaseTelemetry implements AppAnalytics, AppCrashReporter {
     if (initializing == null) {
       return;
     }
-    await initializing;
-    final analytics = _analytics;
-    if (analytics == null) {
-      return;
-    }
     try {
+      await initializing;
+      final analytics = _analytics;
+      if (analytics == null) {
+        return;
+      }
       await action(analytics);
     } catch (error, stackTrace) {
       _logFailure('Firebase Analytics event failed', error, stackTrace);
@@ -154,12 +175,12 @@ class FirebaseTelemetry implements AppAnalytics, AppCrashReporter {
     if (initializing == null) {
       return;
     }
-    await initializing;
-    final crashlytics = _crashlytics;
-    if (crashlytics == null) {
-      return;
-    }
     try {
+      await initializing;
+      final crashlytics = _crashlytics;
+      if (crashlytics == null) {
+        return;
+      }
       await crashlytics.recordError(
         description,
         stackTrace,

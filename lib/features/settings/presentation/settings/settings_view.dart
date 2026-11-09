@@ -121,7 +121,8 @@ class _SettingsViewState extends State<_SettingsContent> {
                 const SizedBox(height: AppSpacing.lg),
                 _SettingsPremiumPreview(
                   isPremium: subscription.isPremium,
-                  onChanged: busy || subscription.busy
+                  onChanged:
+                      busy || subscription.busy || subscription.isReviewSession
                       ? null
                       : (enabled) => context.read<SubscriptionBloc>().add(
                           SubscriptionPreviewSelected(

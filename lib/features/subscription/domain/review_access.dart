@@ -6,16 +6,10 @@ abstract interface class ReviewAccessController {
   Future<void> disconnectReviewAccess();
 }
 
-enum ReviewAccessActivation { pending, confirmed }
-
 abstract interface class ReviewAccessPreferences {
-  Future<String?> readPreviousUserId();
+  Future<String?> readCode();
 
-  Future<void> savePreviousUserId(String userId);
+  Future<void> saveCode(String code);
 
-  Future<ReviewAccessActivation> readActivation();
-
-  Future<void> saveActivation(ReviewAccessActivation activation);
-
-  Future<void> clearPreviousUserId();
+  Future<void> clearCode();
 }

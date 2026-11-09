@@ -60,7 +60,7 @@ final class SubscriptionBloc
     Emitter<SubscriptionState> emit,
   ) {
     final controller = preview;
-    if (controller == null || state.busy) {
+    if (controller == null || state.busy || state.isReviewSession) {
       return;
     }
     controller.setMode(event.mode);
@@ -290,6 +290,9 @@ final class SubscriptionBloc
     try {
       await action(controller);
       _finishReviewAccess(emit, feedback: feedback);
+      if (feedback == .disconnected) {
+        add(const SubscriptionRefreshRequested());
+      }
     } catch (error) {
       _emitFailure(error, emit);
     }

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senfy — тексты Google Play</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #19343b; background: #f0f5f3; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1020px; padding: 32px 20px 64px; margin: auto; }
+h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 10px; letter-spacing: -.04em; }
+p { line-height: 1.6; margin: 8px 0; }
+.muted { color: #587078; }
+.toolbar, .field, details { background: #fff; border: 1px solid #d8e4df; border-radius: 18px; padding: 22px; margin-top: 18px; }
+.toolbar label { display: block; font-weight: 650; margin-bottom: 9px; }
+select { width: 100%; padding: 12px; font: inherit; border-radius: 10px; border: 1px solid #b6cec3; background: white; color: inherit; }
+.field-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+h2 { font-size: 18px; margin: 0; }
+.count { margin-left: 9px; font-size: 13px; font-weight: 500; color: #487164; white-space: nowrap; }
+button { padding: 10px 14px; font: inherit; font-size: 14px; color: white; background: #008d76; border: 0; border-radius: 10px; cursor: pointer; }
+button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #60bda7; outline-offset: 3px; }
+textarea { display: block; width: 100%; min-height: 68px; resize: vertical; border: 1px solid #e0e9e4; border-radius: 10px; padding: 14px; color: #19343b; background: #f9fcfa; font: 16px/1.65 system-ui, sans-serif; }
+textarea.description { height: 560px; }
+textarea.short_description { height: 116px; }
+a { color: #007e68; text-underline-offset: 3px; }
+.raw { font-size: 13px; display: inline-block; margin-top: 10px; }
+.reference { background: #fff6df; padding: 14px; border-radius: 10px; margin-top: 14px; }
+.reference button { margin-top: 10px; }
+#notice { min-height: 26px; color: #007e68; margin-top: 8px; }
+summary { cursor: pointer; font-weight: 650; }
+li { margin: 10px 0; line-height: 1.5; }
+@media (max-width: 600px) { main { padding: 24px 12px; } .toolbar, .field, details { padding: 16px; } textarea.description { height: 460px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Senfy · Тексты Google Play</h1>
+<p class="muted">Русский и English (US) · Название, краткое и полное описание</p>
+<p><a href="../index.html">Все материалы магазинов</a> · <a href="artwork.html">Графика Google Play · RU / EN</a> · <a href="../app_store/index.html">Каталог App Store</a></p>
+<div class="toolbar">
+<label for="locale">Выберите язык</label>
+<select id="locale"></select>
+<p id="store-language" class="muted"></p>
+<p id="notice" aria-live="polite"></p>
+<details>
+<summary>Правки этой локализации после проверки</summary>
+<ul id="review-changes"></ul>
+</details>
+</div>
+<div id="fields"></div>
+<details>
+<summary>Что осталось проверить перед публикацией</summary>
+<ul id="release-findings"></ul>
+</details>
+<details>
+<summary>Источники и границы исследования</summary>
+<p>Семантика основана на открытых витринах конкурентов и функциях Senfy. Частотность и сложность поисковых запросов не измерены</p>
+<p>Редакторская проверка текстов выполнена. Независимая вычитка носителями языков, частотность запросов и настройки в Google Play Console не проверены</p>
+<ul id="sources"></ul>
+<p><a href="catalog.json">Открыть весь набор в JSON</a></p>
+</details>
+</main>
+<script id="catalog" type="application/json">__CATALOG_JSON__</script>
+<script>
+'use strict';
+const catalog = JSON.parse(document.getElementById('catalog').textContent);
+const picker = document.getElementById('locale');
+const fields = document.getElementById('fields');
+const notice = document.getElementById('notice');
+const labels = {
+  name: 'Название',
+  short_description: 'Краткое описание',
+  description: 'Описание',
+};
+for (const entry of catalog.localizations) {
+  const option = document.createElement('option');
+  option.value = entry.folder;
+  option.textContent = entry.label;
+  picker.append(option);
+}
+function showLocale() {
+  const entry = catalog.localizations.find(item => item.folder === picker.value);
+  notice.textContent = '';
+  try { history.replaceState(null, '', '#locale=' + entry.folder); } catch {}
+  const reviewChanges = document.getElementById('review-changes');
+  reviewChanges.replaceChildren();
+  for (const change of entry.review_changes) {
+    const li = document.createElement('li');
+    li.textContent = change;
+    reviewChanges.append(li);
+  }
+  document.getElementById('store-language').textContent = 'В Google Play Console выберите код: ' + entry.google_play_locale;
+  fields.replaceChildren();
+  for (const [key, label] of Object.entries(labels)) {
+    const section = document.createElement('section');
+    section.className = 'field';
+    const header = document.createElement('div');
+    header.className = 'field-header';
+    const title = document.createElement('h2');
+    title.textContent = label;
+    const count = document.createElement('span');
+    count.className = 'count';
+    count.textContent = Array.from(entry.fields[key]).length + ' / ' + catalog.character_limits[key];
+    title.append(count);
+    const textarea = document.createElement('textarea');
+    textarea.id = 'field-' + key;
+    textarea.className = key;
+    textarea.lang = entry.app_language;
+    textarea.dir = ['ar', 'he'].includes(entry.app_language) ? 'rtl' : 'ltr';
+    textarea.value = entry.fields[key];
+    textarea.readOnly = true;
+    textarea.spellcheck = false;
+    textarea.setAttribute('aria-label', label);
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = 'Копировать';
+    copy.setAttribute('aria-label', 'Копировать: ' + label);
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(textarea.value);
+        notice.textContent = 'Скопировано: ' + label;
+      } catch {
+        textarea.focus();
+        textarea.select();
+        notice.textContent = 'Текст выделен — нажмите Cmd+C или Ctrl+C';
+      }
+    });
+    const raw = document.createElement('a');
+    raw.className = 'raw';
+    raw.href = '../downloads/google_play/' + entry.folder + '/' + key + '.txt';
+    raw.download = key + '.txt';
+    raw.textContent = 'Открыть TXT';
+    header.append(title, copy);
+    section.append(header, textarea, raw);
+    fields.append(section);
+  }
+}
+picker.addEventListener('change', showLocale);
+for (const finding of catalog.release_findings) {
+  const li = document.createElement('li');
+  const title = document.createElement('strong');
+  title.textContent = finding.title;
+  const details = document.createElement('p');
+  details.textContent = finding.details;
+  li.append(title, details);
+  if (finding.source) {
+    const a = document.createElement('a');
+    a.href = finding.source;
+    a.textContent = 'Источник';
+    li.append(a);
+  }
+  document.getElementById('release-findings').append(li);
+}
+for (const source of catalog.sources) {
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = source.url;
+  a.textContent = source.title;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  li.append(a);
+  document.getElementById('sources').append(li);
+}
+const requestedLocale = new URLSearchParams(location.hash.slice(1)).get('locale');
+if (catalog.localizations.some(entry => entry.folder === requestedLocale)) picker.value = requestedLocale;
+showLocale();
+</script>
+</body>
+</html>

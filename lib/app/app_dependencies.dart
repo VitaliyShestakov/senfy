@@ -19,6 +19,7 @@ import 'package:senfy/features/settings/data/platform_native_app_appearance.dart
 import 'package:senfy/features/settings/domain/native_app_appearance.dart';
 import 'package:senfy/features/settings/domain/settings_information.dart';
 import 'package:senfy/features/subscription/data/device_review_access_preferences.dart';
+import 'package:senfy/features/subscription/data/local_review_subscription_repository.dart';
 import 'package:senfy/features/subscription/data/preview_subscription_repository.dart';
 import 'package:senfy/features/subscription/data/revenue_cat_subscription_repository.dart';
 import 'package:senfy/features/subscription/domain/premium_preview.dart';
@@ -57,12 +58,22 @@ class AppDependencies {
     final preferences = DeviceLaunchPreferences();
     final storeSubscriptions = RevenueCatSubscriptionRepository(
       configuration.revenueCat,
-      reviewPreferences: DeviceReviewAccessPreferences(),
     );
     final preview = configuration.environment == .dev
         ? PreviewSubscriptionRepository(storeSubscriptions)
         : null;
-    final SubscriptionRepository subscriptions = preview ?? storeSubscriptions;
+    final SubscriptionRepository storeAccess = preview ?? storeSubscriptions;
+    final localReview = configuration.reviewAccess.enabled
+        ? LocalReviewSubscriptionRepository(
+            storeAccess,
+            configuration: configuration.reviewAccess,
+            preferences: DeviceReviewAccessPreferences(
+              environment: configuration.environment,
+            ),
+            hasActivePaywall: () => storeSubscriptions.hasActivePaywall,
+          )
+        : null;
+    final SubscriptionRepository subscriptions = localReview ?? storeAccess;
     final adsBootstrap = GoogleMobileAdsBootstrap(
       configuration: configuration.admob,
       logger: logger,
@@ -75,11 +86,12 @@ class AppDependencies {
       ),
       backups: const FileBackupRepository(BackupFiles()),
       subscriptions: subscriptions,
-      subscriptionUi: RevenueCatSubscriptionUi(storeSubscriptions),
+      subscriptionUi: RevenueCatSubscriptionUi(
+        storeSubscriptions,
+        access: subscriptions,
+      ),
       premiumPreview: preview,
-      reviewAccess: configuration.revenueCat.reviewAccessEnabled
-          ? storeSubscriptions
-          : null,
+      reviewAccess: localReview,
       launchPreferences: preferences,
       discoveryPreferences: preferences,
       logger: logger,

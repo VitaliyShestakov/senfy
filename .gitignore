@@ -63,3 +63,10 @@ app.*.map.json
 /firestore-debug.log*
 
 key.properties
+
+# Store graphics, source panoramas and downloadable files stay local.
+/store/downloads/
+/store/shared/**/*.png
+/store/app_store/graphics/
+/store/google_play/graphics/
+/store/**/*.zip

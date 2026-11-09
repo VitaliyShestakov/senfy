@@ -1,1 +1,0 @@
-dinero,familiar,hogar,planificador,contabilidad,diario,offline,categorías,límites,registro,historial

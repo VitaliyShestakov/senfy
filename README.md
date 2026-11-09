@@ -17,15 +17,34 @@
 
 Правила разработки — в [AGENTS.md](AGENTS.md)
 Подготовка к релизу — в [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)
-ASO для 33 языков — [App Store](store/app_store/index.html) и
-[Google Play](store/google_play/index.html). Метаданные загружаются в консоли
-магазинов отдельно от билда
-Для каждой локализации App Store есть основное и два запасных названия,
-каждое ровно на 30 символов. Доступность проверяется при сохранении в App Store Connect
-Графика магазинов — [утверждённый макет RU/EN](store/graphics/index.html):
-панорамы, четыре PNG для каждого магазина и архивы для загрузки
-Телефоны и заголовки центрированы в карточках, заголовки набраны Manrope без теней
-Повторный экспорт: `sh tool/export_store_artwork.sh`
+
+Материалы магазинов — [единый каталог RU/EN](store/index.html)
+Откройте `store/index.html` двойным кликом: переходы к текстам и графике
+App Store / Google Play, переключение локали и ссылки на готовые файлы
+
+- `store/app_store/` — JSON текстов, каталог и локальная папка `graphics/`
+- `store/google_play/` — тексты и графика только RU/EN, локальная `graphics/`
+- `store/downloads/app_store/` и `store/downloads/google_play/` — готовые TXT
+  и ZIP; вся папка `downloads/` исключена из Git
+- `store/shared/` — общие шрифты и исходные панорамы; PNG остаются локально
+
+Единственные источники текстов — `catalog.json` в папке каждого магазина
+После правок выполните `python3 tool/store_catalog.py`: обновятся HTML и TXT
+в `downloads/`. Команда сохраняет существующие PNG и ZIP, не создаёт архивов
+Каталоги работают без сервера; при переносе восстановите локальные `graphics/`
+и `downloads/` рядом с HTML. Кнопки импорта App Store принимают папку или ZIP
+Импорт действует в текущей вкладке; для постоянного хранения распакуйте graphics
+
+Экспорт графики на macOS: `sh tool/export_app_store_artwork.sh` — App Store,
+`sh tool/export_store_artwork.sh` — Google Play. Обе команды обновляют общий каталог
+Для iPad / Duo доступен `--adapted-only`. Для ZIP Google Play добавьте `--archives`
+Полный резервный ZIP App Store по запросу:
+`python3 tool/app_store_catalog.py --bundle`, затем `python3 tool/store_catalog.py`
+Архив попадёт в `store/downloads/app_store/`; готовые ZIP Google Play — в
+`store/downloads/google_play/`. Браузерный экспорт использует папку загрузок браузера
+
+iPad и Duo — рекламные макеты; Android — адаптации с корпусами смартфона
+и планшетов. Интерфейс на устройствах для этой графики не проверялся
 
 ## Конфигурация
 
@@ -74,40 +93,46 @@ Premium использует entitlement `senfy_premium`. Такой же иде
 Продукт App Store `senfy_weekly_premium` определяется как недельный тариф
 даже до загрузки offering
 
-Доступ проверяющего включается на Android в `APP_ENVIRONMENT=prod`, если
-в `config/prod.env` задан `REVENUECAT_REVIEW_APP_USER_ID` — случайный UUID v4,
-одновременно служащий общим кодом пользователя RevenueCat
-В шаблонах значение пустое; после клонирования задайте свой UUID
+Локальный доступ по коду включается на Android в dev и prod через
+`REVIEW_ACCESS_CODE` в соответствующем `config/dev.env` или `config/prod.env`
+Для окружений используются разные случайные коды; в шаблонах значения пустые
+Рабочие коды хранятся только в локальных env-файлах вне Git и попадают в сборку
+через `--dart-define-from-file`. На iOS этот способ доступа не включён
 
-Один раз введите код в «Настройки → Подписка → Код доступа» и нажмите
-«Активировать», чтобы создать профиль. Пока Premium не выдан, активация
-отклоняется с возвратом к прежнему профилю. В RevenueCat найдите UUID через
-**Customers → Entitlements → Grant → senfy_premium → Lifetime**, затем
-повторите активацию в приложении
+«Настройки → Подписка → Код доступа → Активировать» открывает Premium локально,
+без сети, запросов к RevenueCat, оформления подписки или смены пользователя SDK
+Доступ сохраняется на устройстве для текущего окружения и кода, отключает
+рекламу и открывает те же функции Premium. Смена кода требует новой активации
+«Проверить доступ» проверяет локальную запись, «Отключить доступ» удаляет её
+и возвращает обычный статус подписки. Финансовые данные не меняются;
+служебная запись не входит в финансовую резервную копию, код не логируется
 
-Подключение сохраняется только после подтверждения активного entitlement
-Ошибка откатывает профиль, прерванный откат повторяется перед следующей
-операцией или при запуске. Выданный доступ не оформляет подписку и не списывает
-деньги. Покупки и восстановление в этом профиле недоступны;
-«Отключить доступ» возвращает предыдущего пользователя
-Служебные настройки не входят в финансовые резервные копии, код не логируется
+Покупки, восстановление, цены и paywall обычных пользователей по-прежнему
+работают через RevenueCat: Test Store в dev, магазины в prod. При активном
+доступе по коду покупки и восстановление недоступны до отключения доступа
+Состояние RevenueCat не перезаписывает локальный Premium. Запросы обычного
+режима, уже начатые до ввода кода, могут завершиться независимо от активации
 
 В Play Console укажите наличие закрытых разделов, оставьте логин и пароль
-пустыми и добавьте инструкцию, подставив действующий код:
+пустыми и подставьте prod-код в дополнительные инструкции на английском:
 
-> No registration or sign-in is required. Open Settings > Subscription >
-> Access code, enter the provided code and tap Activate to access all Premium
-> features for free without making a purchase or starting a subscription.
-> Access code: [REVENUECAT_REVIEW_APP_USER_ID]
-> To return to the regular app experience, tap Disconnect access.
-
-Это общий профиль для обладателей кода, без серверной проверки личности
-Сохраняйте выданный доступ действующим для последующих проверок
+> No sign-in is required. On first launch, choose English and a currency, then
+> tap Let's get started. If a paywall appears, wait 5 seconds and tap X.
+> Open Settings > Subscription > Access code, enter [REVIEW_ACCESS_CODE] and
+> tap Activate. This reusable code unlocks Premium without payment or internet
+> access. To review purchases, open Settings > Subscription > Disconnect access,
+> then Upgrade to Premium.
 
 Если статус подписки ещё неизвестен, главный экран открывается сразу
 Поздний ответ без Premium показывает стартовый paywall один раз;
 активный Premium или ошибка проверки оставляют пользователя на главном экране
 Обучение начинается после решения о стартовом paywall
+Стартовое чтение служебных настроек ограничено 3 секундами, проверка подписки —
+10 секундами; тайм-аут пропускает стартовый paywall и не отменяет покупки
+Этапы Firebase ограничены по времени, их сбои изолированы от глобального
+обработчика ошибок; Crashlytics настраивается перед App Check и аналитикой
+Асинхронная точка входа создаёт AppBootstrap, Flutter binding и runApp в одной
+защищённой зоне; она перехватывает ошибки конструктора и запуска Dart
 
 Тема приложения передаётся нативным экранам, включая RevenueCat paywall
 Цвета и изображения для Dark mode задаются в редакторе RevenueCat отдельно
@@ -164,6 +189,11 @@ Flavors `dev` и `prod` объявлены в dimension `environment`
 
 Перед сборкой заполните `config/prod.env`, включая публичный Android SDK-ключ
 RevenueCat `REVENUECAT_ANDROID_API_KEY` для покупок Google Play
+
+Release подключает `android/app/proguard-rules.pro`: он сохраняет вызываемые
+через reflection конструкторы Room и WorkManager из зависимостей AdMob
+Без этих правил R8 удаляет конструктор WorkDatabase_Impl, и AndroidX Startup
+падает до запуска Flutter. Запуск prod в debug этот дефект не обнаруживает
 
 ```sh
 make android_prod

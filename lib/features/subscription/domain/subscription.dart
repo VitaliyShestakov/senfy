@@ -17,7 +17,7 @@ enum SubscriptionPlan { weekly, monthly, annual }
 
 enum BillingEnvironment { testStore, store }
 
-enum SubscriptionAccessSource { none, store, promotional, preview }
+enum SubscriptionAccessSource { none, store, promotional, preview, accessCode }
 
 enum ReviewAccessSession { unavailable, disconnected, connected }
 

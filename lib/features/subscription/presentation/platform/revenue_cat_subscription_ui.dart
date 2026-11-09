@@ -9,13 +9,17 @@ import 'package:senfy/features/subscription/domain/subscription.dart';
 import 'package:senfy/features/subscription/presentation/platform/subscription_ui.dart';
 
 class RevenueCatSubscriptionUi implements SubscriptionUi {
-  RevenueCatSubscriptionUi(this.repository);
+  RevenueCatSubscriptionUi(this.repository, {required this.access});
 
   final RevenueCatSubscriptionRepository repository;
+  final SubscriptionRepository access;
   AppLanguage? _language;
 
   @override
   Future<void> configureLanguage(AppLanguage language) async {
+    if (access.details.reviewAccess == .connected) {
+      throw const DomainFailure(.reviewAccessUnavailable);
+    }
     try {
       await repository.initialize();
       await Purchases.overridePreferredUILocale(language.code);
@@ -36,12 +40,10 @@ class RevenueCatSubscriptionUi implements SubscriptionUi {
     final offering = repository.nativeOffering;
     if (offering == null ||
         offering.identifier != offeringId ||
-        repository.details.reviewAccess == .connected) {
+        access.details.reviewAccess == .connected) {
       return const SizedBox.shrink();
     }
-    final identityVersion = repository.identityVersion;
-
-    bool isCurrent() => identityVersion == repository.identityVersion;
+    bool isCurrent() => access.details.reviewAccess != .connected;
 
     void finish(SubscriptionActionResult result) {
       if (isCurrent()) {
@@ -57,7 +59,7 @@ class RevenueCatSubscriptionUi implements SubscriptionUi {
       if (!isCurrent()) {
         return;
       }
-      repository.acceptCustomerInfo(info, identityVersion: identityVersion);
+      repository.acceptCustomerInfo(info);
       finish(repository.status == .active ? success : missing);
     }
 
@@ -101,7 +103,7 @@ class RevenueCatSubscriptionUi implements SubscriptionUi {
   }
 }
 
-/// Keep identity changes out of the complete native purchase/restore UI session.
+/// Keep local access activation out of the native purchase/restore UI session.
 class _StorePaywallSession extends StatefulWidget {
   const _StorePaywallSession({required this.repository, required this.child});
 

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart'
@@ -7,19 +6,13 @@ import 'package:purchases_flutter/purchases_flutter.dart'
 import 'package:senfy/core/failures.dart';
 import 'package:senfy/features/subscription/data/revenue_cat_configuration.dart';
 import 'package:senfy/features/subscription/data/revenue_cat_errors.dart';
-import 'package:senfy/features/subscription/domain/review_access.dart';
 import 'package:senfy/features/subscription/domain/subscription.dart';
 
-class RevenueCatSubscriptionRepository
-    implements SubscriptionRepository, ReviewAccessController {
-  RevenueCatSubscriptionRepository(this.configuration, {this.reviewPreferences})
+class RevenueCatSubscriptionRepository implements SubscriptionRepository {
+  RevenueCatSubscriptionRepository(this.configuration)
     : _details = SubscriptionDetails(
         status: .unknown,
         environment: configuration.environment,
-        reviewAccess:
-            configuration.reviewAccessEnabled && reviewPreferences != null
-            ? .disconnected
-            : .unavailable,
       );
 
   static const entitlementId = 'senfy_premium';
@@ -29,7 +22,6 @@ class RevenueCatSubscriptionRepository
   };
 
   final RevenueCatConfiguration configuration;
-  final ReviewAccessPreferences? reviewPreferences;
   final _changes = StreamController<SubscriptionDetails>.broadcast(sync: true);
   SubscriptionDetails _details;
   DateTime? _latestCustomerInfoDate;
@@ -38,30 +30,10 @@ class RevenueCatSubscriptionRepository
   Offering? _offering;
   bool _listening = false;
   bool _closed = false;
-  bool _switchingIdentity = false;
   int _nativePaywalls = 0;
-  int _identityVersion = 0;
-  String? _currentUserId;
-  String? _previousUserId;
-  ReviewAccessActivation _reviewActivation = .pending;
   Future<void> _operations = Future<void>.value();
 
-  int get identityVersion => _identityVersion;
-
-  bool get _reviewConnected => _details.reviewAccess == .connected;
-
-  bool get _usesReviewIdentity =>
-      configuration.reviewAccessEnabled &&
-      _currentUserId == configuration.reviewAppUserId;
-
-  ReviewAccessSession _reviewSessionFor(PremiumStatus status) =>
-      !configuration.reviewAccessEnabled || reviewPreferences == null
-      ? .unavailable
-      : _usesReviewIdentity &&
-            _reviewActivation == .confirmed &&
-            status == .active
-      ? .connected
-      : .disconnected;
+  bool get hasActivePaywall => _nativePaywalls > 0;
 
   @override
   PremiumStatus get status => _details.status;
@@ -87,7 +59,6 @@ class RevenueCatSubscriptionRepository
       }
       try {
         await initialize();
-        await _recoverPendingActivation();
         return await action();
       } catch (error) {
         throw revenueCatFailure(error);
@@ -101,8 +72,8 @@ class RevenueCatSubscriptionRepository
   }
 
   void reservePaywall() {
-    if (_usesReviewIdentity || _switchingIdentity) {
-      throw const DomainFailure(.reviewAccessUnavailable);
+    if (_closed) {
+      throw const DomainFailure(.subscriptionUnavailable);
     }
     _nativePaywalls++;
   }
@@ -172,12 +143,6 @@ class RevenueCatSubscriptionRepository
       await Purchases.configure(PurchasesConfiguration(configuration.apiKey));
     }
     if (!_closed) {
-      if (configuration.reviewAccessEnabled && reviewPreferences != null) {
-        _previousUserId = await reviewPreferences!.readPreviousUserId();
-        _reviewActivation = await reviewPreferences!.readActivation();
-      }
-      _setIdentity(await Purchases.appUserID);
-      await _recoverPendingActivation();
       Purchases.addCustomerInfoUpdateListener(_onCustomerInfoUpdated);
       _listening = true;
     }
@@ -196,9 +161,8 @@ class RevenueCatSubscriptionRepository
   }
 
   void _onCustomerInfoUpdated(CustomerInfo info) {
-    // A delayed SDK notification may belong to the previous identity. Fetch
-    // the current identity through the same queue instead of trusting payloads.
-    if (!_closed && !_switchingIdentity) {
+    // Serialize SDK refreshes with explicit purchase and restore requests.
+    if (!_closed) {
       unawaited(_refreshFromListener());
     }
   }
@@ -212,95 +176,11 @@ class RevenueCatSubscriptionRepository
   }
 
   Future<void> _fetchCustomerInfo() async {
-    _setIdentity(await Purchases.appUserID);
-    final info = await Purchases.getCustomerInfo();
-    if (_usesReviewIdentity && !_hasPremium(info)) {
-      await _restorePreviousUser();
-      throw const DomainFailure(.reviewAccessNotGranted);
-    }
-    acceptCustomerInfo(info);
+    acceptCustomerInfo(await Purchases.getCustomerInfo());
   }
 
-  static bool _hasPremium(CustomerInfo info) =>
-      info.entitlements.active[entitlementId]?.isActive == true;
-
-  Future<void> _recoverPendingActivation() async {
-    if (!configuration.reviewAccessEnabled || reviewPreferences == null) {
-      return;
-    }
-    if ((_reviewActivation == .pending &&
-            (_previousUserId != null || _usesReviewIdentity)) ||
-        (_previousUserId != null && !_usesReviewIdentity)) {
-      await _restorePreviousUser();
-    }
-  }
-
-  Future<void> _restorePreviousUser() async {
-    final preferences = reviewPreferences!;
-    final wasSwitching = _switchingIdentity;
-    _switchingIdentity = true;
-    _reviewActivation = .pending;
-    if (_usesReviewIdentity) {
-      _latestCustomerInfoDate = null;
-      _details = SubscriptionDetails(
-        status: .free,
-        environment: configuration.environment,
-        reviewAccess: .disconnected,
-      );
-      if (!_closed) {
-        _changes.add(_details);
-      }
-    }
-    try {
-      // Persist the uncommitted state before another native identity change.
-      // If restoration fails, the next operation/startup must retry it before
-      // accepting customer info, purchases or a new activation.
-      await preferences.saveActivation(.pending);
-      final currentId = await Purchases.appUserID;
-      final previousId = _previousUserId;
-      final CustomerInfo info;
-      if (previousId != null &&
-          previousId.isNotEmpty &&
-          previousId != configuration.reviewAppUserId) {
-        info = currentId == previousId
-            ? await Purchases.getCustomerInfo()
-            : (await Purchases.logIn(previousId)).customerInfo;
-      } else if (currentId == configuration.reviewAppUserId) {
-        info = await Purchases.logOut();
-      } else {
-        info = await Purchases.getCustomerInfo();
-      }
-      _setIdentity(await Purchases.appUserID);
-      acceptCustomerInfo(info);
-      await preferences.clearPreviousUserId();
-      _previousUserId = null;
-    } finally {
-      _switchingIdentity = wasSwitching;
-    }
-  }
-
-  void _setIdentity(String userId) {
-    if (_currentUserId == userId) {
-      return;
-    }
-    _currentUserId = userId;
-    _identityVersion++;
-    _latestCustomerInfoDate = null;
-    _offering = null;
-    _details = SubscriptionDetails(
-      status: .unknown,
-      environment: configuration.environment,
-      reviewAccess: _reviewSessionFor(.unknown),
-    );
-    if (!_closed) {
-      _changes.add(_details);
-    }
-  }
-
-  void acceptCustomerInfo(CustomerInfo info, {int? identityVersion}) {
-    if (_closed ||
-        (_usesReviewIdentity && _reviewActivation != .confirmed) ||
-        (identityVersion != null && identityVersion != _identityVersion)) {
+  void acceptCustomerInfo(CustomerInfo info) {
+    if (_closed) {
       return;
     }
     final requestedAt = DateTime.tryParse(info.requestDate);
@@ -326,7 +206,6 @@ class RevenueCatSubscriptionRepository
       expiresAt: DateTime.tryParse(entitlement?.expirationDate ?? ''),
       willRenew: source == .store && (entitlement?.willRenew ?? false),
       source: source,
-      reviewAccess: _reviewSessionFor(status),
       plan: entitlement == null || source != .store
           ? null
           : _planForProduct(entitlement.productIdentifier),
@@ -338,7 +217,6 @@ class RevenueCatSubscriptionRepository
   Future<SubscriptionOffering> loadOffering() => _serialized(_loadOffering);
 
   Future<SubscriptionOffering> _loadOffering() async {
-    _requireStoreAccess();
     final offering = (await Purchases.getOfferings()).current;
     if (offering == null || offering.availablePackages.isEmpty) {
       throw const DomainFailure(.subscriptionUnavailable);
@@ -362,7 +240,6 @@ class RevenueCatSubscriptionRepository
       _serialized(() => _purchase(plan));
 
   Future<SubscriptionActionResult> _purchase(SubscriptionPlan plan) async {
-    _requireStoreAccess();
     if (_nativePaywalls > 0) {
       throw const DomainFailure(.subscriptionBusy);
     }
@@ -394,7 +271,6 @@ class RevenueCatSubscriptionRepository
   Future<SubscriptionActionResult> restore() => _serialized(_restore);
 
   Future<SubscriptionActionResult> _restore() async {
-    _requireStoreAccess();
     if (_nativePaywalls > 0) {
       throw const DomainFailure(.subscriptionBusy);
     }
@@ -409,108 +285,6 @@ class RevenueCatSubscriptionRepository
       rethrow;
     }
   }
-
-  void _requireStoreAccess() {
-    if (_usesReviewIdentity || _switchingIdentity) {
-      throw const DomainFailure(.reviewAccessUnavailable);
-    }
-  }
-
-  void _requireReviewAccess() {
-    if (!configuration.reviewAccessEnabled || reviewPreferences == null) {
-      throw const DomainFailure(.reviewAccessUnavailable);
-    }
-    if (_nativePaywalls > 0) {
-      throw const DomainFailure(.subscriptionBusy);
-    }
-  }
-
-  @override
-  Future<void> activateReviewAccess(String code) {
-    // Validate locally before configuration, requests or identity changes.
-    if (!configuration.reviewAccessEnabled || reviewPreferences == null) {
-      return Future<void>.error(const DomainFailure(.reviewAccessUnavailable));
-    }
-    if (code.trim() != configuration.reviewAppUserId) {
-      return Future<void>.error(const DomainFailure(.reviewAccessInvalidCode));
-    }
-    return _serialized(_activateReviewAccess);
-  }
-
-  Future<void> _activateReviewAccess() async {
-    _requireReviewAccess();
-    _switchingIdentity = true;
-    try {
-      await Purchases.invalidateCustomerInfoCache();
-      await _fetchCustomerInfo();
-      if (_reviewConnected) {
-        return;
-      }
-      if (status == .active) {
-        throw const DomainFailure(.reviewAccessAlreadyPremium);
-      }
-      _previousUserId = await Purchases.appUserID;
-      _reviewActivation = .pending;
-      await reviewPreferences!.savePreviousUserId(_previousUserId!);
-      // Logging an anonymous customer into a new review identity would alias
-      // them permanently. Detach through a unique bridge identity first; the
-      // newly generated anonymous customer may be aliased to the demo instead.
-      if (await Purchases.isAnonymous) {
-        final random = Random.secure();
-        final suffix = List<String>.generate(
-          16,
-          (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0'),
-        ).join();
-        await Purchases.logIn('senfy-review-bridge-$suffix');
-      }
-      await Purchases.logOut();
-      final result = await Purchases.logIn(configuration.reviewAppUserId);
-      final currentId = await Purchases.appUserID;
-      if (currentId != configuration.reviewAppUserId ||
-          !_hasPremium(result.customerInfo)) {
-        throw const DomainFailure(.reviewAccessNotGranted);
-      }
-      // No connected session or Premium state is published until both the SDK
-      // confirms an active entitlement and the commit record has been saved.
-      await reviewPreferences!.saveActivation(.confirmed);
-      _reviewActivation = .confirmed;
-      _setIdentity(currentId);
-      acceptCustomerInfo(result.customerInfo);
-    } catch (_) {
-      if (_previousUserId != null) {
-        try {
-          await _restorePreviousUser();
-        } catch (_) {
-          // The pending record survives. Late SDK listeners cannot grant access
-          // and every subsequent operation must restore the previous identity.
-          _reviewActivation = .pending;
-          _setIdentity(await Purchases.appUserID);
-        }
-      }
-      rethrow;
-    } finally {
-      _switchingIdentity = false;
-    }
-  }
-
-  @override
-  Future<void> checkReviewAccess() => _serialized(() async {
-    _requireReviewAccess();
-    if (!_reviewConnected) {
-      throw const DomainFailure(.reviewAccessUnavailable);
-    }
-    await Purchases.invalidateCustomerInfoCache();
-    await _fetchCustomerInfo();
-  });
-
-  @override
-  Future<void> disconnectReviewAccess() => _serialized(() async {
-    _requireReviewAccess();
-    if (!_usesReviewIdentity) {
-      return;
-    }
-    await _restorePreviousUser();
-  });
 
   @override
   Future<void> close() async {
