@@ -11,7 +11,7 @@ abstract interface class InterstitialAdvertising {
 
   Future<void> start();
 
-  Future<void> afterOperationCreated({required bool Function() canPresent});
+  Future<void> afterOperationSaved({required bool Function() canPresent});
 
   Future<AdvertisingPrivacyResult> showPrivacyOptions({
     required bool Function() canPresent,
@@ -47,7 +47,7 @@ class DisabledInterstitialAdvertising implements InterstitialAdvertising {
   Future<void> start() async {}
 
   @override
-  Future<void> afterOperationCreated({
+  Future<void> afterOperationSaved({
     required bool Function() canPresent,
   }) async {}
 

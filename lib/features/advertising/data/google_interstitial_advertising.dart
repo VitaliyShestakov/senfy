@@ -24,6 +24,7 @@ class GoogleInterstitialAdvertising
   static const _iosTestUnit = 'ca-app-pub-3940256099942544/4411468910';
   static const _androidTestUnit = 'ca-app-pub-3940256099942544/1033173712';
   static const _maxAdAge = Duration(minutes: 55);
+  static const _consentRetryDelay = Duration(minutes: 1);
   static final _unitPattern = RegExp(r'^ca-app-pub-[0-9]{16}/[0-9]{10}$');
 
   final bool enabled;
@@ -40,10 +41,11 @@ class GoogleInterstitialAdvertising
   StreamSubscription<PremiumStatus>? _premiumChanges;
   Future<void>? _starting;
   Future<void>? _priming;
-  Future<void>? _consentRefresh;
+  Future<bool>? _consentRefresh;
   Future<void> _recording = Future<void>.value();
   InterstitialAd? _ad;
   Stopwatch? _adAge;
+  Stopwatch? _consentRetryAge;
   ConsentForm? _consentForm;
   Completer<void>? _presentationDone;
   bool _sdkStarted = false;
@@ -150,13 +152,19 @@ class GoogleInterstitialAdvertising
   }
 
   @override
-  Future<void> afterOperationCreated({
+  Future<void> afterOperationSaved({
     required bool Function() canPresent,
   }) async {
     final opportunity = ++_opportunity;
     final phase = await _advancePhase();
     bool allowed() => opportunity == _opportunity && _eligible && canPresent();
     if (phase == null || !_sdkStarted || !allowed() || _presenting) {
+      logger.log(
+        .debug,
+        'AdMob opportunity skipped '
+        '(phase: $phase, sdk: $_sdkStarted, eligible: $_eligible, '
+        'subscription: ${subscriptions.status.name}, presenting: $_presenting)',
+      );
       return;
     }
     try {
@@ -164,7 +172,13 @@ class GoogleInterstitialAdvertising
         // Consent is shown only at this safe boundary, never over an editor.
         // Do not follow a consent dialog with an interstitial on the same save.
         await _showConsent(allowed);
-      } else if (phase == 0 && !_needsConsent && _canRequestAds) {
+      } else if (_needsConsent || !_canRequestAds) {
+        logger.log(
+          .debug,
+          'AdMob opportunity deferred: waiting for UMP consent '
+          '(required: $_needsConsent, canRequestAds: $_canRequestAds)',
+        );
+      } else if (phase == 0) {
         if (_adFresh &&
             await ConsentInformation.instance.canRequestAds() &&
             allowed()) {
@@ -175,6 +189,8 @@ class GoogleInterstitialAdvertising
             'AdMob opportunity skipped: no ready interstitial',
           );
         }
+      } else {
+        logger.log(.debug, 'AdMob opportunity deferred (phase: $phase)');
       }
     } catch (error, stackTrace) {
       _logFailure('AdMob operation boundary failed', error, stackTrace);
@@ -220,7 +236,7 @@ class GoogleInterstitialAdvertising
 
   Future<void> _primeSafely(int generation) async {
     try {
-      await (_consentRefresh ??= _refreshConsent());
+      await _refreshConsent();
       if (generation != _generation || !_eligible || _presenting) {
         return;
       }
@@ -246,12 +262,34 @@ class GoogleInterstitialAdvertising
   }
 
   Future<void> _refreshConsent() async {
-    final result = Completer<void>();
+    if (_consentRetryAge case final retryAge?) {
+      if (retryAge.elapsed < _consentRetryDelay) {
+        return;
+      }
+      retryAge.stop();
+      _consentRetryAge = null;
+    }
+    final pending = _consentRefresh ??= _requestConsentUpdate();
+    var updated = false;
+    try {
+      updated = await pending;
+    } finally {
+      // Cache successful updates for this session, but let network or UMP
+      // failures recover on a later resume/save without repeated requests.
+      if (!updated && !_closed && identical(_consentRefresh, pending)) {
+        _consentRefresh = null;
+        _consentRetryAge = Stopwatch()..start();
+      }
+    }
+  }
+
+  Future<bool> _requestConsentUpdate() async {
+    final result = Completer<bool>();
     ConsentInformation.instance.requestConsentInfoUpdate(
       ConsentRequestParameters(),
       () {
         if (!result.isCompleted) {
-          result.complete();
+          result.complete(true);
         }
       },
       (error) {
@@ -260,17 +298,18 @@ class GoogleInterstitialAdvertising
           'AdMob consent update failed (${error.errorCode})',
         );
         if (!result.isCompleted) {
-          result.complete();
+          result.complete(false);
         }
       },
     );
-    await result.future;
+    return result.future;
   }
 
   Future<void> _syncConsent() async {
     final info = ConsentInformation.instance;
     _canRequestAds = await info.canRequestAds();
-    _needsConsent = await info.getConsentStatus() == .required;
+    final status = await info.getConsentStatus();
+    _needsConsent = status == .required;
     final options = switch (await info.getPrivacyOptionsRequirementStatus()) {
       .unknown => AdvertisingPrivacyOptions.unknown,
       .notRequired => AdvertisingPrivacyOptions.notRequired,
@@ -280,6 +319,11 @@ class GoogleInterstitialAdvertising
       _privacy = options;
       _privacyChanges.add(options);
     }
+    logger.log(
+      .debug,
+      'AdMob consent status: ${status.name} '
+      '(canRequestAds: $_canRequestAds, privacyOptions: ${options.name})',
+    );
     if (!_canRequestAds || _needsConsent) {
       _discardAd();
     }
@@ -356,7 +400,8 @@ class GoogleInterstitialAdvertising
             }
             logger.log(
               .warning,
-              'AdMob interstitial load failed (${error.code})',
+              'AdMob interstitial load failed '
+              '(code: ${error.code}, domain: ${error.domain})',
             );
           },
         ),
@@ -390,7 +435,11 @@ class GoogleInterstitialAdvertising
           logger.log(.info, 'AdMob interstitial presented'),
       onAdDismissedFullScreenContent: (_) => finish(),
       onAdFailedToShowFullScreenContent: (_, error) {
-        logger.log(.warning, 'AdMob interstitial show failed (${error.code})');
+        logger.log(
+          .warning,
+          'AdMob interstitial show failed '
+          '(code: ${error.code}, domain: ${error.domain})',
+        );
         finish();
       },
     );
@@ -451,7 +500,7 @@ class GoogleInterstitialAdvertising
     try {
       // Recheck the user's privacy options without granting consent or
       // requesting an ad as part of this action.
-      await (_consentRefresh ??= _refreshConsent());
+      await _refreshConsent();
       if (_closed || !canPresent()) {
         return .unavailable;
       }
@@ -536,6 +585,7 @@ class GoogleInterstitialAdvertising
       return;
     }
     _closed = true;
+    _consentRetryAge?.stop();
     _opportunity++;
     _invalidateCached();
     WidgetsBinding.instance.removeObserver(this);

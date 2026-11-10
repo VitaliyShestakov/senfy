@@ -77,9 +77,13 @@ Future<void> openEditor(
     },
   );
   await sheetRoute?.completed;
-  if (result == .expenseCreated || result == .incomeCreated) {
+  final saved = switch (result) {
+    .expenseCreated || .incomeCreated || .updated => true,
+    null => false,
+  };
+  if (saved) {
     final opportunity = Stopwatch()..start();
-    await advertising.afterOperationCreated(
+    await advertising.afterOperationSaved(
       canPresent: () =>
           context.mounted &&
           !home.isClosed &&
