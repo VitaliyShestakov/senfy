@@ -18,6 +18,7 @@ class RevenueCatSubscriptionRepository implements SubscriptionRepository {
   static const entitlementId = 'senfy_premium';
   static const _knownProducts = <String, SubscriptionPlan>{
     'senfy_weekly_premium': .weekly,
+    'senfy_premium:weekly': .weekly,
     'Weekly': .weekly,
   };
 
@@ -91,7 +92,13 @@ class RevenueCatSubscriptionRepository implements SubscriptionRepository {
     _ => null,
   };
 
-  SubscriptionPlan? _planForProduct(String productId) {
+  SubscriptionPlan? _planForEntitlement(EntitlementInfo entitlement) {
+    final basePlanId = entitlement.productPlanIdentifier;
+    // Google entitlements expose the subscription and base plan separately,
+    // while offering products use the combined subscription:base-plan ID.
+    final productId = entitlement.store == .playStore && basePlanId != null
+        ? '${entitlement.productIdentifier}:$basePlanId'
+        : entitlement.productIdentifier;
     final offering = _offering;
     if (offering != null) {
       for (final package in offering.availablePackages) {
@@ -208,7 +215,7 @@ class RevenueCatSubscriptionRepository implements SubscriptionRepository {
       source: source,
       plan: entitlement == null || source != .store
           ? null
-          : _planForProduct(entitlement.productIdentifier),
+          : _planForEntitlement(entitlement),
     );
     _changes.add(_details);
   }

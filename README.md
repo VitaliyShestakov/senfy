@@ -90,8 +90,24 @@ Premium использует entitlement `senfy_premium`. Такой же иде
 Цены и paywall загружаются из RevenueCat. Premium открывает бюджеты,
 расширенные сравнения, неограниченные свои категории и отключает рекламу
 Реальные платежи требуют настройки продуктов App Store / Google Play
-Продукт App Store `senfy_weekly_premium` определяется как недельный тариф
-даже до загрузки offering
+Продукты App Store `senfy_weekly_premium` и Google Play `senfy_premium:weekly`
+определяются как недельный тариф даже до загрузки offering. Для Google Play
+учитываются Subscription ID и Base plan ID из entitlement
+
+Для проверки Google Play используйте `[PROD] Senfy` в VS Code:
+`APP_ENVIRONMENT=prod` и `REVENUECAT_ANDROID_API_KEY` с префиксом `goog_`
+Закрытого или внутреннего тестового трека достаточно, рабочий выпуск не нужен
+На эмуляторе нужен образ с Google Play Store и вход в Google-аккаунт
+Добавьте этот аккаунт в License testing, выберите его список и сохраните,
+а также вступите в тест по opt-in ссылке. License testing предоставляет
+тестовые способы оплаты; участие в тестовом треке само по себе этого не делает
+Для первой проверки установите приложение из тестового трека Google Play
+Локальный debug-запуск также допустим для license tester при совпадении
+application ID `com.company.senfy`
+В RevenueCat свяжите `senfy_premium:weekly` с entitlement `senfy_premium`
+и недельным package текущего offering, для которого опубликован paywall
+`BILLING_UNAVAILABLE` требует проверки Play Store и аккаунта на устройстве
+Разрешение `com.android.vending.BILLING` добавляется зависимостью Billing Library
 
 Локальный доступ по коду включается на Android в dev и prod через
 `REVIEW_ACCESS_CODE` в соответствующем `config/dev.env` или `config/prod.env`
