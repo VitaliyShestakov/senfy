@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/features/ledger/domain/ledger.dart';
 import 'package:senfy/features/ledger/presentation/entries/entry_editor.dart';
 import 'package:senfy/features/ledger/presentation/history/history_category_filter_sheet.dart';

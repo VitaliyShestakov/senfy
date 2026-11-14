@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/theme/components/snack_bar_motion_tokens.dart';
 import 'package:senfy/shared/theme/components/undo_snack_bar_tokens.dart';

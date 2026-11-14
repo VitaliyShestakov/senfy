@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/core/diagnostics/app_logger.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/theme/components/feature_discovery_tokens.dart';

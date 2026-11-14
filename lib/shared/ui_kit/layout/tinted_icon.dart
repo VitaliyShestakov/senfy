@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 class AppTintedIcon extends StatelessWidget {

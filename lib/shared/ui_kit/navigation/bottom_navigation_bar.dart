@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/ui_kit/navigation/bottom_navigation_style.dart';
 import 'package:senfy/shared/ui_kit/navigation/classic_bottom_navigation_bar.dart';
 import 'package:senfy/shared/ui_kit/navigation/liquid_glass_bottom_navigation_bar.dart';

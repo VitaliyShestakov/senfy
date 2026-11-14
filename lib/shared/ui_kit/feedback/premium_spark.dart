@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A small four-point brand accent, drawn without an image asset.
 class AppPremiumSpark extends StatelessWidget {

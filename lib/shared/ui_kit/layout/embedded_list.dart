@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Repeated content inside a page that already owns the scroll view.
 /// Standalone long lists should own a ListView or sliver builder.

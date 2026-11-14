@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/theme/components/floating_glass_tokens.dart';
 import 'package:senfy/shared/theme/components/glass_navigation_tokens.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';

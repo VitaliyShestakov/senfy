@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/core/app_language.dart';
 import 'package:senfy/l10n/generated/app_localizations.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
