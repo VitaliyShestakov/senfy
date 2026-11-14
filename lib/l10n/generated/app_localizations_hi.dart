@@ -1433,4 +1433,225 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium पहले से सक्रिय है — एक्सेस कोड की ज़रूरत नहीं है';
+
+  @override
+  String get companionHome => 'घर';
+
+  @override
+  String get companionIntroTitle => 'आपके पैसों का एक छोटा दोस्त';
+
+  @override
+  String get companionIntroDescription =>
+      'पैसों का हिसाब रखें, अच्छी आदतें बनाएं और अपने साथी का आरामदायक घर सजाएं';
+
+  @override
+  String get companionProfile => 'अपने साथी से मिलें';
+
+  @override
+  String get companionNameHint => '1–24 अक्षरों का नाम चुनें';
+
+  @override
+  String get companionPet => 'अपने साथी को सहलाएं';
+
+  @override
+  String get companionRoom => 'आपका कमरा';
+
+  @override
+  String get companionDecorate => 'कमरा सजाएं';
+
+  @override
+  String get companionPlan => 'मासिक खर्च की योजना';
+
+  @override
+  String get companionPlanDescription =>
+      'इस महीने के लिए कुल खर्च की सीमा तय करें';
+
+  @override
+  String get companionRemaining => 'योजना में बाकी';
+
+  @override
+  String get companionBudgetBasis =>
+      'आज तक दर्ज खर्च · सीमा के 110% से अधिक का अनुमान तेज़ खर्च दर्शाता है';
+
+  @override
+  String get companionTasks => 'कार्य';
+
+  @override
+  String get companionDaily => 'आज का हिसाब देखें';
+
+  @override
+  String get companionDailyDescription =>
+      'आज की प्रविष्टियां जांचें और पुष्टि करें कि सब दर्ज है';
+
+  @override
+  String get companionNoActivity => 'आज कोई लेनदेन नहीं';
+
+  @override
+  String get companionRecorded => 'सब दर्ज है';
+
+  @override
+  String get companionWeekly => 'साप्ताहिक समीक्षा';
+
+  @override
+  String get companionWeeklyDescription =>
+      'पिछले हफ़्ते की आय, खर्च और सबसे बड़ी खर्च श्रेणी देखें';
+
+  @override
+  String get companionFirstPlan => 'पहली योजना बनाएं';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'पहली मासिक सीमा पर देखभाल का एक अंक मिलता है';
+
+  @override
+  String get companionRewardDescription =>
+      'अपने वित्त दर्ज करें, पालतू की देखभाल करें और दिल कमाने व घर के लिए चीज़ें खोलने के लिए कार्य पूरे करें';
+
+  @override
+  String get companionCompleted => 'पूरा हुआ';
+
+  @override
+  String get companionEquip => 'कमरे में रखें';
+
+  @override
+  String get companionPreview => 'पूर्वावलोकन';
+
+  @override
+  String get companionRemove => 'कमरे से हटाएं';
+
+  @override
+  String get companionBackup => 'साथी का बैकअप';
+
+  @override
+  String get companionBackupDescription =>
+      'साथी, कमरा, इनाम और मासिक सीमा · वित्तीय रिकॉर्ड का बैकअप अलग है';
+
+  @override
+  String get companionBackupConfirm =>
+      'साथी, कमरा, इनाम और सीमा इस प्रति से बदलें? वित्तीय रिकॉर्ड वैसे ही रहेंगे';
+
+  @override
+  String get companionWeekCategory => 'सबसे बड़ी खर्च श्रेणी';
+
+  @override
+  String get companionProgressError =>
+      'साथी लोड नहीं हुआ · दोबारा कोशिश करें या उसका बैकअप बहाल करें';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'देखभाल के अंक: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'ज़रूरी अंक: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'बिल्ली',
+      'dog': 'कुत्ता',
+      'other': 'बिल्ली',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'आओ योजना बनाएं और मिलकर सही गति खोजें',
+      'calm': 'आपके दर्ज खर्च योजना के भीतर हैं',
+      'concerned': 'खर्च योजना से तेज़ है · आओ साथ देखें',
+      'joyful': 'थोड़ी देखभाल, थोड़ी खुशी — शाबाश',
+      'other': 'आओ योजना बनाएं और मिलकर सही गति खोजें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'साधारण बिस्तर',
+      'simpleRug': 'साधारण चटाई',
+      'ball': 'गेंद',
+      'stripedRug': 'धारीदार चटाई',
+      'fern': 'फ़र्न',
+      'wovenBed': 'बुना बिस्तर',
+      'garland': 'झंडियों की सजावट',
+      'plush': 'नरम खरगोश',
+      'starWallpaper': 'सितारों वाला वॉलपेपर',
+      'cloudBed': 'बादल बिस्तर',
+      'moonLamp': 'चांद का लैंप',
+      'constellation': 'तारामंडल',
+      'bookStack': 'किताबों का ढेर',
+      'sunPillow': 'सूरज तकिया',
+      'flowerVase': 'गुलबहार फूलदान',
+      'dreamMobile': 'सपनों का मोबाइल',
+      'leafRug': 'पत्ती कालीन',
+      'patchworkBed': 'पैचवर्क बिस्तर',
+      'other': 'साधारण बिस्तर',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'स्तर $level';
+  }
+
+  @override
+  String get companionClaimReward => 'इनाम लें';
+
+  @override
+  String get companionNextRewards => 'अगले इनाम';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'म्याऊँ!',
+      'dog': 'भौं! नमस्ते',
+      'other': 'म्याऊँ!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'अपने वित्त दर्ज करें, पालतू की देखभाल करें और दिल कमाने व घर के लिए चीज़ें खोलने के लिए कार्य पूरे करें';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'दर्ज खर्च: $target',
+      'income': 'दर्ज आय: $target',
+      'recordDays': 'नई प्रविष्टियों वाले दिन: $target',
+      'dailyReviews': 'दैनिक वित्त समीक्षा: $target',
+      'weeklyReviews': 'साप्ताहिक समीक्षा: $target',
+      'petDays': 'पालतू को सहलाने के दिन: $target',
+      'decorationDays': 'घर सजाने के दिन: $target',
+      'backupDays': 'प्रगति सहेजने के दिन: $target',
+      'planMonths': 'योजना वाले महीने: $target',
+      'other': 'कार्य: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine प्रोटोटाइप';
+
+  @override
+  String get companionSpineHint =>
+      'Spine का डेमो उल्लू: दृश्य पर उँगली खिसकाएँ तो वह मुड़ेगा, या उसकी प्रतिक्रिया देखने के लिए टैप करें';
+
+  @override
+  String get companionAnimationPause => 'ऐनिमेशन रोकें';
+
+  @override
+  String get companionAnimationResume => 'ऐनिमेशन जारी रखें';
 }

@@ -1465,4 +1465,226 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Το Premium είναι ήδη ενεργό — δεν χρειάζεται κωδικός πρόσβασης';
+
+  @override
+  String get companionHome => 'Σπίτι';
+
+  @override
+  String get companionIntroTitle => 'Ένας μικρός φίλος για τα οικονομικά σου';
+
+  @override
+  String get companionIntroDescription =>
+      'Κατάγραψε τα χρήματά σου, χτίσε καλές συνήθειες και φτιάξε ένα ζεστό σπίτι για τον φίλο σου';
+
+  @override
+  String get companionProfile => 'Γνώρισε τον φίλο σου';
+
+  @override
+  String get companionNameHint => 'Διάλεξε όνομα με 1–24 χαρακτήρες';
+
+  @override
+  String get companionPet => 'Χάιδεψε τον φίλο σου';
+
+  @override
+  String get companionRoom => 'Το δωμάτιό σου';
+
+  @override
+  String get companionDecorate => 'Διακόσμηση';
+
+  @override
+  String get companionPlan => 'Μηνιαίο πλάνο εξόδων';
+
+  @override
+  String get companionPlanDescription =>
+      'Όρισε συνολικό όριο εξόδων για αυτόν τον μήνα';
+
+  @override
+  String get companionRemaining => 'Υπόλοιπο πλάνου';
+
+  @override
+  String get companionBudgetBasis =>
+      'Καταγεγραμμένα έξοδα έως σήμερα · Πρόβλεψη πάνω από το 110% του ορίου δείχνει ταχύτερο ρυθμό';
+
+  @override
+  String get companionTasks => 'Αποστολές';
+
+  @override
+  String get companionDaily => 'Έλεγξε τη σημερινή μέρα';
+
+  @override
+  String get companionDailyDescription =>
+      'Έλεγξε τις σημερινές εγγραφές και επιβεβαίωσε ότι καταγράφηκαν όλα';
+
+  @override
+  String get companionNoActivity => 'Καμία συναλλαγή σήμερα';
+
+  @override
+  String get companionRecorded => 'Όλα καταγράφηκαν';
+
+  @override
+  String get companionWeekly => 'Εβδομαδιαία ανασκόπηση';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Δες έσοδα, έξοδα και τη μεγαλύτερη κατηγορία της προηγούμενης εβδομάδας';
+
+  @override
+  String get companionFirstPlan => 'Φτιάξε το πρώτο πλάνο';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Το πρώτο μηνιαίο όριο δίνει έναν πόντο φροντίδας';
+
+  @override
+  String get companionRewardDescription =>
+      'Κατάγραψε τα οικονομικά σου, φρόντισε το ζωάκι σου και ολοκλήρωσε αποστολές για καρδιές και νέα αντικείμενα για το σπίτι';
+
+  @override
+  String get companionCompleted => 'Ολοκληρώθηκε';
+
+  @override
+  String get companionEquip => 'Τοποθέτηση στο δωμάτιο';
+
+  @override
+  String get companionPreview => 'Προεπισκόπηση';
+
+  @override
+  String get companionRemove => 'Αφαίρεση από το δωμάτιο';
+
+  @override
+  String get companionBackup => 'Αντίγραφο του φίλου';
+
+  @override
+  String get companionBackupDescription =>
+      'Φίλος, δωμάτιο, ανταμοιβές και όριο · Τα οικονομικά αποθηκεύονται χωριστά';
+
+  @override
+  String get companionBackupConfirm =>
+      'Αντικατάσταση φίλου, δωματίου, ανταμοιβών και ορίου με αυτό το αντίγραφο; Τα οικονομικά διατηρούνται';
+
+  @override
+  String get companionWeekCategory => 'Μεγαλύτερη κατηγορία εξόδων';
+
+  @override
+  String get companionProgressError =>
+      'Δεν φορτώθηκε ο φίλος · Δοκίμασε ξανά ή επανάφερε το αντίγραφό του';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Πόντοι φροντίδας: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Απαιτούμενοι πόντοι: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Γάτα',
+      'dog': 'Σκύλος',
+      'other': 'Γάτα',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Ας φτιάξουμε πλάνο και ας βρούμε μαζί τον ρυθμό σου',
+      'calm': 'Τα καταγεγραμμένα έξοδα είναι εντός πλάνου',
+      'concerned':
+          'Τα έξοδα τρέχουν πιο γρήγορα από το πλάνο · Ας τα δούμε μαζί',
+      'joyful': 'Λίγη φροντίδα, λίγη χαρά — μπράβο',
+      'other': 'Ας φτιάξουμε πλάνο και ας βρούμε μαζί τον ρυθμό σου',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Απλό κρεβάτι',
+      'simpleRug': 'Απλό χαλάκι',
+      'ball': 'Μπάλα',
+      'stripedRug': 'Ριγέ χαλάκι',
+      'fern': 'Φτέρη',
+      'wovenBed': 'Ψάθινο κρεβάτι',
+      'garland': 'Γιρλάντα',
+      'plush': 'Λούτρινο κουνελάκι',
+      'starWallpaper': 'Ταπετσαρία αστεριών',
+      'cloudBed': 'Κρεβάτι σύννεφο',
+      'moonLamp': 'Φωτιστικό φεγγάρι',
+      'constellation': 'Αστερισμός',
+      'bookStack': 'Στοίβα βιβλίων',
+      'sunPillow': 'Μαξιλάρι ήλιος',
+      'flowerVase': 'Βάζο με μαργαρίτες',
+      'dreamMobile': 'Κρεμαστό ονείρων',
+      'leafRug': 'Χαλί φύλλο',
+      'patchworkBed': 'Κρεβατάκι πατσγουόρκ',
+      'other': 'Απλό κρεβάτι',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Επίπεδο $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Λήψη ανταμοιβής';
+
+  @override
+  String get companionNextRewards => 'Επόμενες ανταμοιβές';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Γουργουρ!',
+      'dog': 'Γαβ! Γεια',
+      'other': 'Γουργουρ!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Κατάγραψε τα οικονομικά σου, φρόντισε το ζωάκι σου και ολοκλήρωσε αποστολές για καρδιές και νέα αντικείμενα για το σπίτι';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Καταγεγραμμένα έξοδα: $target',
+      'income': 'Καταγεγραμμένα έσοδα: $target',
+      'recordDays': 'Ημέρες με νέες εγγραφές: $target',
+      'dailyReviews': 'Ημερήσιοι οικονομικοί έλεγχοι: $target',
+      'weeklyReviews': 'Εβδομαδιαίες ανασκοπήσεις: $target',
+      'petDays': 'Ημέρες με χάδια: $target',
+      'decorationDays': 'Ημέρες διακόσμησης: $target',
+      'backupDays': 'Ημέρες αποθήκευσης προόδου: $target',
+      'planMonths': 'Μήνες με πλάνο: $target',
+      'other': 'Αποστολές: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Πρωτότυπο Spine';
+
+  @override
+  String get companionSpineHint =>
+      'Δοκιμαστική κουκουβάγια Spine: σύρε στη σκηνή για να γυρίσει ή άγγιξέ τη για να αντιδράσει';
+
+  @override
+  String get companionAnimationPause => 'Παύση κίνησης';
+
+  @override
+  String get companionAnimationResume => 'Συνέχιση κίνησης';
 }

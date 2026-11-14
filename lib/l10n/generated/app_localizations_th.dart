@@ -1420,4 +1420,224 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium เปิดใช้งานอยู่แล้ว — ไม่ต้องใช้รหัสเข้าใช้งาน';
+
+  @override
+  String get companionHome => 'บ้าน';
+
+  @override
+  String get companionIntroTitle => 'เพื่อนตัวน้อยช่วยดูแลการเงิน';
+
+  @override
+  String get companionIntroDescription =>
+      'บันทึกเงิน สร้างนิสัยที่ดี และจัดบ้านแสนอบอุ่นให้เพื่อนของคุณ';
+
+  @override
+  String get companionProfile => 'ทำความรู้จักเพื่อน';
+
+  @override
+  String get companionNameHint => 'ตั้งชื่อยาว 1–24 ตัวอักษร';
+
+  @override
+  String get companionPet => 'ลูบหัวเพื่อน';
+
+  @override
+  String get companionRoom => 'ห้องของคุณ';
+
+  @override
+  String get companionDecorate => 'ตกแต่ง';
+
+  @override
+  String get companionPlan => 'แผนรายจ่ายประจำเดือน';
+
+  @override
+  String get companionPlanDescription => 'ตั้งวงเงินรายจ่ายรวมสำหรับเดือนนี้';
+
+  @override
+  String get companionRemaining => 'เหลือตามแผน';
+
+  @override
+  String get companionBudgetBasis =>
+      'รายจ่ายที่บันทึกถึงวันนี้ · หากคาดการณ์เกิน 110% ของวงเงิน แสดงว่าใช้จ่ายเร็วขึ้น';
+
+  @override
+  String get companionTasks => 'ภารกิจ';
+
+  @override
+  String get companionDaily => 'ทบทวนวันนี้';
+
+  @override
+  String get companionDailyDescription =>
+      'ตรวจรายการวันนี้และยืนยันว่าบันทึกครบแล้ว';
+
+  @override
+  String get companionNoActivity => 'วันนี้ไม่มีรายการ';
+
+  @override
+  String get companionRecorded => 'บันทึกครบแล้ว';
+
+  @override
+  String get companionWeekly => 'ทบทวนประจำสัปดาห์';
+
+  @override
+  String get companionWeeklyDescription =>
+      'ดูรายรับ รายจ่าย และหมวดที่มากที่สุดของสัปดาห์ก่อน';
+
+  @override
+  String get companionFirstPlan => 'สร้างแผนแรก';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'วงเงินรายเดือนครั้งแรกให้หนึ่งคะแนนดูแล';
+
+  @override
+  String get companionRewardDescription =>
+      'บันทึกการเงิน ดูแลสัตว์เลี้ยง และทำภารกิจเพื่อรับหัวใจและปลดล็อกของแต่งบ้าน';
+
+  @override
+  String get companionCompleted => 'เสร็จแล้ว';
+
+  @override
+  String get companionEquip => 'วางในห้อง';
+
+  @override
+  String get companionPreview => 'ดูตัวอย่าง';
+
+  @override
+  String get companionRemove => 'นำออกจากห้อง';
+
+  @override
+  String get companionBackup => 'สำรองข้อมูลเพื่อน';
+
+  @override
+  String get companionBackupDescription =>
+      'เพื่อน ห้อง รางวัล และวงเงินรายเดือน · ข้อมูลการเงินสำรองแยกกัน';
+
+  @override
+  String get companionBackupConfirm =>
+      'แทนที่เพื่อน ห้อง รางวัล และวงเงินด้วยสำเนานี้หรือไม่? ข้อมูลการเงินจะคงเดิม';
+
+  @override
+  String get companionWeekCategory => 'หมวดรายจ่ายที่มากที่สุด';
+
+  @override
+  String get companionProgressError =>
+      'โหลดเพื่อนไม่สำเร็จ · ลองอีกครั้งหรือกู้คืนสำเนาของเพื่อน';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'คะแนนดูแล: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'คะแนนที่ต้องใช้: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'แมว',
+      'dog': 'สุนัข',
+      'other': 'แมว',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'มาวางแผนและหาจังหวะที่เหมาะด้วยกัน',
+      'calm': 'รายจ่ายที่บันทึกยังอยู่ในแผน',
+      'concerned': 'ใช้จ่ายเร็วกว่าแผน · มาดูด้วยกันนะ',
+      'joyful': 'ดูแลนิดหน่อย มีความสุขอีกนิด — เก่งมาก',
+      'other': 'มาวางแผนและหาจังหวะที่เหมาะด้วยกัน',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'ที่นอนเรียบง่าย',
+      'simpleRug': 'พรมเรียบง่าย',
+      'ball': 'ลูกบอล',
+      'stripedRug': 'พรมลายทาง',
+      'fern': 'เฟิร์น',
+      'wovenBed': 'ที่นอนสาน',
+      'garland': 'ธงประดับ',
+      'plush': 'กระต่ายตุ๊กตา',
+      'starWallpaper': 'วอลเปเปอร์ดาว',
+      'cloudBed': 'ที่นอนเมฆ',
+      'moonLamp': 'โคมไฟพระจันทร์',
+      'constellation': 'กลุ่มดาว',
+      'bookStack': 'กองหนังสือ',
+      'sunPillow': 'หมอนดวงอาทิตย์',
+      'flowerVase': 'แจกันเดซี่',
+      'dreamMobile': 'โมบายแห่งฝัน',
+      'leafRug': 'พรมใบไม้',
+      'patchworkBed': 'ที่นอนผ้าปะ',
+      'other': 'ที่นอนเรียบง่าย',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'ระดับ $level';
+  }
+
+  @override
+  String get companionClaimReward => 'รับรางวัล';
+
+  @override
+  String get companionNextRewards => 'รางวัลถัดไป';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'ครืดคราด!',
+      'dog': 'โฮ่ง! สวัสดี',
+      'other': 'ครืดคราด!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'บันทึกการเงิน ดูแลสัตว์เลี้ยง และทำภารกิจเพื่อรับหัวใจและปลดล็อกของแต่งบ้าน';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'รายจ่ายที่บันทึก: $target',
+      'income': 'รายรับที่บันทึก: $target',
+      'recordDays': 'วันที่มีรายการใหม่: $target',
+      'dailyReviews': 'การตรวจการเงินรายวัน: $target',
+      'weeklyReviews': 'การทบทวนรายสัปดาห์: $target',
+      'petDays': 'วันที่ลูบสัตว์เลี้ยง: $target',
+      'decorationDays': 'วันที่ตกแต่งบ้าน: $target',
+      'backupDays': 'วันที่บันทึกความคืบหน้า: $target',
+      'planMonths': 'เดือนที่มีแผน: $target',
+      'other': 'ภารกิจ: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'ต้นแบบ Spine';
+
+  @override
+  String get companionSpineHint =>
+      'นกฮูกสาธิต Spine: ลากนิ้วบนฉากเพื่อให้หัน หรือแตะเพื่อดูปฏิกิริยา';
+
+  @override
+  String get companionAnimationPause => 'หยุดแอนิเมชันชั่วคราว';
+
+  @override
+  String get companionAnimationResume => 'เล่นแอนิเมชันต่อ';
 }

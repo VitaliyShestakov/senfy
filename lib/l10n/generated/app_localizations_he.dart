@@ -1420,4 +1420,224 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium כבר פעיל — אין צורך בקוד גישה';
+
+  @override
+  String get companionHome => 'בית';
+
+  @override
+  String get companionIntroTitle => 'חבר קטן לכספים שלך';
+
+  @override
+  String get companionIntroDescription =>
+      'עקבו אחר הכסף, פתחו הרגלים טובים וצרו בית נעים לחבר שלכם';
+
+  @override
+  String get companionProfile => 'הכירו את החבר שלכם';
+
+  @override
+  String get companionNameHint => 'בחרו שם באורך 1–24 תווים';
+
+  @override
+  String get companionPet => 'לטפו את החבר';
+
+  @override
+  String get companionRoom => 'החדר שלכם';
+
+  @override
+  String get companionDecorate => 'עיצוב';
+
+  @override
+  String get companionPlan => 'תוכנית הוצאות חודשית';
+
+  @override
+  String get companionPlanDescription => 'הגדירו מגבלת הוצאות כוללת לחודש הזה';
+
+  @override
+  String get companionRemaining => 'נותר בתוכנית';
+
+  @override
+  String get companionBudgetBasis =>
+      'הוצאות שנרשמו עד היום · תחזית מעל 110% מהמגבלה מסמנת קצב מהיר יותר';
+
+  @override
+  String get companionTasks => 'משימות';
+
+  @override
+  String get companionDaily => 'סיכום היום';
+
+  @override
+  String get companionDailyDescription =>
+      'בדקו את הרישומים של היום ואשרו שהכול נרשם';
+
+  @override
+  String get companionNoActivity => 'אין עסקאות היום';
+
+  @override
+  String get companionRecorded => 'הכול נרשם';
+
+  @override
+  String get companionWeekly => 'הסיכום השבועי';
+
+  @override
+  String get companionWeeklyDescription =>
+      'בדקו הכנסות, הוצאות והקטגוריה הגדולה של השבוע שעבר';
+
+  @override
+  String get companionFirstPlan => 'צרו תוכנית ראשונה';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'המגבלה החודשית הראשונה מעניקה נקודת אכפתיות אחת';
+
+  @override
+  String get companionRewardDescription =>
+      'תעדו את הכספים, טפלו בחיית המחמד והשלימו משימות כדי לקבל לבבות ולפתוח פריטים לבית';
+
+  @override
+  String get companionCompleted => 'הושלם';
+
+  @override
+  String get companionEquip => 'הצבה בחדר';
+
+  @override
+  String get companionPreview => 'תצוגה מקדימה';
+
+  @override
+  String get companionRemove => 'הסרה מהחדר';
+
+  @override
+  String get companionBackup => 'גיבוי החבר';
+
+  @override
+  String get companionBackupDescription =>
+      'חבר, חדר, פרסים ומגבלה חודשית · הרשומות הכספיות מגובות בנפרד';
+
+  @override
+  String get companionBackupConfirm =>
+      'להחליף את החבר, החדר, הפרסים והמגבלה בעותק הזה? הרשומות הכספיות יישמרו';
+
+  @override
+  String get companionWeekCategory => 'קטגוריית ההוצאות הגדולה ביותר';
+
+  @override
+  String get companionProgressError =>
+      'לא ניתן לטעון את החבר · נסו שוב או שחזרו גיבוי שלו';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'נקודות אכפתיות: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'נקודות נדרשות: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'חתול',
+      'dog': 'כלב',
+      'other': 'חתול',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'נכין תוכנית ונמצא יחד את הקצב שלך',
+      'calm': 'ההוצאות הרשומות שלך במסגרת התוכנית',
+      'concerned': 'ההוצאות מתקדמות מהר מהתוכנית · נבדוק יחד',
+      'joyful': 'קצת אכפתיות, קצת שמחה — כל הכבוד',
+      'other': 'נכין תוכנית ונמצא יחד את הקצב שלך',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'מיטה פשוטה',
+      'simpleRug': 'שטיח פשוט',
+      'ball': 'כדור',
+      'stripedRug': 'שטיח פסים',
+      'fern': 'שרך',
+      'wovenBed': 'מיטה קלועה',
+      'garland': 'שרשרת דגלונים',
+      'plush': 'ארנב בד',
+      'starWallpaper': 'טפט כוכבים',
+      'cloudBed': 'מיטת ענן',
+      'moonLamp': 'מנורת ירח',
+      'constellation': 'קבוצת כוכבים',
+      'bookStack': 'ערימת ספרים',
+      'sunPillow': 'כרית שמש',
+      'flowerVase': 'אגרטל חינניות',
+      'dreamMobile': 'מובייל חלומות',
+      'leafRug': 'שטיח עלה',
+      'patchworkBed': 'מיטת טלאים',
+      'other': 'מיטה פשוטה',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'רמה $level';
+  }
+
+  @override
+  String get companionClaimReward => 'קבלת פרס';
+
+  @override
+  String get companionNextRewards => 'הפרסים הבאים';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'מיאו!',
+      'dog': 'הב! שלום',
+      'other': 'מיאו!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'תעדו את הכספים, טפלו בחיית המחמד והשלימו משימות כדי לקבל לבבות ולפתוח פריטים לבית';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'הוצאות שנרשמו: $target',
+      'income': 'הכנסות שנרשמו: $target',
+      'recordDays': 'ימים עם רישומים חדשים: $target',
+      'dailyReviews': 'בדיקות כספים יומיות: $target',
+      'weeklyReviews': 'סקירות שבועיות: $target',
+      'petDays': 'ימי ליטוף: $target',
+      'decorationDays': 'ימי עיצוב הבית: $target',
+      'backupDays': 'ימי שמירת התקדמות: $target',
+      'planMonths': 'חודשים עם תוכנית: $target',
+      'other': 'משימות: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'אב טיפוס Spine';
+
+  @override
+  String get companionSpineHint =>
+      'ינשוף ההדגמה של Spine: גררו על הסצנה כדי שיסתובב, או הקישו כדי לראות את תגובתו';
+
+  @override
+  String get companionAnimationPause => 'השהיית הנפשה';
+
+  @override
+  String get companionAnimationResume => 'המשך הנפשה';
 }

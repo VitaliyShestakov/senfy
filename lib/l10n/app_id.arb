@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "Premium sudah aktif — kode akses tidak diperlukan",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "Beranda",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "Teman kecil untuk keuanganmu",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "Catat uangmu, bangun kebiasaan baik dan siapkan rumah nyaman untuk temanmu",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "Kenali temanmu",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "Pilih nama dengan 1–24 karakter",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "Elus temanmu",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "Kamarmu",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "Dekorasi",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "Rencana belanja bulanan",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "Tetapkan batas total pengeluaran bulan ini",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "Sisa dalam rencana",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "Pengeluaran tercatat hingga hari ini · Perkiraan di atas 110% batas menandakan laju lebih cepat",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "Misi",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "Tinjau hari ini",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "Periksa catatan hari ini dan pastikan semuanya tercatat",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "Tidak ada transaksi hari ini",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "Semua sudah tercatat",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "Tinjauan mingguan",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "Lihat pemasukan, pengeluaran dan kategori terbesar minggu lalu",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "Buat rencana pertama",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "Batas bulanan pertama memberi satu poin perhatian",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "Catat keuangan, rawat hewan peliharaan, dan selesaikan misi untuk mendapat hati serta membuka barang untuk rumah",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "Selesai",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "Letakkan di kamar",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "Pratinjau",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "Keluarkan dari kamar",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "Cadangan teman",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "Teman, kamar, hadiah dan batas bulanan · Catatan keuangan dicadangkan terpisah",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "Ganti teman, kamar, hadiah dan batas dengan salinan ini? Catatan keuangan tetap sama",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "Kategori pengeluaran terbesar",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "Teman tidak dapat dimuat · Coba lagi atau pulihkan cadangannya",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "Poin perhatian: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "Poin yang dibutuhkan: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{Kucing} dog{Anjing} other{Kucing}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{Buat rencana dan temukan ritmemu bersama} calm{Pengeluaran tercatatmu sesuai rencana} concerned{Pengeluaran lebih cepat dari rencana · Mari lihat bersama} joyful{Sedikit perhatian, sedikit kegembiraan — hebat} other{Buat rencana dan temukan ritmemu bersama}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{Kasur sederhana} simpleRug{Karpet sederhana} ball{Bola} stripedRug{Karpet bergaris} fern{Pakis} wovenBed{Kasur anyaman} garland{Hiasan bendera} plush{Boneka kelinci} starWallpaper{Wallpaper bintang} cloudBed{Kasur awan} moonLamp{Lampu bulan} constellation{Rasi bintang} bookStack {Tumpukan buku} sunPillow {Bantal matahari} flowerVase {Vas aster} dreamMobile {Hiasan gantung mimpi} leafRug {Karpet daun} patchworkBed {Tempat tidur tambal sulam} other{Kasur sederhana}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "Level {level}",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "Ambil hadiah",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "Hadiah berikutnya",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {Purrr!} dog {Guk! Halo} other {Purrr!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "Catat keuangan, rawat hewan peliharaan, dan selesaikan misi untuk mendapat hati serta membuka barang untuk rumah",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {Pengeluaran tercatat: {target}} income {Pemasukan tercatat: {target}} recordDays {Hari dengan catatan baru: {target}} dailyReviews {Tinjauan keuangan harian: {target}} weeklyReviews {Tinjauan mingguan: {target}} petDays {Hari mengelus hewan: {target}} decorationDays {Hari menghias rumah: {target}} backupDays {Hari menyimpan progres: {target}} planMonths {Bulan dengan rencana: {target}} other {Misi: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "Prototipe Spine",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "Burung hantu demo Spine: geser pada adegan agar ia menoleh, atau ketuk untuk melihat reaksinya",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "Jeda animasi",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "Lanjutkan animasi",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

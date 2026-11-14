@@ -1445,4 +1445,225 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium er allerede aktivt — ingen tilgangskode er nødvendig';
+
+  @override
+  String get companionHome => 'Hjem';
+
+  @override
+  String get companionIntroTitle => 'En liten venn for økonomien din';
+
+  @override
+  String get companionIntroDescription =>
+      'Hold oversikt over pengene, bygg gode vaner og skap et koselig hjem til vennen din';
+
+  @override
+  String get companionProfile => 'Møt vennen din';
+
+  @override
+  String get companionNameHint => 'Velg et navn med 1–24 tegn';
+
+  @override
+  String get companionPet => 'Klapp vennen din';
+
+  @override
+  String get companionRoom => 'Rommet ditt';
+
+  @override
+  String get companionDecorate => 'Innred';
+
+  @override
+  String get companionPlan => 'Månedlig utgiftsplan';
+
+  @override
+  String get companionPlanDescription =>
+      'Sett en samlet utgiftsgrense for denne måneden';
+
+  @override
+  String get companionRemaining => 'Igjen i planen';
+
+  @override
+  String get companionBudgetBasis =>
+      'Registrerte utgifter til i dag · En prognose over 110% av grensen viser høyere tempo';
+
+  @override
+  String get companionTasks => 'Oppgaver';
+
+  @override
+  String get companionDaily => 'Se over dagen';
+
+  @override
+  String get companionDailyDescription =>
+      'Sjekk dagens poster og bekreft at alt er registrert';
+
+  @override
+  String get companionNoActivity => 'Ingen transaksjoner i dag';
+
+  @override
+  String get companionRecorded => 'Alt er registrert';
+
+  @override
+  String get companionWeekly => 'Ukesgjennomgang';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Se inntekter, utgifter og største utgiftskategori fra forrige uke';
+
+  @override
+  String get companionFirstPlan => 'Lag din første plan';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Den første månedsgrensen gir ett omsorgspoeng';
+
+  @override
+  String get companionRewardDescription =>
+      'Registrer økonomien din, ta vare på kjæledyret og fullfør oppgaver for å få hjerter og låse opp ting til hjemmet';
+
+  @override
+  String get companionCompleted => 'Fullført';
+
+  @override
+  String get companionEquip => 'Plasser i rommet';
+
+  @override
+  String get companionPreview => 'Forhåndsvisning';
+
+  @override
+  String get companionRemove => 'Fjern fra rommet';
+
+  @override
+  String get companionBackup => 'Sikkerhetskopi av vennen';
+
+  @override
+  String get companionBackupDescription =>
+      'Venn, rom, belønninger og månedsgrense · Økonomiske data lagres separat';
+
+  @override
+  String get companionBackupConfirm =>
+      'Erstatte venn, rom, belønninger og grense med denne kopien? Økonomiske data beholdes';
+
+  @override
+  String get companionWeekCategory => 'Største utgiftskategori';
+
+  @override
+  String get companionProgressError =>
+      'Vennen kunne ikke lastes · Prøv igjen eller gjenopprett sikkerhetskopien';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Omsorgspoeng: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Nødvendige poeng: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Katt',
+      'dog': 'Hund',
+      'other': 'Katt',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Lag en plan, så finner vi rytmen sammen',
+      'calm': 'De registrerte utgiftene følger planen',
+      'concerned': 'Utgiftene går raskere enn planen · La oss se sammen',
+      'joyful': 'Litt omsorg, litt glede — godt jobbet',
+      'other': 'Lag en plan, så finner vi rytmen sammen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Enkel seng',
+      'simpleRug': 'Enkelt teppe',
+      'ball': 'Ball',
+      'stripedRug': 'Stripete teppe',
+      'fern': 'Bregne',
+      'wovenBed': 'Flettet seng',
+      'garland': 'Girlander',
+      'plush': 'Kosekanin',
+      'starWallpaper': 'Stjernetapet',
+      'cloudBed': 'Skyseng',
+      'moonLamp': 'Månelampe',
+      'constellation': 'Stjernebilde',
+      'bookStack': 'Bokstabel',
+      'sunPillow': 'Solpute',
+      'flowerVase': 'Vase med prestekrager',
+      'dreamMobile': 'Drømmeuro',
+      'leafRug': 'Bladteppe',
+      'patchworkBed': 'Lappeseng',
+      'other': 'Enkel seng',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Nivå $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Hent belønning';
+
+  @override
+  String get companionNextRewards => 'Neste belønninger';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Purr!',
+      'dog': 'Voff! Hei',
+      'other': 'Purr!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Registrer økonomien din, ta vare på kjæledyret og fullfør oppgaver for å få hjerter og låse opp ting til hjemmet';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Registrerte utgifter: $target',
+      'income': 'Registrerte inntekter: $target',
+      'recordDays': 'Dager med nye poster: $target',
+      'dailyReviews': 'Daglige økonomisjekker: $target',
+      'weeklyReviews': 'Ukesoversikter: $target',
+      'petDays': 'Dager med kos: $target',
+      'decorationDays': 'Dager med innredning: $target',
+      'backupDays': 'Dager med lagret fremgang: $target',
+      'planMonths': 'Måneder med en plan: $target',
+      'other': 'Oppgaver: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine-prototype';
+
+  @override
+  String get companionSpineHint =>
+      'Spine-demougle: dra over scenen for å få den til å snu seg, eller trykk for å se reaksjonen';
+
+  @override
+  String get companionAnimationPause => 'Sett animasjon på pause';
+
+  @override
+  String get companionAnimationResume => 'Fortsett animasjon';
 }

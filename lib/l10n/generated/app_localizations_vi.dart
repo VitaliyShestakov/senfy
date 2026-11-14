@@ -1431,4 +1431,225 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium đã được kích hoạt — không cần mã truy cập';
+
+  @override
+  String get companionHome => 'Nhà';
+
+  @override
+  String get companionIntroTitle => 'Người bạn nhỏ cho tài chính của bạn';
+
+  @override
+  String get companionIntroDescription =>
+      'Ghi chép tiền bạc, tạo thói quen tốt và xây ngôi nhà ấm cúng cho bạn đồng hành';
+
+  @override
+  String get companionProfile => 'Làm quen bạn đồng hành';
+
+  @override
+  String get companionNameHint => 'Chọn tên dài 1–24 ký tự';
+
+  @override
+  String get companionPet => 'Vuốt ve bạn đồng hành';
+
+  @override
+  String get companionRoom => 'Phòng của bạn';
+
+  @override
+  String get companionDecorate => 'Trang trí';
+
+  @override
+  String get companionPlan => 'Kế hoạch chi tiêu tháng';
+
+  @override
+  String get companionPlanDescription =>
+      'Đặt tổng hạn mức chi tiêu cho tháng này';
+
+  @override
+  String get companionRemaining => 'Còn lại trong kế hoạch';
+
+  @override
+  String get companionBudgetBasis =>
+      'Chi tiêu đã ghi đến hôm nay · Dự báo vượt 110% hạn mức cho thấy nhịp chi nhanh hơn';
+
+  @override
+  String get companionTasks => 'Nhiệm vụ';
+
+  @override
+  String get companionDaily => 'Nhìn lại hôm nay';
+
+  @override
+  String get companionDailyDescription =>
+      'Kiểm tra các mục hôm nay và xác nhận đã ghi đầy đủ';
+
+  @override
+  String get companionNoActivity => 'Hôm nay không có giao dịch';
+
+  @override
+  String get companionRecorded => 'Đã ghi đầy đủ';
+
+  @override
+  String get companionWeekly => 'Nhìn lại tuần qua';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Xem thu nhập, chi tiêu và danh mục lớn nhất của tuần trước';
+
+  @override
+  String get companionFirstPlan => 'Lập kế hoạch đầu tiên';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Hạn mức tháng đầu tiên tặng một điểm chăm sóc';
+
+  @override
+  String get companionRewardDescription =>
+      'Ghi chép tài chính, chăm sóc thú cưng và hoàn thành nhiệm vụ để nhận tim cùng đồ dùng mới cho ngôi nhà';
+
+  @override
+  String get companionCompleted => 'Hoàn thành';
+
+  @override
+  String get companionEquip => 'Đặt trong phòng';
+
+  @override
+  String get companionPreview => 'Xem trước';
+
+  @override
+  String get companionRemove => 'Cất khỏi phòng';
+
+  @override
+  String get companionBackup => 'Sao lưu bạn đồng hành';
+
+  @override
+  String get companionBackupDescription =>
+      'Bạn đồng hành, phòng, phần thưởng và hạn mức · Dữ liệu tài chính được sao lưu riêng';
+
+  @override
+  String get companionBackupConfirm =>
+      'Thay bạn đồng hành, phòng, phần thưởng và hạn mức bằng bản này? Dữ liệu tài chính được giữ nguyên';
+
+  @override
+  String get companionWeekCategory => 'Danh mục chi tiêu lớn nhất';
+
+  @override
+  String get companionProgressError =>
+      'Không tải được bạn đồng hành · Thử lại hoặc khôi phục bản sao lưu';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Điểm chăm sóc: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Điểm cần có: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Mèo',
+      'dog': 'Chó',
+      'other': 'Mèo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Lập kế hoạch và cùng tìm nhịp phù hợp nhé',
+      'calm': 'Chi tiêu đã ghi nằm trong kế hoạch',
+      'concerned': 'Chi tiêu nhanh hơn kế hoạch · Cùng xem lại nhé',
+      'joyful': 'Một chút chăm sóc, một chút niềm vui — giỏi lắm',
+      'other': 'Lập kế hoạch và cùng tìm nhịp phù hợp nhé',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Giường đơn giản',
+      'simpleRug': 'Thảm đơn giản',
+      'ball': 'Bóng',
+      'stripedRug': 'Thảm sọc',
+      'fern': 'Dương xỉ',
+      'wovenBed': 'Giường đan',
+      'garland': 'Dây cờ',
+      'plush': 'Thỏ bông',
+      'starWallpaper': 'Giấy dán sao',
+      'cloudBed': 'Giường mây',
+      'moonLamp': 'Đèn trăng',
+      'constellation': 'Chòm sao',
+      'bookStack': 'Chồng sách',
+      'sunPillow': 'Gối mặt trời',
+      'flowerVase': 'Bình hoa cúc',
+      'dreamMobile': 'Đồ treo giấc mơ',
+      'leafRug': 'Thảm chiếc lá',
+      'patchworkBed': 'Giường chắp vá',
+      'other': 'Giường đơn giản',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Cấp $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Nhận thưởng';
+
+  @override
+  String get companionNextRewards => 'Phần thưởng tiếp theo';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Rừ rừ!',
+      'dog': 'Gâu! Chào bạn',
+      'other': 'Rừ rừ!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Ghi chép tài chính, chăm sóc thú cưng và hoàn thành nhiệm vụ để nhận tim cùng đồ dùng mới cho ngôi nhà';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Khoản chi đã ghi: $target',
+      'income': 'Khoản thu đã ghi: $target',
+      'recordDays': 'Ngày có bản ghi mới: $target',
+      'dailyReviews': 'Lần kiểm tra tài chính hằng ngày: $target',
+      'weeklyReviews': 'Lần xem lại tuần: $target',
+      'petDays': 'Ngày vuốt ve thú cưng: $target',
+      'decorationDays': 'Ngày trang trí nhà: $target',
+      'backupDays': 'Ngày lưu tiến trình: $target',
+      'planMonths': 'Tháng có kế hoạch: $target',
+      'other': 'Nhiệm vụ: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Nguyên mẫu Spine';
+
+  @override
+  String get companionSpineHint =>
+      'Cú mèo minh họa Spine: kéo ngón tay trên cảnh để cú quay đầu, hoặc chạm để xem phản ứng';
+
+  @override
+  String get companionAnimationPause => 'Tạm dừng hoạt ảnh';
+
+  @override
+  String get companionAnimationResume => 'Tiếp tục hoạt ảnh';
 }

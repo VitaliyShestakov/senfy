@@ -14,6 +14,17 @@
 - Keep documentation in this file and a concise README.md. Do not add reports, progress logs or separate setup/checklist Markdown files unless explicitly requested.
 - The startup paywall is shown once. Display the RevenueCat paywall with only a Flutter close overlay: start a five-second circular countdown when the screen opens, then show the close button even if the paywall is still loading. Do not wait for SDK readiness or impression events, or restart the countdown on retry. Show a loading indicator while the offering has not arrived and no failure has been reported. Failures allow immediate dismissal. Count elapsed time independently of animation frames and keep countdown updates local to the close overlay. Never add artificial launch delays before displaying the app.
 
+## Companion
+
+- Companion progress lives separately from the financial database and backup v1; do not introduce migrations
+- Care rewards are idempotent per local day/week; only the first spending plan earns its setup reward
+- Quest stages are claimed once per track/stage; ledger progress counts unique entry IDs with the first observed type, including after deletion/reimport
+- Recording, petting, decorating and backup habits count distinct local dates; decorating requires an actual room change and backups require a successful export
+- Companion levels and free room unlocks derive from earned hearts; movement and reactions respect reduced motion and pause when hidden or backgrounded
+- The shell cat uses separate Spine attachments and joint chains with measured navigation/perch anchors; keep route ticks local to presentation, preserve hit testing outside the pet and pause on inactive routes/background
+- Pets support the user: no hunger, death, penalties for overspending or loss of earned decorations
+- Premium decor uses `senfy_premium`; confirmed Free/Expired restores free decor, unknown status does not remove equipped items
+
 ## Code layout
 
 - Use two spaces for indentation and an 80-column Dart formatter width.

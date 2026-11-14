@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/ui_kit/navigation/bottom_navigation_style.dart';
 import 'package:senfy/shared/ui_kit/navigation/classic_bottom_navigation_bar.dart';
 import 'package:senfy/shared/ui_kit/navigation/liquid_glass_bottom_navigation_bar.dart';
@@ -18,6 +18,7 @@ class AppBottomNavigationBar<T extends Enum> extends StatelessWidget {
     required this.onAction,
     this.style = AppBottomNavigationStyle.current,
     this.actionKey,
+    this.actionIcon = Icons.add_rounded,
   });
 
   final List<AppNavigationItem<T>> items;
@@ -27,6 +28,7 @@ class AppBottomNavigationBar<T extends Enum> extends StatelessWidget {
   final VoidCallback onAction;
   final AppBottomNavigationStyle style;
   final Key? actionKey;
+  final IconData actionIcon;
 
   @override
   Widget build(BuildContext context) => switch (style) {
@@ -37,6 +39,7 @@ class AppBottomNavigationBar<T extends Enum> extends StatelessWidget {
       actionLabel: actionLabel,
       onAction: onAction,
       actionKey: actionKey,
+      actionIcon: actionIcon,
     ),
     .classic => ClassicBottomNavigationBar<T>(
       items: items,
@@ -45,6 +48,7 @@ class AppBottomNavigationBar<T extends Enum> extends StatelessWidget {
       actionLabel: actionLabel,
       onAction: onAction,
       actionKey: actionKey,
+      actionIcon: actionIcon,
     ),
   };
 }

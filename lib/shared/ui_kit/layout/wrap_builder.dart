@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// An eagerly built, finite wrapping layout with typed items.
 class AppWrapBuilder<T> extends StatelessWidget {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/features/settings/domain/settings_information.dart';
 import 'package:senfy/features/settings/presentation/settings/theme/settings_tokens.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';

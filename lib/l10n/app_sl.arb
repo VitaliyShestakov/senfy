@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "Premium je že aktiven — koda za dostop ni potrebna",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "Dom",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "Mali prijatelj za vaše finance",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "Beležite denar, razvijajte dobre navade in uredite prijeten dom za spremljevalca",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "Spoznajte spremljevalca",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "Izberite ime z 1–24 znaki",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "Pobožaj spremljevalca",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "Vaša soba",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "Opremi",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "Mesečni načrt porabe",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "Določite skupno omejitev porabe za ta mesec",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "Preostanek načrta",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "Zabeleženi izdatki do danes · Napoved nad 110% omejitve pomeni hitrejšo porabo",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "Naloge",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "Preglej današnji dan",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "Preverite današnje vnose in potrdite, da je vse zabeleženo",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "Danes ni transakcij",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "Vse je zabeleženo",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "Tedenski pregled",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "Preglejte prihodke, izdatke in največjo kategorijo prejšnjega tedna",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "Ustvari prvi načrt",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "Prva mesečna omejitev prinese eno točko skrbi",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "Beleži finance, skrbi za ljubljenčka in opravljaj naloge, da zbiraš srčke in odklepaš predmete za dom",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "Opravljeno",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "Postavi v sobo",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "Predogled",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "Odstrani iz sobe",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "Varnostna kopija spremljevalca",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "Spremljevalec, soba, nagrade in omejitev · Finančni podatki se shranijo ločeno",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "Zamenjam spremljevalca, sobo, nagrade in omejitev s to kopijo? Finance ostanejo nespremenjene",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "Največja kategorija izdatkov",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "Spremljevalca ni bilo mogoče naložiti · Poskusite znova ali obnovite njegovo kopijo",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "Točke skrbi: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "Potrebne točke: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{Mačka} dog{Pes} other{Mačka}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{Naredimo načrt in skupaj poiščimo vaš ritem} calm{Zabeleženi izdatki so v okviru načrta} concerned{Poraba je hitrejša od načrta · Poglejmo skupaj} joyful{Malo skrbi, malo veselja — odlično} other{Naredimo načrt in skupaj poiščimo vaš ritem}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{Preprosto ležišče} simpleRug{Preprosta preproga} ball{Žogica} stripedRug{Črtasta preproga} fern{Praprot} wovenBed{Pleteni košek} garland{Girlanda} plush{Plišasti zajček} starWallpaper{Zvezdnate tapete} cloudBed{Oblačno ležišče} moonLamp{Lunina svetilka} constellation{Ozvezdje} bookStack {Kup knjig} sunPillow {Sončna blazina} flowerVase {Vaza z marjeticami} dreamMobile {Obešanka sanj} leafRug {Listnata preproga} patchworkBed {Krpano ležišče} other{Preprosto ležišče}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "Raven {level}",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "Prevzemi nagrado",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "Naslednje nagrade",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {Prrr!} dog {Hov! Živjo} other {Prrr!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "Beleži finance, skrbi za ljubljenčka in opravljaj naloge, da zbiraš srčke in odklepaš predmete za dom",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {Zabeleženi odhodki: {target}} income {Zabeleženi prihodki: {target}} recordDays {Dnevi z novimi vnosi: {target}} dailyReviews {Dnevni pregledi financ: {target}} weeklyReviews {Tedenski pregledi: {target}} petDays {Dnevi božanja ljubljenčka: {target}} decorationDays {Dnevi urejanja doma: {target}} backupDays {Dnevi shranjevanja napredka: {target}} planMonths {Meseci z načrtom: {target}} other {Naloge: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "Prototip Spine",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "Predstavitvena sova Spine: povleci po prizoru, da se obrne, ali se je dotakni za odziv",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "Začasno ustavi animacijo",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "Nadaljuj animacijo",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

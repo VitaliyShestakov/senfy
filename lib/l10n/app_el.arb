@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "Το Premium είναι ήδη ενεργό — δεν χρειάζεται κωδικός πρόσβασης",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "Σπίτι",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "Ένας μικρός φίλος για τα οικονομικά σου",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "Κατάγραψε τα χρήματά σου, χτίσε καλές συνήθειες και φτιάξε ένα ζεστό σπίτι για τον φίλο σου",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "Γνώρισε τον φίλο σου",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "Διάλεξε όνομα με 1–24 χαρακτήρες",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "Χάιδεψε τον φίλο σου",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "Το δωμάτιό σου",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "Διακόσμηση",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "Μηνιαίο πλάνο εξόδων",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "Όρισε συνολικό όριο εξόδων για αυτόν τον μήνα",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "Υπόλοιπο πλάνου",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "Καταγεγραμμένα έξοδα έως σήμερα · Πρόβλεψη πάνω από το 110% του ορίου δείχνει ταχύτερο ρυθμό",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "Αποστολές",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "Έλεγξε τη σημερινή μέρα",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "Έλεγξε τις σημερινές εγγραφές και επιβεβαίωσε ότι καταγράφηκαν όλα",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "Καμία συναλλαγή σήμερα",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "Όλα καταγράφηκαν",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "Εβδομαδιαία ανασκόπηση",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "Δες έσοδα, έξοδα και τη μεγαλύτερη κατηγορία της προηγούμενης εβδομάδας",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "Φτιάξε το πρώτο πλάνο",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "Το πρώτο μηνιαίο όριο δίνει έναν πόντο φροντίδας",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "Κατάγραψε τα οικονομικά σου, φρόντισε το ζωάκι σου και ολοκλήρωσε αποστολές για καρδιές και νέα αντικείμενα για το σπίτι",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "Ολοκληρώθηκε",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "Τοποθέτηση στο δωμάτιο",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "Προεπισκόπηση",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "Αφαίρεση από το δωμάτιο",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "Αντίγραφο του φίλου",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "Φίλος, δωμάτιο, ανταμοιβές και όριο · Τα οικονομικά αποθηκεύονται χωριστά",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "Αντικατάσταση φίλου, δωματίου, ανταμοιβών και ορίου με αυτό το αντίγραφο; Τα οικονομικά διατηρούνται",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "Μεγαλύτερη κατηγορία εξόδων",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "Δεν φορτώθηκε ο φίλος · Δοκίμασε ξανά ή επανάφερε το αντίγραφό του",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "Πόντοι φροντίδας: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "Απαιτούμενοι πόντοι: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{Γάτα} dog{Σκύλος} other{Γάτα}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{Ας φτιάξουμε πλάνο και ας βρούμε μαζί τον ρυθμό σου} calm{Τα καταγεγραμμένα έξοδα είναι εντός πλάνου} concerned{Τα έξοδα τρέχουν πιο γρήγορα από το πλάνο · Ας τα δούμε μαζί} joyful{Λίγη φροντίδα, λίγη χαρά — μπράβο} other{Ας φτιάξουμε πλάνο και ας βρούμε μαζί τον ρυθμό σου}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{Απλό κρεβάτι} simpleRug{Απλό χαλάκι} ball{Μπάλα} stripedRug{Ριγέ χαλάκι} fern{Φτέρη} wovenBed{Ψάθινο κρεβάτι} garland{Γιρλάντα} plush{Λούτρινο κουνελάκι} starWallpaper{Ταπετσαρία αστεριών} cloudBed{Κρεβάτι σύννεφο} moonLamp{Φωτιστικό φεγγάρι} constellation{Αστερισμός} bookStack {Στοίβα βιβλίων} sunPillow {Μαξιλάρι ήλιος} flowerVase {Βάζο με μαργαρίτες} dreamMobile {Κρεμαστό ονείρων} leafRug {Χαλί φύλλο} patchworkBed {Κρεβατάκι πατσγουόρκ} other{Απλό κρεβάτι}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "Επίπεδο {level}",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "Λήψη ανταμοιβής",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "Επόμενες ανταμοιβές",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {Γουργουρ!} dog {Γαβ! Γεια} other {Γουργουρ!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "Κατάγραψε τα οικονομικά σου, φρόντισε το ζωάκι σου και ολοκλήρωσε αποστολές για καρδιές και νέα αντικείμενα για το σπίτι",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {Καταγεγραμμένα έξοδα: {target}} income {Καταγεγραμμένα έσοδα: {target}} recordDays {Ημέρες με νέες εγγραφές: {target}} dailyReviews {Ημερήσιοι οικονομικοί έλεγχοι: {target}} weeklyReviews {Εβδομαδιαίες ανασκοπήσεις: {target}} petDays {Ημέρες με χάδια: {target}} decorationDays {Ημέρες διακόσμησης: {target}} backupDays {Ημέρες αποθήκευσης προόδου: {target}} planMonths {Μήνες με πλάνο: {target}} other {Αποστολές: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "Πρωτότυπο Spine",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "Δοκιμαστική κουκουβάγια Spine: σύρε στη σκηνή για να γυρίσει ή άγγιξέ τη για να αντιδράσει",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "Παύση κίνησης",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "Συνέχιση κίνησης",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

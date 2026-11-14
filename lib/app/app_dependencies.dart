@@ -7,6 +7,9 @@ import 'package:senfy/core/platform/launch_preferences.dart';
 import 'package:senfy/features/advertising/data/google_interstitial_advertising.dart';
 import 'package:senfy/features/advertising/data/shared_preferences_advertising_frequency.dart';
 import 'package:senfy/features/advertising/domain/interstitial_advertising.dart';
+import 'package:senfy/features/companion/data/file_companion_repository.dart';
+import 'package:senfy/features/companion/data/memory_companion_repository.dart';
+import 'package:senfy/features/companion/domain/companion_repository.dart';
 import 'package:senfy/features/ledger/data/backup_files.dart';
 import 'package:senfy/features/ledger/data/database.dart';
 import 'package:senfy/features/ledger/data/drift_ledger_repository.dart';
@@ -37,6 +40,9 @@ class AppDependencies {
     required this.backups,
     required this.subscriptions,
     required this.launchPreferences,
+    CompanionRepository? companion,
+    this.companionBackups = const FileCompanionBackupRepository(),
+    this.now = DateTime.now,
     this.logger = const NoopAppLogger(),
     this.discoveryPreferences = const DisabledFeatureDiscoveryPreferences(),
     this.database,
@@ -47,7 +53,7 @@ class AppDependencies {
     this.settingsInformation = const UnavailableSettingsInformation(),
     this.nativeAppearance = const NoopNativeAppAppearance(),
     this.support = const UnavailableSupportRepository(),
-  });
+  }) : companion = companion ?? MemoryCompanionRepository();
 
   factory AppDependencies.fromConfiguration(
     AppBuildConfiguration configuration, {
@@ -80,6 +86,9 @@ class AppDependencies {
     );
     return AppDependencies(
       database: database,
+      companion: FileCompanionRepository(
+        environment: configuration.environment,
+      ),
       ledger: DriftLedgerRepository(
         database,
         PremiumAccessPolicy(() => subscriptions.status),
@@ -125,6 +134,9 @@ class AppDependencies {
   final PremiumPreviewController? premiumPreview;
   final ReviewAccessController? reviewAccess;
   final LaunchPreferences launchPreferences;
+  final CompanionRepository companion;
+  final CompanionBackupRepository companionBackups;
+  final DateTime Function() now;
   final FeatureDiscoveryPreferences discoveryPreferences;
   final AppLogger logger;
   final InterstitialAdvertising advertising;
@@ -140,6 +152,7 @@ class AppDependencies {
   RestoreBackup get restoreBackup => RestoreBackup(ledger, backups);
 
   Future<void> close() async {
+    await companion.close();
     await advertising.close();
     await subscriptions.close();
     await database?.close();

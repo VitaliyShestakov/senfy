@@ -1,18 +1,20 @@
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/features/ledger/domain/ledger.dart';
 import 'package:senfy/features/ledger/domain/reports.dart';
 import 'package:senfy/features/ledger/presentation/analytics/bloc/analytics_bloc.dart';
 import 'package:senfy/features/ledger/presentation/analytics/theme/analytics_tokens.dart';
+import 'package:senfy/features/ledger/presentation/home/bloc/home_bloc.dart';
 import 'package:senfy/features/ledger/presentation/shared/category_visuals.dart';
 import 'package:senfy/features/ledger/presentation/shared/ledger_widgets.dart';
 import 'package:senfy/features/ledger/presentation/shared/period_picker.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/formatting/formatters.dart';
+import 'package:senfy/shared/theme/components/chart_tokens.dart';
 import 'package:senfy/shared/theme/components/outlined_action_tokens.dart';
 import 'package:senfy/shared/theme/components/premium_glass_tokens.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
@@ -20,6 +22,7 @@ import 'package:senfy/shared/theme/foundations/app_typography.dart';
 import 'package:senfy/shared/ui_kit/buttons/app_secondary_button.dart';
 import 'package:senfy/shared/ui_kit/buttons/app_text_button.dart';
 import 'package:senfy/shared/ui_kit/buttons/premium_glass_button.dart';
+import 'package:senfy/shared/ui_kit/charts/donut_chart.dart';
 import 'package:senfy/shared/ui_kit/feedback/app_empty_state.dart';
 import 'package:senfy/shared/ui_kit/layout/app_card.dart';
 import 'package:senfy/shared/ui_kit/layout/app_money_text.dart';
@@ -1039,9 +1042,17 @@ class _AnalyticsContent extends StatelessWidget {
   final AnalyticsState state;
 
   @override
-  Widget build(BuildContext context) => state.isPremium
-      ? _PremiumAnalyticsContent(state: state)
-      : _FreeAnalyticsContent(state: state);
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: .stretch,
+    children: [
+      _RecordedOverview(state: state),
+      const SizedBox(height: AppSpacing.xl),
+      if (state.isPremium)
+        _PremiumAnalyticsContent(state: state)
+      else
+        _FreeAnalyticsContent(state: state),
+    ],
+  );
 }
 
 class _FreeAnalyticsContent extends StatelessWidget {
@@ -1101,18 +1112,10 @@ class _PremiumAnalyticsContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bloc = context.read<AnalyticsBloc>();
     final comparison = state.comparison!;
     return Column(
       crossAxisAlignment: .stretch,
       children: [
-        PeriodPicker(
-          period: state.period,
-          yearly: state.yearly,
-          onPeriod: (value) => bloc.add(AnalyticsPeriodSelected(value)),
-          onYearly: (value) => bloc.add(AnalyticsPeriodModeSelected(value)),
-        ),
-        const SizedBox(height: AppSpacing.lg),
         if (state.partial) ...[
           const _IncompletePeriodNote(),
           const SizedBox(height: AppSpacing.md),
@@ -1297,4 +1300,316 @@ class _BudgetMonthPicker extends StatelessWidget {
       ],
     ),
   );
+}
+
+class _RecordedOverview extends StatelessWidget {
+  const _RecordedOverview({required this.state});
+
+  final AnalyticsState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final home = context.watch<HomeBloc>();
+    final ledger = state.ledger;
+    final period = state.isPremium
+        ? state.period
+        : home.state.overviewPeriod.date;
+    final yearly = state.isPremium
+        ? state.yearly
+        : home.state.overviewPeriod.yearly;
+    final summary = PeriodSummary(ledger.inPeriod(period, yearly));
+    final formatter = yearly
+        ? DateFormat.y(context.localeName)
+        : DateFormat.yMMMM(context.localeName);
+    return Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        PeriodPicker(
+          period: period,
+          yearly: yearly,
+          onPeriod: (value) {
+            if (state.isPremium) {
+              context.read<AnalyticsBloc>().add(AnalyticsPeriodSelected(value));
+            } else {
+              home.add(HomePeriodSelected(value, tab: .overview));
+            }
+          },
+          onYearly: (value) {
+            if (state.isPremium) {
+              context.read<AnalyticsBloc>().add(
+                AnalyticsPeriodModeSelected(value),
+              );
+            } else {
+              home.add(HomePeriodModeSelected(value, tab: .overview));
+            }
+          },
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        AppCard(
+          child: Column(
+            crossAxisAlignment: .stretch,
+            children: [
+              Text(
+                formatter.format(period),
+                style: context.textTheme.titleMedium,
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Text(context.l10n.income, style: context.textTheme.bodySmall),
+              AppMoneyText(
+                ledger.currency.format(summary.income, context.localeName),
+                style: context.textTheme.headlineSmall,
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Text(context.l10n.expenses, style: context.textTheme.bodySmall),
+              AppMoneyText(
+                ledger.currency.format(summary.expense, context.localeName),
+                style: context.textTheme.headlineSmall,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        _SpendingChart(
+          ledger: ledger,
+          summary: summary,
+          onCategory: (category) {
+            home.add(HomePeriodSelected(period, tab: .overview));
+            home.add(HomePeriodModeSelected(yearly, tab: .overview));
+            home.add(HomeCategoryDrilledDown(category));
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _SpendingChart extends StatelessWidget {
+  const _SpendingChart({
+    required this.ledger,
+    required this.summary,
+    required this.onCategory,
+  });
+
+  final Ledger ledger;
+  final PeriodSummary summary;
+  final ValueChanged<String> onCategory;
+
+  @override
+  Widget build(BuildContext context) {
+    final sorted = summary.categories;
+    final total = summary.expense;
+    return AppCard(
+      padding: .zero,
+      child: Column(
+        crossAxisAlignment: .stretch,
+        children: [
+          Padding(
+            padding: const .fromLTRB(
+              AppSpacing.xl,
+              AppSpacing.xl,
+              AppSpacing.xl,
+              AppSpacing.md,
+            ),
+            child: Column(
+              crossAxisAlignment: .start,
+              children: [
+                Text(
+                  context.l10n.whereItAllGoes,
+                  style: context.textTheme.titleMedium?.copyWith(
+                    fontWeight: .w700,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                _SpendingRing(
+                  ledger: ledger,
+                  shares: sorted,
+                  total: total,
+                  onCategory: onCategory,
+                ),
+                if (sorted.isEmpty)
+                  Padding(
+                    padding: const .symmetric(vertical: 8),
+                    child: Text(
+                      context.l10n.yourFirstExpenseWillBringThisChart,
+                      textAlign: .center,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          AppEmbeddedList<SpendingShare>(
+            items: sorted,
+            separatorBuilder: (context, index) => const Divider(
+              indent: AppSpacing.lg * 2 + AppSizes.listLeadingSize,
+              endIndent: AppSpacing.lg,
+            ),
+            itemBuilder: (context, share) => _SpendingCategoryTile(
+              share: share,
+              ledger: ledger,
+              last: share == sorted.last,
+              onTap: () => onCategory(share.categoryId),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SpendingRing extends StatelessWidget {
+  const _SpendingRing({
+    required this.ledger,
+    required this.shares,
+    required this.total,
+    required this.onCategory,
+  });
+
+  final Ledger ledger;
+  final List<SpendingShare> shares;
+  final int total;
+  final ValueChanged<String> onCategory;
+
+  @override
+  Widget build(BuildContext context) {
+    final amount = ledger.currency.format(total, context.localeName);
+    final amountStyle = AppTypography.amountStyleFor(context)
+        .copyWith(fontSize: 20, fontWeight: .w700);
+    final measure = TextPainter(
+      text: TextSpan(text: amount, style: amountStyle),
+      textDirection: Directionality.of(context),
+      textScaler: context.textScaler,
+      maxLines: 1,
+    )..layout();
+    final amountBelow = measure.width > AppChartTokens.centerWidth;
+    measure.dispose();
+    return Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        Center(
+          child: AppDonutChart(
+            sections: List<AppDonutSection>.unmodifiable(
+              shares.map(
+                (share) => AppDonutSection(
+                  share: total == 0 ? 0 : share.amount / total,
+                  color: Color(ledger.category(share.categoryId).color),
+                ),
+              ),
+            ),
+            onSelected: (index) => onCategory(shares[index].categoryId),
+            child: SizedBox(
+              width: AppChartTokens.centerWidth,
+              child: Column(
+                mainAxisSize: .min,
+                children: [
+                  Text(
+                    context.l10n.totalSpent,
+                    textAlign: .center,
+                    style: context.textTheme.labelSmall,
+                  ),
+                  if (!amountBelow) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    AppMoneyText(
+                      amount,
+                      textAlign: .center,
+                      style: amountStyle,
+                    ),
+                  ],
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    context.l10n.categoriesCount(shares.length),
+                    textAlign: .center,
+                    style: context.textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (amountBelow) ...[
+          const SizedBox(height: AppSpacing.md),
+          AppMoneyText(amount, textAlign: .center, style: amountStyle),
+        ],
+      ],
+    );
+  }
+}
+
+class _SpendingCategoryTile extends StatelessWidget {
+  const _SpendingCategoryTile({
+    required this.share,
+    required this.ledger,
+    required this.last,
+    required this.onTap,
+  });
+
+  final SpendingShare share;
+  final Ledger ledger;
+  final bool last;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final category = ledger.category(share.categoryId);
+    final amount = ledger.currency.format(share.amount, context.localeName);
+    final amountStyle = AppTypography.amountStyleFor(context);
+    final percent = NumberFormat.decimalPercentPattern(
+      locale: context.localeName,
+      decimalDigits: 1,
+    ).format(share.percentage / 100);
+    return InkWell(
+      onTap: onTap,
+      borderRadius: .vertical(
+        bottom: last ? const .circular(AppRadii.card) : .zero,
+      ),
+      child: Padding(
+        padding: const .symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.md,
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final measure = TextPainter(
+              text: TextSpan(text: amount, style: amountStyle),
+              textDirection: Directionality.of(context),
+              textScaler: context.textScaler,
+              maxLines: 1,
+            )..layout();
+            final amountBelow = measure.width > constraints.maxWidth * .4;
+            measure.dispose();
+            return Row(
+              children: [
+                CategoryAvatar(category),
+                const SizedBox(width: AppSpacing.lg),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: .start,
+                    children: [
+                      Text(
+                        category.label(context.l10n),
+                        style: context.textTheme.bodyLarge?.copyWith(
+                          fontWeight: .w600,
+                        ),
+                      ),
+                      if (amountBelow) ...[
+                        const SizedBox(height: AppSpacing.xs),
+                        AppMoneyText(amount, style: amountStyle),
+                      ],
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(percent, style: context.textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+                if (!amountBelow) ...[
+                  const SizedBox(width: AppSpacing.md),
+                  AppMoneyText(amount, style: amountStyle),
+                ],
+                const SizedBox(width: AppSpacing.sm),
+                const Icon(Icons.chevron_right_rounded, size: 20),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
 }

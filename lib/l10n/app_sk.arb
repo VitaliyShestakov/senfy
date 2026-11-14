@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "Premium je už aktívne — prístupový kód nie je potrebný",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "Domov",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "Malý priateľ pre vaše financie",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "Zapisujte peniaze, budujte dobré návyky a vytvorte spoločníkovi útulný domov",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "Spoznajte spoločníka",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "Vyberte meno s 1–24 znakmi",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "Pohladkať spoločníka",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "Vaša izba",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "Zariadiť",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "Mesačný plán výdavkov",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "Nastavte celkový limit výdavkov na tento mesiac",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "Zostáva v pláne",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "Výdavky zaznamenané do dneška · Odhad nad 110% limitu znamená vyššie tempo",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "Úlohy",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "Zhrnúť dnešok",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "Skontrolujte dnešné záznamy a potvrďte ich úplnosť",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "Dnes žiadne transakcie",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "Všetko zaznamenané",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "Týždenný prehľad",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "Pozrite príjmy, výdavky a najväčšiu kategóriu minulého týždňa",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "Vytvoriť prvý plán",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "Prvý mesačný limit prinesie jeden bod starostlivosti",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "Zapisuj financie, staraj sa o zvieratko a plň úlohy, aby si získaval srdiečka a odomykal veci do domova",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "Hotovo",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "Umiestniť do izby",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "Náhľad",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "Odobrať z izby",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "Záloha spoločníka",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "Spoločník, izba, odmeny a limit · Finančné údaje sa zálohujú samostatne",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "Nahradiť spoločníka, izbu, odmeny a limit touto kópiou? Financie zostanú nezmenené",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "Najväčšia kategória výdavkov",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "Spoločníka sa nepodarilo načítať · Skúste znova alebo obnovte jeho zálohu",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "Body starostlivosti: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "Potrebné body: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{Mačka} dog{Pes} other{Mačka}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{Vytvorme plán a nájdime spolu váš rytmus} calm{Zaznamenané výdavky sú v rámci plánu} concerned{Výdavky rastú rýchlejšie než plán · Pozrime sa spolu} joyful{Trochu starostlivosti, trochu radosti — výborne} other{Vytvorme plán a nájdime spolu váš rytmus}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{Jednoduchý pelech} simpleRug{Jednoduchý koberec} ball{Loptička} stripedRug{Pruhovaný koberec} fern{Papraď} wovenBed{Prútený pelech} garland{Girlanda} plush{Plyšový zajačik} starWallpaper{Hviezdna tapeta} cloudBed{Obláčikový pelech} moonLamp{Mesačná lampa} constellation{Súhvezdie} bookStack {Kôpka kníh} sunPillow {Slnečný vankúš} flowerVase {Váza so sedmokráskami} dreamMobile {Záves snov} leafRug {Listový koberec} patchworkBed {Patchworkový pelech} other{Jednoduchý pelech}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "Úroveň {level}",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "Vyzdvihnúť odmenu",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "Ďalšie odmeny",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {Prrr!} dog {Hav! Ahoj} other {Prrr!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "Zapisuj financie, staraj sa o zvieratko a plň úlohy, aby si získaval srdiečka a odomykal veci do domova",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {Zapísané výdavky: {target}} income {Zapísané príjmy: {target}} recordDays {Dni s novými záznamami: {target}} dailyReviews {Denné kontroly financií: {target}} weeklyReviews {Týždenné prehľady: {target}} petDays {Dni hladkania zvieratka: {target}} decorationDays {Dni zariaďovania domova: {target}} backupDays {Dni uloženia pokroku: {target}} planMonths {Mesiace s plánom: {target}} other {Úlohy: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "Prototyp Spine",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "Ukážková sova Spine: potiahni prstom po scéne, aby sa otočila, alebo klepni a sleduj reakciu",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "Pozastaviť animáciu",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "Pokračovať v animácii",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

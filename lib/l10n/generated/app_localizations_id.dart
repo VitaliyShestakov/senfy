@@ -1438,4 +1438,225 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium sudah aktif — kode akses tidak diperlukan';
+
+  @override
+  String get companionHome => 'Beranda';
+
+  @override
+  String get companionIntroTitle => 'Teman kecil untuk keuanganmu';
+
+  @override
+  String get companionIntroDescription =>
+      'Catat uangmu, bangun kebiasaan baik dan siapkan rumah nyaman untuk temanmu';
+
+  @override
+  String get companionProfile => 'Kenali temanmu';
+
+  @override
+  String get companionNameHint => 'Pilih nama dengan 1–24 karakter';
+
+  @override
+  String get companionPet => 'Elus temanmu';
+
+  @override
+  String get companionRoom => 'Kamarmu';
+
+  @override
+  String get companionDecorate => 'Dekorasi';
+
+  @override
+  String get companionPlan => 'Rencana belanja bulanan';
+
+  @override
+  String get companionPlanDescription =>
+      'Tetapkan batas total pengeluaran bulan ini';
+
+  @override
+  String get companionRemaining => 'Sisa dalam rencana';
+
+  @override
+  String get companionBudgetBasis =>
+      'Pengeluaran tercatat hingga hari ini · Perkiraan di atas 110% batas menandakan laju lebih cepat';
+
+  @override
+  String get companionTasks => 'Misi';
+
+  @override
+  String get companionDaily => 'Tinjau hari ini';
+
+  @override
+  String get companionDailyDescription =>
+      'Periksa catatan hari ini dan pastikan semuanya tercatat';
+
+  @override
+  String get companionNoActivity => 'Tidak ada transaksi hari ini';
+
+  @override
+  String get companionRecorded => 'Semua sudah tercatat';
+
+  @override
+  String get companionWeekly => 'Tinjauan mingguan';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Lihat pemasukan, pengeluaran dan kategori terbesar minggu lalu';
+
+  @override
+  String get companionFirstPlan => 'Buat rencana pertama';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Batas bulanan pertama memberi satu poin perhatian';
+
+  @override
+  String get companionRewardDescription =>
+      'Catat keuangan, rawat hewan peliharaan, dan selesaikan misi untuk mendapat hati serta membuka barang untuk rumah';
+
+  @override
+  String get companionCompleted => 'Selesai';
+
+  @override
+  String get companionEquip => 'Letakkan di kamar';
+
+  @override
+  String get companionPreview => 'Pratinjau';
+
+  @override
+  String get companionRemove => 'Keluarkan dari kamar';
+
+  @override
+  String get companionBackup => 'Cadangan teman';
+
+  @override
+  String get companionBackupDescription =>
+      'Teman, kamar, hadiah dan batas bulanan · Catatan keuangan dicadangkan terpisah';
+
+  @override
+  String get companionBackupConfirm =>
+      'Ganti teman, kamar, hadiah dan batas dengan salinan ini? Catatan keuangan tetap sama';
+
+  @override
+  String get companionWeekCategory => 'Kategori pengeluaran terbesar';
+
+  @override
+  String get companionProgressError =>
+      'Teman tidak dapat dimuat · Coba lagi atau pulihkan cadangannya';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Poin perhatian: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Poin yang dibutuhkan: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Kucing',
+      'dog': 'Anjing',
+      'other': 'Kucing',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Buat rencana dan temukan ritmemu bersama',
+      'calm': 'Pengeluaran tercatatmu sesuai rencana',
+      'concerned': 'Pengeluaran lebih cepat dari rencana · Mari lihat bersama',
+      'joyful': 'Sedikit perhatian, sedikit kegembiraan — hebat',
+      'other': 'Buat rencana dan temukan ritmemu bersama',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Kasur sederhana',
+      'simpleRug': 'Karpet sederhana',
+      'ball': 'Bola',
+      'stripedRug': 'Karpet bergaris',
+      'fern': 'Pakis',
+      'wovenBed': 'Kasur anyaman',
+      'garland': 'Hiasan bendera',
+      'plush': 'Boneka kelinci',
+      'starWallpaper': 'Wallpaper bintang',
+      'cloudBed': 'Kasur awan',
+      'moonLamp': 'Lampu bulan',
+      'constellation': 'Rasi bintang',
+      'bookStack': 'Tumpukan buku',
+      'sunPillow': 'Bantal matahari',
+      'flowerVase': 'Vas aster',
+      'dreamMobile': 'Hiasan gantung mimpi',
+      'leafRug': 'Karpet daun',
+      'patchworkBed': 'Tempat tidur tambal sulam',
+      'other': 'Kasur sederhana',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Ambil hadiah';
+
+  @override
+  String get companionNextRewards => 'Hadiah berikutnya';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Purrr!',
+      'dog': 'Guk! Halo',
+      'other': 'Purrr!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Catat keuangan, rawat hewan peliharaan, dan selesaikan misi untuk mendapat hati serta membuka barang untuk rumah';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Pengeluaran tercatat: $target',
+      'income': 'Pemasukan tercatat: $target',
+      'recordDays': 'Hari dengan catatan baru: $target',
+      'dailyReviews': 'Tinjauan keuangan harian: $target',
+      'weeklyReviews': 'Tinjauan mingguan: $target',
+      'petDays': 'Hari mengelus hewan: $target',
+      'decorationDays': 'Hari menghias rumah: $target',
+      'backupDays': 'Hari menyimpan progres: $target',
+      'planMonths': 'Bulan dengan rencana: $target',
+      'other': 'Misi: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Prototipe Spine';
+
+  @override
+  String get companionSpineHint =>
+      'Burung hantu demo Spine: geser pada adegan agar ia menoleh, atau ketuk untuk melihat reaksinya';
+
+  @override
+  String get companionAnimationPause => 'Jeda animasi';
+
+  @override
+  String get companionAnimationResume => 'Lanjutkan animasi';
 }

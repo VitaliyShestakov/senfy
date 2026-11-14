@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "Premium ist bereits aktiv — ein Zugangscode ist nicht nötig",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "Zuhause",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "Ein kleiner Freund für deine Finanzen",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "Erfasse dein Geld, entwickle gute Gewohnheiten und richte deinem Begleiter ein gemütliches Zuhause ein",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "Lerne deinen Begleiter kennen",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "Wähle einen Namen mit 1–24 Zeichen",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "Begleiter streicheln",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "Dein Zimmer",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "Einrichten",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "Monatlicher Ausgabenplan",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "Lege ein Gesamtausgabenlimit für diesen Monat fest",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "Im Plan übrig",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "Erfasste Ausgaben bis heute · Eine Prognose über 110% des Limits zeigt ein höheres Ausgabentempo",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "Aufgaben",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "Heute abschließen",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "Prüfe die heutigen Einträge und bestätige, dass alles erfasst ist",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "Heute keine Buchungen",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "Alles erfasst",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "Dein Wochenrückblick",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "Prüfe Einnahmen, Ausgaben und die größte Ausgabenkategorie der letzten Woche",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "Ersten Plan erstellen",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "Dein erstes Monatslimit bringt einen Fürsorgepunkt",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "Erfasse deine Finanzen, kümmere dich um dein Tier und erfülle Aufgaben, um Herzen zu sammeln und Dinge fürs Zuhause freizuschalten",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "Erledigt",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "Im Zimmer platzieren",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "Vorschau",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "Aus dem Zimmer entfernen",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "Begleiter-Sicherung",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "Begleiter, Zimmer, Belohnungen und Monatslimit · Finanzdaten werden separat gesichert",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "Begleiter, Zimmer, Belohnungen und Monatslimit durch diese Kopie ersetzen? Finanzdaten bleiben erhalten",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "Größte Ausgabenkategorie",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "Begleiter konnte nicht geladen werden · Erneut versuchen oder eine Begleiter-Sicherung wiederherstellen",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "Fürsorgepunkte: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "Benötigte Fürsorgepunkte: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{Katze} dog{Hund} other{Katze}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{Erstelle einen Plan und wir finden gemeinsam deinen Rhythmus} calm{Deine erfassten Ausgaben liegen im Plan} concerned{Das Ausgabentempo liegt über dem Plan · Schauen wir gemeinsam hin} joyful{Ein wenig Fürsorge, ein wenig Freude — gut gemacht} other{Erstelle einen Plan und wir finden gemeinsam deinen Rhythmus}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{Einfaches Bett} simpleRug{Einfacher Teppich} ball{Ball} stripedRug{Gestreifter Teppich} fern{Farn} wovenBed{Korbett} garland{Girlande} plush{Plüschhase} starWallpaper{Sternentapete} cloudBed{Wolkenbett} moonLamp{Mondlampe} constellation{Sternbild} bookStack {Bücherstapel} sunPillow {Sonnenkissen} flowerVase {Margeritenvase} dreamMobile {Traummobile} leafRug {Blattteppich} patchworkBed {Patchworkbett} other{Einfaches Bett}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "Level {level}",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "Belohnung abholen",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "Nächste Belohnungen",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {Schnurr!} dog {Wuff! Hallo} other {Schnurr!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "Erfasse deine Finanzen, kümmere dich um dein Tier und erfülle Aufgaben, um Herzen zu sammeln und Dinge fürs Zuhause freizuschalten",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {Erfasste Ausgaben: {target}} income {Erfasste Einnahmen: {target}} recordDays {Tage mit neuen Einträgen: {target}} dailyReviews {Tägliche Finanzchecks: {target}} weeklyReviews {Wochenrückblicke: {target}} petDays {Tage mit Streicheleinheiten: {target}} decorationDays {Tage mit neuer Einrichtung: {target}} backupDays {Tage mit gesichertem Fortschritt: {target}} planMonths {Monate mit einem Plan: {target}} other {Aufgaben: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "Spine-Prototyp",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "Spine-Demo-Eule: Ziehe über die Szene, damit sie sich dreht, oder tippe sie an, um ihre Reaktion zu sehen",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "Animation pausieren",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "Animation fortsetzen",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

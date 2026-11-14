@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "Premium כבר פעיל — אין צורך בקוד גישה",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "בית",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "חבר קטן לכספים שלך",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "עקבו אחר הכסף, פתחו הרגלים טובים וצרו בית נעים לחבר שלכם",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "הכירו את החבר שלכם",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "בחרו שם באורך 1–24 תווים",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "לטפו את החבר",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "החדר שלכם",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "עיצוב",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "תוכנית הוצאות חודשית",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "הגדירו מגבלת הוצאות כוללת לחודש הזה",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "נותר בתוכנית",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "הוצאות שנרשמו עד היום · תחזית מעל 110% מהמגבלה מסמנת קצב מהיר יותר",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "משימות",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "סיכום היום",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "בדקו את הרישומים של היום ואשרו שהכול נרשם",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "אין עסקאות היום",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "הכול נרשם",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "הסיכום השבועי",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "בדקו הכנסות, הוצאות והקטגוריה הגדולה של השבוע שעבר",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "צרו תוכנית ראשונה",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "המגבלה החודשית הראשונה מעניקה נקודת אכפתיות אחת",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "תעדו את הכספים, טפלו בחיית המחמד והשלימו משימות כדי לקבל לבבות ולפתוח פריטים לבית",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "הושלם",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "הצבה בחדר",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "תצוגה מקדימה",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "הסרה מהחדר",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "גיבוי החבר",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "חבר, חדר, פרסים ומגבלה חודשית · הרשומות הכספיות מגובות בנפרד",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "להחליף את החבר, החדר, הפרסים והמגבלה בעותק הזה? הרשומות הכספיות יישמרו",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "קטגוריית ההוצאות הגדולה ביותר",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "לא ניתן לטעון את החבר · נסו שוב או שחזרו גיבוי שלו",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "נקודות אכפתיות: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "נקודות נדרשות: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{חתול} dog{כלב} other{חתול}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{נכין תוכנית ונמצא יחד את הקצב שלך} calm{ההוצאות הרשומות שלך במסגרת התוכנית} concerned{ההוצאות מתקדמות מהר מהתוכנית · נבדוק יחד} joyful{קצת אכפתיות, קצת שמחה — כל הכבוד} other{נכין תוכנית ונמצא יחד את הקצב שלך}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{מיטה פשוטה} simpleRug{שטיח פשוט} ball{כדור} stripedRug{שטיח פסים} fern{שרך} wovenBed{מיטה קלועה} garland{שרשרת דגלונים} plush{ארנב בד} starWallpaper{טפט כוכבים} cloudBed{מיטת ענן} moonLamp{מנורת ירח} constellation{קבוצת כוכבים} bookStack {ערימת ספרים} sunPillow {כרית שמש} flowerVase {אגרטל חינניות} dreamMobile {מובייל חלומות} leafRug {שטיח עלה} patchworkBed {מיטת טלאים} other{מיטה פשוטה}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "רמה {level}",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "קבלת פרס",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "הפרסים הבאים",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {מיאו!} dog {הב! שלום} other {מיאו!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "תעדו את הכספים, טפלו בחיית המחמד והשלימו משימות כדי לקבל לבבות ולפתוח פריטים לבית",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {הוצאות שנרשמו: {target}} income {הכנסות שנרשמו: {target}} recordDays {ימים עם רישומים חדשים: {target}} dailyReviews {בדיקות כספים יומיות: {target}} weeklyReviews {סקירות שבועיות: {target}} petDays {ימי ליטוף: {target}} decorationDays {ימי עיצוב הבית: {target}} backupDays {ימי שמירת התקדמות: {target}} planMonths {חודשים עם תוכנית: {target}} other {משימות: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "אב טיפוס Spine",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "ינשוף ההדגמה של Spine: גררו על הסצנה כדי שיסתובב, או הקישו כדי לראות את תגובתו",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "השהיית הנפשה",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "המשך הנפשה",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

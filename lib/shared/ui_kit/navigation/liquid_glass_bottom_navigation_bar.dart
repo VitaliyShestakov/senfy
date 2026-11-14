@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/theme/components/floating_glass_tokens.dart';
 import 'package:senfy/shared/theme/components/glass_navigation_tokens.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
@@ -18,6 +18,7 @@ class LiquidGlassBottomNavigationBar<T extends Enum> extends StatefulWidget {
     required this.actionLabel,
     required this.onAction,
     this.actionKey,
+    this.actionIcon = Icons.add_rounded,
   });
 
   final List<AppNavigationItem<T>> items;
@@ -26,6 +27,7 @@ class LiquidGlassBottomNavigationBar<T extends Enum> extends StatefulWidget {
   final String actionLabel;
   final VoidCallback onAction;
   final Key? actionKey;
+  final IconData actionIcon;
 
   @override
   State<LiquidGlassBottomNavigationBar<T>> createState() =>
@@ -218,6 +220,7 @@ class _LiquidGlassBottomNavigationBarState<T extends Enum>
                                   selected: _visualSelection,
                                   pressedSlot: _pressedSlot,
                                   actionLabel: widget.actionLabel,
+                                  actionIcon: widget.actionIcon,
                                   actionKey: widget.actionKey,
                                   dropPosition: _dropPosition,
                                   onPointerDown: _onPointerDown,
@@ -243,10 +246,15 @@ class _LiquidGlassBottomNavigationBarState<T extends Enum>
 }
 
 class _GlassNavigationAction extends StatelessWidget {
-  const _GlassNavigationAction({required this.onPressed, required this.label});
+  const _GlassNavigationAction({
+    required this.onPressed,
+    required this.label,
+    required this.icon,
+  });
 
   final VoidCallback onPressed;
   final String label;
+  final IconData icon;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
@@ -260,7 +268,7 @@ class _GlassNavigationAction extends StatelessWidget {
         padding: .zero,
         minSize: const .square(AppGlassNavigationTokens.actionSize),
         child: Icon(
-          Icons.add_rounded,
+          icon,
           size: AppGlassNavigationTokens.actionIconSize,
           color: AppGlassNavigationTokens.actionForegroundFor(context),
         ),
@@ -412,6 +420,7 @@ class _GlassNavigationContents<T extends Enum> extends StatelessWidget {
     required this.selected,
     required this.pressedSlot,
     required this.actionLabel,
+    required this.actionIcon,
     required this.actionKey,
     required this.dropPosition,
     required this.onPointerDown,
@@ -429,6 +438,7 @@ class _GlassNavigationContents<T extends Enum> extends StatelessWidget {
   final int? pressedSlot;
 
   final String actionLabel;
+  final IconData actionIcon;
   final Key? actionKey;
 
   final ValueListenable<({double start, bool tracking})?> dropPosition;
@@ -511,6 +521,7 @@ class _GlassNavigationContents<T extends Enum> extends StatelessWidget {
                             child: IgnorePointer(
                               child: _GlassNavigationAction(
                                 onPressed: onAction,
+                                icon: actionIcon,
                                 label: actionLabel,
                               ),
                             ),

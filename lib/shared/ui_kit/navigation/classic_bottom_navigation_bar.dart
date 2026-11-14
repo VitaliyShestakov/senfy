@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 import 'package:senfy/shared/ui_kit/navigation/navigation_item.dart';
@@ -15,6 +15,7 @@ class ClassicBottomNavigationBar<T extends Enum> extends StatelessWidget {
     required this.actionLabel,
     required this.onAction,
     this.actionKey,
+    this.actionIcon = Icons.add_rounded,
   });
 
   final List<AppNavigationItem<T>> items;
@@ -23,6 +24,7 @@ class ClassicBottomNavigationBar<T extends Enum> extends StatelessWidget {
   final String actionLabel;
   final VoidCallback onAction;
   final Key? actionKey;
+  final IconData actionIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +83,7 @@ class ClassicBottomNavigationBar<T extends Enum> extends StatelessWidget {
                               fixedSize: const Size(52, 52),
                               shape: const CircleBorder(),
                             ),
-                            icon: const Icon(Icons.add_rounded, size: 30),
+                            icon: Icon(actionIcon, size: 30),
                           ),
                         ),
                       );

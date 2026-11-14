@@ -1458,4 +1458,225 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium уже активний — код доступу не потрібен';
+
+  @override
+  String get companionHome => 'Дім';
+
+  @override
+  String get companionIntroTitle => 'Маленький друг для ваших фінансів';
+
+  @override
+  String get companionIntroDescription =>
+      'Ведіть облік, розвивайте корисні звички й облаштовуйте затишний дім для улюбленця';
+
+  @override
+  String get companionProfile => 'Знайомство з улюбленцем';
+
+  @override
+  String get companionNameHint => 'Введіть ім’я від 1 до 24 символів';
+
+  @override
+  String get companionPet => 'Погладити улюбленця';
+
+  @override
+  String get companionRoom => 'Ваша кімната';
+
+  @override
+  String get companionDecorate => 'Облаштування';
+
+  @override
+  String get companionPlan => 'План витрат на місяць';
+
+  @override
+  String get companionPlanDescription =>
+      'Установіть загальний ліміт витрат на цей місяць';
+
+  @override
+  String get companionRemaining => 'Залишилося за планом';
+
+  @override
+  String get companionBudgetBasis =>
+      'Записи до сьогодні · Прогноз понад 110% ліміту означає прискорений темп витрат';
+
+  @override
+  String get companionTasks => 'Завдання';
+
+  @override
+  String get companionDaily => 'Підбити підсумок дня';
+
+  @override
+  String get companionDailyDescription =>
+      'Перевірте сьогоднішні записи й підтвердьте, що все враховано';
+
+  @override
+  String get companionNoActivity => 'Сьогодні операцій не було';
+
+  @override
+  String get companionRecorded => 'Усе записано';
+
+  @override
+  String get companionWeekly => 'Огляд тижня';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Перегляньте доходи, витрати й найбільшу категорію минулого тижня';
+
+  @override
+  String get companionFirstPlan => 'Скласти перший план';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Перше встановлення місячного ліміту дає одну позначку турботи';
+
+  @override
+  String get companionRewardDescription =>
+      'Записуй фінанси, піклуйся про улюбленця й виконуй завдання, щоб отримувати сердечка та відкривати речі для дому';
+
+  @override
+  String get companionCompleted => 'Виконано';
+
+  @override
+  String get companionEquip => 'Поставити в кімнаті';
+
+  @override
+  String get companionPreview => 'Попередній перегляд';
+
+  @override
+  String get companionRemove => 'Прибрати з кімнати';
+
+  @override
+  String get companionBackup => 'Копія даних улюбленця';
+
+  @override
+  String get companionBackupDescription =>
+      'Улюбленець, кімната, нагороди й ліміт · Фінансові записи зберігаються окремо';
+
+  @override
+  String get companionBackupConfirm =>
+      'Замінити улюбленця, кімнату, нагороди й ліміт даними з копії? Фінансові записи залишаться незмінними';
+
+  @override
+  String get companionWeekCategory => 'Найбільша категорія витрат';
+
+  @override
+  String get companionProgressError =>
+      'Не вдалося завантажити улюбленця · Спробуйте ще раз або відновіть його копію';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Позначки турботи: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Потрібно позначок: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Кіт',
+      'dog': 'Пес',
+      'other': 'Кіт',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Складемо план і разом знайдемо зручний ритм',
+      'calm': 'Записані витрати вкладаються в план',
+      'concerned': 'Темп витрат вищий за план · Розберімося разом',
+      'joyful': 'Трохи турботи, трохи радості — чудово',
+      'other': 'Складемо план і разом знайдемо зручний ритм',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Проста лежанка',
+      'simpleRug': 'Простий килимок',
+      'ball': 'М’ячик',
+      'stripedRug': 'Смугастий килимок',
+      'fern': 'Папороть',
+      'wovenBed': 'Плетена лежанка',
+      'garland': 'Гірлянда',
+      'plush': 'М’який зайчик',
+      'starWallpaper': 'Зоряні шпалери',
+      'cloudBed': 'Лежанка-хмаринка',
+      'moonLamp': 'Місячний світильник',
+      'constellation': 'Сузір’я',
+      'bookStack': 'Стос книжок',
+      'sunPillow': 'Сонячна подушка',
+      'flowerVase': 'Ваза з ромашками',
+      'dreamMobile': 'Мобіль із зірками',
+      'leafRug': 'Килимок-листок',
+      'patchworkBed': 'Клаптикова лежанка',
+      'other': 'Проста лежанка',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Рівень $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Забрати нагороду';
+
+  @override
+  String get companionNextRewards => 'Наступні нагороди';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Мурр!',
+      'dog': 'Гав! Радий тобі',
+      'other': 'Мурр!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Записуй фінанси, піклуйся про улюбленця й виконуй завдання, щоб отримувати сердечка та відкривати речі для дому';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Додати витрати: $target',
+      'income': 'Додати доходи: $target',
+      'recordDays': 'Днів із новими записами: $target',
+      'dailyReviews': 'Днів із перевіркою фінансів: $target',
+      'weeklyReviews': 'Тижневих оглядів: $target',
+      'petDays': 'Днів із турботою про улюбленця: $target',
+      'decorationDays': 'Днів з облаштуванням дому: $target',
+      'backupDays': 'Днів зі збереженням прогресу: $target',
+      'planMonths': 'Місяців із планом: $target',
+      'other': 'Завдання: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine · прототип';
+
+  @override
+  String get companionSpineHint =>
+      'Демо-сова Spine: проведи пальцем по сцені — вона повернеться, торкнися — відреагує';
+
+  @override
+  String get companionAnimationPause => 'Призупинити анімацію';
+
+  @override
+  String get companionAnimationResume => 'Продовжити анімацію';
 }

@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "Premium مفعّل بالفعل — لا حاجة إلى رمز وصول",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "المنزل",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "صديق صغير لأموالك",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "تابع أموالك وابنِ عادات لطيفة وجهّز منزلًا مريحًا لرفيقك",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "تعرّف على رفيقك",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "اختر اسمًا من 1 إلى 24 حرفًا",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "دلّل رفيقك",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "غرفتك",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "تزيين",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "خطة الإنفاق الشهرية",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "حدّد سقفًا إجماليًا للإنفاق هذا الشهر",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "المتبقي في الخطة",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "المصروفات المسجلة حتى اليوم · توقّع يتجاوز 110% من الحد يشير إلى وتيرة أسرع",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "المهام",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "مراجعة اليوم",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "راجع سجلات اليوم وأكّد تسجيل كل شيء",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "لا معاملات اليوم",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "تم تسجيل كل شيء",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "المراجعة الأسبوعية",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "راجع دخل الأسبوع الماضي ومصروفاته وأكبر فئة إنفاق",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "ضع خطتك الأولى",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "يمنحك أول حد شهري نقطة رعاية واحدة",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "سجّل أموالك واعتنِ بحيوانك وأكمل المهام لكسب القلوب وفتح أغراض للمنزل",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "مكتمل",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "ضعه في الغرفة",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "معاينة",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "إزالة من الغرفة",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "نسخة الرفيق الاحتياطية",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "الرفيق والغرفة والمكافآت والحد الشهري · تُحفظ السجلات المالية منفصلة",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "استبدال الرفيق والغرفة والمكافآت والحد بهذه النسخة؟ ستبقى السجلات المالية كما هي",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "أكبر فئة إنفاق",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "تعذّر تحميل الرفيق · أعد المحاولة أو استعد نسخته الاحتياطية",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "نقاط الرعاية: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "نقاط الرعاية المطلوبة: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{قط} dog{كلب} other{قط}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{لنضع خطة ونجد إيقاعك معًا} calm{مصروفاتك المسجلة ضمن الخطة} concerned{الإنفاق أسرع من الخطة · لنراجعه معًا} joyful{قليل من الرعاية وكثير من الفرح — أحسنت} other{لنضع خطة ونجد إيقاعك معًا}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{سرير بسيط} simpleRug{بساط بسيط} ball{كرة} stripedRug{بساط مخطط} fern{سرخس} wovenBed{سرير منسوج} garland{زينة معلّقة} plush{أرنب محشو} starWallpaper{ورق جدران نجمي} cloudBed{سرير سحابي} moonLamp{مصباح قمري} constellation{كوكبة} bookStack {كومة كتب} sunPillow {وسادة الشمس} flowerVase {مزهرية أقحوان} dreamMobile {زينة أحلام معلقة} leafRug {سجادة ورقة} patchworkBed {سرير مرقّع} other{سرير بسيط}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "المستوى {level}",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "استلم المكافأة",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "المكافآت التالية",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {خرخرة!} dog {هوهو! أهلًا} other {خرخرة!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "سجّل أموالك واعتنِ بحيوانك وأكمل المهام لكسب القلوب وفتح أغراض للمنزل",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {مصروفات مسجلة: {target}} income {إيرادات مسجلة: {target}} recordDays {أيام بسجلات جديدة: {target}} dailyReviews {مراجعات مالية يومية: {target}} weeklyReviews {مراجعات أسبوعية: {target}} petDays {أيام ملاطفة حيوانك: {target}} decorationDays {أيام تزيين المنزل: {target}} backupDays {أيام حفظ التقدم: {target}} planMonths {أشهر بخطة: {target}} other {المهام: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "نموذج Spine",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "بومة Spine التجريبية: اسحب على المشهد لتلتفت، أو المسها لرؤية رد فعلها",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "إيقاف الحركة مؤقتًا",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "استئناف الحركة",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/core/app_language.dart';
 import 'package:senfy/core/failures.dart';
 import 'package:senfy/features/subscription/domain/subscription.dart';

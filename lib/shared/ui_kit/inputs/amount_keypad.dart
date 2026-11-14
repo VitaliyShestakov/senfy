@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/core/amount_input.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/theme/components/amount_keypad_tokens.dart';
@@ -58,11 +58,17 @@ class AppAmountKeypad extends StatelessWidget {
               onTap: onTap,
               onLongPress: onLongPress,
               child: Material(
-                color: context.colorScheme.surfaceContainerLow,
+                color: key == .backspace
+                    ? context.colorScheme.primary.withValues(alpha: .10)
+                    : context.colorScheme.surface,
                 clipBehavior: .antiAlias,
                 shape: RoundedRectangleBorder(
                   borderRadius: .circular(AppRadii.control),
-                  side: BorderSide(color: context.colorScheme.outlineVariant),
+                  side: BorderSide(
+                    color: context.colorScheme.outlineVariant.withValues(
+                      alpha: .55,
+                    ),
+                  ),
                 ),
                 child: InkWell(
                   excludeFromSemantics: true,

@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "Premium zaten etkin — erişim kodu gerekmiyor",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "Ev",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "Mali durumun için küçük bir dost",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "Paranı takip et, iyi alışkanlıklar edin ve dostuna sıcak bir yuva hazırla",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "Dostunla tanış",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "1–24 karakterlik bir ad seç",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "Dostunu sev",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "Odan",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "Dekore et",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "Aylık harcama planı",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "Bu ay için toplam harcama sınırı belirle",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "Planda kalan",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "Bugüne kadar kaydedilen giderler · Sınırın %110’unu aşan tahmin daha hızlı harcamayı gösterir",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "Görevler",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "Bugünü gözden geçir",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "Bugünkü kayıtları kontrol et ve her şeyin kaydedildiğini onayla",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "Bugün işlem yok",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "Her şey kaydedildi",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "Haftalık değerlendirme",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "Geçen haftanın gelirini, giderini ve en büyük harcama kategorisini incele",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "İlk planını oluştur",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "İlk aylık sınırın bir ilgi puanı kazandırır",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "Mali durumunu kaydet, evcil hayvanına bak ve kalpler kazanıp ev eşyaları açmak için görevleri tamamla",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "Tamamlandı",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "Odaya yerleştir",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "Önizleme",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "Odadan kaldır",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "Dost yedeği",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "Dost, oda, ödüller ve aylık sınır · Mali kayıtlar ayrı yedeklenir",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "Dost, oda, ödüller ve sınır bu kopyayla değiştirilsin mi? Mali kayıtlar korunur",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "En büyük harcama kategorisi",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "Dostun yüklenemedi · Yeniden dene veya dost yedeğini geri yükle",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "İlgi puanı: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "Gereken ilgi puanı: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{Kedi} dog{Köpek} other{Kedi}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{Bir plan yapalım, ritmini birlikte bulalım} calm{Kaydedilen harcamaların plana uygun} concerned{Harcama hızı planı aşıyor · Birlikte bakalım} joyful{Biraz ilgi, biraz neşe — harika} other{Bir plan yapalım, ritmini birlikte bulalım}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{Sade yatak} simpleRug{Sade halı} ball{Top} stripedRug{Çizgili halı} fern{Eğrelti otu} wovenBed{Örgü yatak} garland{Flama süsü} plush{Peluş tavşan} starWallpaper{Yıldızlı duvar kâğıdı} cloudBed{Bulut yatak} moonLamp{Ay lambası} constellation{Takımyıldız} bookStack {Kitap yığını} sunPillow {Güneş yastığı} flowerVase {Papatya vazosu} dreamMobile {Rüya süsü} leafRug {Yaprak halı} patchworkBed {Kırkyama yatak} other{Sade yatak}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "Seviye {level}",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "Ödülü al",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "Sıradaki ödüller",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {Mırr!} dog {Hav! Merhaba} other {Mırr!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "Mali durumunu kaydet, evcil hayvanına bak ve kalpler kazanıp ev eşyaları açmak için görevleri tamamla",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {Kaydedilen giderler: {target}} income {Kaydedilen gelirler: {target}} recordDays {Yeni kayıt girilen günler: {target}} dailyReviews {Günlük mali kontroller: {target}} weeklyReviews {Haftalık değerlendirmeler: {target}} petDays {Evcil hayvanı sevdiğin günler: {target}} decorationDays {Evi dekore ettiğin günler: {target}} backupDays {İlerlemeyi kaydettiğin günler: {target}} planMonths {Plan yapılan aylar: {target}} other {Görevler: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "Spine prototipi",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "Spine demo baykuşu: dönmesi için sahnede parmağını sürükle veya tepkisini görmek için dokun",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "Animasyonu duraklat",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "Animasyonu sürdür",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

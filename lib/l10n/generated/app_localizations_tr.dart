@@ -1435,4 +1435,225 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium zaten etkin — erişim kodu gerekmiyor';
+
+  @override
+  String get companionHome => 'Ev';
+
+  @override
+  String get companionIntroTitle => 'Mali durumun için küçük bir dost';
+
+  @override
+  String get companionIntroDescription =>
+      'Paranı takip et, iyi alışkanlıklar edin ve dostuna sıcak bir yuva hazırla';
+
+  @override
+  String get companionProfile => 'Dostunla tanış';
+
+  @override
+  String get companionNameHint => '1–24 karakterlik bir ad seç';
+
+  @override
+  String get companionPet => 'Dostunu sev';
+
+  @override
+  String get companionRoom => 'Odan';
+
+  @override
+  String get companionDecorate => 'Dekore et';
+
+  @override
+  String get companionPlan => 'Aylık harcama planı';
+
+  @override
+  String get companionPlanDescription =>
+      'Bu ay için toplam harcama sınırı belirle';
+
+  @override
+  String get companionRemaining => 'Planda kalan';
+
+  @override
+  String get companionBudgetBasis =>
+      'Bugüne kadar kaydedilen giderler · Sınırın %110’unu aşan tahmin daha hızlı harcamayı gösterir';
+
+  @override
+  String get companionTasks => 'Görevler';
+
+  @override
+  String get companionDaily => 'Bugünü gözden geçir';
+
+  @override
+  String get companionDailyDescription =>
+      'Bugünkü kayıtları kontrol et ve her şeyin kaydedildiğini onayla';
+
+  @override
+  String get companionNoActivity => 'Bugün işlem yok';
+
+  @override
+  String get companionRecorded => 'Her şey kaydedildi';
+
+  @override
+  String get companionWeekly => 'Haftalık değerlendirme';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Geçen haftanın gelirini, giderini ve en büyük harcama kategorisini incele';
+
+  @override
+  String get companionFirstPlan => 'İlk planını oluştur';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'İlk aylık sınırın bir ilgi puanı kazandırır';
+
+  @override
+  String get companionRewardDescription =>
+      'Mali durumunu kaydet, evcil hayvanına bak ve kalpler kazanıp ev eşyaları açmak için görevleri tamamla';
+
+  @override
+  String get companionCompleted => 'Tamamlandı';
+
+  @override
+  String get companionEquip => 'Odaya yerleştir';
+
+  @override
+  String get companionPreview => 'Önizleme';
+
+  @override
+  String get companionRemove => 'Odadan kaldır';
+
+  @override
+  String get companionBackup => 'Dost yedeği';
+
+  @override
+  String get companionBackupDescription =>
+      'Dost, oda, ödüller ve aylık sınır · Mali kayıtlar ayrı yedeklenir';
+
+  @override
+  String get companionBackupConfirm =>
+      'Dost, oda, ödüller ve sınır bu kopyayla değiştirilsin mi? Mali kayıtlar korunur';
+
+  @override
+  String get companionWeekCategory => 'En büyük harcama kategorisi';
+
+  @override
+  String get companionProgressError =>
+      'Dostun yüklenemedi · Yeniden dene veya dost yedeğini geri yükle';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'İlgi puanı: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Gereken ilgi puanı: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Kedi',
+      'dog': 'Köpek',
+      'other': 'Kedi',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Bir plan yapalım, ritmini birlikte bulalım',
+      'calm': 'Kaydedilen harcamaların plana uygun',
+      'concerned': 'Harcama hızı planı aşıyor · Birlikte bakalım',
+      'joyful': 'Biraz ilgi, biraz neşe — harika',
+      'other': 'Bir plan yapalım, ritmini birlikte bulalım',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Sade yatak',
+      'simpleRug': 'Sade halı',
+      'ball': 'Top',
+      'stripedRug': 'Çizgili halı',
+      'fern': 'Eğrelti otu',
+      'wovenBed': 'Örgü yatak',
+      'garland': 'Flama süsü',
+      'plush': 'Peluş tavşan',
+      'starWallpaper': 'Yıldızlı duvar kâğıdı',
+      'cloudBed': 'Bulut yatak',
+      'moonLamp': 'Ay lambası',
+      'constellation': 'Takımyıldız',
+      'bookStack': 'Kitap yığını',
+      'sunPillow': 'Güneş yastığı',
+      'flowerVase': 'Papatya vazosu',
+      'dreamMobile': 'Rüya süsü',
+      'leafRug': 'Yaprak halı',
+      'patchworkBed': 'Kırkyama yatak',
+      'other': 'Sade yatak',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Seviye $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Ödülü al';
+
+  @override
+  String get companionNextRewards => 'Sıradaki ödüller';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Mırr!',
+      'dog': 'Hav! Merhaba',
+      'other': 'Mırr!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Mali durumunu kaydet, evcil hayvanına bak ve kalpler kazanıp ev eşyaları açmak için görevleri tamamla';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Kaydedilen giderler: $target',
+      'income': 'Kaydedilen gelirler: $target',
+      'recordDays': 'Yeni kayıt girilen günler: $target',
+      'dailyReviews': 'Günlük mali kontroller: $target',
+      'weeklyReviews': 'Haftalık değerlendirmeler: $target',
+      'petDays': 'Evcil hayvanı sevdiğin günler: $target',
+      'decorationDays': 'Evi dekore ettiğin günler: $target',
+      'backupDays': 'İlerlemeyi kaydettiğin günler: $target',
+      'planMonths': 'Plan yapılan aylar: $target',
+      'other': 'Görevler: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine prototipi';
+
+  @override
+  String get companionSpineHint =>
+      'Spine demo baykuşu: dönmesi için sahnede parmağını sürükle veya tepkisini görmek için dokun';
+
+  @override
+  String get companionAnimationPause => 'Animasyonu duraklat';
+
+  @override
+  String get companionAnimationResume => 'Animasyonu sürdür';
 }

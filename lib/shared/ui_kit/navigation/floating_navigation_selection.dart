@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/theme/components/glass_navigation_tokens.dart';
 
 /// Keeps its velocity when retargeted, so rapid tab taps remain continuous.

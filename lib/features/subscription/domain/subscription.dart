@@ -2,7 +2,7 @@ import 'package:senfy/features/ledger/domain/ledger.dart';
 
 enum PremiumStatus { unknown, free, active, expired }
 
-enum PremiumFeature { categories, comparisons, budgets }
+enum PremiumFeature { categories, comparisons, budgets, roomDecor }
 
 enum SubscriptionActionResult {
   purchased,

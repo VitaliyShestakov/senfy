@@ -1460,4 +1460,226 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium ist bereits aktiv — ein Zugangscode ist nicht nötig';
+
+  @override
+  String get companionHome => 'Zuhause';
+
+  @override
+  String get companionIntroTitle => 'Ein kleiner Freund für deine Finanzen';
+
+  @override
+  String get companionIntroDescription =>
+      'Erfasse dein Geld, entwickle gute Gewohnheiten und richte deinem Begleiter ein gemütliches Zuhause ein';
+
+  @override
+  String get companionProfile => 'Lerne deinen Begleiter kennen';
+
+  @override
+  String get companionNameHint => 'Wähle einen Namen mit 1–24 Zeichen';
+
+  @override
+  String get companionPet => 'Begleiter streicheln';
+
+  @override
+  String get companionRoom => 'Dein Zimmer';
+
+  @override
+  String get companionDecorate => 'Einrichten';
+
+  @override
+  String get companionPlan => 'Monatlicher Ausgabenplan';
+
+  @override
+  String get companionPlanDescription =>
+      'Lege ein Gesamtausgabenlimit für diesen Monat fest';
+
+  @override
+  String get companionRemaining => 'Im Plan übrig';
+
+  @override
+  String get companionBudgetBasis =>
+      'Erfasste Ausgaben bis heute · Eine Prognose über 110% des Limits zeigt ein höheres Ausgabentempo';
+
+  @override
+  String get companionTasks => 'Aufgaben';
+
+  @override
+  String get companionDaily => 'Heute abschließen';
+
+  @override
+  String get companionDailyDescription =>
+      'Prüfe die heutigen Einträge und bestätige, dass alles erfasst ist';
+
+  @override
+  String get companionNoActivity => 'Heute keine Buchungen';
+
+  @override
+  String get companionRecorded => 'Alles erfasst';
+
+  @override
+  String get companionWeekly => 'Dein Wochenrückblick';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Prüfe Einnahmen, Ausgaben und die größte Ausgabenkategorie der letzten Woche';
+
+  @override
+  String get companionFirstPlan => 'Ersten Plan erstellen';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Dein erstes Monatslimit bringt einen Fürsorgepunkt';
+
+  @override
+  String get companionRewardDescription =>
+      'Erfasse deine Finanzen, kümmere dich um dein Tier und erfülle Aufgaben, um Herzen zu sammeln und Dinge fürs Zuhause freizuschalten';
+
+  @override
+  String get companionCompleted => 'Erledigt';
+
+  @override
+  String get companionEquip => 'Im Zimmer platzieren';
+
+  @override
+  String get companionPreview => 'Vorschau';
+
+  @override
+  String get companionRemove => 'Aus dem Zimmer entfernen';
+
+  @override
+  String get companionBackup => 'Begleiter-Sicherung';
+
+  @override
+  String get companionBackupDescription =>
+      'Begleiter, Zimmer, Belohnungen und Monatslimit · Finanzdaten werden separat gesichert';
+
+  @override
+  String get companionBackupConfirm =>
+      'Begleiter, Zimmer, Belohnungen und Monatslimit durch diese Kopie ersetzen? Finanzdaten bleiben erhalten';
+
+  @override
+  String get companionWeekCategory => 'Größte Ausgabenkategorie';
+
+  @override
+  String get companionProgressError =>
+      'Begleiter konnte nicht geladen werden · Erneut versuchen oder eine Begleiter-Sicherung wiederherstellen';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Fürsorgepunkte: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Benötigte Fürsorgepunkte: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Katze',
+      'dog': 'Hund',
+      'other': 'Katze',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Erstelle einen Plan und wir finden gemeinsam deinen Rhythmus',
+      'calm': 'Deine erfassten Ausgaben liegen im Plan',
+      'concerned':
+          'Das Ausgabentempo liegt über dem Plan · Schauen wir gemeinsam hin',
+      'joyful': 'Ein wenig Fürsorge, ein wenig Freude — gut gemacht',
+      'other': 'Erstelle einen Plan und wir finden gemeinsam deinen Rhythmus',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Einfaches Bett',
+      'simpleRug': 'Einfacher Teppich',
+      'ball': 'Ball',
+      'stripedRug': 'Gestreifter Teppich',
+      'fern': 'Farn',
+      'wovenBed': 'Korbett',
+      'garland': 'Girlande',
+      'plush': 'Plüschhase',
+      'starWallpaper': 'Sternentapete',
+      'cloudBed': 'Wolkenbett',
+      'moonLamp': 'Mondlampe',
+      'constellation': 'Sternbild',
+      'bookStack': 'Bücherstapel',
+      'sunPillow': 'Sonnenkissen',
+      'flowerVase': 'Margeritenvase',
+      'dreamMobile': 'Traummobile',
+      'leafRug': 'Blattteppich',
+      'patchworkBed': 'Patchworkbett',
+      'other': 'Einfaches Bett',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Belohnung abholen';
+
+  @override
+  String get companionNextRewards => 'Nächste Belohnungen';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Schnurr!',
+      'dog': 'Wuff! Hallo',
+      'other': 'Schnurr!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Erfasse deine Finanzen, kümmere dich um dein Tier und erfülle Aufgaben, um Herzen zu sammeln und Dinge fürs Zuhause freizuschalten';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Erfasste Ausgaben: $target',
+      'income': 'Erfasste Einnahmen: $target',
+      'recordDays': 'Tage mit neuen Einträgen: $target',
+      'dailyReviews': 'Tägliche Finanzchecks: $target',
+      'weeklyReviews': 'Wochenrückblicke: $target',
+      'petDays': 'Tage mit Streicheleinheiten: $target',
+      'decorationDays': 'Tage mit neuer Einrichtung: $target',
+      'backupDays': 'Tage mit gesichertem Fortschritt: $target',
+      'planMonths': 'Monate mit einem Plan: $target',
+      'other': 'Aufgaben: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine-Prototyp';
+
+  @override
+  String get companionSpineHint =>
+      'Spine-Demo-Eule: Ziehe über die Szene, damit sie sich dreht, oder tippe sie an, um ihre Reaktion zu sehen';
+
+  @override
+  String get companionAnimationPause => 'Animation pausieren';
+
+  @override
+  String get companionAnimationResume => 'Animation fortsetzen';
 }

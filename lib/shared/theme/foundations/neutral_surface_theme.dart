@@ -1,13 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 /// Neutral form and dialog surfaces, with brand colour reserved for accents.
 abstract final class AppNeutralSurfaceTheme {
-  static const _fieldLight = Color(0xFFF7F8FA);
-  static const _fieldDark = Color(0xFF242E38);
-  static const _outlineLight = Color(0xFFE1E5EA);
-  static const _outlineDark = Color(0xFF3B4753);
-  static const _mutedLight = Color(0xFF727C87);
+  static const _fieldLight = Color(0xFFF5EFE3);
+  static const _fieldDark = Color(0xFF39332C);
+  static const _outlineLight = Color(0xFFE4D9C7);
+  static const _outlineDark = Color(0xFF584E42);
+  static const _mutedLight = Color(0xFF756C60);
 
   static Color backgroundFor(Brightness brightness) =>
       brightness == .dark ? AppColors.surfaceDark : AppColors.surfaceLight;

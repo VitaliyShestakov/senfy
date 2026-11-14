@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 import 'package:senfy/shared/theme/foundations/app_typography.dart';
@@ -6,14 +6,14 @@ import 'package:senfy/shared/theme/foundations/app_typography.dart';
 enum AppAmountInputPresentation { filled, outlined }
 
 abstract final class AppAmountInputTokens {
-  static const amountFontSize = 44.0;
+  static const amountFontSize = 46.0;
   static const amountLineHeight = 1.15;
 
   static Color backgroundFor(
     BuildContext context,
     AppAmountInputPresentation presentation,
   ) => switch (presentation) {
-    .filled => context.colorScheme.surfaceContainerLow,
+    .filled => context.colorScheme.primary.withValues(alpha: .08),
     .outlined => context.colorScheme.surface,
   };
 
@@ -22,7 +22,7 @@ abstract final class AppAmountInputTokens {
     AppAmountInputPresentation presentation,
   ) => BoxDecoration(
     color: switch (presentation) {
-      .filled => context.colorScheme.surfaceContainerHigh,
+      .filled => context.colorScheme.primary.withValues(alpha: .12),
       .outlined => AppColors.transparent,
     },
     borderRadius: .circular(AppRadii.control),

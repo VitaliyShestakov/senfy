@@ -1378,4 +1378,219 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium이 이미 활성화되어 있어 접근 코드가 필요하지 않습니다';
+
+  @override
+  String get companionHome => '홈';
+
+  @override
+  String get companionIntroTitle => '돈 관리를 함께하는 작은 친구';
+
+  @override
+  String get companionIntroDescription =>
+      '수입과 지출을 기록하고 좋은 습관을 만들며 친구의 아늑한 집을 꾸며 보세요';
+
+  @override
+  String get companionProfile => '친구 만나기';
+
+  @override
+  String get companionNameHint => '1~24자의 이름을 입력하세요';
+
+  @override
+  String get companionPet => '친구 쓰다듬기';
+
+  @override
+  String get companionRoom => '나의 방';
+
+  @override
+  String get companionDecorate => '방 꾸미기';
+
+  @override
+  String get companionPlan => '월간 지출 계획';
+
+  @override
+  String get companionPlanDescription => '이번 달 전체 지출 한도를 정하세요';
+
+  @override
+  String get companionRemaining => '계획에서 남은 금액';
+
+  @override
+  String get companionBudgetBasis =>
+      '오늘까지 기록된 지출 기준 · 월말 예상액이 한도의 110%를 넘으면 빠른 지출로 표시';
+
+  @override
+  String get companionTasks => '미션';
+
+  @override
+  String get companionDaily => '오늘 돌아보기';
+
+  @override
+  String get companionDailyDescription => '오늘의 기록을 확인하고 모두 기록했는지 확인하세요';
+
+  @override
+  String get companionNoActivity => '오늘 거래 없음';
+
+  @override
+  String get companionRecorded => '모두 기록했어요';
+
+  @override
+  String get companionWeekly => '주간 돌아보기';
+
+  @override
+  String get companionWeeklyDescription => '지난주의 수입, 지출, 가장 큰 지출 항목을 살펴보세요';
+
+  @override
+  String get companionFirstPlan => '첫 계획 세우기';
+
+  @override
+  String get companionFirstPlanDescription => '첫 월간 한도를 설정하면 돌봄 점수 1점을 받아요';
+
+  @override
+  String get companionRewardDescription =>
+      '가계를 기록하고 반려동물을 돌보며 미션을 완료해 하트를 모으고 집을 꾸밀 아이템을 열어 보세요';
+
+  @override
+  String get companionCompleted => '완료';
+
+  @override
+  String get companionEquip => '방에 놓기';
+
+  @override
+  String get companionPreview => '미리 보기';
+
+  @override
+  String get companionRemove => '방에서 치우기';
+
+  @override
+  String get companionBackup => '친구 백업';
+
+  @override
+  String get companionBackupDescription => '친구, 방, 보상, 월간 한도 · 재무 기록은 별도로 백업해요';
+
+  @override
+  String get companionBackupConfirm =>
+      '친구, 방, 보상, 월간 한도를 이 사본으로 바꿀까요? 재무 기록은 그대로 유지돼요';
+
+  @override
+  String get companionWeekCategory => '가장 큰 지출 항목';
+
+  @override
+  String get companionProgressError => '친구를 불러오지 못했어요 · 다시 시도하거나 친구 백업을 복원하세요';
+
+  @override
+  String companionCareMarks(int count) {
+    return '돌봄 점수: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return '필요한 점수: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': '고양이',
+      'dog': '강아지',
+      'other': '고양이',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': '계획을 세우고 함께 알맞은 속도를 찾아봐요',
+      'calm': '기록한 지출이 계획 안에 있어요',
+      'concerned': '계획보다 지출이 빨라요 · 함께 살펴봐요',
+      'joyful': '작은 돌봄이 기쁨이 돼요 — 잘했어요',
+      'other': '계획을 세우고 함께 알맞은 속도를 찾아봐요',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': '기본 침대',
+      'simpleRug': '기본 러그',
+      'ball': '공',
+      'stripedRug': '줄무늬 러그',
+      'fern': '고사리',
+      'wovenBed': '바구니 침대',
+      'garland': '가랜드',
+      'plush': '토끼 인형',
+      'starWallpaper': '별 벽지',
+      'cloudBed': '구름 침대',
+      'moonLamp': '달 조명',
+      'constellation': '별자리 장식',
+      'bookStack': '책 더미',
+      'sunPillow': '해님 쿠션',
+      'flowerVase': '데이지 꽃병',
+      'dreamMobile': '꿈의 모빌',
+      'leafRug': '나뭇잎 러그',
+      'patchworkBed': '패치워크 침대',
+      'other': '기본 침대',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return '레벨 $level';
+  }
+
+  @override
+  String get companionClaimReward => '보상 받기';
+
+  @override
+  String get companionNextRewards => '다음 보상';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': '골골!',
+      'dog': '멍! 안녕',
+      'other': '골골!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      '가계를 기록하고 반려동물을 돌보며 미션을 완료해 하트를 모으고 집을 꾸밀 아이템을 열어 보세요';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': '기록한 지출: $target',
+      'income': '기록한 수입: $target',
+      'recordDays': '새 내역을 기록한 날: $target',
+      'dailyReviews': '일일 가계 확인: $target',
+      'weeklyReviews': '주간 돌아보기: $target',
+      'petDays': '반려동물을 쓰다듬은 날: $target',
+      'decorationDays': '집을 꾸민 날: $target',
+      'backupDays': '진행 상황을 저장한 날: $target',
+      'planMonths': '계획을 세운 달: $target',
+      'other': '미션: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine 프로토타입';
+
+  @override
+  String get companionSpineHint =>
+      'Spine 데모 부엉이예요: 장면 위로 손가락을 움직이면 고개를 돌리고, 탭하면 반응해요';
+
+  @override
+  String get companionAnimationPause => '애니메이션 일시 정지';
+
+  @override
+  String get companionAnimationResume => '애니메이션 재개';
 }

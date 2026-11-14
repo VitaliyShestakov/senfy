@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/features/ledger/domain/ledger.dart';
 import 'package:senfy/features/ledger/presentation/shared/category_visuals.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';

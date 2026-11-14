@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class AppColors {
-  static const brand = Color(0xFF238D74);
+  static const brand = Color(0xFF607B62);
   static const income = brand;
-  static const expense = Color(0xFFD66C62);
-  static const warning = Color(0xFFC48F32);
+  static const expense = Color(0xFFC46F5D);
+  static const warning = Color(0xFFA5782B);
   static const premium = Color(0xFFC09A50);
   static const premiumBackground = Color(0xFFFFE8B6);
   static const premiumForeground = Color(0xFF936813);
@@ -15,18 +15,18 @@ abstract final class AppColors {
   static const onBrand = Colors.white;
   static const onBrandMuted = Colors.white70;
   static const transparent = Colors.transparent;
-  static const backgroundLight = Color(0xFFF1F4F8);
-  static const backgroundDark = Color(0xFF11171D);
-  static const surfaceLight = Colors.white;
-  static const surfaceDark = Color(0xFF1B242D);
-  static const inputLight = Color(0xFFF0F3F6);
-  static const inputOutlineLight = Color(0xFFCBD5DF);
-  static const inputDark = Color(0xFF26313B);
-  static const inkLight = Color(0xFF192B35);
-  static const inkDark = Color(0xFFE9F0F5);
-  static const mutedLight = Color(0xFF647580);
-  static const mutedDark = Color(0xFFA2B1BD);
-  static const primaryDark = Color(0xFF77D5B9);
+  static const backgroundLight = Color(0xFFFAF5EB);
+  static const backgroundDark = Color(0xFF211E1B);
+  static const surfaceLight = Color(0xFFFFFCF5);
+  static const surfaceDark = Color(0xFF2D2924);
+  static const inputLight = Color(0xFFF3EBDD);
+  static const inputOutlineLight = Color(0xFFDED2BE);
+  static const inputDark = Color(0xFF39332C);
+  static const inkLight = Color(0xFF38342C);
+  static const inkDark = Color(0xFFF5EDE0);
+  static const mutedLight = Color(0xFF756C60);
+  static const mutedDark = Color(0xFFC4B7A4);
+  static const primaryDark = Color(0xFFB5CDA1);
 }
 
 abstract final class AppShadows {
@@ -67,8 +67,8 @@ abstract final class AppSpacing {
 }
 
 abstract final class AppRadii {
-  static const control = 14.0;
-  static const card = 20.0;
+  static const control = 18.0;
+  static const card = 28.0;
   static const badge = 14.0;
 }
 

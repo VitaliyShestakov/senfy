@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/app/app_bloc.dart';
 import 'package:senfy/features/advertising/domain/interstitial_advertising.dart';
+import 'package:senfy/features/companion/presentation/backup/companion_backup_screen.dart';
 import 'package:senfy/features/ledger/domain/backup_repository.dart';
 import 'package:senfy/features/ledger/domain/ledger.dart';
 import 'package:senfy/features/ledger/domain/ledger_repository.dart';
@@ -135,6 +136,21 @@ class _SettingsViewState extends State<_SettingsContent> {
                 const SizedBox(height: AppSpacing.lg),
                 _SettingsPremiumCard(isActive: false, onTap: _premium),
               ],
+              _SettingsSectionTitle(context.l10n.companionBackup),
+              AppPreferenceField(
+                label: context.l10n.companionBackup,
+                value: context.l10n.companionBackupDescription,
+                leading: const AppPreferenceIconBadge(
+                  icon: Icons.pets_outlined,
+                ),
+                onTap: busy
+                    ? null
+                    : () => Navigator.of(context).push<void>(
+                        MaterialPageRoute(
+                          builder: (_) => const CompanionBackupScreen(),
+                        ),
+                      ),
+              ),
               _SettingsSectionTitle(context.l10n.preferences),
               AppPreferenceField(
                 label: context.l10n.language,

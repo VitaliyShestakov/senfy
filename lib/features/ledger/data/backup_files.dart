@@ -7,11 +7,13 @@ import 'package:path_provider/path_provider.dart';
 import 'package:senfy/core/failures.dart';
 
 class BackupFiles {
-  const BackupFiles();
+  const BackupFiles({this.filenamePrefix = 'senfy'});
+
+  final String filenamePrefix;
 
   Future<bool> save(String source) async {
     final filename =
-        'senfy-${DateTime.now().toIso8601String().replaceAll(':', '-')}.json';
+        '$filenamePrefix-${DateTime.now().toIso8601String().replaceAll(':', '-')}.json';
     // Android's Storage Access Framework also confirms that the write completed.
     if (Platform.isAndroid) {
       return await const MethodChannel('senfy/backup').invokeMethod<bool>(

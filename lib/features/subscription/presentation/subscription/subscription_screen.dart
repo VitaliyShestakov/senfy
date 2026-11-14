@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/features/settings/domain/settings_information.dart';
 import 'package:senfy/features/subscription/domain/subscription.dart';
 import 'package:senfy/features/subscription/presentation/bloc/subscription_bloc.dart';

@@ -1,13 +1,18 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/app/app_bloc.dart';
 import 'package:senfy/app/app_dependencies.dart';
 import 'package:senfy/core/app_language.dart';
 import 'package:senfy/core/diagnostics/app_logger.dart';
 import 'package:senfy/core/platform/feature_discovery_preferences.dart';
 import 'package:senfy/features/advertising/domain/interstitial_advertising.dart';
+import 'package:senfy/features/companion/domain/companion_repository.dart';
 import 'package:senfy/features/ledger/domain/backup_repository.dart';
 import 'package:senfy/features/ledger/domain/ledger_repository.dart';
 import 'package:senfy/features/ledger/domain/use_cases.dart';
@@ -48,6 +53,13 @@ class SenfyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MultiRepositoryProvider(
     providers: [
+      RepositoryProvider<CompanionClock>.value(value: dependencies.now),
+      RepositoryProvider<CompanionRepository>.value(
+        value: dependencies.companion,
+      ),
+      RepositoryProvider<CompanionBackupRepository>.value(
+        value: dependencies.companionBackups,
+      ),
       RepositoryProvider<SupportRepository>.value(value: dependencies.support),
       RepositoryProvider<SettingsInformation>.value(
         value: dependencies.settingsInformation,
@@ -90,6 +102,7 @@ class SenfyApp extends StatelessWidget {
       child: _AppView(
         initialLanguage: initialLanguage,
         onReady: onReady,
+        now: dependencies.now,
         logger: dependencies.logger,
         nativeAppearance: dependencies.nativeAppearance,
       ),
@@ -100,12 +113,14 @@ class SenfyApp extends StatelessWidget {
 class _AppView extends StatefulWidget {
   const _AppView({
     required this.initialLanguage,
+    required this.now,
     required this.logger,
     required this.nativeAppearance,
     this.onReady,
   });
 
   final AppLanguage initialLanguage;
+  final DateTime Function() now;
   final AppLogger logger;
   final NativeAppAppearance nativeAppearance;
   final VoidCallback? onReady;
@@ -247,15 +262,25 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
       builder: (context, state) {
         final settings = state.ledger?.settings;
         return MaterialApp(
+          // fl_chart and RevenueCat still read SDK Material theme/localizations.
           builder: (context, child) =>
-              AppGlassHost(child: child ?? const SizedBox.shrink()),
+              // Flutter provides this temporary bridge for those dependencies.
+              // ignore: deprecated_member_use
+              MaterialUiCompatibilityBridge(
+                child: AppGlassHost(child: child ?? const SizedBox.shrink()),
+              ),
           navigatorKey: navigator,
           scaffoldMessengerKey: messenger,
           onGenerateTitle: (context) => context.l10n.appName,
           debugShowCheckedModeBanner: false,
           locale: (settings?.language ?? widget.initialLanguage).locale,
           supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: const <LocalizationsDelegate<Object>>[
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+          ],
           theme: AppTheme.build(.light),
           darkTheme: AppTheme.build(.dark),
           themeMode: switch (settings?.theme) {
@@ -287,7 +312,11 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
             ),
             .onboarding => WelcomeScreen(ledger: state.ledger!),
             .startupPaywall => const PaywallScreen(startup: true),
-            .home => HomeScreen(ledger: state.ledger!, logger: widget.logger),
+            .home => HomeScreen(
+              ledger: state.ledger!,
+              logger: widget.logger,
+              now: widget.now,
+            ),
           },
         );
       },

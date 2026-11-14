@@ -21,44 +21,43 @@
       "app_language": "ru",
       "app_store_language": "Russian",
       "fields": {
-        "name": "Senfy: Деньги обретают порядок",
-        "subtitle": "Бюджет, контроль трат и лимиты",
-        "promotional_text": "Записывайте доходы и расходы за пару касаний, следите за бюджетом и понимайте, куда уходят деньги. Без регистрации и подключения банка. Начните с первой траты уже сегодня",
-        "keywords": "трекер,деньги,личные,семейный,домашняя,бухгалтерия,дневник,офлайн,категории,анализ,журнал,статистика",
-        "description": "Senfy помогает вести учёт расходов и доходов, видеть траты по категориям и планировать месячный бюджет с Premium. Добавляйте покупки за пару касаний, находите нужные записи и понимайте, куда уходят деньги. Начните без регистрации и подключения банка\n\nБЫСТРЫЙ УЧЕТ НА КАЖДЫЙ ДЕНЬ\nДобавьте расход или доход: укажите сумму, выберите категорию и дату, при желании оставьте комментарий. Записывайте продукты, транспорт, кафе, покупки для дома, зарплату и другие поступления. Ручной ввод помогает учитывать и наличные, и траты по карте — вы сами решаете, что попадет в ваш финансовый дневник\n\nПОНЯТНАЯ КАРТИНА РАСХОДОВ\nСколько заработали за месяц? На что потратили больше всего? Какова разница между записанными доходами и расходами? На главном экране доступны суммы доходов и расходов за выбранный период и распределение трат по категориям. Наглядная диаграмма помогает увидеть крупные статьи расходов и заметить повседневные мелочи, которые складываются в ощутимую сумму\n\nИСТОРИЯ, ПОИСК И ФИЛЬТРЫ\nЗаписанные операции собраны в истории. Ищите записи по комментарию, отбирайте доходы или расходы, выбирайте категории и переключайте периоды. Проверьте, когда оплатили покупку, найдите нужную сумму или уточните расходы за месяц. Ошиблись при вводе? Отредактируйте запись и продолжайте учет\n\nКАТЕГОРИИ ПОД ВАШ ОБРАЗ ЖИЗНИ\nИспользуйте готовые категории или создавайте свои с названием, значком и цветом. Отделяйте повседневные покупки от крупных трат, рабочие поступления от других доходов. В бесплатной версии можно добавить до трех своих категорий, а Premium снимает этот лимит\n\nЛИЧНЫЕ ФИНАНСЫ БЕЗ ЛИШНИХ ШАГОВ\nДля ведения записей не нужно создавать аккаунт или передавать доступ к банковскому приложению. Основной учет работает без интернета, финансовые записи хранятся на устройстве. Добавляйте траты дома, в дороге и после покупок, когда удобно. Это простой способ заменить разрозненные заметки о деньгах одной понятной историей\n\nРЕЗЕРВНАЯ КОПИЯ ВАШИХ ЗАПИСЕЙ\nСохраняйте финансовые данные в файл и восстанавливайте их из резервной копии. Так можно перенести свой учет или сохранить отдельную копию перед изменениями. Экспорт и восстановление доступны в настройках. Для сохранения после удаления приложения перенесите файл за пределы его папки\n\nВАЛЮТА И ОФОРМЛЕНИЕ\nДоступна 51 валюта, включая RUB, BYN, KZT, AMD, AZN, KGS, MDL, TJS, TMT, UZS, UAH и GEL. Учёт ведётся в одной выбранной валюте. При её смене укажите курс вручную и проверьте пересчитанные суммы до подтверждения. Выберите светлую или тёмную тему и один из 33 языков интерфейса\n\nБОЛЬШЕ ВОЗМОЖНОСТЕЙ С PREMIUM\n• Планируйте месячный бюджет по категориям и задавайте лимиты расходов\n• Смотрите, сколько уже потрачено и какая часть бюджета осталась\n• Сравнивайте доходы и расходы между месяцами и годами\n• Изучайте годовую динамику и изменения трат по категориям\n• Создавайте собственные категории без ограничения их количества\n• Пользуйтесь приложением без рекламы\n\nБазовый учет доходов и расходов доступен бесплатно. Premium нужен для бюджетов, расширенных сравнений, неограниченного числа своих категорий и отключения рекламы\n\nНАЧНИТЕ С ОДНОЙ ПОКУПКИ\nДобавьте сегодняшний расход, затем запишите поступления. Возвращайтесь к истории и обзору, чтобы лучше понимать свои привычки и находить возможности для экономии. Регулярный учет превращает отдельные покупки в ясную картину вашего бюджета\n\nУСЛОВИЯ ПОДПИСКИ\nPremium оформляется по автоматически продлеваемой недельной подписке. Стоимость и доступность пробного периода указаны на экране оформления. Оплата проходит через аккаунт Apple. Подписка продлевается, пока вы не отмените ее в настройках подписок Apple. Удаление приложения не отменяет подписку. Для отмены продления отключите его не позднее чем за 24 часа до окончания текущего периода. Если доступен пробный период, после его завершения начнется платная подписка Senfy\n\nПолитика конфиденциальности: https://sites.google.com/view/senfy/privacy-policy\nУсловия использования: https://sites.google.com/view/senfy/terms-conditions"
+        "name": "Senfy: Деньги и питомец",
+        "subtitle": "Учёт трат и уютная комната",
+        "promotional_text": "Заведите кота или пса, ведите учёт расходов и обустраивайте комнату за полезные привычки. Общий лимит месяца, итог дня и разбор недели — без регистрации",
+        "keywords": "расходы,доходы,бюджет,питомец,кот,собака,учет,дневник,офлайн,категории,лимит,привычки",
+        "description": "Senfy — учёт доходов и расходов с маленьким компаньоном. Выберите кота или пса, дайте ему имя и обустраивайте его комнату, пока развиваете привычку следить за деньгами\n\nПИТОМЕЦ И ВАШ ПЛАН\nУстановите бесплатный общий лимит расходов на месяц. Senfy покажет записанные траты, остаток по плану и темп расходов. Питомец спокоен, когда траты идут в пределах плана, и предлагает посмотреть расчёт, если темп ускоряется. Оценка относится к записанным операциям по сегодняшний день, а не к остатку на банковском счёте\n\nЗАДАНИЯ И НАГРАДЫ\nОткройте задания слева сверху: этапы за доходы и расходы, дни с записями, обзоры, поглаживания, обустройство, сохранение прогресса и месячные планы. Есть цели до 200 расходов и дальше. Забирайте сердечки за этапы и повышайте уровень каждые 10 сердечек. Редактирование и повторный импорт одной операции не добавляют прогресс\n\nКОМНАТА, КОТОРАЯ СТАНОВИТСЯ УЮТНЕЕ\nОтметки заботы открывают игрушки, коврик, растение, лежанку и украшения. Примеряйте предметы и выбирайте оформление комнаты. Пропуски и перерасход не отнимают накопленный прогресс. Дополнительный Premium-декор доступен по подписке; после её окончания платные предметы заменяются бесплатными\n\nУЧЁТ НА КАЖДЫЙ ДЕНЬ\nДобавляйте доходы и расходы с категорией, датой и комментарием. Ищите записи, используйте фильтры и диаграмму трат. Основной учёт работает без интернета, регистрации и подключения банка\n\nВАШИ ДАННЫЕ ПОД ВАШИМ КОНТРОЛЕМ\nФинансовые записи хранятся на устройстве. Сохраняйте их в финансовую резервную копию. Для питомца, комнаты, наград и общего месячного лимита предусмотрена отдельная копия. Перед удалением приложения перенесите файлы за пределы его папки\n\nВАЛЮТА И ОФОРМЛЕНИЕ\nДоступна 51 валюта учёта, 33 языка и светлая или тёмная тема. Учёт ведётся в одной выбранной валюте. При её смене введите курс и проверьте пересчитанные финансовые данные перед подтверждением. Общий лимит питомца потребуется установить заново для новой валюты\n\nВОЗМОЖНОСТИ PREMIUM\n• Месячные бюджеты по категориям\n• Расширенные сравнения периодов и годовая динамика\n• Неограниченное число своих категорий\n• Звёздные обои и дополнительные предметы для комнаты\n• Отключение рекламы\n\nКот и пёс, базовая комната, задания, общий лимит месяца и открываемые за заботу предметы доступны бесплатно. Бесплатная версия позволяет создать до трёх своих категорий\n\nУСЛОВИЯ ПОДПИСКИ\nPremium оформляется по автоматически продлеваемой недельной подписке. Стоимость и доступность пробного периода указаны на экране оформления. Оплата проходит через аккаунт Apple. Подписка продлевается, пока вы не отмените ее в настройках подписок Apple. Удаление приложения не отменяет подписку. Для отмены продления отключите его не позднее чем за 24 часа до окончания текущего периода. Если доступен пробный период, после его завершения начнется платная подписка Senfy\n\nПолитика конфиденциальности: https://sites.google.com/view/senfy/privacy-policy\nУсловия использования: https://sites.google.com/view/senfy/terms-conditions"
       },
       "name_alternatives": [
-        "Senfy: Каждой трате своё место",
-        "Senfy: Деньги любят ясный счёт"
+        "Senfy: Деньги и питомец"
       ],
       "headings": [
         [
           "Деньги",
-          "под контролем"
+          "и маленький друг"
         ],
         [
-          "Записывай",
-          "на ходу"
+          "Планируй",
+          "в своём ритме"
         ],
         [
-          "Вся история",
-          "под рукой"
+          "Забота",
+          "становится привычкой"
         ],
         [
-          "Финансы",
-          "по твоим правилам"
+          "Комната",
+          "наполняется уютом"
         ]
       ],
       "subscription": {
         "product_id": "senfy_weekly_premium",
         "name": "Senfy Premium на неделю",
-        "description": "Бюджеты, аналитика и категории без лимита, без рекламы"
+        "description": "Бюджеты, сравнения, Premium-декор и без рекламы"
       },
       "retention": {
         "header": "Давайте развивать Senfy вместе",
         "body": "Ваша подписка помогает развивать Senfy и добавлять новые функции. Есть идеи или предложения? Мы открыты к сотрудничеству и рады их обсудить"
       },
-      "review_notes": "Senfy Premium is a weekly auto-renewable subscription\n\nProduct ID: senfy_weekly_premium\n\nPremium unlocks monthly category budgets, advanced period comparisons, unlimited custom categories, and an ad-free experience\n\nNo registration or sign-in is required\n\nTo access the purchase screen:\n1. Open Senfy\n2. Go to Settings\n3. Tap Senfy Premium\n\nPurchases are completed through Apple’s in-app purchase flow\n\nTo restore purchases, go to Settings > Subscription > Restore purchases"
+      "review_notes": "Senfy 1.0.4 introduces an illustrated companion and room progression linked to concrete money-management actions\n\nNo registration, login or bank connection is required\n\nWalkthrough (English interface):\n1. Choose language and currency on the welcome screen and continue. If the startup paywall appears, its close control becomes available after five seconds; a loading failure permits immediate dismissal\n2. On Home, tap Meet your companion, choose the cat or dog, enter a name and continue\n3. Set the free Monthly spending plan. The pet reacts to recorded expenses through today; the calculation and remaining allowance are shown below the room\n4. Open Quests at the top left, complete the daily check-in or explicitly confirm No transactions today. Open Your weekly review to inspect last week's income, expenses and largest category\n5. Open Quests at the top left. Nine tracks include unique income/expense entries, recording days, reviews, petting, decorating, saving progress and monthly plans. Claim each completed stage once; editing or reimporting the same entry adds no progress. Daily habits count distinct local dates. Every ten hearts raises the level\n6. Tap the pet to see its response and earn a daily heart. Open Decorate, preview an item and tap Place in room. Free decorations unlock at thresholds from 1 to 120 hearts. Premium decorations can also be previewed\n7. Settings > Companion backup exports or restores pet, room, rewards and monthly limit. Financial backups remain separate\n\nThere is no pet hunger, death or loss of earned progress for missed days or overspending\n\nPremium uses weekly auto-renewable product senfy_weekly_premium and entitlement senfy_premium. It unlocks category budgets, advanced comparisons, unlimited custom categories, additional room decorations and an ad-free experience. Both pets, the overall monthly plan, care tasks and care-unlocked decor are free\n\nPurchases: Settings > Senfy Premium. Restoration: Settings > Subscription > Restore purchases"
     },
     {
       "folder": "en-US",
@@ -66,44 +65,43 @@
       "app_language": "en",
       "app_store_language": "English (U.S.)",
       "fields": {
-        "name": "Senfy: Every Penny Has a Story",
-        "subtitle": "Income Log and Budget Planner",
-        "promotional_text": "Track expenses and income in a few taps. See where your money goes, review spending and keep your budget clear. No sign-up or bank connection needed. Start tracking today",
-        "keywords": "spending,offline,cash,personal,household,ledger,categories,monthly,limits,diary,analysis,bookkeeping",
-        "description": "Track expenses and income with Senfy, your everyday money journal. Add purchases in a few taps, see your spending by category and plan monthly budgets with Premium. Start without signing up or connecting a bank account\n\nQUICK EXPENSE AND INCOME TRACKING\nEnter an amount, choose a category and date, and add a note if you need one. Log groceries, transport, coffee, household purchases, salary and other income. Record both cash and card spending manually, so you decide which transactions belong in your spending diary\n\nSEE YOUR SPENDING CLEARLY\nHow much did you earn this month? Which categories took the largest share? What is the difference between recorded income and expenses? Your overview shows income, expenses and spending by category for the selected period. A clear chart helps you spot the purchases that shape your monthly spending, including small everyday costs that add up\n\nHISTORY, SEARCH AND FILTERS\nFind your recorded transactions in one history. Search by note, filter income or expenses, choose categories and switch periods. Find a purchase, check its date or review a previous month. If you entered something incorrectly, edit the transaction and carry on with your tracking\n\nCATEGORIES THAT FIT YOUR LIFE\nUse built-in categories or create your own with a name, icon and color. Separate everyday purchases from larger expenses, and salary from other income. The free version includes up to three custom categories. Premium removes that limit, giving you more room to organize your spending your way\n\nEVERYDAY TRACKING, EVEN OFFLINE\nThere is no account to create and no need to share access to your banking app. Core expense tracking works without an internet connection, and financial records are stored on your device. Add a purchase at home, on the go or after shopping. Turn scattered money notes into a history you can return to whenever you need it\n\nBACK UP YOUR FINANCIAL RECORDS\nSave your financial data to a file and restore it from a backup. Keep a separate copy before making changes or use a backup to move your records. Export and restore are available in settings. To keep a backup after deleting the app, move the file outside the app's own folder\n\nCURRENCY, LANGUAGE AND APPEARANCE\nChoose from 51 currencies, including USD, EUR, GBP, BRL, PLN, NOK, MYR and UAH. Senfy keeps your records in one selected currency. To change it, enter the exchange rate yourself and review the converted amounts before confirming. Choose a light or dark theme and one of 33 interface languages\n\nGO FURTHER WITH PREMIUM\n• Set monthly spending limits for individual categories\n• See how much of a category budget is spent and what remains\n• Compare income and expenses between months and years\n• Explore annual trends and changes in category spending\n• Create unlimited custom categories\n• Use the app without ads\n\nBasic income and expense tracking is free. Premium adds category budgets, advanced comparisons, unlimited custom categories and an ad-free experience\n\nSTART WITH ONE PURCHASE\nLog today's expense, then record your income. Return to your history and overview to understand your habits and find opportunities to spend more thoughtfully. Regular entries build a clearer view of your household spending\n\nAny feedback about the app or an idea for improving your daily tracking? Contact support from the app and tell us what would make your spending diary more useful for you\n\nSUBSCRIPTION DETAILS\nPremium is an auto-renewing weekly subscription. The price and any available trial terms are shown before purchase. Payment is handled through your Apple Account. Manage or cancel your subscription in Apple's subscription settings. Turn off renewal at least 24 hours before the current period ends. If a trial is available, the paid subscription begins after it ends. Deleting the app does not cancel your subscription\n\nPrivacy Policy: https://sites.google.com/view/senfy/privacy-policy\nTerms of Use: https://sites.google.com/view/senfy/terms-conditions"
+        "name": "Senfy: Money & a Little Friend",
+        "subtitle": "Expense tracker with a pet",
+        "promotional_text": "Meet a cat or dog, track expenses and decorate a cozy room through money habits. Set a monthly limit, check in daily and review your week. No sign-up needed",
+        "keywords": "expenses,income,budget,pet,cat,dog,habits,offline,spending,diary,categories,monthly,limit",
+        "description": "Senfy brings a little companion to everyday income and expense tracking. Choose a cat or dog, give your companion a name and decorate a cozy room while building a habit of understanding your money\n\nYOUR COMPANION AND YOUR PLAN\nSet a free overall spending limit for the month. See recorded expenses, the amount left in your plan and your spending pace. Your companion stays calm when recorded spending follows the plan and suggests a closer look when the pace increases. Calculations use recorded transactions through today, not your bank balance\n\nQUESTS AND REWARDS\nOpen Quests at the top left: milestones for income and expenses, recording days, reviews, petting, decorating, saving progress and monthly plans. Goals include 200 expenses and continue beyond. Collect hearts for completed stages and gain a level every ten hearts. Editing or reimporting the same entry does not add progress\n\nMAKE YOUR ROOM FEEL LIKE HOME\nHearts unlock toys, books, cushions, rugs, beds and decorations. Preview items and choose what goes in your room. Your companion blinks, strolls and reacts to touch Missed days and overspending do not remove your progress. Additional Premium decorations require a subscription; paid items are replaced with free ones after access ends\n\nEVERYDAY MONEY TRACKING\nRecord expenses and income with a category, date and optional note. Search your history, filter entries and explore your spending chart. Core tracking works offline without signing up or connecting a bank\n\nKEEP CONTROL OF YOUR DATA\nFinancial records are stored on your device and can be exported to a financial backup. Your companion, room, rewards and overall monthly limit have a separate backup. Move backup files outside the app’s folder before deleting the app\n\nCURRENCY AND APPEARANCE\nChoose from 51 accounting currencies, 33 interface languages and light or dark themes. Records use one selected currency. To change it, enter an exchange rate and preview the converted financial records before confirming. Set a new companion spending limit for the new currency\n\nPREMIUM FEATURES\n• Monthly budgets for individual categories\n• Advanced period comparisons and annual trends\n• Unlimited custom categories\n• Star wallpaper and additional room decorations\n• An ad-free experience\n\nBoth pets, the basic room, care tasks, the overall monthly limit and decorations unlocked through care marks are free. The free version supports up to three custom categories\n\nSUBSCRIPTION DETAILS\nPremium is an auto-renewing weekly subscription. The price and any available trial terms are shown before purchase. Payment is handled through your Apple Account. Manage or cancel your subscription in Apple's subscription settings. Turn off renewal at least 24 hours before the current period ends. If a trial is available, the paid subscription begins after it ends. Deleting the app does not cancel your subscription\n\nPrivacy Policy: https://sites.google.com/view/senfy/privacy-policy\nTerms of Use: https://sites.google.com/view/senfy/terms-conditions"
       },
       "name_alternatives": [
-        "Senfy: Give Each Dollar a Home",
-        "Senfy: Your Money in Full View"
+        "Senfy: Money & a Little Friend"
       ],
       "headings": [
         [
           "Your money",
-          "under control"
+          "a little friend"
         ],
         [
-          "Track spending",
-          "on the go"
+          "Find your",
+          "spending rhythm"
         ],
         [
-          "Your history",
-          "at a glance"
+          "Build habits",
+          "with a companion"
         ],
         [
-          "Your finances",
-          "your way"
+          "Make room",
+          "for a little care"
         ]
       ],
       "subscription": {
         "product_id": "senfy_weekly_premium",
         "name": "Senfy Weekly Premium",
-        "description": "Budgets, insights, unlimited categories and no ads"
+        "description": "Budgets, comparisons, Premium decor and no ads"
       },
       "retention": {
         "header": "Let’s build Senfy together",
         "body": "Your subscription helps us improve Senfy and add new features. Have ideas or suggestions? We’re open to collaboration and welcome your feedback"
       },
-      "review_notes": "Senfy Premium is a weekly auto-renewable subscription\n\nProduct ID: senfy_weekly_premium\n\nPremium unlocks monthly category budgets, advanced period comparisons, unlimited custom categories, and an ad-free experience\n\nNo registration or sign-in is required\n\nTo access the purchase screen:\n1. Open Senfy\n2. Go to Settings\n3. Tap Senfy Premium\n\nPurchases are completed through Apple’s in-app purchase flow\n\nTo restore purchases, go to Settings > Subscription > Restore purchases"
+      "review_notes": "Senfy 1.0.4 introduces an illustrated companion and room progression linked to concrete money-management actions\n\nNo registration, login or bank connection is required\n\nWalkthrough (English interface):\n1. Choose language and currency on the welcome screen and continue. If the startup paywall appears, its close control becomes available after five seconds; a loading failure permits immediate dismissal\n2. On Home, tap Meet your companion, choose the cat or dog, enter a name and continue\n3. Set the free Monthly spending plan. The pet reacts to recorded expenses through today; the calculation and remaining allowance are shown below the room\n4. Open Quests at the top left, complete the daily check-in or explicitly confirm No transactions today. Open Your weekly review to inspect last week's income, expenses and largest category\n5. Open Quests at the top left. Nine tracks include unique income/expense entries, recording days, reviews, petting, decorating, saving progress and monthly plans. Claim each completed stage once; editing or reimporting the same entry adds no progress. Daily habits count distinct local dates. Every ten hearts raises the level\n6. Tap the pet to see its response and earn a daily heart. Open Decorate, preview an item and tap Place in room. Free decorations unlock at thresholds from 1 to 120 hearts. Premium decorations can also be previewed\n7. Settings > Companion backup exports or restores pet, room, rewards and monthly limit. Financial backups remain separate\n\nThere is no pet hunger, death or loss of earned progress for missed days or overspending\n\nPremium uses weekly auto-renewable product senfy_weekly_premium and entitlement senfy_premium. It unlocks category budgets, advanced comparisons, unlimited custom categories, additional room decorations and an ad-free experience. Both pets, the overall monthly plan, care tasks and care-unlocked decor are free\n\nPurchases: Settings > Senfy Premium. Restoration: Settings > Subscription > Restore purchases"
     }
   ],
   "sources": [
@@ -127,5 +125,8 @@
       "title": "Apple: App name availability and one app per localization",
       "url": "https://developer.apple.com/help/app-store-connect/create-an-app-record/add-a-new-app/"
     }
+  ],
+  "notes": [
+    "Copy describes version 1.0.4; existing artwork must be recaptured after manual device review before submission"
   ]
 }

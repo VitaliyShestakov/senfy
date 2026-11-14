@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "Premium on jo aktiivinen — pääsykoodia ei tarvita",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "Koti",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "Pieni ystävä raha-asioihisi",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "Seuraa rahojasi, rakenna hyviä tapoja ja sisusta ystävällesi kodikas koti",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "Tutustu ystävääsi",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "Valitse 1–24 merkin nimi",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "Silitä ystävääsi",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "Huoneesi",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "Sisusta",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "Kuukauden menosuunnitelma",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "Aseta tämän kuukauden kokonaismenoraja",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "Suunnitelmasta jäljellä",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "Tähän päivään kirjatut menot · Yli 110% rajasta ennustava tahti on suunniteltua nopeampi",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "Tehtävät",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "Tarkista tämä päivä",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "Tarkista päivän kirjaukset ja vahvista, että kaikki on kirjattu",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "Ei tapahtumia tänään",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "Kaikki kirjattu",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "Viikkokatsaus",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "Katso viime viikon tulot, menot ja suurin menoluokka",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "Luo ensimmäinen suunnitelma",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "Ensimmäinen kuukausiraja antaa yhden huolenpitopisteen",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "Kirjaa talouttasi, hoida lemmikkiäsi ja suorita tehtäviä ansaitaksesi sydämiä ja avataksesi tavaroita kotiin",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "Valmis",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "Aseta huoneeseen",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "Esikatselu",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "Poista huoneesta",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "Ystävän varmuuskopio",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "Ystävä, huone, palkinnot ja kuukausiraja · Taloustiedot varmuuskopioidaan erikseen",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "Korvataanko ystävä, huone, palkinnot ja raja tällä kopiolla? Taloustiedot säilyvät",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "Suurin menoluokka",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "Ystävää ei voitu ladata · Yritä uudelleen tai palauta varmuuskopio",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "Huolenpitopisteet: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "Tarvittavat pisteet: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{Kissa} dog{Koira} other{Kissa}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{Tehdään suunnitelma ja löydetään rytmisi yhdessä} calm{Kirjatut menosi ovat suunnitelman mukaiset} concerned{Menot etenevät suunniteltua nopeammin · Katsotaan yhdessä} joyful{Hieman huolenpitoa, hieman iloa — hienosti tehty} other{Tehdään suunnitelma ja löydetään rytmisi yhdessä}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{Tavallinen peti} simpleRug{Tavallinen matto} ball{Pallo} stripedRug{Raidallinen matto} fern{Saniainen} wovenBed{Punottu peti} garland{Viirinauha} plush{Pehmopupu} starWallpaper{Tähtitapetti} cloudBed{Pilvipeti} moonLamp{Kuulamppu} constellation{Tähdistö} bookStack {Kirjapino} sunPillow {Aurinkotyyny} flowerVase {Päivänkakkaramaljakko} dreamMobile {Unimobile} leafRug {Lehtimatto} patchworkBed {Tilkkupeti} other{Tavallinen peti}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "Taso {level}",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "Lunasta palkinto",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "Seuraavat palkinnot",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {Purr!} dog {Hau! Hei} other {Purr!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "Kirjaa talouttasi, hoida lemmikkiäsi ja suorita tehtäviä ansaitaksesi sydämiä ja avataksesi tavaroita kotiin",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {Kirjatut menot: {target}} income {Kirjatut tulot: {target}} recordDays {Päivät uusilla kirjauksilla: {target}} dailyReviews {Päivittäiset talouskatsaukset: {target}} weeklyReviews {Viikkokatsaukset: {target}} petDays {Lemmikin silityspäivät: {target}} decorationDays {Kodin sisustuspäivät: {target}} backupDays {Edistymisen tallennuspäivät: {target}} planMonths {Kuukaudet suunnitelmalla: {target}} other {Tehtävät: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "Spine-prototyyppi",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "Spine-esimerkkipöllö: vedä sormea näkymässä, niin se kääntyy, tai napauta nähdäksesi reaktion",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "Keskeytä animaatio",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "Jatka animaatiota",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

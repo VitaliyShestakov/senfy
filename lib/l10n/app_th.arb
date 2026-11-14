@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "Premium เปิดใช้งานอยู่แล้ว — ไม่ต้องใช้รหัสเข้าใช้งาน",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "บ้าน",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "เพื่อนตัวน้อยช่วยดูแลการเงิน",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "บันทึกเงิน สร้างนิสัยที่ดี และจัดบ้านแสนอบอุ่นให้เพื่อนของคุณ",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "ทำความรู้จักเพื่อน",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "ตั้งชื่อยาว 1–24 ตัวอักษร",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "ลูบหัวเพื่อน",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "ห้องของคุณ",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "ตกแต่ง",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "แผนรายจ่ายประจำเดือน",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "ตั้งวงเงินรายจ่ายรวมสำหรับเดือนนี้",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "เหลือตามแผน",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "รายจ่ายที่บันทึกถึงวันนี้ · หากคาดการณ์เกิน 110% ของวงเงิน แสดงว่าใช้จ่ายเร็วขึ้น",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "ภารกิจ",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "ทบทวนวันนี้",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "ตรวจรายการวันนี้และยืนยันว่าบันทึกครบแล้ว",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "วันนี้ไม่มีรายการ",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "บันทึกครบแล้ว",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "ทบทวนประจำสัปดาห์",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "ดูรายรับ รายจ่าย และหมวดที่มากที่สุดของสัปดาห์ก่อน",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "สร้างแผนแรก",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "วงเงินรายเดือนครั้งแรกให้หนึ่งคะแนนดูแล",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "บันทึกการเงิน ดูแลสัตว์เลี้ยง และทำภารกิจเพื่อรับหัวใจและปลดล็อกของแต่งบ้าน",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "เสร็จแล้ว",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "วางในห้อง",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "ดูตัวอย่าง",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "นำออกจากห้อง",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "สำรองข้อมูลเพื่อน",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "เพื่อน ห้อง รางวัล และวงเงินรายเดือน · ข้อมูลการเงินสำรองแยกกัน",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "แทนที่เพื่อน ห้อง รางวัล และวงเงินด้วยสำเนานี้หรือไม่? ข้อมูลการเงินจะคงเดิม",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "หมวดรายจ่ายที่มากที่สุด",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "โหลดเพื่อนไม่สำเร็จ · ลองอีกครั้งหรือกู้คืนสำเนาของเพื่อน",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "คะแนนดูแล: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "คะแนนที่ต้องใช้: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{แมว} dog{สุนัข} other{แมว}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{มาวางแผนและหาจังหวะที่เหมาะด้วยกัน} calm{รายจ่ายที่บันทึกยังอยู่ในแผน} concerned{ใช้จ่ายเร็วกว่าแผน · มาดูด้วยกันนะ} joyful{ดูแลนิดหน่อย มีความสุขอีกนิด — เก่งมาก} other{มาวางแผนและหาจังหวะที่เหมาะด้วยกัน}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{ที่นอนเรียบง่าย} simpleRug{พรมเรียบง่าย} ball{ลูกบอล} stripedRug{พรมลายทาง} fern{เฟิร์น} wovenBed{ที่นอนสาน} garland{ธงประดับ} plush{กระต่ายตุ๊กตา} starWallpaper{วอลเปเปอร์ดาว} cloudBed{ที่นอนเมฆ} moonLamp{โคมไฟพระจันทร์} constellation{กลุ่มดาว} bookStack {กองหนังสือ} sunPillow {หมอนดวงอาทิตย์} flowerVase {แจกันเดซี่} dreamMobile {โมบายแห่งฝัน} leafRug {พรมใบไม้} patchworkBed {ที่นอนผ้าปะ} other{ที่นอนเรียบง่าย}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "ระดับ {level}",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "รับรางวัล",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "รางวัลถัดไป",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {ครืดคราด!} dog {โฮ่ง! สวัสดี} other {ครืดคราด!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "บันทึกการเงิน ดูแลสัตว์เลี้ยง และทำภารกิจเพื่อรับหัวใจและปลดล็อกของแต่งบ้าน",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {รายจ่ายที่บันทึก: {target}} income {รายรับที่บันทึก: {target}} recordDays {วันที่มีรายการใหม่: {target}} dailyReviews {การตรวจการเงินรายวัน: {target}} weeklyReviews {การทบทวนรายสัปดาห์: {target}} petDays {วันที่ลูบสัตว์เลี้ยง: {target}} decorationDays {วันที่ตกแต่งบ้าน: {target}} backupDays {วันที่บันทึกความคืบหน้า: {target}} planMonths {เดือนที่มีแผน: {target}} other {ภารกิจ: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "ต้นแบบ Spine",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "นกฮูกสาธิต Spine: ลากนิ้วบนฉากเพื่อให้หัน หรือแตะเพื่อดูปฏิกิริยา",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "หยุดแอนิเมชันชั่วคราว",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "เล่นแอนิเมชันต่อ",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

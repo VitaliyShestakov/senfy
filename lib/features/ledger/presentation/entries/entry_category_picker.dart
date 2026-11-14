@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/features/ledger/domain/ledger.dart';
 import 'package:senfy/features/ledger/presentation/entries/theme/entry_category_picker_tokens.dart';
 import 'package:senfy/features/ledger/presentation/shared/category_visuals.dart';

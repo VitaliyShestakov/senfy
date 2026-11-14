@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/theme/foundations/neutral_surface_theme.dart';
 import 'package:senfy/shared/ui_kit/feedback/delete_confirmation_dialog.dart';

@@ -1450,4 +1450,226 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium is al actief — een toegangscode is niet nodig';
+
+  @override
+  String get companionHome => 'Thuis';
+
+  @override
+  String get companionIntroTitle => 'Een kleine vriend voor je financiën';
+
+  @override
+  String get companionIntroDescription =>
+      'Houd je geld bij, bouw goede gewoonten op en maak een knus thuis voor je maatje';
+
+  @override
+  String get companionProfile => 'Ontmoet je maatje';
+
+  @override
+  String get companionNameHint => 'Kies een naam van 1–24 tekens';
+
+  @override
+  String get companionPet => 'Aai je maatje';
+
+  @override
+  String get companionRoom => 'Jouw kamer';
+
+  @override
+  String get companionDecorate => 'Inrichten';
+
+  @override
+  String get companionPlan => 'Maandelijks uitgavenplan';
+
+  @override
+  String get companionPlanDescription =>
+      'Stel een totale uitgavenlimiet voor deze maand in';
+
+  @override
+  String get companionRemaining => 'Over in je plan';
+
+  @override
+  String get companionBudgetBasis =>
+      'Geregistreerde uitgaven tot vandaag · Een prognose boven 110% van de limiet wijst op een hoger tempo';
+
+  @override
+  String get companionTasks => 'Opdrachten';
+
+  @override
+  String get companionDaily => 'Vandaag afronden';
+
+  @override
+  String get companionDailyDescription =>
+      'Controleer de boekingen van vandaag en bevestig dat alles is vastgelegd';
+
+  @override
+  String get companionNoActivity => 'Vandaag geen transacties';
+
+  @override
+  String get companionRecorded => 'Alles vastgelegd';
+
+  @override
+  String get companionWeekly => 'Je weekoverzicht';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Bekijk inkomsten, uitgaven en de grootste categorie van vorige week';
+
+  @override
+  String get companionFirstPlan => 'Maak je eerste plan';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Je eerste maandlimiet levert één zorgpunt op';
+
+  @override
+  String get companionRewardDescription =>
+      'Houd je financiën bij, verzorg je huisdier en voltooi opdrachten om hartjes te verdienen en spullen voor je huis vrij te spelen';
+
+  @override
+  String get companionCompleted => 'Voltooid';
+
+  @override
+  String get companionEquip => 'In kamer plaatsen';
+
+  @override
+  String get companionPreview => 'Voorbeeld';
+
+  @override
+  String get companionRemove => 'Uit kamer verwijderen';
+
+  @override
+  String get companionBackup => 'Back-up van je maatje';
+
+  @override
+  String get companionBackupDescription =>
+      'Maatje, kamer, beloningen en maandlimiet · Financiële gegevens worden apart opgeslagen';
+
+  @override
+  String get companionBackupConfirm =>
+      'Maatje, kamer, beloningen en limiet vervangen door deze kopie? Financiële gegevens blijven behouden';
+
+  @override
+  String get companionWeekCategory => 'Grootste uitgavencategorie';
+
+  @override
+  String get companionProgressError =>
+      'Je maatje kon niet worden geladen · Probeer opnieuw of herstel een back-up';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Zorgpunten: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Benodigde zorgpunten: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Kat',
+      'dog': 'Hond',
+      'other': 'Kat',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Maak een plan en we vinden samen je ritme',
+      'calm': 'Je geregistreerde uitgaven passen binnen het plan',
+      'concerned':
+          'De uitgaven gaan sneller dan gepland · Laten we samen kijken',
+      'joyful': 'Een beetje zorg, een beetje vreugde — goed gedaan',
+      'other': 'Maak een plan en we vinden samen je ritme',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Eenvoudig bed',
+      'simpleRug': 'Eenvoudig kleed',
+      'ball': 'Bal',
+      'stripedRug': 'Gestreept kleed',
+      'fern': 'Varen',
+      'wovenBed': 'Rieten bed',
+      'garland': 'Slinger',
+      'plush': 'Pluchen konijn',
+      'starWallpaper': 'Sterrenbehang',
+      'cloudBed': 'Wolkenbed',
+      'moonLamp': 'Maanlamp',
+      'constellation': 'Sterrenbeeld',
+      'bookStack': 'Boekenstapel',
+      'sunPillow': 'Zonnekussen',
+      'flowerVase': 'Madeliefjesvaas',
+      'dreamMobile': 'Droommobiel',
+      'leafRug': 'Bladkleed',
+      'patchworkBed': 'Patchworkmand',
+      'other': 'Eenvoudig bed',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Niveau $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Beloning ophalen';
+
+  @override
+  String get companionNextRewards => 'Volgende beloningen';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Prrr!',
+      'dog': 'Woef! Hallo',
+      'other': 'Prrr!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Houd je financiën bij, verzorg je huisdier en voltooi opdrachten om hartjes te verdienen en spullen voor je huis vrij te spelen';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Geregistreerde uitgaven: $target',
+      'income': 'Geregistreerde inkomsten: $target',
+      'recordDays': 'Dagen met nieuwe boekingen: $target',
+      'dailyReviews': 'Dagelijkse financiële controles: $target',
+      'weeklyReviews': 'Weekoverzichten: $target',
+      'petDays': 'Dagen met aaien: $target',
+      'decorationDays': 'Dagen met inrichten: $target',
+      'backupDays': 'Dagen met opgeslagen voortgang: $target',
+      'planMonths': 'Maanden met een plan: $target',
+      'other': 'Opdrachten: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine-prototype';
+
+  @override
+  String get companionSpineHint =>
+      'Spine-demo-uil: sleep over de scène om hem te laten draaien of tik om zijn reactie te zien';
+
+  @override
+  String get companionAnimationPause => 'Animatie pauzeren';
+
+  @override
+  String get companionAnimationResume => 'Animatie hervatten';
 }

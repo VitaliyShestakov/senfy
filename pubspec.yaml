@@ -1,7 +1,7 @@
 name: senfy
-description: Offline income and expense tracker with local-first financial insights.
+description: Offline money tracker with a cozy pet companion and financial insights.
 publish_to: "none"
-version: 1.0.3+5
+version: 1.0.4+6
 
 environment:
   sdk: ^3.13.7
@@ -12,6 +12,8 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  material_ui: ^1.11.0
+  cupertino_ui: ^1.1.6
   intl: any
   flutter_bloc: ^9.1.1
   shared_preferences: ^2.5.6
@@ -30,6 +32,7 @@ dependencies:
   google_mobile_ads: ^9.2.0
   package_info_plus: ^10.2.2
   url_launcher: ^6.3.3
+  spine_flutter: 4.3.6
   characters: ^1.4.1
   cloud_firestore: ^7.1.0
   firebase_auth: ^7.0.1
@@ -48,6 +51,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/brand/
+    - assets/companion/
+    - assets/spine_prototype/
     - assets/fonts/Inter-OFL.txt
   fonts:
     - family: Inter

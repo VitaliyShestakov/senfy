@@ -1447,4 +1447,226 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium is already active — no access code is needed';
+
+  @override
+  String get companionHome => 'Home';
+
+  @override
+  String get companionIntroTitle => 'A little friend for your finances';
+
+  @override
+  String get companionIntroDescription =>
+      'Track your money, build gentle habits and make a cozy home for your companion';
+
+  @override
+  String get companionProfile => 'Meet your companion';
+
+  @override
+  String get companionNameHint => 'Choose a name, 1–24 characters';
+
+  @override
+  String get companionPet => 'Pet your companion';
+
+  @override
+  String get companionRoom => 'Your room';
+
+  @override
+  String get companionDecorate => 'Decorate';
+
+  @override
+  String get companionPlan => 'Monthly spending plan';
+
+  @override
+  String get companionPlanDescription =>
+      'Choose a total spending limit for this month';
+
+  @override
+  String get companionRemaining => 'Left in your plan';
+
+  @override
+  String get companionBudgetBasis =>
+      'Recorded expenses through today · A forecast over 110% of the limit signals a faster pace';
+
+  @override
+  String get companionTasks => 'Quests';
+
+  @override
+  String get companionDaily => 'Check in today';
+
+  @override
+  String get companionDailyDescription =>
+      'Check today\'s entries and confirm that everything is recorded';
+
+  @override
+  String get companionNoActivity => 'No transactions today';
+
+  @override
+  String get companionRecorded => 'Everything is recorded';
+
+  @override
+  String get companionWeekly => 'Your weekly review';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Review last week\'s income, expenses and largest spending category';
+
+  @override
+  String get companionFirstPlan => 'Set your first plan';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Earn one care mark for your first monthly limit';
+
+  @override
+  String get companionRewardDescription =>
+      'Track your finances, care for your pet and complete quests to earn hearts and unlock things for your home';
+
+  @override
+  String get companionCompleted => 'Completed';
+
+  @override
+  String get companionEquip => 'Place in room';
+
+  @override
+  String get companionPreview => 'Preview';
+
+  @override
+  String get companionRemove => 'Remove from room';
+
+  @override
+  String get companionBackup => 'Companion backup';
+
+  @override
+  String get companionBackupDescription =>
+      'Pet, room, rewards and monthly limit · Financial records are backed up separately';
+
+  @override
+  String get companionBackupConfirm =>
+      'Replace your companion, room, rewards and monthly limit with this copy? Financial records stay as they are';
+
+  @override
+  String get companionWeekCategory => 'Largest spending category';
+
+  @override
+  String get companionProgressError =>
+      'Your companion could not be loaded · Retry or restore a companion backup';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Care marks: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Care marks needed: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Cat',
+      'dog': 'Dog',
+      'other': 'Cat',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Set a plan and we will find your rhythm together',
+      'calm': 'Your recorded spending is within the plan',
+      'concerned':
+          'Spending is moving faster than the plan · Let’s look at it together',
+      'joyful': 'A little care, a little joy — well done',
+      'other': 'Set a plan and we will find your rhythm together',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Simple bed',
+      'simpleRug': 'Simple rug',
+      'ball': 'Ball',
+      'stripedRug': 'Striped rug',
+      'fern': 'Fern',
+      'wovenBed': 'Woven bed',
+      'garland': 'Garland',
+      'plush': 'Plush bunny',
+      'starWallpaper': 'Star wallpaper',
+      'cloudBed': 'Cloud bed',
+      'moonLamp': 'Moon lamp',
+      'constellation': 'Constellation',
+      'bookStack': 'Book stack',
+      'sunPillow': 'Sun cushion',
+      'flowerVase': 'Daisy vase',
+      'dreamMobile': 'Dream mobile',
+      'leafRug': 'Leaf rug',
+      'patchworkBed': 'Patchwork bed',
+      'other': 'Simple bed',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Claim reward';
+
+  @override
+  String get companionNextRewards => 'Next rewards';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Purr!',
+      'dog': 'Woof! Hello',
+      'other': 'Purr!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Track your finances, care for your pet and complete quests to earn hearts and unlock things for your home';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Expenses recorded: $target',
+      'income': 'Income recorded: $target',
+      'recordDays': 'Days with new records: $target',
+      'dailyReviews': 'Daily finance reviews: $target',
+      'weeklyReviews': 'Weekly reviews: $target',
+      'petDays': 'Days petting your companion: $target',
+      'decorationDays': 'Days decorating your home: $target',
+      'backupDays': 'Days saving your progress: $target',
+      'planMonths': 'Months with a plan: $target',
+      'other': 'Quests: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine prototype';
+
+  @override
+  String get companionSpineHint =>
+      'Spine demo owl: drag across the scene to make it turn, or tap to see its reaction';
+
+  @override
+  String get companionAnimationPause => 'Pause animation';
+
+  @override
+  String get companionAnimationResume => 'Resume animation';
 }

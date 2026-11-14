@@ -1448,4 +1448,225 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium je už aktívne — prístupový kód nie je potrebný';
+
+  @override
+  String get companionHome => 'Domov';
+
+  @override
+  String get companionIntroTitle => 'Malý priateľ pre vaše financie';
+
+  @override
+  String get companionIntroDescription =>
+      'Zapisujte peniaze, budujte dobré návyky a vytvorte spoločníkovi útulný domov';
+
+  @override
+  String get companionProfile => 'Spoznajte spoločníka';
+
+  @override
+  String get companionNameHint => 'Vyberte meno s 1–24 znakmi';
+
+  @override
+  String get companionPet => 'Pohladkať spoločníka';
+
+  @override
+  String get companionRoom => 'Vaša izba';
+
+  @override
+  String get companionDecorate => 'Zariadiť';
+
+  @override
+  String get companionPlan => 'Mesačný plán výdavkov';
+
+  @override
+  String get companionPlanDescription =>
+      'Nastavte celkový limit výdavkov na tento mesiac';
+
+  @override
+  String get companionRemaining => 'Zostáva v pláne';
+
+  @override
+  String get companionBudgetBasis =>
+      'Výdavky zaznamenané do dneška · Odhad nad 110% limitu znamená vyššie tempo';
+
+  @override
+  String get companionTasks => 'Úlohy';
+
+  @override
+  String get companionDaily => 'Zhrnúť dnešok';
+
+  @override
+  String get companionDailyDescription =>
+      'Skontrolujte dnešné záznamy a potvrďte ich úplnosť';
+
+  @override
+  String get companionNoActivity => 'Dnes žiadne transakcie';
+
+  @override
+  String get companionRecorded => 'Všetko zaznamenané';
+
+  @override
+  String get companionWeekly => 'Týždenný prehľad';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Pozrite príjmy, výdavky a najväčšiu kategóriu minulého týždňa';
+
+  @override
+  String get companionFirstPlan => 'Vytvoriť prvý plán';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Prvý mesačný limit prinesie jeden bod starostlivosti';
+
+  @override
+  String get companionRewardDescription =>
+      'Zapisuj financie, staraj sa o zvieratko a plň úlohy, aby si získaval srdiečka a odomykal veci do domova';
+
+  @override
+  String get companionCompleted => 'Hotovo';
+
+  @override
+  String get companionEquip => 'Umiestniť do izby';
+
+  @override
+  String get companionPreview => 'Náhľad';
+
+  @override
+  String get companionRemove => 'Odobrať z izby';
+
+  @override
+  String get companionBackup => 'Záloha spoločníka';
+
+  @override
+  String get companionBackupDescription =>
+      'Spoločník, izba, odmeny a limit · Finančné údaje sa zálohujú samostatne';
+
+  @override
+  String get companionBackupConfirm =>
+      'Nahradiť spoločníka, izbu, odmeny a limit touto kópiou? Financie zostanú nezmenené';
+
+  @override
+  String get companionWeekCategory => 'Najväčšia kategória výdavkov';
+
+  @override
+  String get companionProgressError =>
+      'Spoločníka sa nepodarilo načítať · Skúste znova alebo obnovte jeho zálohu';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Body starostlivosti: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Potrebné body: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Mačka',
+      'dog': 'Pes',
+      'other': 'Mačka',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Vytvorme plán a nájdime spolu váš rytmus',
+      'calm': 'Zaznamenané výdavky sú v rámci plánu',
+      'concerned': 'Výdavky rastú rýchlejšie než plán · Pozrime sa spolu',
+      'joyful': 'Trochu starostlivosti, trochu radosti — výborne',
+      'other': 'Vytvorme plán a nájdime spolu váš rytmus',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Jednoduchý pelech',
+      'simpleRug': 'Jednoduchý koberec',
+      'ball': 'Loptička',
+      'stripedRug': 'Pruhovaný koberec',
+      'fern': 'Papraď',
+      'wovenBed': 'Prútený pelech',
+      'garland': 'Girlanda',
+      'plush': 'Plyšový zajačik',
+      'starWallpaper': 'Hviezdna tapeta',
+      'cloudBed': 'Obláčikový pelech',
+      'moonLamp': 'Mesačná lampa',
+      'constellation': 'Súhvezdie',
+      'bookStack': 'Kôpka kníh',
+      'sunPillow': 'Slnečný vankúš',
+      'flowerVase': 'Váza so sedmokráskami',
+      'dreamMobile': 'Záves snov',
+      'leafRug': 'Listový koberec',
+      'patchworkBed': 'Patchworkový pelech',
+      'other': 'Jednoduchý pelech',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Úroveň $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Vyzdvihnúť odmenu';
+
+  @override
+  String get companionNextRewards => 'Ďalšie odmeny';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Prrr!',
+      'dog': 'Hav! Ahoj',
+      'other': 'Prrr!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Zapisuj financie, staraj sa o zvieratko a plň úlohy, aby si získaval srdiečka a odomykal veci do domova';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Zapísané výdavky: $target',
+      'income': 'Zapísané príjmy: $target',
+      'recordDays': 'Dni s novými záznamami: $target',
+      'dailyReviews': 'Denné kontroly financií: $target',
+      'weeklyReviews': 'Týždenné prehľady: $target',
+      'petDays': 'Dni hladkania zvieratka: $target',
+      'decorationDays': 'Dni zariaďovania domova: $target',
+      'backupDays': 'Dni uloženia pokroku: $target',
+      'planMonths': 'Mesiace s plánom: $target',
+      'other': 'Úlohy: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Prototyp Spine';
+
+  @override
+  String get companionSpineHint =>
+      'Ukážková sova Spine: potiahni prstom po scéne, aby sa otočila, alebo klepni a sleduj reakciu';
+
+  @override
+  String get companionAnimationPause => 'Pozastaviť animáciu';
+
+  @override
+  String get companionAnimationResume => 'Pokračovať v animácii';
 }

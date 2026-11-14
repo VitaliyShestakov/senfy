@@ -1447,4 +1447,225 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'A Premium már aktív — nincs szükség hozzáférési kódra';
+
+  @override
+  String get companionHome => 'Otthon';
+
+  @override
+  String get companionIntroTitle => 'Egy kis barát a pénzügyeidhez';
+
+  @override
+  String get companionIntroDescription =>
+      'Kövesd a pénzed, alakíts ki jó szokásokat, és teremts meghitt otthont társadnak';
+
+  @override
+  String get companionProfile => 'Ismerd meg társad';
+
+  @override
+  String get companionNameHint => 'Válassz 1–24 karakteres nevet';
+
+  @override
+  String get companionPet => 'Simogasd meg társad';
+
+  @override
+  String get companionRoom => 'A szobád';
+
+  @override
+  String get companionDecorate => 'Berendezés';
+
+  @override
+  String get companionPlan => 'Havi kiadási terv';
+
+  @override
+  String get companionPlanDescription =>
+      'Állíts be teljes kiadási keretet erre a hónapra';
+
+  @override
+  String get companionRemaining => 'A tervből maradt';
+
+  @override
+  String get companionBudgetBasis =>
+      'A máig rögzített kiadások alapján · A keret 110%-át meghaladó előrejelzés gyorsabb ütemet jelez';
+
+  @override
+  String get companionTasks => 'Feladatok';
+
+  @override
+  String get companionDaily => 'Mai áttekintés';
+
+  @override
+  String get companionDailyDescription =>
+      'Ellenőrizd a mai tételeket, és erősítsd meg, hogy minden rögzítve van';
+
+  @override
+  String get companionNoActivity => 'Ma nem volt tranzakció';
+
+  @override
+  String get companionRecorded => 'Minden rögzítve';
+
+  @override
+  String get companionWeekly => 'Heti áttekintés';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Nézd át a múlt heti bevételeket, kiadásokat és a legnagyobb kategóriát';
+
+  @override
+  String get companionFirstPlan => 'Első terv készítése';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Az első havi keret egy gondoskodáspontot ad';
+
+  @override
+  String get companionRewardDescription =>
+      'Rögzítsd pénzügyeidet, gondoskodj kedvencedről és teljesíts feladatokat, hogy szíveket és új otthoni tárgyakat szerezz';
+
+  @override
+  String get companionCompleted => 'Kész';
+
+  @override
+  String get companionEquip => 'Elhelyezés a szobában';
+
+  @override
+  String get companionPreview => 'Előnézet';
+
+  @override
+  String get companionRemove => 'Eltávolítás a szobából';
+
+  @override
+  String get companionBackup => 'A társ biztonsági mentése';
+
+  @override
+  String get companionBackupDescription =>
+      'Társ, szoba, jutalmak és havi keret · A pénzügyi adatokról külön mentés készül';
+
+  @override
+  String get companionBackupConfirm =>
+      'Lecseréled a társat, szobát, jutalmakat és keretet erre a másolatra? A pénzügyi adatok megmaradnak';
+
+  @override
+  String get companionWeekCategory => 'Legnagyobb kiadási kategória';
+
+  @override
+  String get companionProgressError =>
+      'A társ nem tölthető be · Próbáld újra, vagy állítsd vissza a mentését';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Gondoskodáspontok: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Szükséges pontok: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Macska',
+      'dog': 'Kutya',
+      'other': 'Macska',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Készítsünk tervet, és találjuk meg együtt a ritmusod',
+      'calm': 'A rögzített kiadások a terven belül vannak',
+      'concerned': 'A kiadások gyorsabbak a tervnél · Nézzük át együtt',
+      'joyful': 'Egy kis gondoskodás, egy kis öröm — ügyes vagy',
+      'other': 'Készítsünk tervet, és találjuk meg együtt a ritmusod',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Egyszerű fekhely',
+      'simpleRug': 'Egyszerű szőnyeg',
+      'ball': 'Labda',
+      'stripedRug': 'Csíkos szőnyeg',
+      'fern': 'Páfrány',
+      'wovenBed': 'Fonott fekhely',
+      'garland': 'Girland',
+      'plush': 'Plüssnyuszi',
+      'starWallpaper': 'Csillagos tapéta',
+      'cloudBed': 'Felhőfekhely',
+      'moonLamp': 'Holdlámpa',
+      'constellation': 'Csillagkép',
+      'bookStack': 'Könyvhalom',
+      'sunPillow': 'Nappárna',
+      'flowerVase': 'Százszorszépváza',
+      'dreamMobile': 'Álomforgó',
+      'leafRug': 'Levélszőnyeg',
+      'patchworkBed': 'Patchwork fekhely',
+      'other': 'Egyszerű fekhely',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return '$level. szint';
+  }
+
+  @override
+  String get companionClaimReward => 'Jutalom átvétele';
+
+  @override
+  String get companionNextRewards => 'Következő jutalmak';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Doromb!',
+      'dog': 'Vau! Szia',
+      'other': 'Doromb!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Rögzítsd pénzügyeidet, gondoskodj kedvencedről és teljesíts feladatokat, hogy szíveket és új otthoni tárgyakat szerezz';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Rögzített kiadások: $target',
+      'income': 'Rögzített bevételek: $target',
+      'recordDays': 'Új bejegyzésekkel töltött napok: $target',
+      'dailyReviews': 'Napi pénzügyi áttekintések: $target',
+      'weeklyReviews': 'Heti áttekintések: $target',
+      'petDays': 'Simogatással töltött napok: $target',
+      'decorationDays': 'Lakberendezési napok: $target',
+      'backupDays': 'Mentéssel töltött napok: $target',
+      'planMonths': 'Tervezett hónapok: $target',
+      'other': 'Feladatok: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine-prototípus';
+
+  @override
+  String get companionSpineHint =>
+      'Spine bemutatóbagoly: húzd végig az ujjad a jeleneten, hogy megforduljon, vagy koppints a reakciójához';
+
+  @override
+  String get companionAnimationPause => 'Animáció szüneteltetése';
+
+  @override
+  String get companionAnimationResume => 'Animáció folytatása';
 }

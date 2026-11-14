@@ -1348,6 +1348,215 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reviewAccessAlreadyPremium => 'Premium 已激活，无需访问码';
+
+  @override
+  String get companionHome => '家';
+
+  @override
+  String get companionIntroTitle => '陪你理财的小伙伴';
+
+  @override
+  String get companionIntroDescription => '记录收支，培养好习惯，为小伙伴布置温暖的家';
+
+  @override
+  String get companionProfile => '认识你的伙伴';
+
+  @override
+  String get companionNameHint => '请输入1至24个字符的名字';
+
+  @override
+  String get companionPet => '摸摸小伙伴';
+
+  @override
+  String get companionRoom => '你的房间';
+
+  @override
+  String get companionDecorate => '布置房间';
+
+  @override
+  String get companionPlan => '每月支出计划';
+
+  @override
+  String get companionPlanDescription => '设置本月的总支出上限';
+
+  @override
+  String get companionRemaining => '计划剩余金额';
+
+  @override
+  String get companionBudgetBasis => '根据截至今天的已记支出 · 月末预测超过上限的110%表示支出偏快';
+
+  @override
+  String get companionTasks => '任务';
+
+  @override
+  String get companionDaily => '回顾今天';
+
+  @override
+  String get companionDailyDescription => '检查今天的记录并确认已全部记账';
+
+  @override
+  String get companionNoActivity => '今天没有交易';
+
+  @override
+  String get companionRecorded => '已全部记录';
+
+  @override
+  String get companionWeekly => '每周回顾';
+
+  @override
+  String get companionWeeklyDescription => '回顾上周的收入、支出和最大支出类别';
+
+  @override
+  String get companionFirstPlan => '制定首个计划';
+
+  @override
+  String get companionFirstPlanDescription => '首次设置月度上限可获得一个关爱点';
+
+  @override
+  String get companionRewardDescription => '记录财务、照顾宠物并完成任务，赢取爱心，解锁家居物品';
+
+  @override
+  String get companionCompleted => '已完成';
+
+  @override
+  String get companionEquip => '放入房间';
+
+  @override
+  String get companionPreview => '预览';
+
+  @override
+  String get companionRemove => '从房间移除';
+
+  @override
+  String get companionBackup => '伙伴备份';
+
+  @override
+  String get companionBackupDescription => '伙伴、房间、奖励和月度上限 · 财务记录单独备份';
+
+  @override
+  String get companionBackupConfirm => '用此备份替换伙伴、房间、奖励和月度上限？财务记录保持不变';
+
+  @override
+  String get companionWeekCategory => '最大支出类别';
+
+  @override
+  String get companionProgressError => '无法加载伙伴 · 请重试或恢复伙伴备份';
+
+  @override
+  String companionCareMarks(int count) {
+    return '关爱点：$count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return '所需关爱点：$count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': '猫咪',
+      'dog': '小狗',
+      'other': '猫咪',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': '一起制定计划，找到合适的节奏',
+      'calm': '已记录的支出符合计划',
+      'concerned': '支出节奏超出计划 · 一起看看吧',
+      'joyful': '一点关爱，一点快乐——做得好',
+      'other': '一起制定计划，找到合适的节奏',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': '简易小窝',
+      'simpleRug': '简易地毯',
+      'ball': '小球',
+      'stripedRug': '条纹地毯',
+      'fern': '蕨类盆栽',
+      'wovenBed': '藤编小窝',
+      'garland': '彩旗挂饰',
+      'plush': '毛绒兔子',
+      'starWallpaper': '星星壁纸',
+      'cloudBed': '云朵小窝',
+      'moonLamp': '月亮灯',
+      'constellation': '星座挂画',
+      'bookStack': '一摞书',
+      'sunPillow': '太阳抱枕',
+      'flowerVase': '雏菊花瓶',
+      'dreamMobile': '梦幻挂饰',
+      'leafRug': '叶子地毯',
+      'patchworkBed': '拼布宠物床',
+      'other': '简易小窝',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return '等级 $level';
+  }
+
+  @override
+  String get companionClaimReward => '领取奖励';
+
+  @override
+  String get companionNextRewards => '下一批奖励';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': '呼噜！',
+      'dog': '汪！你好',
+      'other': '呼噜！',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription => '记录财务、照顾宠物并完成任务，赢取爱心，解锁家居物品';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': '记录支出: $target',
+      'income': '记录收入: $target',
+      'recordDays': '新增记录天数: $target',
+      'dailyReviews': '每日财务检查: $target',
+      'weeklyReviews': '每周回顾: $target',
+      'petDays': '抚摸宠物天数: $target',
+      'decorationDays': '装饰家园天数: $target',
+      'backupDays': '保存进度天数: $target',
+      'planMonths': '制定计划月数: $target',
+      'other': '任务: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine 原型';
+
+  @override
+  String get companionSpineHint => 'Spine 演示猫头鹰：在场景上滑动手指，它会转身；轻触即可查看反应';
+
+  @override
+  String get companionAnimationPause => '暂停动画';
+
+  @override
+  String get companionAnimationResume => '继续动画';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2699,4 +2908,213 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get reviewAccessAlreadyPremium => 'Premium 已啟用，無需存取碼';
+
+  @override
+  String get companionHome => '家';
+
+  @override
+  String get companionIntroTitle => '陪你理財的小夥伴';
+
+  @override
+  String get companionIntroDescription => '記錄收支，培養好習慣，為小夥伴佈置溫暖的家';
+
+  @override
+  String get companionProfile => '認識你的夥伴';
+
+  @override
+  String get companionNameHint => '請輸入1至24個字元的名字';
+
+  @override
+  String get companionPet => '摸摸小夥伴';
+
+  @override
+  String get companionRoom => '你的房間';
+
+  @override
+  String get companionDecorate => '佈置房間';
+
+  @override
+  String get companionPlan => '每月支出計畫';
+
+  @override
+  String get companionPlanDescription => '設定本月的總支出上限';
+
+  @override
+  String get companionRemaining => '計畫剩餘金額';
+
+  @override
+  String get companionBudgetBasis => '根據截至今天的已記支出 · 月底預測超過上限的110%表示支出偏快';
+
+  @override
+  String get companionTasks => '任務';
+
+  @override
+  String get companionDaily => '回顧今天';
+
+  @override
+  String get companionDailyDescription => '檢查今天的紀錄並確認已全部記帳';
+
+  @override
+  String get companionNoActivity => '今天沒有交易';
+
+  @override
+  String get companionRecorded => '已全部記錄';
+
+  @override
+  String get companionWeekly => '每週回顧';
+
+  @override
+  String get companionWeeklyDescription => '回顧上週的收入、支出和最大支出類別';
+
+  @override
+  String get companionFirstPlan => '制定首個計畫';
+
+  @override
+  String get companionFirstPlanDescription => '首次設定每月上限可獲得一個關愛點';
+
+  @override
+  String get companionRewardDescription => '記錄財務、照顧寵物並完成任務，贏取愛心，解鎖居家物品';
+
+  @override
+  String get companionCompleted => '已完成';
+
+  @override
+  String get companionEquip => '放入房間';
+
+  @override
+  String get companionPreview => '預覽';
+
+  @override
+  String get companionRemove => '從房間移除';
+
+  @override
+  String get companionBackup => '夥伴備份';
+
+  @override
+  String get companionBackupDescription => '夥伴、房間、獎勵和每月上限 · 財務紀錄單獨備份';
+
+  @override
+  String get companionBackupConfirm => '用此備份取代夥伴、房間、獎勵和每月上限？財務紀錄保持不變';
+
+  @override
+  String get companionWeekCategory => '最大支出類別';
+
+  @override
+  String get companionProgressError => '無法載入夥伴 · 請重試或還原夥伴備份';
+
+  @override
+  String companionCareMarks(int count) {
+    return '關愛點：$count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return '所需關愛點：$count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': '貓咪',
+      'dog': '小狗',
+      'other': '貓咪',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': '一起制定計畫，找到合適的節奏',
+      'calm': '已記錄的支出符合計畫',
+      'concerned': '支出節奏超出計畫 · 一起看看吧',
+      'joyful': '一點關愛，一點快樂——做得好',
+      'other': '一起制定計畫，找到合適的節奏',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': '簡易小窩',
+      'simpleRug': '簡易地毯',
+      'ball': '小球',
+      'stripedRug': '條紋地毯',
+      'fern': '蕨類盆栽',
+      'wovenBed': '藤編小窩',
+      'garland': '彩旗掛飾',
+      'plush': '絨毛兔子',
+      'starWallpaper': '星星壁紙',
+      'cloudBed': '雲朵小窩',
+      'moonLamp': '月亮燈',
+      'constellation': '星座掛畫',
+      'bookStack': '一疊書',
+      'sunPillow': '太陽抱枕',
+      'flowerVase': '雛菊花瓶',
+      'dreamMobile': '夢幻掛飾',
+      'leafRug': '葉子地毯',
+      'patchworkBed': '拼布寵物床',
+      'other': '簡易小窩',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return '等級 $level';
+  }
+
+  @override
+  String get companionClaimReward => '領取獎勵';
+
+  @override
+  String get companionNextRewards => '下一批獎勵';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': '呼嚕！',
+      'dog': '汪！你好',
+      'other': '呼嚕！',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription => '記錄財務、照顧寵物並完成任務，贏取愛心，解鎖居家物品';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': '記錄支出: $target',
+      'income': '記錄收入: $target',
+      'recordDays': '新增記錄天數: $target',
+      'dailyReviews': '每日財務檢查: $target',
+      'weeklyReviews': '每週回顧: $target',
+      'petDays': '撫摸寵物天數: $target',
+      'decorationDays': '裝飾家園天數: $target',
+      'backupDays': '儲存進度天數: $target',
+      'planMonths': '制定計畫月數: $target',
+      'other': '任務: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine 原型';
+
+  @override
+  String get companionSpineHint => 'Spine 示範貓頭鷹：在場景上滑動手指，牠會轉身；輕觸即可查看反應';
+
+  @override
+  String get companionAnimationPause => '暫停動畫';
+
+  @override
+  String get companionAnimationResume => '繼續動畫';
 }

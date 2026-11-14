@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "A Premium már aktív — nincs szükség hozzáférési kódra",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "Otthon",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "Egy kis barát a pénzügyeidhez",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "Kövesd a pénzed, alakíts ki jó szokásokat, és teremts meghitt otthont társadnak",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "Ismerd meg társad",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "Válassz 1–24 karakteres nevet",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "Simogasd meg társad",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "A szobád",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "Berendezés",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "Havi kiadási terv",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "Állíts be teljes kiadási keretet erre a hónapra",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "A tervből maradt",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "A máig rögzített kiadások alapján · A keret 110%-át meghaladó előrejelzés gyorsabb ütemet jelez",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "Feladatok",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "Mai áttekintés",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "Ellenőrizd a mai tételeket, és erősítsd meg, hogy minden rögzítve van",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "Ma nem volt tranzakció",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "Minden rögzítve",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "Heti áttekintés",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "Nézd át a múlt heti bevételeket, kiadásokat és a legnagyobb kategóriát",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "Első terv készítése",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "Az első havi keret egy gondoskodáspontot ad",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "Rögzítsd pénzügyeidet, gondoskodj kedvencedről és teljesíts feladatokat, hogy szíveket és új otthoni tárgyakat szerezz",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "Kész",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "Elhelyezés a szobában",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "Előnézet",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "Eltávolítás a szobából",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "A társ biztonsági mentése",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "Társ, szoba, jutalmak és havi keret · A pénzügyi adatokról külön mentés készül",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "Lecseréled a társat, szobát, jutalmakat és keretet erre a másolatra? A pénzügyi adatok megmaradnak",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "Legnagyobb kiadási kategória",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "A társ nem tölthető be · Próbáld újra, vagy állítsd vissza a mentését",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "Gondoskodáspontok: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "Szükséges pontok: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{Macska} dog{Kutya} other{Macska}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{Készítsünk tervet, és találjuk meg együtt a ritmusod} calm{A rögzített kiadások a terven belül vannak} concerned{A kiadások gyorsabbak a tervnél · Nézzük át együtt} joyful{Egy kis gondoskodás, egy kis öröm — ügyes vagy} other{Készítsünk tervet, és találjuk meg együtt a ritmusod}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{Egyszerű fekhely} simpleRug{Egyszerű szőnyeg} ball{Labda} stripedRug{Csíkos szőnyeg} fern{Páfrány} wovenBed{Fonott fekhely} garland{Girland} plush{Plüssnyuszi} starWallpaper{Csillagos tapéta} cloudBed{Felhőfekhely} moonLamp{Holdlámpa} constellation{Csillagkép} bookStack {Könyvhalom} sunPillow {Nappárna} flowerVase {Százszorszépváza} dreamMobile {Álomforgó} leafRug {Levélszőnyeg} patchworkBed {Patchwork fekhely} other{Egyszerű fekhely}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "{level}. szint",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "Jutalom átvétele",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "Következő jutalmak",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {Doromb!} dog {Vau! Szia} other {Doromb!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "Rögzítsd pénzügyeidet, gondoskodj kedvencedről és teljesíts feladatokat, hogy szíveket és új otthoni tárgyakat szerezz",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {Rögzített kiadások: {target}} income {Rögzített bevételek: {target}} recordDays {Új bejegyzésekkel töltött napok: {target}} dailyReviews {Napi pénzügyi áttekintések: {target}} weeklyReviews {Heti áttekintések: {target}} petDays {Simogatással töltött napok: {target}} decorationDays {Lakberendezési napok: {target}} backupDays {Mentéssel töltött napok: {target}} planMonths {Tervezett hónapok: {target}} other {Feladatok: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "Spine-prototípus",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "Spine bemutatóbagoly: húzd végig az ujjad a jeleneten, hogy megforduljon, vagy koppints a reakciójához",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "Animáció szüneteltetése",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "Animáció folytatása",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

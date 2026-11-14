@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "Premium đã được kích hoạt — không cần mã truy cập",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "Nhà",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "Người bạn nhỏ cho tài chính của bạn",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "Ghi chép tiền bạc, tạo thói quen tốt và xây ngôi nhà ấm cúng cho bạn đồng hành",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "Làm quen bạn đồng hành",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "Chọn tên dài 1–24 ký tự",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "Vuốt ve bạn đồng hành",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "Phòng của bạn",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "Trang trí",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "Kế hoạch chi tiêu tháng",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "Đặt tổng hạn mức chi tiêu cho tháng này",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "Còn lại trong kế hoạch",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "Chi tiêu đã ghi đến hôm nay · Dự báo vượt 110% hạn mức cho thấy nhịp chi nhanh hơn",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "Nhiệm vụ",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "Nhìn lại hôm nay",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "Kiểm tra các mục hôm nay và xác nhận đã ghi đầy đủ",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "Hôm nay không có giao dịch",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "Đã ghi đầy đủ",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "Nhìn lại tuần qua",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "Xem thu nhập, chi tiêu và danh mục lớn nhất của tuần trước",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "Lập kế hoạch đầu tiên",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "Hạn mức tháng đầu tiên tặng một điểm chăm sóc",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "Ghi chép tài chính, chăm sóc thú cưng và hoàn thành nhiệm vụ để nhận tim cùng đồ dùng mới cho ngôi nhà",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "Hoàn thành",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "Đặt trong phòng",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "Xem trước",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "Cất khỏi phòng",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "Sao lưu bạn đồng hành",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "Bạn đồng hành, phòng, phần thưởng và hạn mức · Dữ liệu tài chính được sao lưu riêng",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "Thay bạn đồng hành, phòng, phần thưởng và hạn mức bằng bản này? Dữ liệu tài chính được giữ nguyên",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "Danh mục chi tiêu lớn nhất",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "Không tải được bạn đồng hành · Thử lại hoặc khôi phục bản sao lưu",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "Điểm chăm sóc: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "Điểm cần có: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{Mèo} dog{Chó} other{Mèo}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{Lập kế hoạch và cùng tìm nhịp phù hợp nhé} calm{Chi tiêu đã ghi nằm trong kế hoạch} concerned{Chi tiêu nhanh hơn kế hoạch · Cùng xem lại nhé} joyful{Một chút chăm sóc, một chút niềm vui — giỏi lắm} other{Lập kế hoạch và cùng tìm nhịp phù hợp nhé}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{Giường đơn giản} simpleRug{Thảm đơn giản} ball{Bóng} stripedRug{Thảm sọc} fern{Dương xỉ} wovenBed{Giường đan} garland{Dây cờ} plush{Thỏ bông} starWallpaper{Giấy dán sao} cloudBed{Giường mây} moonLamp{Đèn trăng} constellation{Chòm sao} bookStack {Chồng sách} sunPillow {Gối mặt trời} flowerVase {Bình hoa cúc} dreamMobile {Đồ treo giấc mơ} leafRug {Thảm chiếc lá} patchworkBed {Giường chắp vá} other{Giường đơn giản}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "Cấp {level}",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "Nhận thưởng",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "Phần thưởng tiếp theo",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {Rừ rừ!} dog {Gâu! Chào bạn} other {Rừ rừ!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "Ghi chép tài chính, chăm sóc thú cưng và hoàn thành nhiệm vụ để nhận tim cùng đồ dùng mới cho ngôi nhà",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {Khoản chi đã ghi: {target}} income {Khoản thu đã ghi: {target}} recordDays {Ngày có bản ghi mới: {target}} dailyReviews {Lần kiểm tra tài chính hằng ngày: {target}} weeklyReviews {Lần xem lại tuần: {target}} petDays {Ngày vuốt ve thú cưng: {target}} decorationDays {Ngày trang trí nhà: {target}} backupDays {Ngày lưu tiến trình: {target}} planMonths {Tháng có kế hoạch: {target}} other {Nhiệm vụ: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "Nguyên mẫu Spine",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "Cú mèo minh họa Spine: kéo ngón tay trên cảnh để cú quay đầu, hoặc chạm để xem phản ứng",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "Tạm dừng hoạt ảnh",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "Tiếp tục hoạt ảnh",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

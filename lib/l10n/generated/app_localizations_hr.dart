@@ -1457,4 +1457,225 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium je već aktivan — pristupni kod nije potreban';
+
+  @override
+  String get companionHome => 'Dom';
+
+  @override
+  String get companionIntroTitle => 'Mali prijatelj za vaše financije';
+
+  @override
+  String get companionIntroDescription =>
+      'Bilježite novac, razvijajte dobre navike i uredite ugodan dom za svog pratitelja';
+
+  @override
+  String get companionProfile => 'Upoznajte pratitelja';
+
+  @override
+  String get companionNameHint => 'Odaberite ime od 1 do 24 znaka';
+
+  @override
+  String get companionPet => 'Pomazi pratitelja';
+
+  @override
+  String get companionRoom => 'Vaša soba';
+
+  @override
+  String get companionDecorate => 'Uredi';
+
+  @override
+  String get companionPlan => 'Mjesečni plan trošenja';
+
+  @override
+  String get companionPlanDescription =>
+      'Postavite ukupno ograničenje potrošnje za ovaj mjesec';
+
+  @override
+  String get companionRemaining => 'Preostalo u planu';
+
+  @override
+  String get companionBudgetBasis =>
+      'Zabilježeni troškovi do danas · Prognoza iznad 110% ograničenja znači brži tempo';
+
+  @override
+  String get companionTasks => 'Zadaci';
+
+  @override
+  String get companionDaily => 'Pregledaj današnji dan';
+
+  @override
+  String get companionDailyDescription =>
+      'Provjerite današnje unose i potvrdite da je sve zabilježeno';
+
+  @override
+  String get companionNoActivity => 'Danas nije bilo transakcija';
+
+  @override
+  String get companionRecorded => 'Sve je zabilježeno';
+
+  @override
+  String get companionWeekly => 'Tjedni pregled';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Pregledajte prihode, troškove i najveću kategoriju prošlog tjedna';
+
+  @override
+  String get companionFirstPlan => 'Izradi prvi plan';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Prvo mjesečno ograničenje donosi jedan bod brige';
+
+  @override
+  String get companionRewardDescription =>
+      'Bilježi financije, brini o ljubimcu i izvršavaj zadatke kako bi skupljao srca i otključavao stvari za dom';
+
+  @override
+  String get companionCompleted => 'Dovršeno';
+
+  @override
+  String get companionEquip => 'Postavi u sobu';
+
+  @override
+  String get companionPreview => 'Pretpregled';
+
+  @override
+  String get companionRemove => 'Ukloni iz sobe';
+
+  @override
+  String get companionBackup => 'Sigurnosna kopija pratitelja';
+
+  @override
+  String get companionBackupDescription =>
+      'Pratitelj, soba, nagrade i ograničenje · Financijski podaci spremaju se odvojeno';
+
+  @override
+  String get companionBackupConfirm =>
+      'Zamijeniti pratitelja, sobu, nagrade i ograničenje ovom kopijom? Financije ostaju nepromijenjene';
+
+  @override
+  String get companionWeekCategory => 'Najveća kategorija troškova';
+
+  @override
+  String get companionProgressError =>
+      'Nije moguće učitati pratitelja · Pokušajte ponovno ili vratite njegovu kopiju';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Bodovi brige: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Potrebni bodovi: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Mačka',
+      'dog': 'Pas',
+      'other': 'Mačka',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Napravimo plan i zajedno pronađimo vaš ritam',
+      'calm': 'Zabilježeni troškovi su u okviru plana',
+      'concerned': 'Troškovi rastu brže od plana · Pogledajmo zajedno',
+      'joyful': 'Malo brige, malo radosti — odlično',
+      'other': 'Napravimo plan i zajedno pronađimo vaš ritam',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Jednostavan ležaj',
+      'simpleRug': 'Jednostavan tepih',
+      'ball': 'Loptica',
+      'stripedRug': 'Prugasti tepih',
+      'fern': 'Paprat',
+      'wovenBed': 'Pleteni ležaj',
+      'garland': 'Girlanda',
+      'plush': 'Plišani zeko',
+      'starWallpaper': 'Zvjezdane tapete',
+      'cloudBed': 'Ležaj oblak',
+      'moonLamp': 'Mjesečeva svjetiljka',
+      'constellation': 'Zviježđe',
+      'bookStack': 'Hrpa knjiga',
+      'sunPillow': 'Sunčani jastuk',
+      'flowerVase': 'Vaza s tratinčicama',
+      'dreamMobile': 'Viseći ukras snova',
+      'leafRug': 'Tepih list',
+      'patchworkBed': 'Krpani ležaj',
+      'other': 'Jednostavan ležaj',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Razina $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Preuzmi nagradu';
+
+  @override
+  String get companionNextRewards => 'Sljedeće nagrade';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Prrr!',
+      'dog': 'Vau! Bok',
+      'other': 'Prrr!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Bilježi financije, brini o ljubimcu i izvršavaj zadatke kako bi skupljao srca i otključavao stvari za dom';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Zabilježeni troškovi: $target',
+      'income': 'Zabilježeni prihodi: $target',
+      'recordDays': 'Dani s novim zapisima: $target',
+      'dailyReviews': 'Dnevne provjere financija: $target',
+      'weeklyReviews': 'Tjedni pregledi: $target',
+      'petDays': 'Dani maženja ljubimca: $target',
+      'decorationDays': 'Dani uređenja doma: $target',
+      'backupDays': 'Dani spremanja napretka: $target',
+      'planMonths': 'Mjeseci s planom: $target',
+      'other': 'Zadaci: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine prototip';
+
+  @override
+  String get companionSpineHint =>
+      'Spine demonstracijska sova: povuci prstom po sceni da se okrene ili dodirni za reakciju';
+
+  @override
+  String get companionAnimationPause => 'Pauziraj animaciju';
+
+  @override
+  String get companionAnimationResume => 'Nastavi animaciju';
 }

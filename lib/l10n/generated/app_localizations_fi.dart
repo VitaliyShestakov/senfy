@@ -1454,4 +1454,225 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium on jo aktiivinen — pääsykoodia ei tarvita';
+
+  @override
+  String get companionHome => 'Koti';
+
+  @override
+  String get companionIntroTitle => 'Pieni ystävä raha-asioihisi';
+
+  @override
+  String get companionIntroDescription =>
+      'Seuraa rahojasi, rakenna hyviä tapoja ja sisusta ystävällesi kodikas koti';
+
+  @override
+  String get companionProfile => 'Tutustu ystävääsi';
+
+  @override
+  String get companionNameHint => 'Valitse 1–24 merkin nimi';
+
+  @override
+  String get companionPet => 'Silitä ystävääsi';
+
+  @override
+  String get companionRoom => 'Huoneesi';
+
+  @override
+  String get companionDecorate => 'Sisusta';
+
+  @override
+  String get companionPlan => 'Kuukauden menosuunnitelma';
+
+  @override
+  String get companionPlanDescription =>
+      'Aseta tämän kuukauden kokonaismenoraja';
+
+  @override
+  String get companionRemaining => 'Suunnitelmasta jäljellä';
+
+  @override
+  String get companionBudgetBasis =>
+      'Tähän päivään kirjatut menot · Yli 110% rajasta ennustava tahti on suunniteltua nopeampi';
+
+  @override
+  String get companionTasks => 'Tehtävät';
+
+  @override
+  String get companionDaily => 'Tarkista tämä päivä';
+
+  @override
+  String get companionDailyDescription =>
+      'Tarkista päivän kirjaukset ja vahvista, että kaikki on kirjattu';
+
+  @override
+  String get companionNoActivity => 'Ei tapahtumia tänään';
+
+  @override
+  String get companionRecorded => 'Kaikki kirjattu';
+
+  @override
+  String get companionWeekly => 'Viikkokatsaus';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Katso viime viikon tulot, menot ja suurin menoluokka';
+
+  @override
+  String get companionFirstPlan => 'Luo ensimmäinen suunnitelma';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Ensimmäinen kuukausiraja antaa yhden huolenpitopisteen';
+
+  @override
+  String get companionRewardDescription =>
+      'Kirjaa talouttasi, hoida lemmikkiäsi ja suorita tehtäviä ansaitaksesi sydämiä ja avataksesi tavaroita kotiin';
+
+  @override
+  String get companionCompleted => 'Valmis';
+
+  @override
+  String get companionEquip => 'Aseta huoneeseen';
+
+  @override
+  String get companionPreview => 'Esikatselu';
+
+  @override
+  String get companionRemove => 'Poista huoneesta';
+
+  @override
+  String get companionBackup => 'Ystävän varmuuskopio';
+
+  @override
+  String get companionBackupDescription =>
+      'Ystävä, huone, palkinnot ja kuukausiraja · Taloustiedot varmuuskopioidaan erikseen';
+
+  @override
+  String get companionBackupConfirm =>
+      'Korvataanko ystävä, huone, palkinnot ja raja tällä kopiolla? Taloustiedot säilyvät';
+
+  @override
+  String get companionWeekCategory => 'Suurin menoluokka';
+
+  @override
+  String get companionProgressError =>
+      'Ystävää ei voitu ladata · Yritä uudelleen tai palauta varmuuskopio';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Huolenpitopisteet: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Tarvittavat pisteet: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Kissa',
+      'dog': 'Koira',
+      'other': 'Kissa',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Tehdään suunnitelma ja löydetään rytmisi yhdessä',
+      'calm': 'Kirjatut menosi ovat suunnitelman mukaiset',
+      'concerned': 'Menot etenevät suunniteltua nopeammin · Katsotaan yhdessä',
+      'joyful': 'Hieman huolenpitoa, hieman iloa — hienosti tehty',
+      'other': 'Tehdään suunnitelma ja löydetään rytmisi yhdessä',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Tavallinen peti',
+      'simpleRug': 'Tavallinen matto',
+      'ball': 'Pallo',
+      'stripedRug': 'Raidallinen matto',
+      'fern': 'Saniainen',
+      'wovenBed': 'Punottu peti',
+      'garland': 'Viirinauha',
+      'plush': 'Pehmopupu',
+      'starWallpaper': 'Tähtitapetti',
+      'cloudBed': 'Pilvipeti',
+      'moonLamp': 'Kuulamppu',
+      'constellation': 'Tähdistö',
+      'bookStack': 'Kirjapino',
+      'sunPillow': 'Aurinkotyyny',
+      'flowerVase': 'Päivänkakkaramaljakko',
+      'dreamMobile': 'Unimobile',
+      'leafRug': 'Lehtimatto',
+      'patchworkBed': 'Tilkkupeti',
+      'other': 'Tavallinen peti',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Taso $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Lunasta palkinto';
+
+  @override
+  String get companionNextRewards => 'Seuraavat palkinnot';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Purr!',
+      'dog': 'Hau! Hei',
+      'other': 'Purr!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Kirjaa talouttasi, hoida lemmikkiäsi ja suorita tehtäviä ansaitaksesi sydämiä ja avataksesi tavaroita kotiin';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Kirjatut menot: $target',
+      'income': 'Kirjatut tulot: $target',
+      'recordDays': 'Päivät uusilla kirjauksilla: $target',
+      'dailyReviews': 'Päivittäiset talouskatsaukset: $target',
+      'weeklyReviews': 'Viikkokatsaukset: $target',
+      'petDays': 'Lemmikin silityspäivät: $target',
+      'decorationDays': 'Kodin sisustuspäivät: $target',
+      'backupDays': 'Edistymisen tallennuspäivät: $target',
+      'planMonths': 'Kuukaudet suunnitelmalla: $target',
+      'other': 'Tehtävät: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Spine-prototyyppi';
+
+  @override
+  String get companionSpineHint =>
+      'Spine-esimerkkipöllö: vedä sormea näkymässä, niin se kääntyy, tai napauta nähdäksesi reaktion';
+
+  @override
+  String get companionAnimationPause => 'Keskeytä animaatio';
+
+  @override
+  String get companionAnimationResume => 'Jatka animaatiota';
 }

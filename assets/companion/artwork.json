@@ -1,0 +1,231 @@
+{
+  "generator": "Built-in image_gen",
+  "assets": [
+    {
+      "file": "room.png",
+      "transparent": false,
+      "prompt": "ONE empty cozy room, front-on view with gently visible floor perspective, wide 4:3 composition. Warm cream wall, honey wood floor, inset window at upper left with sage curtains, soft afternoon light. Entire floor empty for separate furniture and pet layers. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "cat_neutral.png",
+      "transparent": true,
+      "prompt": "Small chubby orange tabby kitten, cream muzzle and belly, amber eyes and curled tail. Sit upright with a neutral curious face. Full body centered with generous transparent padding, four stubby paws, simple silhouette. No room, no props, no text, no accessories. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "cat_calm.png",
+      "transparent": true,
+      "prompt": "Small chubby orange tabby kitten, cream muzzle and belly, amber eyes and curled tail. Relaxed content face with softly closed smiling eyes and tucked paws. Full body centered with generous transparent padding, four stubby paws, simple silhouette. No room, no props, no text, no accessories. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI",
+      "reference": "cat_neutral.png",
+      "invariants": "Preserve the reference character identity, colors, full-body framing and proportions"
+    },
+    {
+      "file": "cat_concerned.png",
+      "transparent": true,
+      "prompt": "Small chubby orange tabby kitten, cream muzzle and belly, amber eyes and curled tail. Gently concerned thoughtful face with slightly raised eyebrows; no tears or suffering. Full body centered with generous transparent padding, four stubby paws, simple silhouette. No room, no props, no text, no accessories. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI",
+      "reference": "cat_neutral.png",
+      "invariants": "Preserve the reference character identity, colors, full-body framing and proportions"
+    },
+    {
+      "file": "cat_joyful.png",
+      "transparent": true,
+      "prompt": "Small chubby orange tabby kitten, cream muzzle and belly, amber eyes and curled tail. Delighted face with happy closed eyes, small open smile and one front paw lifted. Full body centered with generous transparent padding, four stubby paws, simple silhouette. No room, no props, no text, no accessories. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI",
+      "reference": "cat_neutral.png",
+      "invariants": "Preserve the reference character identity, colors, full-body framing and proportions"
+    },
+    {
+      "file": "dog_neutral.png",
+      "transparent": true,
+      "prompt": "Small chubby beige puppy with floppy caramel ears, cream muzzle and belly, dark warm eyes. Sit upright with a neutral curious face. Full body centered with generous transparent padding, four stubby paws, simple silhouette. No room, no props, no text, no accessories. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "dog_calm.png",
+      "transparent": true,
+      "prompt": "Small chubby beige puppy with floppy caramel ears, cream muzzle and belly, dark warm eyes. Relaxed content face with softly closed smiling eyes and tucked paws. Full body centered with generous transparent padding, four stubby paws, simple silhouette. No room, no props, no text, no accessories. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI",
+      "reference": "dog_neutral.png",
+      "invariants": "Preserve the reference character identity, colors, full-body framing and proportions"
+    },
+    {
+      "file": "dog_concerned.png",
+      "transparent": true,
+      "prompt": "Small chubby beige puppy with floppy caramel ears, cream muzzle and belly, dark warm eyes. Gently concerned thoughtful face with slightly raised eyebrows; no tears or suffering. Full body centered with generous transparent padding, four stubby paws, simple silhouette. No room, no props, no text, no accessories. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI",
+      "reference": "dog_neutral.png",
+      "invariants": "Preserve the reference character identity, colors, full-body framing and proportions",
+      "cleanup_prompt": "Remove all backdrop, paper patch, pale fog and outer glow; preserve the complete puppy; outside the silhouette must be transparent alpha=0"
+    },
+    {
+      "file": "dog_joyful.png",
+      "transparent": true,
+      "prompt": "Small chubby beige puppy with floppy caramel ears, cream muzzle and belly, dark warm eyes. Delighted face with happy closed eyes, small open smile and one front paw lifted. Full body centered with generous transparent padding, four stubby paws, simple silhouette. No room, no props, no text, no accessories. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI",
+      "reference": "dog_neutral.png",
+      "invariants": "Preserve the reference character identity, colors, full-body framing and proportions"
+    },
+    {
+      "file": "simpleBed.png",
+      "transparent": true,
+      "prompt": "ONE isolated game furniture asset. Simple low oval cream fabric pet bed with a peach cushion, empty, slightly above view. Full object centered, generous padding, no scene, no pet. Transparent background, only a tiny contact shadow. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "simpleRug.png",
+      "transparent": true,
+      "prompt": "ONE isolated game furniture asset. Small oval woven sage floor rug with cream edge, slightly above view. Full object centered, generous padding, no scene, no pet. Transparent background, only a tiny contact shadow. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "ball.png",
+      "transparent": true,
+      "prompt": "ONE isolated game furniture asset. Small peach rubber pet ball with a cream stripe. Full object centered, generous padding, no scene, no pet. Transparent background, only a tiny contact shadow. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "stripedRug.png",
+      "transparent": true,
+      "prompt": "ONE isolated game furniture asset. Oval cream rug with sage and peach stripes and small tassels. Full object centered, generous padding, no scene, no pet. Transparent background, only a tiny contact shadow. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "fern.png",
+      "transparent": true,
+      "prompt": "ONE isolated game furniture asset. Small soft sage fern in a rounded terracotta pot. Full object centered, generous padding, no scene, no pet. Transparent background, only a tiny contact shadow. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "wovenBed.png",
+      "transparent": true,
+      "prompt": "ONE isolated game furniture asset. Oval honey wicker pet basket bed with cream cushion, empty. Full object centered, generous padding, no scene, no pet. Transparent background, only a tiny contact shadow. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "garland.png",
+      "transparent": true,
+      "prompt": "ONE isolated game furniture asset. Gently curved hanging garland with five peach cream and sage fabric flags. Full object centered, generous padding, no scene, no pet. Transparent background, only a tiny contact shadow. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "plush.png",
+      "transparent": true,
+      "prompt": "ONE isolated game furniture asset. Small stuffed cream bunny toy with floppy ears. Full object centered, generous padding, no scene, no pet. Transparent background, only a tiny contact shadow. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "starWallpaper.png",
+      "transparent": false,
+      "prompt": "ONE isolated game furniture asset. Full-bleed rectangular wallpaper, muted deep slate blue with scattered cream stars and soft clouds; no room, window, pet or furniture. Full object centered, generous padding, no scene, no pet. Opaque full-bleed wallpaper. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "cloudBed.png",
+      "transparent": true,
+      "prompt": "ONE isolated game furniture asset. Fluffy empty pet bed shaped like a pale blue and cream cloud. Full object centered, generous padding, no scene, no pet. Transparent background, only a tiny contact shadow. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "moonLamp.png",
+      "transparent": true,
+      "prompt": "ONE isolated game furniture asset. Small cream crescent-moon lamp on a rounded wooden base. Full object centered, generous padding, no scene, no pet. Transparent background, only a tiny contact shadow. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "constellation.png",
+      "transparent": true,
+      "prompt": "ONE isolated game furniture asset. Framed wall decoration with peach wooden frame, sage backdrop and five connected cream stars. Full object centered, generous padding, no scene, no pet. Transparent background, only a tiny contact shadow. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, rounded friendly forms, warm cream peach honey wood and sage palette, no text, no logos, no UI"
+    },
+    {
+      "file": "bookStack.png",
+      "transparent": true,
+      "prompt": "ONE isolated cozy game furniture asset. A short stack of three closed storybooks with sage, peach and cream covers, no writing. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, warm cream peach sage palette, rounded friendly forms. Whole object centered with generous transparent padding, only a tiny contact shadow. Transparent outside the object, no outer glow or paper backdrop, no room, no pet, no text, no logos."
+    },
+    {
+      "file": "sunPillow.png",
+      "transparent": true,
+      "prompt": "ONE isolated cozy game furniture asset. A small round golden sun-shaped plush cushion with rounded soft rays. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, warm cream peach sage palette, rounded friendly forms. Whole object centered with generous transparent padding, only a tiny contact shadow. Transparent outside the object, no outer glow or paper backdrop, no room, no pet, no text, no logos."
+    },
+    {
+      "file": "flowerVase.png",
+      "transparent": true,
+      "prompt": "ONE isolated cozy game furniture asset. A small rounded peach ceramic vase with five simple cream daisies and sage leaves. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, warm cream peach sage palette, rounded friendly forms. Whole object centered with generous transparent padding, only a tiny contact shadow. Transparent outside the object, no outer glow or paper backdrop, no room, no pet, no text, no logos."
+    },
+    {
+      "file": "dreamMobile.png",
+      "transparent": true,
+      "prompt": "ONE isolated cozy game furniture asset. A hanging nursery mobile with a crescent moon, two small clouds and three stars, peach cream and sage. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, warm cream peach sage palette, rounded friendly forms. Whole object centered with generous transparent padding, only a tiny contact shadow. Transparent outside the object, no outer glow or paper backdrop, no room, no pet, no text, no logos."
+    },
+    {
+      "file": "leafRug.png",
+      "transparent": true,
+      "prompt": "ONE isolated cozy game furniture asset. An oval soft sage floor rug shaped like a large rounded leaf, gentle above perspective. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, warm cream peach sage palette, rounded friendly forms. Whole object centered with generous transparent padding, only a tiny contact shadow. Transparent outside the object, no outer glow or paper backdrop, no room, no pet, no text, no logos."
+    },
+    {
+      "file": "patchworkBed.png",
+      "transparent": true,
+      "prompt": "ONE isolated cozy game furniture asset. An empty rounded pet bed with a peach sage and cream patchwork fabric cushion, slightly above perspective. Soft hand-painted 2D watercolor storybook illustration, delicate paper texture, warm cream peach sage palette, rounded friendly forms. Whole object centered with generous transparent padding, only a tiny contact shadow. Transparent outside the object, no outer glow or paper backdrop, no room, no pet, no text, no logos."
+    },
+    {
+      "file": "cat_blink.png",
+      "transparent": true,
+      "prompt": "Input image 1 is the edit target, a transparent game sprite. Make an exact blink animation frame: ONLY change the two open eyes to two softly curved closed eyelids in precisely the same positions. Preserve every other pixel as closely as possible: same sitting pose, body silhouette, head angle, fur, watercolor texture, scale, transparent padding and exact canvas aspect ratio. Absolutely no changes to mouth, paws, tail or body. Transparent background. No glow, no halo, no background.",
+      "reference": "cat_neutral.png"
+    },
+    {
+      "file": "cat_walk_clean_1.png",
+      "transparent": true,
+      "prompt": "Input image 1 is the edit target. Extract ONLY the watercolor animal as a clean game sprite with true transparent background. REMOVE the entire blurry warm golden/cream glow and halo outside the fur contour, including behind the tail and between the legs. Outside the animal silhouette every pixel must be fully transparent, with only a narrow antialiased fur edge. Preserve the exact animal drawing, walking leg pose, body proportions, color, head angle, canvas aspect ratio and framing. Do not repaint the animal, do not add shadows, glow, background, props or text.",
+      "draftPrompt": "Create ONE animation sprite frame of the exact pet in the reference image, now standing and WALKING toward the RIGHT in a gentle three-quarter side view. Preserve its exact identity, fur colors, cream muzzle, head shape, watercolor storybook style and rounded proportions. Full body centered, four short natural legs. Near front paw reaching forward and near hind paw back. Keep the body horizontal and the same scale as a companion walking frame, friendly neutral face, eyes open. Transparent background outside the pet silhouette, no halo, no floor, no text, no props, no accessories."
+    },
+    {
+      "file": "cat_walk_clean_2.png",
+      "transparent": true,
+      "prompt": "Input image 1 is the edit target. Extract ONLY the watercolor animal as a clean game sprite with true transparent background. REMOVE the entire blurry warm golden/cream glow and halo outside the fur contour, including behind the tail and between the legs. Outside the animal silhouette every pixel must be fully transparent, with only a narrow antialiased fur edge. Preserve the exact animal drawing, walking leg pose, body proportions, color, head angle, canvas aspect ratio and framing. Do not repaint the animal, do not add shadows, glow, background, props or text.",
+      "draftPrompt": "Create ONE animation sprite frame of the exact pet in the reference image, now standing and WALKING toward the RIGHT in a gentle three-quarter side view. Preserve its exact identity, fur colors, cream muzzle, head shape, watercolor storybook style and rounded proportions. Full body centered, four short natural legs. Near front paw back and near hind paw reaching forward; opposite step phase. Keep the body horizontal and the same scale as a companion walking frame, friendly neutral face, eyes open. Transparent background outside the pet silhouette, no halo, no floor, no text, no props, no accessories."
+    },
+    {
+      "file": "dog_blink.png",
+      "transparent": true,
+      "prompt": "Input image 1 is the edit target, a transparent game sprite. Make an exact blink animation frame: ONLY change the two open eyes to two softly curved closed eyelids in precisely the same positions. Preserve every other pixel as closely as possible: same sitting pose, body silhouette, head angle, fur, watercolor texture, scale, transparent padding and exact canvas aspect ratio. Absolutely no changes to mouth, paws, tail or body. Transparent background. No glow, no halo, no background.",
+      "reference": "dog_neutral.png"
+    },
+    {
+      "file": "dog_walk_clean_1.png",
+      "transparent": true,
+      "prompt": "Input image 1 is the edit target. Extract ONLY the watercolor animal as a clean game sprite with true transparent background. REMOVE the entire blurry warm golden/cream glow and halo outside the fur contour, including behind the tail and between the legs. Outside the animal silhouette every pixel must be fully transparent, with only a narrow antialiased fur edge. Preserve the exact animal drawing, walking leg pose, body proportions, color, head angle, canvas aspect ratio and framing. Do not repaint the animal, do not add shadows, glow, background, props or text.",
+      "draftPrompt": "Create ONE animation sprite frame of the exact pet in the reference image, now standing and WALKING toward the RIGHT in a gentle three-quarter side view. Preserve its exact identity, fur colors, cream muzzle, head shape, watercolor storybook style and rounded proportions. Full body centered, four short natural legs. Near front paw reaching forward and near hind paw back. Keep the body horizontal and the same scale as a companion walking frame, friendly neutral face, eyes open. Transparent background outside the pet silhouette, no halo, no floor, no text, no props, no accessories."
+    },
+    {
+      "file": "dog_walk_clean_2.png",
+      "transparent": true,
+      "prompt": "Input image 1 is the edit target. Extract ONLY the watercolor animal as a clean game sprite with true transparent background. REMOVE the entire blurry warm golden/cream glow and halo outside the fur contour, including behind the tail and between the legs. Outside the animal silhouette every pixel must be fully transparent, with only a narrow antialiased fur edge. Preserve the exact animal drawing, walking leg pose, body proportions, color, head angle, canvas aspect ratio and framing. Do not repaint the animal, do not add shadows, glow, background, props or text.",
+      "draftPrompt": "Create ONE animation sprite frame of the exact pet in the reference image, now standing and WALKING toward the RIGHT in a gentle three-quarter side view. Preserve its exact identity, fur colors, cream muzzle, head shape, watercolor storybook style and rounded proportions. Full body centered, four short natural legs. Near front paw back and near hind paw reaching forward; opposite step phase. Keep the body horizontal and the same scale as a companion walking frame, friendly neutral face, eyes open. Transparent background outside the pet silhouette, no halo, no floor, no text, no props, no accessories."
+    },
+    {
+      "file": "cat_shell_sleep.png",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. Asset type: transparent 2D game sprite, one resting pose for a Spine cat. Reference image is the exact character identity, not the pose. Draw the SAME small chubby orange tabby kitten with cream muzzle and amber fur, curled up LYING horizontally asleep, eyes gently closed, cheek on its front paws, hindquarters tucked and curved tail wrapped around its body. Full body side/three-quarter view, head at the RIGHT, entire cat comfortably inside canvas. Preserve the reference warm hand-painted watercolor texture, orange stripe pattern, cream paws, pink nose and rounded cute proportions. Compact low sleeping silhouette, no bed, no furniture, no ground, no shadow, no glow, no text, no backdrop. True transparent background tightly outside the animal's silhouette. Wide 3:2 canvas, centered with small transparent padding.",
+      "reference": "cat_neutral.png"
+    },
+    {
+      "file": "cat_rig_body.png",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. Asset: ONE isolated cutout body part for a modular 2D Spine rig. The reference images define the exact orange tabby kitten's identity and watercolor style. This is NOT a complete animal. Preserve orange stripes, cream details, soft hand-painted watercolor paper texture and rounded proportions. Draw only the specified part, horizontally/vertically oriented as requested, centered and occupying about 75% of the canvas. Smooth rounded overlapping ends so joints will not have gaps. True transparent background outside the part, no background haze, no glow, no shadows, no text, no props, no multiple views. Part: ONLY the horizontal oval TORSO of the kitten, viewed from the side facing right. Orange tabby back, warm cream lower belly. Broad rounded left rump, slightly narrower rounded right shoulder, completely closed continuous silhouette. No head, no ears, no neck protrusion, no legs, no paws and no tail. The body length is about twice its height. The body is a single furry bean shape with a cream underside.",
+      "reference": "cat_neutral.png; cat_walk_clean_1.png"
+    },
+    {
+      "file": "cat_rig_head.png",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. Asset: ONE isolated cutout body part for a modular 2D Spine rig. The reference images define the exact orange tabby kitten's identity and watercolor style. This is NOT a complete animal. Preserve orange stripes, cream details, soft hand-painted watercolor paper texture and rounded proportions. Draw only the specified part, horizontally/vertically oriented as requested, centered and occupying about 75% of the canvas. Smooth rounded overlapping ends so joints will not have gaps. True transparent background outside the part, no background haze, no glow, no shadows, no text, no props, no multiple views. Part: ONLY the kitten's large round HEAD including both pointed ears, amber OPEN eyes, tiny pink nose, cream muzzle, whiskers and a subtle happy mouth. Gentle three-quarter view facing RIGHT, like the reference walking kitten. No torso, no neck, no shoulders, no paws, no tail. The isolated head must be a complete rounded silhouette, with cream chin at the bottom. Same curious, gentle reference face.",
+      "reference": "cat_neutral.png; cat_walk_clean_1.png"
+    },
+    {
+      "file": "cat_rig_tail.png",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. Asset: ONE isolated cutout body part for a modular 2D Spine rig. The reference images define the exact orange tabby kitten's identity and watercolor style. This is NOT a complete animal. Preserve orange stripes, cream details, soft hand-painted watercolor paper texture and rounded proportions. Draw only the specified part, horizontally/vertically oriented as requested, centered and occupying about 75% of the canvas. Smooth rounded overlapping ends so joints will not have gaps. True transparent background outside the part, no background haze, no glow, no shadows, no text, no props, no multiple views. Part: ONLY one orange striped kitten TAIL, soft and thick, curving gently upward like a hook. Its attachment root is at the BOTTOM CENTER, initially pointing UP, the rounded free tip curves toward the RIGHT near the top. No rump, no body, no legs, no head. A simple soft S or J silhouette, about three times taller than thick.",
+      "reference": "cat_neutral.png; cat_walk_clean_1.png"
+    },
+    {
+      "file": "cat_rig_upper_leg.png",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. Asset: ONE isolated cutout body part for a modular 2D Spine rig. The reference images define the exact orange tabby kitten's identity and watercolor style. This is NOT a complete animal. Preserve orange stripes, cream details, soft hand-painted watercolor paper texture and rounded proportions. Draw only the specified part, horizontally/vertically oriented as requested, centered and occupying about 75% of the canvas. Smooth rounded overlapping ends so joints will not have gaps. True transparent background outside the part, no background haze, no glow, no shadows, no text, no props, no multiple views. Part: ONLY one short upper LEG SEGMENT, a plump straight vertical capsule of orange tabby fur, subtly tapered toward bottom. Rounded orange overlap at BOTH ends, no visible bone or cut. Top is the shoulder joint, bottom is the elbow joint. The segment is about twice as tall as wide. No paw, no claws, no torso, no head. This part will be used for four legs on a tiny kitten.",
+      "reference": "cat_neutral.png; cat_walk_clean_1.png"
+    },
+    {
+      "file": "cat_rig_paw.png",
+      "transparent": true,
+      "prompt": "Use case: illustration-story. Asset: ONE isolated cutout body part for a modular 2D Spine rig. The reference images define the exact orange tabby kitten's identity and watercolor style. This is NOT a complete animal. Preserve orange stripes, cream details, soft hand-painted watercolor paper texture and rounded proportions. Draw only the specified part, horizontally/vertically oriented as requested, centered and occupying about 75% of the canvas. Smooth rounded overlapping ends so joints will not have gaps. True transparent background outside the part, no background haze, no glow, no shadows, no text, no props, no multiple views. Part: ONLY one LOWER LEG with a cream kitten PAW at the bottom, side view with toes pointing to the RIGHT. The rounded orange knee attachment is at the TOP CENTER; a short orange vertical shin transitions into the soft cream paw with two delicate toe lines. Top joint has a smooth rounded orange overlap, not a cut line. No upper leg, no torso, no head. Compact rounded silhouette about 1.5 times taller than wide.",
+      "reference": "cat_neutral.png; cat_walk_clean_1.png"
+    },
+    {
+      "file": "cat_rig_head_closed.png",
+      "transparent": true,
+      "prompt": "Input image is the exact edit target, a transparent isolated cat HEAD for a Spine animation. Make a blink/sleep attachment: change ONLY the two open amber eyes to gentle curved CLOSED eyelids at precisely the same eye positions. Keep the entire head contour, ear shape, fur and cream muzzle, mouth, nose, whiskers, size, angle, framing, canvas aspect ratio and transparent padding unchanged. No new body parts. True transparent background, no glow or shadow.",
+      "reference": "cat_rig_head.png"
+    }
+  ]
+}

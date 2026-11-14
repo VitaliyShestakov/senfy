@@ -1461,4 +1461,225 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get reviewAccessAlreadyPremium =>
       'Premium este deja activ — nu este necesar un cod de acces';
+
+  @override
+  String get companionHome => 'Acasă';
+
+  @override
+  String get companionIntroTitle => 'Un mic prieten pentru finanțele tale';
+
+  @override
+  String get companionIntroDescription =>
+      'Notează banii, formează obiceiuri bune și creează un cămin primitor pentru companion';
+
+  @override
+  String get companionProfile => 'Cunoaște-ți companionul';
+
+  @override
+  String get companionNameHint => 'Alege un nume de 1–24 de caractere';
+
+  @override
+  String get companionPet => 'Mângâie companionul';
+
+  @override
+  String get companionRoom => 'Camera ta';
+
+  @override
+  String get companionDecorate => 'Decorează';
+
+  @override
+  String get companionPlan => 'Plan lunar de cheltuieli';
+
+  @override
+  String get companionPlanDescription =>
+      'Stabilește o limită totală de cheltuieli pentru această lună';
+
+  @override
+  String get companionRemaining => 'Rămas în plan';
+
+  @override
+  String get companionBudgetBasis =>
+      'Cheltuieli înregistrate până azi · O prognoză peste 110% din limită indică un ritm mai rapid';
+
+  @override
+  String get companionTasks => 'Misiuni';
+
+  @override
+  String get companionDaily => 'Verificarea de azi';
+
+  @override
+  String get companionDailyDescription =>
+      'Verifică înregistrările de azi și confirmă că totul este notat';
+
+  @override
+  String get companionNoActivity => 'Nicio tranzacție azi';
+
+  @override
+  String get companionRecorded => 'Totul este înregistrat';
+
+  @override
+  String get companionWeekly => 'Analiza săptămânii';
+
+  @override
+  String get companionWeeklyDescription =>
+      'Vezi veniturile, cheltuielile și categoria principală din săptămâna trecută';
+
+  @override
+  String get companionFirstPlan => 'Creează primul plan';
+
+  @override
+  String get companionFirstPlanDescription =>
+      'Prima limită lunară oferă un punct de grijă';
+
+  @override
+  String get companionRewardDescription =>
+      'Înregistrează finanțele, îngrijește animalul și îndeplinește misiuni pentru a câștiga inimioare și a debloca obiecte pentru casă';
+
+  @override
+  String get companionCompleted => 'Finalizat';
+
+  @override
+  String get companionEquip => 'Așază în cameră';
+
+  @override
+  String get companionPreview => 'Previzualizare';
+
+  @override
+  String get companionRemove => 'Scoate din cameră';
+
+  @override
+  String get companionBackup => 'Copia companionului';
+
+  @override
+  String get companionBackupDescription =>
+      'Companion, cameră, recompense și limită · Datele financiare se salvează separat';
+
+  @override
+  String get companionBackupConfirm =>
+      'Înlocuiești companionul, camera, recompensele și limita cu această copie? Datele financiare se păstrează';
+
+  @override
+  String get companionWeekCategory => 'Cea mai mare categorie de cheltuieli';
+
+  @override
+  String get companionProgressError =>
+      'Companionul nu s-a încărcat · Reîncearcă sau restaurează copia lui';
+
+  @override
+  String companionCareMarks(int count) {
+    return 'Puncte de grijă: $count';
+  }
+
+  @override
+  String companionUnlockAt(int count) {
+    return 'Puncte necesare: $count';
+  }
+
+  @override
+  String companionSpecies(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Pisică',
+      'dog': 'Câine',
+      'other': 'Pisică',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionMood(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'neutral': 'Să facem un plan și să găsim împreună ritmul tău',
+      'calm': 'Cheltuielile înregistrate se încadrează în plan',
+      'concerned': 'Cheltuielile depășesc ritmul planului · Să vedem împreună',
+      'joyful': 'Puțină grijă, puțină bucurie — bravo',
+      'other': 'Să facem un plan și să găsim împreună ritmul tău',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'simpleBed': 'Pătuț simplu',
+      'simpleRug': 'Covoraș simplu',
+      'ball': 'Minge',
+      'stripedRug': 'Covoraș cu dungi',
+      'fern': 'Ferigă',
+      'wovenBed': 'Pătuț împletit',
+      'garland': 'Ghirlandă',
+      'plush': 'Iepuraș de pluș',
+      'starWallpaper': 'Tapet cu stele',
+      'cloudBed': 'Pătuț nor',
+      'moonLamp': 'Lampă lună',
+      'constellation': 'Constelație',
+      'bookStack': 'Teanc de cărți',
+      'sunPillow': 'Pernă soare',
+      'flowerVase': 'Vază cu margarete',
+      'dreamMobile': 'Decorațiune suspendată de vis',
+      'leafRug': 'Covor frunză',
+      'patchworkBed': 'Culcuș din petice',
+      'other': 'Pătuț simplu',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String companionLevel(int level) {
+    return 'Nivelul $level';
+  }
+
+  @override
+  String get companionClaimReward => 'Primește recompensa';
+
+  @override
+  String get companionNextRewards => 'Următoarele recompense';
+
+  @override
+  String companionPetReaction(String species) {
+    String _temp0 = intl.Intl.selectLogic(species, {
+      'cat': 'Tors!',
+      'dog': 'Ham! Salut',
+      'other': 'Tors!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionJourneyDescription =>
+      'Înregistrează finanțele, îngrijește animalul și îndeplinește misiuni pentru a câștiga inimioare și a debloca obiecte pentru casă';
+
+  @override
+  String companionQuestProgress(int current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String companionQuest(String track, int target) {
+    String _temp0 = intl.Intl.selectLogic(track, {
+      'expenses': 'Cheltuieli înregistrate: $target',
+      'income': 'Venituri înregistrate: $target',
+      'recordDays': 'Zile cu înregistrări noi: $target',
+      'dailyReviews': 'Verificări financiare zilnice: $target',
+      'weeklyReviews': 'Analize săptămânale: $target',
+      'petDays': 'Zile cu mângâieri: $target',
+      'decorationDays': 'Zile de decorare: $target',
+      'backupDays': 'Zile de salvare a progresului: $target',
+      'planMonths': 'Luni cu plan: $target',
+      'other': 'Misiuni: $target',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get companionSpinePrototype => 'Prototip Spine';
+
+  @override
+  String get companionSpineHint =>
+      'Bufnița demonstrativă Spine: glisează pe scenă ca să se întoarcă sau atinge-o pentru a-i vedea reacția';
+
+  @override
+  String get companionAnimationPause => 'Pauză animație';
+
+  @override
+  String get companionAnimationResume => 'Reia animația';
 }

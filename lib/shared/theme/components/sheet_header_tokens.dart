@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
 abstract final class AppSheetHeaderTokens {
   static const actionSize = 48.0;
-  static const titleSize = 22.0;
+  static const titleSize = 24.0;
   static const titleHeight = 1.2;
   static const BorderRadius borderRadius = .vertical(top: .circular(28));
   static const EdgeInsets padding = .fromLTRB(
@@ -35,7 +35,7 @@ abstract final class AppSheetHeaderTokens {
   static ButtonStyle closeStyleFor(BuildContext context) =>
       IconButton.styleFrom(
         minimumSize: const .square(actionSize),
-        backgroundColor: AppColors.transparent,
+        backgroundColor: context.colorScheme.surfaceContainerLow,
         foregroundColor: context.colorScheme.onSurfaceVariant,
         overlayColor: context.colorScheme.onSurface.withValues(alpha: .06),
         side: BorderSide(color: context.colorScheme.outlineVariant),

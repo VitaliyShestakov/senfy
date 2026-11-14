@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/features/ledger/domain/ledger.dart';
 import 'package:senfy/features/ledger/domain/ledger_repository.dart';
 import 'package:senfy/features/onboarding/presentation/bloc/onboarding_bloc.dart';
@@ -120,17 +120,36 @@ class _WelcomeScreenContent extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: AppSpacing.section),
+                      const SizedBox(height: AppSpacing.xl),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Image.asset(
+                              'assets/companion/cat_calm.png',
+                              height: 140,
+                              excludeFromSemantics: true,
+                            ),
+                          ),
+                          Expanded(
+                            child: Image.asset(
+                              'assets/companion/dog_calm.png',
+                              height: 140,
+                              excludeFromSemantics: true,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.xl),
                       Semantics(
                         header: true,
                         child: Text(
-                          context.l10n.welcomeHeadline,
+                          context.l10n.companionIntroTitle,
                           style: AppWelcomeTokens.headlineFor(context),
                         ),
                       ),
                       const SizedBox(height: AppSpacing.md),
                       Text(
-                        context.l10n.welcomeDescription,
+                        context.l10n.companionIntroDescription,
                         style: AppWelcomeTokens.descriptionFor(context),
                       ),
                       const SizedBox(height: AppSpacing.lg),

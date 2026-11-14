@@ -1850,5 +1850,255 @@
   "reviewAccessAlreadyPremium": "Premium이 이미 활성화되어 있어 접근 코드가 필요하지 않습니다",
   "@reviewAccessAlreadyPremium": {
     "description": "Message preventing an existing Premium user from switching to code-based access."
+  },
+  "companionHome": "홈",
+  "@companionHome": {
+    "description": "Companion feature: Home"
+  },
+  "companionIntroTitle": "돈 관리를 함께하는 작은 친구",
+  "@companionIntroTitle": {
+    "description": "Companion feature: IntroTitle"
+  },
+  "companionIntroDescription": "수입과 지출을 기록하고 좋은 습관을 만들며 친구의 아늑한 집을 꾸며 보세요",
+  "@companionIntroDescription": {
+    "description": "Companion feature: IntroDescription"
+  },
+  "companionProfile": "친구 만나기",
+  "@companionProfile": {
+    "description": "Companion feature: Profile"
+  },
+  "companionNameHint": "1~24자의 이름을 입력하세요",
+  "@companionNameHint": {
+    "description": "Companion feature: NameHint"
+  },
+  "companionPet": "친구 쓰다듬기",
+  "@companionPet": {
+    "description": "Companion feature: Pet"
+  },
+  "companionRoom": "나의 방",
+  "@companionRoom": {
+    "description": "Companion feature: Room"
+  },
+  "companionDecorate": "방 꾸미기",
+  "@companionDecorate": {
+    "description": "Companion feature: Decorate"
+  },
+  "companionPlan": "월간 지출 계획",
+  "@companionPlan": {
+    "description": "Companion feature: Plan"
+  },
+  "companionPlanDescription": "이번 달 전체 지출 한도를 정하세요",
+  "@companionPlanDescription": {
+    "description": "Companion feature: PlanDescription"
+  },
+  "companionRemaining": "계획에서 남은 금액",
+  "@companionRemaining": {
+    "description": "Companion feature: Remaining"
+  },
+  "companionBudgetBasis": "오늘까지 기록된 지출 기준 · 월말 예상액이 한도의 110%를 넘으면 빠른 지출로 표시",
+  "@companionBudgetBasis": {
+    "description": "Companion feature: BudgetBasis"
+  },
+  "companionTasks": "미션",
+  "@companionTasks": {
+    "description": "Companion feature: Tasks"
+  },
+  "companionDaily": "오늘 돌아보기",
+  "@companionDaily": {
+    "description": "Companion feature: Daily"
+  },
+  "companionDailyDescription": "오늘의 기록을 확인하고 모두 기록했는지 확인하세요",
+  "@companionDailyDescription": {
+    "description": "Companion feature: DailyDescription"
+  },
+  "companionNoActivity": "오늘 거래 없음",
+  "@companionNoActivity": {
+    "description": "Companion feature: NoActivity"
+  },
+  "companionRecorded": "모두 기록했어요",
+  "@companionRecorded": {
+    "description": "Companion feature: Recorded"
+  },
+  "companionWeekly": "주간 돌아보기",
+  "@companionWeekly": {
+    "description": "Companion feature: Weekly"
+  },
+  "companionWeeklyDescription": "지난주의 수입, 지출, 가장 큰 지출 항목을 살펴보세요",
+  "@companionWeeklyDescription": {
+    "description": "Companion feature: WeeklyDescription"
+  },
+  "companionFirstPlan": "첫 계획 세우기",
+  "@companionFirstPlan": {
+    "description": "Companion feature: FirstPlan"
+  },
+  "companionFirstPlanDescription": "첫 월간 한도를 설정하면 돌봄 점수 1점을 받아요",
+  "@companionFirstPlanDescription": {
+    "description": "Companion feature: FirstPlanDescription"
+  },
+  "companionRewardDescription": "가계를 기록하고 반려동물을 돌보며 미션을 완료해 하트를 모으고 집을 꾸밀 아이템을 열어 보세요",
+  "@companionRewardDescription": {
+    "description": "Companion feature: RewardDescription"
+  },
+  "companionCompleted": "완료",
+  "@companionCompleted": {
+    "description": "Companion feature: Completed"
+  },
+  "companionEquip": "방에 놓기",
+  "@companionEquip": {
+    "description": "Companion feature: Equip"
+  },
+  "companionPreview": "미리 보기",
+  "@companionPreview": {
+    "description": "Companion feature: Preview"
+  },
+  "companionRemove": "방에서 치우기",
+  "@companionRemove": {
+    "description": "Companion feature: Remove"
+  },
+  "companionBackup": "친구 백업",
+  "@companionBackup": {
+    "description": "Companion feature: Backup"
+  },
+  "companionBackupDescription": "친구, 방, 보상, 월간 한도 · 재무 기록은 별도로 백업해요",
+  "@companionBackupDescription": {
+    "description": "Companion feature: BackupDescription"
+  },
+  "companionBackupConfirm": "친구, 방, 보상, 월간 한도를 이 사본으로 바꿀까요? 재무 기록은 그대로 유지돼요",
+  "@companionBackupConfirm": {
+    "description": "Companion feature: BackupConfirm"
+  },
+  "companionWeekCategory": "가장 큰 지출 항목",
+  "@companionWeekCategory": {
+    "description": "Companion feature: WeekCategory"
+  },
+  "companionProgressError": "친구를 불러오지 못했어요 · 다시 시도하거나 친구 백업을 복원하세요",
+  "@companionProgressError": {
+    "description": "Companion feature: ProgressError"
+  },
+  "companionCareMarks": "돌봄 점수: {count}",
+  "@companionCareMarks": {
+    "description": "Companion feature: CareMarks",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionUnlockAt": "필요한 점수: {count}",
+  "@companionUnlockAt": {
+    "description": "Companion feature: UnlockAt",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Number of earned or required care marks"
+      }
+    }
+  },
+  "companionSpecies": "{species, select, cat{고양이} dog{강아지} other{고양이}}",
+  "@companionSpecies": {
+    "description": "Localized companion species label",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Stable species code from the companion feature"
+      }
+    }
+  },
+  "companionMood": "{mood, select, neutral{계획을 세우고 함께 알맞은 속도를 찾아봐요} calm{기록한 지출이 계획 안에 있어요} concerned{계획보다 지출이 빨라요 · 함께 살펴봐요} joyful{작은 돌봄이 기쁨이 돼요 — 잘했어요} other{계획을 세우고 함께 알맞은 속도를 찾아봐요}}",
+  "@companionMood": {
+    "description": "Localized companion mood label",
+    "placeholders": {
+      "mood": {
+        "type": "String",
+        "description": "Stable mood code from the companion feature"
+      }
+    }
+  },
+  "companionItem": "{item, select, simpleBed{기본 침대} simpleRug{기본 러그} ball{공} stripedRug{줄무늬 러그} fern{고사리} wovenBed{바구니 침대} garland{가랜드} plush{토끼 인형} starWallpaper{별 벽지} cloudBed{구름 침대} moonLamp{달 조명} constellation{별자리 장식} bookStack {책 더미} sunPillow {해님 쿠션} flowerVase {데이지 꽃병} dreamMobile {꿈의 모빌} leafRug {나뭇잎 러그} patchworkBed {패치워크 침대} other{기본 침대}}",
+  "@companionItem": {
+    "description": "Localized companion item label",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "description": "Stable item code from the companion feature"
+      }
+    }
+  },
+  "companionLevel": "레벨 {level}",
+  "@companionLevel": {
+    "description": "Current companion level; each ten care hearts raises the level",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "description": "Current companion level, starting at one"
+      }
+    }
+  },
+  "companionClaimReward": "보상 받기",
+  "@companionClaimReward": {
+    "description": "Button to collect the reward for a completed quest stage"
+  },
+  "companionNextRewards": "다음 보상",
+  "@companionNextRewards": {
+    "description": "Heading for room items that can be unlocked with more care hearts"
+  },
+  "companionPetReaction": "{species, select, cat {골골!} dog {멍! 안녕} other {골골!}}",
+  "@companionPetReaction": {
+    "description": "Short affectionate speech bubble after touching the pet",
+    "placeholders": {
+      "species": {
+        "type": "String",
+        "description": "Pet species code: cat or dog"
+      }
+    }
+  },
+  "companionJourneyDescription": "가계를 기록하고 반려동물을 돌보며 미션을 완료해 하트를 모으고 집을 꾸밀 아이템을 열어 보세요",
+  "@companionJourneyDescription": {
+    "description": "Explains how financial habits and pet care unlock quest rewards and room items"
+  },
+  "companionQuestProgress": "{current} / {target}",
+  "@companionQuestProgress": {
+    "description": "Current cumulative quest progress relative to the next stage target",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "description": "Current number of qualifying actions or distinct days or months"
+      },
+      "target": {
+        "type": "int",
+        "description": "Cumulative action, day or month count required for this stage"
+      }
+    }
+  },
+  "companionQuest": "{track, select, expenses {기록한 지출: {target}} income {기록한 수입: {target}} recordDays {새 내역을 기록한 날: {target}} dailyReviews {일일 가계 확인: {target}} weeklyReviews {주간 돌아보기: {target}} petDays {반려동물을 쓰다듬은 날: {target}} decorationDays {집을 꾸민 날: {target}} backupDays {진행 상황을 저장한 날: {target}} planMonths {계획을 세운 달: {target}} other {미션: {target}}}",
+  "@companionQuest": {
+    "description": "Quest title and cumulative target; daily habits count once on each distinct calendar date",
+    "placeholders": {
+      "track": {
+        "type": "String",
+        "description": "Quest track code: expenses, income, recordDays, dailyReviews, weeklyReviews, petDays, decorationDays, backupDays or planMonths"
+      },
+      "target": {
+        "type": "int",
+        "description": "Required cumulative count of records, days, reviews or months"
+      }
+    }
+  },
+  "companionSpinePrototype": "Spine 프로토타입",
+  "@companionSpinePrototype": {
+    "description": "Title and entry button for an isolated Spine animation prototype using the official owl example"
+  },
+  "companionSpineHint": "Spine 데모 부엉이예요: 장면 위로 손가락을 움직이면 고개를 돌리고, 탭하면 반응해요",
+  "@companionSpineHint": {
+    "description": "Explains the demo owl and the drag-to-turn and tap-to-react interactions"
+  },
+  "companionAnimationPause": "애니메이션 일시 정지",
+  "@companionAnimationPause": {
+    "description": "Button to pause the prototype animation"
+  },
+  "companionAnimationResume": "애니메이션 재개",
+  "@companionAnimationResume": {
+    "description": "Button to resume the prototype animation"
   }
 }

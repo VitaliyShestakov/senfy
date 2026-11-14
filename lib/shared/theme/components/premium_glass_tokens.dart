@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:g1455/g1455.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/extensions/build_context_extensions.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 
@@ -8,11 +8,11 @@ enum PremiumGlassVariant { badge, action, card }
 abstract final class AppPremiumGlassTokens {
   static const _accentLight = Color(0xFF946921);
   static const _goldDark = Color(0xFFE4C486);
-  static const _surfaceDark = Color(0xFF041B25);
-  static const _sheenDark = Color(0xFF0A303B);
+  static const _surfaceDark = Color(0xFF30291F);
+  static const _sheenDark = Color(0xFF463A29);
   static const _surfaceLight = Color(0xFFFFFEFA);
-  static const _foregroundDark = Color(0xFFF5F7F9);
-  static const _mutedDark = Color(0xFFB7C3CC);
+  static const _foregroundDark = Color(0xFFF5EDE0);
+  static const _mutedDark = Color(0xFFC4B7A4);
   static const _outlineLight = Color(0xFFD9C7A3);
   static const _outlineDark = Color(0xFFBD9C60);
   static const _actionLightStart = Color(0xFFFFEDC8);

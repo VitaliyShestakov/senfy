@@ -2684,6 +2684,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Premium is already active — no access code is needed'**
   String get reviewAccessAlreadyPremium;
+
+  /// Companion feature: Home
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get companionHome;
+
+  /// Companion feature: IntroTitle
+  ///
+  /// In en, this message translates to:
+  /// **'A little friend for your finances'**
+  String get companionIntroTitle;
+
+  /// Companion feature: IntroDescription
+  ///
+  /// In en, this message translates to:
+  /// **'Track your money, build gentle habits and make a cozy home for your companion'**
+  String get companionIntroDescription;
+
+  /// Companion feature: Profile
+  ///
+  /// In en, this message translates to:
+  /// **'Meet your companion'**
+  String get companionProfile;
+
+  /// Companion feature: NameHint
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a name, 1–24 characters'**
+  String get companionNameHint;
+
+  /// Companion feature: Pet
+  ///
+  /// In en, this message translates to:
+  /// **'Pet your companion'**
+  String get companionPet;
+
+  /// Companion feature: Room
+  ///
+  /// In en, this message translates to:
+  /// **'Your room'**
+  String get companionRoom;
+
+  /// Companion feature: Decorate
+  ///
+  /// In en, this message translates to:
+  /// **'Decorate'**
+  String get companionDecorate;
+
+  /// Companion feature: Plan
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly spending plan'**
+  String get companionPlan;
+
+  /// Companion feature: PlanDescription
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a total spending limit for this month'**
+  String get companionPlanDescription;
+
+  /// Companion feature: Remaining
+  ///
+  /// In en, this message translates to:
+  /// **'Left in your plan'**
+  String get companionRemaining;
+
+  /// Companion feature: BudgetBasis
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded expenses through today · A forecast over 110% of the limit signals a faster pace'**
+  String get companionBudgetBasis;
+
+  /// Companion feature: Tasks
+  ///
+  /// In en, this message translates to:
+  /// **'Quests'**
+  String get companionTasks;
+
+  /// Companion feature: Daily
+  ///
+  /// In en, this message translates to:
+  /// **'Check in today'**
+  String get companionDaily;
+
+  /// Companion feature: DailyDescription
+  ///
+  /// In en, this message translates to:
+  /// **'Check today\'s entries and confirm that everything is recorded'**
+  String get companionDailyDescription;
+
+  /// Companion feature: NoActivity
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions today'**
+  String get companionNoActivity;
+
+  /// Companion feature: Recorded
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is recorded'**
+  String get companionRecorded;
+
+  /// Companion feature: Weekly
+  ///
+  /// In en, this message translates to:
+  /// **'Your weekly review'**
+  String get companionWeekly;
+
+  /// Companion feature: WeeklyDescription
+  ///
+  /// In en, this message translates to:
+  /// **'Review last week\'s income, expenses and largest spending category'**
+  String get companionWeeklyDescription;
+
+  /// Companion feature: FirstPlan
+  ///
+  /// In en, this message translates to:
+  /// **'Set your first plan'**
+  String get companionFirstPlan;
+
+  /// Companion feature: FirstPlanDescription
+  ///
+  /// In en, this message translates to:
+  /// **'Earn one care mark for your first monthly limit'**
+  String get companionFirstPlanDescription;
+
+  /// Companion feature: RewardDescription
+  ///
+  /// In en, this message translates to:
+  /// **'Track your finances, care for your pet and complete quests to earn hearts and unlock things for your home'**
+  String get companionRewardDescription;
+
+  /// Companion feature: Completed
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get companionCompleted;
+
+  /// Companion feature: Equip
+  ///
+  /// In en, this message translates to:
+  /// **'Place in room'**
+  String get companionEquip;
+
+  /// Companion feature: Preview
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get companionPreview;
+
+  /// Companion feature: Remove
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from room'**
+  String get companionRemove;
+
+  /// Companion feature: Backup
+  ///
+  /// In en, this message translates to:
+  /// **'Companion backup'**
+  String get companionBackup;
+
+  /// Companion feature: BackupDescription
+  ///
+  /// In en, this message translates to:
+  /// **'Pet, room, rewards and monthly limit · Financial records are backed up separately'**
+  String get companionBackupDescription;
+
+  /// Companion feature: BackupConfirm
+  ///
+  /// In en, this message translates to:
+  /// **'Replace your companion, room, rewards and monthly limit with this copy? Financial records stay as they are'**
+  String get companionBackupConfirm;
+
+  /// Companion feature: WeekCategory
+  ///
+  /// In en, this message translates to:
+  /// **'Largest spending category'**
+  String get companionWeekCategory;
+
+  /// Companion feature: ProgressError
+  ///
+  /// In en, this message translates to:
+  /// **'Your companion could not be loaded · Retry or restore a companion backup'**
+  String get companionProgressError;
+
+  /// Companion feature: CareMarks
+  ///
+  /// In en, this message translates to:
+  /// **'Care marks: {count}'**
+  String companionCareMarks(int count);
+
+  /// Companion feature: UnlockAt
+  ///
+  /// In en, this message translates to:
+  /// **'Care marks needed: {count}'**
+  String companionUnlockAt(int count);
+
+  /// Localized companion species label
+  ///
+  /// In en, this message translates to:
+  /// **'{species, select, cat{Cat} dog{Dog} other{Cat}}'**
+  String companionSpecies(String species);
+
+  /// Localized companion mood label
+  ///
+  /// In en, this message translates to:
+  /// **'{mood, select, neutral{Set a plan and we will find your rhythm together} calm{Your recorded spending is within the plan} concerned{Spending is moving faster than the plan · Let’s look at it together} joyful{A little care, a little joy — well done} other{Set a plan and we will find your rhythm together}}'**
+  String companionMood(String mood);
+
+  /// Localized companion item label
+  ///
+  /// In en, this message translates to:
+  /// **'{item, select, simpleBed{Simple bed} simpleRug{Simple rug} ball{Ball} stripedRug{Striped rug} fern{Fern} wovenBed{Woven bed} garland{Garland} plush{Plush bunny} starWallpaper{Star wallpaper} cloudBed{Cloud bed} moonLamp{Moon lamp} constellation{Constellation} bookStack {Book stack} sunPillow {Sun cushion} flowerVase {Daisy vase} dreamMobile {Dream mobile} leafRug {Leaf rug} patchworkBed {Patchwork bed} other{Simple bed}}'**
+  String companionItem(String item);
+
+  /// Current companion level; each ten care hearts raises the level
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String companionLevel(int level);
+
+  /// Button to collect the reward for a completed quest stage
+  ///
+  /// In en, this message translates to:
+  /// **'Claim reward'**
+  String get companionClaimReward;
+
+  /// Heading for room items that can be unlocked with more care hearts
+  ///
+  /// In en, this message translates to:
+  /// **'Next rewards'**
+  String get companionNextRewards;
+
+  /// Short affectionate speech bubble after touching the pet
+  ///
+  /// In en, this message translates to:
+  /// **'{species, select, cat {Purr!} dog {Woof! Hello} other {Purr!}}'**
+  String companionPetReaction(String species);
+
+  /// Explains how financial habits and pet care unlock quest rewards and room items
+  ///
+  /// In en, this message translates to:
+  /// **'Track your finances, care for your pet and complete quests to earn hearts and unlock things for your home'**
+  String get companionJourneyDescription;
+
+  /// Current cumulative quest progress relative to the next stage target
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {target}'**
+  String companionQuestProgress(int current, int target);
+
+  /// Quest title and cumulative target; daily habits count once on each distinct calendar date
+  ///
+  /// In en, this message translates to:
+  /// **'{track, select, expenses {Expenses recorded: {target}} income {Income recorded: {target}} recordDays {Days with new records: {target}} dailyReviews {Daily finance reviews: {target}} weeklyReviews {Weekly reviews: {target}} petDays {Days petting your companion: {target}} decorationDays {Days decorating your home: {target}} backupDays {Days saving your progress: {target}} planMonths {Months with a plan: {target}} other {Quests: {target}}}'**
+  String companionQuest(String track, int target);
+
+  /// Title and entry button for an isolated Spine animation prototype using the official owl example
+  ///
+  /// In en, this message translates to:
+  /// **'Spine prototype'**
+  String get companionSpinePrototype;
+
+  /// Explains the demo owl and the drag-to-turn and tap-to-react interactions
+  ///
+  /// In en, this message translates to:
+  /// **'Spine demo owl: drag across the scene to make it turn, or tap to see its reaction'**
+  String get companionSpineHint;
+
+  /// Button to pause the prototype animation
+  ///
+  /// In en, this message translates to:
+  /// **'Pause animation'**
+  String get companionAnimationPause;
+
+  /// Button to resume the prototype animation
+  ///
+  /// In en, this message translates to:
+  /// **'Resume animation'**
+  String get companionAnimationResume;
 }
 
 class _AppLocalizationsDelegate

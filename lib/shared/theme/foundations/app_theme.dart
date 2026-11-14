@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:senfy/shared/theme/foundations/app_tokens.dart';
 import 'package:senfy/shared/theme/foundations/app_typography.dart';
 
@@ -35,7 +35,18 @@ abstract final class AppTheme {
               : AppColors.premiumShadowLight,
         ),
       ],
-      colorScheme: scheme.copyWith(onSurface: ink, onSurfaceVariant: muted),
+      colorScheme: scheme.copyWith(
+        onSurface: ink,
+        onSurfaceVariant: muted,
+        surfaceTint: AppColors.transparent,
+        surfaceContainerLow: dark ? AppColors.inputDark : AppColors.inputLight,
+        surfaceContainerHighest: dark
+            ? AppColors.inputDark
+            : AppColors.inputLight,
+        outlineVariant: dark
+            ? AppColors.mutedDark.withValues(alpha: .28)
+            : AppColors.inputOutlineLight,
+      ),
       textTheme: text.copyWith(
         headlineLarge: text.headlineLarge?.copyWith(
           fontSize: 30,
@@ -98,7 +109,12 @@ abstract final class AppTheme {
         thickness: 1,
         space: 1,
       ),
-      listTileTheme: const ListTileThemeData(minVerticalPadding: 12),
+      listTileTheme: ListTileThemeData(
+        minVerticalPadding: 14,
+        shape: RoundedRectangleBorder(
+          borderRadius: .circular(AppRadii.control),
+        ),
+      ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
           visualDensity: VisualDensity.compact,
