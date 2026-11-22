@@ -2,6 +2,14 @@ import 'package:senfy/features/ledger/domain/ledger.dart';
 
 enum PremiumStatus { unknown, free, active, expired }
 
+enum SubscriptionMode {
+  disabled,
+  enabled;
+
+  bool allowsFullAccess(PremiumStatus status) =>
+      this == .disabled || status == .active;
+}
+
 enum PremiumFeature { categories, comparisons, budgets }
 
 enum SubscriptionActionResult {
@@ -95,22 +103,23 @@ abstract interface class SubscriptionRepository {
 }
 
 class PremiumAccessPolicy {
-  PremiumAccessPolicy(this.currentStatus);
+  PremiumAccessPolicy(this.currentStatus, {this.subscriptionMode = .enabled});
 
   static const freeCustomCategoryLimit = 3;
 
   final PremiumStatus Function() currentStatus;
+  final SubscriptionMode subscriptionMode;
 
-  bool get isPremium => currentStatus() == .active;
+  bool get hasFullAccess => subscriptionMode.allowsFullAccess(currentStatus());
 
   void require(PremiumFeature feature) {
-    if (!isPremium) {
+    if (!hasFullAccess) {
       throw PremiumRequired(feature);
     }
   }
 
   void allowCategory(Ledger ledger, Category category) {
-    if (category.builtIn || category.archived || isPremium) {
+    if (category.builtIn || category.archived || hasFullAccess) {
       return;
     }
     final alreadyActive = ledger.categories.any(

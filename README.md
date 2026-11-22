@@ -56,9 +56,13 @@ iPad и Duo — рекламные макеты; Android — адаптации 
 уже передают соответствующий flavor и env-файл
 Используйте только клиентские параметры и публичные SDK-ключи
 
-- `APP_ENVIRONMENT=dev` использует RevenueCat Test Store
+- `SUBSCRIPTIONS_ENABLED=false` открывает все функции и скрывает подписку.
+  Это значение по умолчанию. Реклама управляется отдельно через `ADMOB_ENABLED`
+- Чтобы вернуть подписку в следующей сборке, задайте `SUBSCRIPTIONS_ENABLED=true`
+  в соответствующем `config/dev.env` или `config/prod.env` и укажите ключ RevenueCat
+- При включённой подписке `APP_ENVIRONMENT=dev` использует RevenueCat Test Store
   и `REVENUECAT_TEST_API_KEY`. Это тестовые покупки без реальных списаний
-- `APP_ENVIRONMENT=prod` использует покупки магазинов и платформенные
+- При включённой подписке `APP_ENVIRONMENT=prod` использует покупки магазинов и платформенные
   `REVENUECAT_IOS_API_KEY` / `REVENUECAT_ANDROID_API_KEY`
 - `PRIVACY_POLICY_URL` и `TERMS_OF_USE_URL` переопределяют ссылки на документы;
   пустые значения используют ссылки Senfy на Google Sites
@@ -71,7 +75,7 @@ iPad и Duo — рекламные макеты; Android — адаптации 
 
 | Настройка | dev | prod |
 | --- | --- | --- |
-| Premium | Test Store и ручной preview | Покупки магазина; выданный доступ для проверки Android |
+| Premium при `SUBSCRIPTIONS_ENABLED=true` | Test Store и ручной preview | Покупки магазина и доступ по коду для Android |
 | AdMob | Тестовая реклама | Рабочие рекламные блоки |
 | App Check, если включён | Debug-провайдеры | Play Integrity / App Attest с DeviceCheck fallback |
 | Диагностика по умолчанию | Debug-логи, вывод в консоль и подробные ошибки Flutter | Warning-логи, без вывода в консоль |
@@ -95,7 +99,8 @@ Premium использует entitlement `senfy_premium`. Такой же иде
 учитываются Subscription ID и Base plan ID из entitlement
 
 Для проверки Google Play используйте `[PROD] Senfy` в VS Code:
-`APP_ENVIRONMENT=prod` и `REVENUECAT_ANDROID_API_KEY` с префиксом `goog_`
+`APP_ENVIRONMENT=prod`, `SUBSCRIPTIONS_ENABLED=true` и
+`REVENUECAT_ANDROID_API_KEY` с префиксом `goog_`
 Закрытого или внутреннего тестового трека достаточно, рабочий выпуск не нужен
 На эмуляторе нужен образ с Google Play Store и вход в Google-аккаунт
 Добавьте этот аккаунт в License testing, выберите его список и сохраните,
@@ -159,7 +164,7 @@ Privacy & messaging и подключите обе версии приложен
 > access. To review purchases, open Settings > Subscription > Disconnect access,
 > then Upgrade to Premium.
 
-Если статус подписки ещё неизвестен, главный экран открывается сразу
+При включённой подписке и неизвестном статусе главный экран открывается сразу
 Поздний ответ без Premium показывает стартовый paywall один раз;
 активный Premium или ошибка проверки оставляют пользователя на главном экране
 Обучение начинается после решения о стартовом paywall
@@ -251,8 +256,8 @@ make android_prod BUILD_NAME=1.0.0 BUILD_NUMBER=2
 
 `make android_dev` собирает release APK с `config/dev.env` и релизной подписью
 из `android/key.properties`: `build/app/outputs/flutter-apk/app-dev-release.apk`
-RevenueCat Test Store выбирается по `APP_ENVIRONMENT=dev` независимо от режима
-сборки, в prod используются покупки магазинов
+При включённой подписке RevenueCat Test Store выбирается по `APP_ENVIRONMENT=dev`
+независимо от режима сборки, в prod используются покупки магазинов
 Обычный `make apk_dev` использует стандартную debug-подпись
 
 ## iOS flavors
@@ -262,8 +267,8 @@ Shared-схемы Xcode `dev` и `prod` используют конфигура�
 Bundle ID у обоих — `com.company.senfy`, используется текущая настройка подписи
 
 ```sh
-make ios_dev   # Release .app, config/dev.env, RevenueCat Test Store
-make ios_prod  # Release .app, config/prod.env, покупки App Store
+make ios_dev   # Release .app с config/dev.env
+make ios_prod  # Release .app с config/prod.env
 make ipa_dev   # Release IPA с development export
 make ipa_prod  # Release IPA для App Store / TestFlight
 ```

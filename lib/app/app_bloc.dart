@@ -18,6 +18,7 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
     required this.subscriptions,
     required this.launchPreferences,
     required this.initialLanguage,
+    this.subscriptionMode = .enabled,
   }) : super(const AppState()) {
     on<AppStarted>(_onStarted);
     on<AppLedgerChanged>(_onLedgerChanged);
@@ -27,7 +28,9 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
     on<AppSubscriptionChanged>(_onSubscriptionChanged);
     on<AppStartupSubscriptionUnavailable>(_onStartupSubscriptionUnavailable);
 
-    _statusStream = subscriptions.watchStatus().listen(_subscriptionChanged);
+    if (subscriptionMode == .enabled) {
+      _statusStream = subscriptions.watchStatus().listen(_subscriptionChanged);
+    }
   }
 
   static const _preferencesTimeout = Duration(seconds: 3);
@@ -37,10 +40,11 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
   final SubscriptionRepository subscriptions;
   final LaunchPreferences launchPreferences;
   final AppLanguage initialLanguage;
+  final SubscriptionMode subscriptionMode;
   bool _starting = false;
   bool _paywallSeen = false;
   StreamSubscription<Ledger>? _ledgerStream;
-  late final StreamSubscription<PremiumStatus> _statusStream;
+  StreamSubscription<PremiumStatus>? _statusStream;
 
   Future<void> _onStarted(AppStarted event, Emitter<AppState> emit) async {
     if (_starting) {
@@ -48,15 +52,19 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
     }
     _starting = true;
     emit(AppState(ledger: state.ledger, startupPaywall: state.startupPaywall));
-    unawaited(_refreshStartupSubscription());
+    if (subscriptionMode == .enabled) {
+      unawaited(_refreshStartupSubscription());
+    }
 
     try {
       await _ledgerStream?.cancel();
-      // Optional presentation preferences must not block the financial database.
-      _paywallSeen = await launchPreferences
-          .wasPaywallShown()
-          .timeout(_preferencesTimeout)
-          .catchError((_) => true);
+      if (subscriptionMode == .enabled) {
+        // Optional preferences must not block the financial database.
+        _paywallSeen = await launchPreferences
+            .wasPaywallShown()
+            .timeout(_preferencesTimeout)
+            .catchError((_) => true);
+      }
       await ledgerRepository.initialize(initialLanguage);
       if (emit.isDone) {
         return;
@@ -110,7 +118,9 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
   }
 
   AppState _resolveStartupPaywall(AppState current, PremiumStatus status) {
-    if (_paywallSeen || current.startupPaywall == .completed) {
+    if (subscriptionMode == .disabled ||
+        _paywallSeen ||
+        current.startupPaywall == .completed) {
       return current.copyWith(phase: .home, startupPaywall: .completed);
     }
     return switch (status) {
@@ -148,6 +158,9 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
     AppPaywallPresented event,
     Emitter<AppState> emit,
   ) async {
+    if (subscriptionMode == .disabled) {
+      return;
+    }
     _paywallSeen = true;
     try {
       await launchPreferences.markPaywallShown();
@@ -185,7 +198,7 @@ final class AppBloc extends Bloc<AppEvent, AppState> {
   @override
   Future<void> close() async {
     await _ledgerStream?.cancel();
-    await _statusStream.cancel();
+    await _statusStream?.cancel();
     await super.close();
   }
 }

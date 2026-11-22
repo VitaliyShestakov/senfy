@@ -177,20 +177,27 @@ class _CategoriesScreenState extends State<_CategoriesScreenView> {
                                         CategoriesTypeSelected(value.first),
                                       ),
                               ),
-                              const SizedBox(height: AppSpacing.md),
-                              switch (widget.collection) {
-                                .active => CategoryAllowanceNotice(
+                              if (widget.collection == .active &&
+                                  context
+                                      .read<SubscriptionBloc>()
+                                      .state
+                                      .subscriptionsEnabled) ...[
+                                const SizedBox(height: AppSpacing.md),
+                                CategoryAllowanceNotice(
                                   used: state.ledger.activeCustomCategoryCount,
                                   isPremium: context
                                       .select<SubscriptionBloc, bool>(
                                         (bloc) => bloc.state.isPremium,
                                       ),
                                 ),
-                                .archived => Text(
+                              ],
+                              if (widget.collection == .archived) ...[
+                                const SizedBox(height: AppSpacing.md),
+                                Text(
                                   context.l10n.categoryArchiveDescription,
                                   style: context.textTheme.bodySmall,
                                 ),
-                              },
+                              ],
                             ],
                           ),
                         ),

@@ -19,6 +19,7 @@ import 'package:senfy/features/settings/data/platform_native_app_appearance.dart
 import 'package:senfy/features/settings/domain/native_app_appearance.dart';
 import 'package:senfy/features/settings/domain/settings_information.dart';
 import 'package:senfy/features/subscription/data/device_review_access_preferences.dart';
+import 'package:senfy/features/subscription/data/disabled_subscription_repository.dart';
 import 'package:senfy/features/subscription/data/local_review_subscription_repository.dart';
 import 'package:senfy/features/subscription/data/preview_subscription_repository.dart';
 import 'package:senfy/features/subscription/data/revenue_cat_subscription_repository.dart';
@@ -37,6 +38,7 @@ class AppDependencies {
     required this.backups,
     required this.subscriptions,
     required this.launchPreferences,
+    this.subscriptionMode = .enabled,
     this.logger = const NoopAppLogger(),
     this.discoveryPreferences = const DisabledFeatureDiscoveryPreferences(),
     this.database,
@@ -56,14 +58,20 @@ class AppDependencies {
   }) {
     final database = SenfyDatabase();
     final preferences = DeviceLaunchPreferences();
-    final storeSubscriptions = RevenueCatSubscriptionRepository(
-      configuration.revenueCat,
-    );
-    final preview = configuration.environment == .dev
+    final subscriptionMode = configuration.subscriptionMode;
+    final storeSubscriptions = subscriptionMode == .enabled
+        ? RevenueCatSubscriptionRepository(configuration.revenueCat)
+        : null;
+    final preview =
+        storeSubscriptions != null && configuration.environment == .dev
         ? PreviewSubscriptionRepository(storeSubscriptions)
         : null;
-    final SubscriptionRepository storeAccess = preview ?? storeSubscriptions;
-    final localReview = configuration.reviewAccess.enabled
+    final SubscriptionRepository storeAccess =
+        preview ??
+        storeSubscriptions ??
+        DisabledSubscriptionRepository(configuration.revenueCat.environment);
+    final localReview =
+        storeSubscriptions != null && configuration.reviewAccess.enabled
         ? LocalReviewSubscriptionRepository(
             storeAccess,
             configuration: configuration.reviewAccess,
@@ -82,14 +90,17 @@ class AppDependencies {
       database: database,
       ledger: DriftLedgerRepository(
         database,
-        PremiumAccessPolicy(() => subscriptions.status),
+        PremiumAccessPolicy(
+          () => subscriptions.status,
+          subscriptionMode: subscriptionMode,
+        ),
       ),
       backups: const FileBackupRepository(BackupFiles()),
       subscriptions: subscriptions,
-      subscriptionUi: RevenueCatSubscriptionUi(
-        storeSubscriptions,
-        access: subscriptions,
-      ),
+      subscriptionMode: subscriptionMode,
+      subscriptionUi: storeSubscriptions == null
+          ? const UnavailableSubscriptionUi()
+          : RevenueCatSubscriptionUi(storeSubscriptions, access: subscriptions),
       premiumPreview: preview,
       reviewAccess: localReview,
       launchPreferences: preferences,
@@ -121,6 +132,7 @@ class AppDependencies {
   final LedgerRepository ledger;
   final BackupRepository backups;
   final SubscriptionRepository subscriptions;
+  final SubscriptionMode subscriptionMode;
   final SubscriptionUi subscriptionUi;
   final PremiumPreviewController? premiumPreview;
   final ReviewAccessController? reviewAccess;
@@ -132,8 +144,10 @@ class AppDependencies {
   final NativeAppAppearance nativeAppearance;
   final SupportRepository support;
 
-  PremiumAccessPolicy get access =>
-      PremiumAccessPolicy(() => subscriptions.status);
+  PremiumAccessPolicy get access => PremiumAccessPolicy(
+    () => subscriptions.status,
+    subscriptionMode: subscriptionMode,
+  );
 
   ConvertCurrency get convertCurrency => ConvertCurrency(ledger, backups);
 

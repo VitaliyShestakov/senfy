@@ -112,7 +112,11 @@ class _CategoryEditorState extends State<_CategoryEditorView> {
         child: Column(
           crossAxisAlignment: .start,
           children: [
-            if (state.original == null) ...[
+            if (state.original == null &&
+                context
+                    .read<SubscriptionBloc>()
+                    .state
+                    .subscriptionsEnabled) ...[
               CategoryAllowanceNotice(
                 used: state.ledger.activeCustomCategoryCount,
                 isPremium: context.select<SubscriptionBloc, bool>(

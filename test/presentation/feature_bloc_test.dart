@@ -170,7 +170,7 @@ void main() {
       );
       expect(analytics.state.comparison, isNull);
       analytics.add(const AnalyticsPremiumChanged(PremiumStatus.active));
-      await analytics.stream.firstWhere((state) => state.isPremium);
+      await analytics.stream.firstWhere((state) => state.hasFullAccess);
       expect(analytics.state.comparison!.expense.current, 2500);
       expect(analytics.state.annual[9].expense, 2500);
       analytics.add(const AnalyticsPremiumChanged(PremiumStatus.expired));

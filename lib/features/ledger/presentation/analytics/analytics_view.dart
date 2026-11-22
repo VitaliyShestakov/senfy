@@ -1039,7 +1039,7 @@ class _AnalyticsContent extends StatelessWidget {
   final AnalyticsState state;
 
   @override
-  Widget build(BuildContext context) => state.isPremium
+  Widget build(BuildContext context) => state.hasFullAccess
       ? _PremiumAnalyticsContent(state: state)
       : _FreeAnalyticsContent(state: state);
 }

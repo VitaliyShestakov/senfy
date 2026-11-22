@@ -1,6 +1,9 @@
 import 'dart:async';
 
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 import 'package:senfy/app/app_bloc.dart';
 import 'package:senfy/app/app_dependencies.dart';
@@ -73,6 +76,7 @@ class SenfyApp extends StatelessWidget {
         BlocProvider(
           create: (_) => SubscriptionBloc(
             dependencies.subscriptions,
+            subscriptionMode: dependencies.subscriptionMode,
             ui: dependencies.subscriptionUi,
             preview: dependencies.premiumPreview,
             reviewAccess: dependencies.reviewAccess,
@@ -84,6 +88,7 @@ class SenfyApp extends StatelessWidget {
             subscriptions: dependencies.subscriptions,
             launchPreferences: dependencies.launchPreferences,
             initialLanguage: initialLanguage,
+            subscriptionMode: dependencies.subscriptionMode,
           )..add(const AppStarted()),
         ),
       ],
@@ -255,7 +260,12 @@ class _AppViewState extends State<_AppView> with WidgetsBindingObserver {
           debugShowCheckedModeBanner: false,
           locale: (settings?.language ?? widget.initialLanguage).locale,
           supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: const <LocalizationsDelegate<Object>>[
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+          ],
           theme: AppTheme.build(.light),
           darkTheme: AppTheme.build(.dark),
           themeMode: switch (settings?.theme) {

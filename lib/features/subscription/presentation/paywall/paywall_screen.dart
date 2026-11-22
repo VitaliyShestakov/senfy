@@ -17,6 +17,9 @@ import 'package:senfy/shared/ui_kit/feedback/app_empty_state.dart';
 
 Future<void> showPremium(BuildContext context, {PremiumFeature? feature}) {
   final subscription = context.read<SubscriptionBloc>().state;
+  if (!subscription.subscriptionsEnabled) {
+    return Future<void>.value();
+  }
   if (subscription.isPremium || subscription.isReviewSession) {
     return Navigator.of(context).push<void>(
       MaterialPageRoute<void>(builder: (_) => const SubscriptionScreen()),

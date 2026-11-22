@@ -117,7 +117,8 @@ class _SettingsViewState extends State<_SettingsContent> {
           return Column(
             crossAxisAlignment: .start,
             children: [
-              if (subscription.previewMode != null) ...[
+              if (subscription.subscriptionsEnabled &&
+                  subscription.previewMode != null) ...[
                 const SizedBox(height: AppSpacing.lg),
                 _SettingsPremiumPreview(
                   isPremium: subscription.isPremium,
@@ -131,7 +132,8 @@ class _SettingsViewState extends State<_SettingsContent> {
                         ),
                 ),
               ],
-              if (!subscription.isPremium) ...[
+              if (subscription.subscriptionsEnabled &&
+                  !subscription.isPremium) ...[
                 const SizedBox(height: AppSpacing.lg),
                 _SettingsPremiumCard(isActive: false, onTap: _premium),
               ],
@@ -181,16 +183,18 @@ class _SettingsViewState extends State<_SettingsContent> {
                 onRestore: busy ? null : restore,
               ),
               _SettingsSectionTitle(context.l10n.additionalSettings),
-              AppCard(
-                padding: .zero,
-                child: AppSettingsActionRow(
-                  icon: Icons.credit_card_rounded,
-                  iconColor: context.colorScheme.primary,
-                  title: context.l10n.subscription,
-                  onTap: busy || subscription.busy ? null : _subscription,
+              if (subscription.subscriptionsEnabled) ...[
+                AppCard(
+                  padding: .zero,
+                  child: AppSettingsActionRow(
+                    icon: Icons.credit_card_rounded,
+                    iconColor: context.colorScheme.primary,
+                    title: context.l10n.subscription,
+                    onTap: busy || subscription.busy ? null : _subscription,
+                  ),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: AppSpacing.md),
+              ],
               AppCard(
                 padding: .zero,
                 child: AppSettingsActionRow(

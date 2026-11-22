@@ -10,6 +10,7 @@ final class SubscriptionState implements AppFailureState {
   const SubscriptionState({
     required this.details,
     required this.plans,
+    this.subscriptionMode = .enabled,
     this.offering,
     this.loadingOffering = false,
     this.selectedPlan = .annual,
@@ -22,6 +23,7 @@ final class SubscriptionState implements AppFailureState {
 
   final SubscriptionDetails details;
   final List<SubscriptionPlan> plans;
+  final SubscriptionMode subscriptionMode;
   final SubscriptionOffering? offering;
   final bool loadingOffering;
   final SubscriptionPlan selectedPlan;
@@ -33,6 +35,8 @@ final class SubscriptionState implements AppFailureState {
   final ReviewAccessOperation reviewOperation;
 
   PremiumStatus get status => details.status;
+
+  bool get subscriptionsEnabled => subscriptionMode == .enabled;
 
   bool get isPremium => status == .active;
 
@@ -54,6 +58,7 @@ final class SubscriptionState implements AppFailureState {
   }) => .new(
     details: details ?? this.details,
     plans: plans ?? this.plans,
+    subscriptionMode: subscriptionMode,
     offering: offering ?? this.offering,
     loadingOffering: loadingOffering ?? this.loadingOffering,
     selectedPlan: selectedPlan ?? this.selectedPlan,

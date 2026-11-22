@@ -26,6 +26,7 @@ final class AnalyticsBloc extends Bloc<AnalyticsEvent, AnalyticsState> {
            yearly: yearly,
            budgetMonth: period,
            premium: premium,
+           subscriptionMode: _access.subscriptionMode,
          ),
        ) {
     on<AnalyticsLedgerUpdated>(_onAnalyticsLedgerUpdated);
@@ -54,7 +55,7 @@ final class AnalyticsBloc extends Bloc<AnalyticsEvent, AnalyticsState> {
     AnalyticsPeriodSelected event,
     Emitter<AnalyticsState> emit,
   ) {
-    if (state.busy || !state.isPremium) {
+    if (state.busy || !state.hasFullAccess) {
       return;
     }
     emit(state.copyWith(period: event.period));
@@ -64,7 +65,7 @@ final class AnalyticsBloc extends Bloc<AnalyticsEvent, AnalyticsState> {
     AnalyticsPeriodModeSelected event,
     Emitter<AnalyticsState> emit,
   ) {
-    if (state.busy || !state.isPremium) {
+    if (state.busy || !state.hasFullAccess) {
       return;
     }
     emit(state.copyWith(yearly: event.yearly));
@@ -81,7 +82,7 @@ final class AnalyticsBloc extends Bloc<AnalyticsEvent, AnalyticsState> {
     BudgetMonthSelected event,
     Emitter<AnalyticsState> emit,
   ) {
-    if (state.busy || !state.isPremium) {
+    if (state.busy || !state.hasFullAccess) {
       return;
     }
     emit(state.copyWith(budgetMonth: event.month));
@@ -137,7 +138,7 @@ final class AnalyticsBloc extends Bloc<AnalyticsEvent, AnalyticsState> {
     ComparisonAccessRequested event,
     Emitter<AnalyticsState> emit,
   ) {
-    if (state.busy || state.effect != null || state.isPremium) {
+    if (state.busy || state.effect != null || state.hasFullAccess) {
       return;
     }
     emit(

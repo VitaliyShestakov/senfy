@@ -204,6 +204,10 @@ class _HomeScreenState extends State<_HomeView> {
     final startupCompleted = context.select<AppBloc, bool>(
       (bloc) => bloc.state.startupPaywall == .completed,
     );
+    final subscriptionsEnabled = context
+        .read<SubscriptionBloc>()
+        .state
+        .subscriptionsEnabled;
     return MultiBlocListener(
       listeners: [
         BlocListener<HomeBloc, HomeState>(
@@ -281,7 +285,9 @@ class _HomeScreenState extends State<_HomeView> {
               AppFeatureDiscoveryStep(
                 targetKey: _analyticsKey,
                 title: context.l10n.insights,
-                message: context.l10n.discoveryAnalyticsMessage,
+                message: subscriptionsEnabled
+                    ? context.l10n.discoveryAnalyticsMessage
+                    : context.l10n.analyticsComparisonDescription,
               ),
               AppFeatureDiscoveryStep(
                 targetKey: _settingsKey,
@@ -342,25 +348,27 @@ class _HomeScreenState extends State<_HomeView> {
                                   ),
                                 ),
                               ),
-                              BlocSelector<
-                                SubscriptionBloc,
-                                SubscriptionState,
-                                bool
-                              >(
-                                selector: (state) => state.isPremium,
-                                builder: (context, isActive) =>
-                                    tab == .settings && !isActive
-                                    ? const SizedBox.shrink()
-                                    : Padding(
-                                        padding: const .only(
-                                          left: AppSpacing.lg,
+                              if (subscriptionsEnabled)
+                                BlocSelector<
+                                  SubscriptionBloc,
+                                  SubscriptionState,
+                                  bool
+                                >(
+                                  selector: (state) => state.isPremium,
+                                  builder: (context, isActive) =>
+                                      tab == .settings && !isActive
+                                      ? const SizedBox.shrink()
+                                      : Padding(
+                                          padding: const .only(
+                                            left: AppSpacing.lg,
+                                          ),
+                                          child: AppPremiumBadge(
+                                            isActive: isActive,
+                                            onPressed: () =>
+                                                showPremium(context),
+                                          ),
                                         ),
-                                        child: AppPremiumBadge(
-                                          isActive: isActive,
-                                          onPressed: () => showPremium(context),
-                                        ),
-                                      ),
-                              ),
+                                ),
                             ],
                           ),
                           if (tab != .overview) ...[

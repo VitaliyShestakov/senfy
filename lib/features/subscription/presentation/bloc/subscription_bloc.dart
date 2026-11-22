@@ -18,6 +18,7 @@ final class SubscriptionBloc
     extends Bloc<SubscriptionEvent, SubscriptionState> {
   SubscriptionBloc(
     this.repository, {
+    SubscriptionMode subscriptionMode = .enabled,
     this.ui = const UnavailableSubscriptionUi(),
     this.preview,
     this.reviewAccess,
@@ -25,6 +26,7 @@ final class SubscriptionBloc
          SubscriptionState(
            details: repository.details,
            plans: repository.plans,
+           subscriptionMode: subscriptionMode,
            previewMode: preview?.mode,
          ),
        ) {
@@ -92,7 +94,7 @@ final class SubscriptionBloc
     SubscriptionRefreshRequested event,
     Emitter<SubscriptionState> emit,
   ) async {
-    if (_refreshing) {
+    if (!state.subscriptionsEnabled || _refreshing) {
       return;
     }
     _refreshing = true;
@@ -113,7 +115,7 @@ final class SubscriptionBloc
     SubscriptionOfferingRequested event,
     Emitter<SubscriptionState> emit,
   ) async {
-    if (state.loadingOffering || state.busy) {
+    if (!state.subscriptionsEnabled || state.loadingOffering || state.busy) {
       return;
     }
     emit(state.copyWith(loadingOffering: true, clearError: true));
@@ -160,7 +162,7 @@ final class SubscriptionBloc
     SubscriptionPurchaseRequested event,
     Emitter<SubscriptionState> emit,
   ) async {
-    if (state.busy || state.isReviewSession) {
+    if (!state.subscriptionsEnabled || state.busy || state.isReviewSession) {
       return;
     }
     emit(state.copyWith(busy: true, clearError: true));
@@ -175,7 +177,7 @@ final class SubscriptionBloc
     SubscriptionRestoreRequested event,
     Emitter<SubscriptionState> emit,
   ) async {
-    if (state.busy || state.isReviewSession) {
+    if (!state.subscriptionsEnabled || state.busy || state.isReviewSession) {
       return;
     }
     emit(state.copyWith(busy: true, clearError: true));

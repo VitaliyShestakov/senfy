@@ -12,6 +12,7 @@ final class AnalyticsState implements AppFailureState {
     this.yearly = false,
     required this.budgetMonth,
     this.premium = .free,
+    this.subscriptionMode = .enabled,
     this.status = .idle,
     this.error,
     this.effect,
@@ -22,6 +23,7 @@ final class AnalyticsState implements AppFailureState {
   final bool yearly;
   final DateTime budgetMonth;
   final PremiumStatus premium;
+  final SubscriptionMode subscriptionMode;
   final OperationStatus status;
   @override
   final DomainFailure? error;
@@ -29,7 +31,7 @@ final class AnalyticsState implements AppFailureState {
 
   bool get busy => status == .submitting;
 
-  bool get isPremium => premium == .active;
+  bool get hasFullAccess => subscriptionMode.allowsFullAccess(premium);
 
   bool get partial {
     final now = DateTime.now();
@@ -41,9 +43,9 @@ final class AnalyticsState implements AppFailureState {
   );
 
   PeriodComparison? get comparison =>
-      isPremium ? PeriodComparison(ledger, period, yearly) : null;
+      hasFullAccess ? PeriodComparison(ledger, period, yearly) : null;
 
-  List<PeriodSummary> get annual => isPremium
+  List<PeriodSummary> get annual => hasFullAccess
       ? List<PeriodSummary>.unmodifiable([
           for (var month = 1; month <= 12; month++)
             PeriodSummary(ledger.inPeriod(DateTime(period.year, month), false)),
@@ -89,6 +91,7 @@ final class AnalyticsState implements AppFailureState {
     yearly: yearly ?? this.yearly,
     budgetMonth: budgetMonth ?? this.budgetMonth,
     premium: premium ?? this.premium,
+    subscriptionMode: subscriptionMode,
     status: status ?? this.status,
     error: clearError ? null : error ?? this.error,
     effect: clearEffect ? null : effect ?? this.effect,

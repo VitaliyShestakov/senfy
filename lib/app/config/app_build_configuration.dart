@@ -5,6 +5,7 @@ import 'package:senfy/core/app_environment.dart';
 import 'package:senfy/core/diagnostics/app_logger.dart';
 import 'package:senfy/features/subscription/data/revenue_cat_configuration.dart';
 import 'package:senfy/features/subscription/data/review_access_configuration.dart';
+import 'package:senfy/features/subscription/domain/subscription.dart';
 
 /// Compile-time settings are read once at the application boundary.
 class AppBuildConfiguration {
@@ -14,6 +15,7 @@ class AppBuildConfiguration {
     required this.consoleOutput,
     required this.revenueCat,
     required this.firebase,
+    this.subscriptionMode = .disabled,
     this.reviewAccess = const ReviewAccessConfiguration(environment: .prod),
     this.admob = const AdMobConfiguration(enabled: true),
     this.legal = const LegalConfiguration(),
@@ -44,6 +46,14 @@ class AppBuildConfiguration {
       environment: environment,
       logLevel: logLevel,
       consoleOutput: consoleOutput,
+      subscriptionMode:
+          _readFlag(
+            const String.fromEnvironment('SUBSCRIPTIONS_ENABLED'),
+            false,
+            'SUBSCRIPTIONS_ENABLED',
+          )
+          ? .enabled
+          : .disabled,
       legal: const LegalConfiguration(
         privacyPolicyUrl: String.fromEnvironment('PRIVACY_POLICY_URL'),
         termsOfUseUrl: String.fromEnvironment('TERMS_OF_USE_URL'),
@@ -97,6 +107,7 @@ class AppBuildConfiguration {
   final AppEnvironment environment;
   final AppLogLevel logLevel;
   final bool consoleOutput;
+  final SubscriptionMode subscriptionMode;
   final RevenueCatConfiguration revenueCat;
   final ReviewAccessConfiguration reviewAccess;
   final FirebaseConfiguration firebase;
