@@ -48,21 +48,34 @@ app.*.map.json
 .widget_preview/
 
 # Local build settings and SDK keys; only templates belong in Git.
+.env
+.env.*
+!.env.example
 /config/*.env
 /config/*.env.*
 !/config/*.env.example
 
-# Local Firebase client configuration, supplied separately for each platform.
-/android/app/google-services.json
-/ios/Runner/GoogleService-Info.plist
+# Local Firebase configuration and CLI artifacts.
+/.firebaserc
+/.firebase/
+google-services.json
+GoogleService-Info.plist
 /docs/google-services*.json
 /docs/GoogleService-Info*.plist
-
-# Firebase CLI local logs
 /firebase-debug.log*
 /firestore-debug.log*
 
+# Signing files and service account credentials.
 key.properties
+*.jks
+*.keystore
+*.key
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+*service-account*.json
+*-firebase-adminsdk-*.json
 
 # Store graphics, source panoramas and downloadable files stay local.
 /store/downloads/
